@@ -2,11 +2,12 @@
   "programme": "Bayesian Experimental Design for Scientific Decisions",
   "manuscript": {
     "id": "BED-002",
-    "title": "Learn What Matters",
+    "title": "Learn What Matters — When Does Calibration Require a Reference?",
     "version": null,
     "authors": null,
-    "venue_candidate": "ICLR",
-    "status": "prior_manuscript_identified"
+    "venue_candidate": "ICLR / NeurIPS",
+    "status": "research_candidate",
+    "byline_note": "The working byline preserves the prior author. Confirmation of authorship and approval of the new work are pending."
   },
   "question": "Can the available measurements settle the choice, and at what cost?",
   "inputs": [
@@ -40,23 +41,104 @@
   "orchestrator": {
     "repository": "https://github.com/AI-MathPhys/paper-writer-orchestrator",
     "profile": "machine-learning",
-    "commit": null,
-    "mode": null,
-    "cycle": null,
-    "verdict": null
+    "commit": "85f1a5a75856108b7fc3dc04158016f1234bd378",
+    "mode": "codex-only",
+    "cycle": "import",
+    "verdict": "PIVOT_TO_RESEARCH",
+    "reviewed_pdf_sha256": "b60e406b5ef25f52a6a6109015b0fbe65d25ed3ffd389f41995380a5d1f08ccb",
+    "record": "review/rounds.json"
   },
-  "models": [],
-  "contributions": [],
+  "models": [
+    {
+      "key": "host",
+      "configured_id": null,
+      "reported_version": null,
+      "harness": "Codex host session"
+    },
+    {
+      "key": "astra",
+      "configured_id": "gpt-6.3-astra",
+      "reported_version": null,
+      "harness": "Codex CLI"
+    }
+  ],
+  "contributions": [
+    {
+      "component": "study_design",
+      "model": "astra",
+      "task": "ML intake, consolidation plan and story critique",
+      "evidence": [
+        "review/report.md"
+      ]
+    },
+    {
+      "component": "investigation",
+      "model": "host",
+      "task": "Source reconciliation, literature comparison, state overlap and instrument reversal",
+      "evidence": [
+        "review/literature.md",
+        "paper/main.tex"
+      ]
+    },
+    {
+      "component": "implementation",
+      "model": "host",
+      "task": "Replays, shifted-data analyses, certificates, stability tests and fresh simulations",
+      "evidence": [
+        "verification/README.md"
+      ]
+    },
+    {
+      "component": "preparation",
+      "model": "host",
+      "task": "AI-generated candidate text and revision using the prior human-authored project as input",
+      "evidence": [
+        "paper/main.tex"
+      ]
+    },
+    {
+      "component": "preparation",
+      "model": "astra",
+      "task": "Visual plan, figure production at max effort and individual rendered figure critiques",
+      "evidence": [
+        "paper/main.pdf",
+        "review/responses.md"
+      ]
+    },
+    {
+      "component": "scientific_review",
+      "model": "astra",
+      "task": "Blind reader, section feedback, original and candidate scientific assessments and chair decision",
+      "evidence": [
+        "review/rounds.json",
+        "review/report.md"
+      ]
+    },
+    {
+      "component": "formalization",
+      "model": "host",
+      "task": "Limited rational inequalities checked in Lean",
+      "evidence": [
+        "lean/Purchase.lean"
+      ]
+    }
+  ],
   "publication": {
     "ai_use": null,
     "code_url": null
   },
   "review": {
     "automated": {
-      "report": null,
-      "responses": null,
-      "model_overlap": null,
-      "open_issues": []
+      "report": "review/report.md",
+      "responses": "review/responses.md",
+      "model_overlap": "One provider. Separate Codex sessions share the Astra model family across visual design and review. No independent model-family or human clearance.",
+      "open_issues": [
+        "External novelty and primary-source audit",
+        "Out-of-sample stability of utility estimates and question choice",
+        "Matched-service evidence against full prior policies",
+        "Partial formal coverage",
+        "Global RMSE drift in replay"
+      ]
     },
     "human": {
       "required": true,
@@ -71,11 +153,21 @@
     }
   },
   "verification": {
-    "record": null,
+    "record": "verification/README.md",
     "lean": {
-      "status": "undetermined",
-      "toolchain": null,
-      "coverage": []
+      "status": "partial",
+      "toolchain": "leanprover/lean4:v4.36.0",
+      "coverage": [
+        "Purchase.lower",
+        "Purchase.attainable",
+        "Purchase.triangle",
+        "Purchase.four",
+        "Purchase.binary_floor",
+        "Purchase.separate_floor",
+        "Purchase.ranking"
+      ],
+      "file": "lean/Purchase.lean",
+      "limits": "Rational implications given risk and mass hypotheses. No formalization of statistical validity or execution."
     }
   },
   "release": {
@@ -84,5 +176,13 @@
     "report_url": null,
     "archive_url": null,
     "sha256": {}
+  },
+  "candidate": {
+    "sha256": {
+      "paper/main.tex": "375393f7ec9fea33e01fa97ae83506c4e256df8c68ef2514df148cfb3702aad7",
+      "paper/main.pdf": "1632b3e94f788a932c4a65af06d63123c7a79bef77acc80e6b606047b0f65e43",
+      "paper/neurips_2026.sty": "44e434a8686f64e7f79ab7c2cbf6eeb3d47576bed75b6bb1f60ee1ea47140cf2"
+    },
+    "statements": "Placeholders pending human input"
   }
 }

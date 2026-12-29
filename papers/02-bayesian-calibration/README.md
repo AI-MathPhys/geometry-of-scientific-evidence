@@ -1,19 +1,27 @@
 # Learn What Matters
 
-*Decision-Directed Calibration under Model Misspecification*
+*When Does Calibration Require a Reference?*
 
 [Paper index](../README.md) · **BED-002** · [Programme, p. 6](../../draft_notes/Research_Programme.pdf#page=6) · [LaTeX passage](../../draft_notes/Research_Programme.tex#L260-L282) · [Closest comparison](../../draft_notes/Research_Programme.tex#L159-L161)
 
 **Can the available measurements settle the choice, and at what cost?**
 
+## Current research candidate
+
+[Read the PDF](paper/main.pdf) · [Single-file LaTeX](paper/main.tex) · [NeurIPS style](paper/neurips_2026.sty) · [Review findings](review/report.md) · [Research responses](review/responses.md) · [Reproduction and evidence](verification/README.md)
+
+The candidate asks how often a policy must buy a reference and what distinctions its answers must preserve. A constructed example changes the preferred instrument when the paid and unassisted decisions are optimized together. A retrospective workflow study illustrates the distinction and reveals how easily a chosen question can fail on new tasks.
+
+**Status — research reopened after automated review.** The PDF contains ten pages of main text, one reference page and eight pages of supplementary material. The original brief and source links below preserve the starting assumptions. The candidate has no release number. Human review and the publication statements are pending.
+
 | Item | Plan |
 | --- | --- |
-| First task | Reproduce and audit calibration |
-| Candidate venue | **ICLR**. The current manuscript uses an ICLR layout. ICML is an alternative in the companion research plan. |
+| Initial task | Reproduce and audit calibration. The paired 60-world replay is complete. |
+| Candidate venue | **ICLR / NeurIPS**. The candidate uses the NeurIPS preprint layout. The earlier manuscript used ICLR. |
 | Human manuscript review | [Pending for the next version](review/human.md) |
 | Writing and records | [Generation guide](../../PUBLICATION_GUIDE.md) · [Provenance](provenance.json) · [Templates](../../templates/) |
 
-## Proposed abstract
+## Original proposed abstract
 
 Large model errors can cancel from a comparison, while a small systematic sensor bias can reverse it. We study how to allocate calibration measurements to those components of discrepancy that affect the action. An affine model separates the information in each probe from its admissible bias. We will test whether a decision can be justified using the available probes, determine when a reference measurement is indispensable and compare acquisition rules at matched error and completion rates.
 
