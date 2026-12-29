@@ -75,9 +75,21 @@ Among the 18 crossing tasks, C improved on the lottery in 15 and lost in three. 
 
 An [independent solver](lottery.py) eliminated the review-rate variables and recomputed the development optima from the original table with tighter solver tolerances. It reproduced all 20 classifications. Only two fitted problems at the higher budget showed gains over the lottery larger than a point. The [numerical results](lottery.json) include the bound obtained by mixing a conditional optimum with a policy that never requests review. At 37.5% the mean bound was 3.94 points, compared with a mean fitted gap of 0.32 points. The bound leaves appreciable slack. These are exploratory measurements on previously used images.
 
+## Does a question designed for full access need to change?
+
+[Frozen protocol](round-4/freeze.json) · [Program](round-4/experiment.py) · [Task outcomes](round-4/rows.json) · [Review](round-4/panel.json)
+
+The strongest alternative can choose a different question for each prediction even when it expects to review every case. We allowed it to retain any mixture of questions tied for the best full-review worst-class error, then refit which cases to review and how to use the answers at the smaller budget. This comparator, CR, isolates the extra benefit of redesigning those questions for the budget. The fit gave both methods the same calibration data and error constraint.
+
+At 75% review, choosing the question jointly with the budget reduced worst-class error by **0.14 percentage points** on average relative to CR. Eleven tasks improved and six deteriorated. The other three tied. At 37.5% review the mean difference was below 0.01 points. A simpler question asking whether the prediction was correct trailed by 9.45 points at the higher budget. That comparison would give a very different impression of the benefit of joint design.
+
+The gain over the independent lottery grew to 0.86 points at 75% review. The gain over constant-rate conditional questions was 1.03 points. Six tasks exceeded the one-point allowance on average error. The prespecified practical claim failed, and a proposed explanation also fell short. Only two fitted tasks could attain full-review performance at a 75% budget with CR. The small gain cannot generally be explained by having already reached full-review performance.
+
+The rank correlation between development regret and the observed advantage over CR was 0.52 at 75% and 0.10 at 37.5%. These are descriptions of the same 20 reused tasks. The [non-image tests](../domains/README.md) examine the distinction between changing the question and allocating purchases on separate archives.
+
 ## What the evidence leaves open
 
-A [finite population construction](../routing/triangle.md) shows that the same fixed binary question can lose and regain optimality several times as the review budget increases. That construction allows every binary question of a three-symbol response and has a known population law. It establishes a possibility. The image experiment observes two budget levels, estimated channels and noisy decisions. It does not show repeated crossings in a real task.
+A [finite population construction](../routing/triangle.md) shows that the same fixed binary question can lose and regain optimality several times as the review budget increases. That construction allows every binary question of a three-symbol response and has a known population law. The image experiments compare a few budgets with estimated channels and noisy decisions. They leave open whether repeated crossings occur on a real task.
 
 The [combined assessment](assessment.json) reviewed the stability checks and the theoretical construction. All nine assessments favored further exploration. The [ImageNet-16H transfer](../imagenet16h/README.md) found that the rule flagged no settings on an independent archive, leaving the predicted subgroup advantage unconfirmed. A further rival could fix the routing first and then select the best question for those routed cases.
 

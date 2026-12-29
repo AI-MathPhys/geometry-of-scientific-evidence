@@ -8,6 +8,8 @@
 
 ## Current research candidate
 
+**New application evidence.** [Air monitoring, household demand and wearable sensing](verification/domains/README.md) test whether a smaller acquisition budget changes which bit to request. On all three archives, refitting when to query the full-access threshold reproduced the joint policy at both budgets. [A fourth CIFAR-100N study](verification/cifar100/README.md#does-a-question-designed-for-full-access-need-to-change) found a 0.14 percentage-point gain over refitting when the question could depend on the prediction at 75% review. These exploratory results are outside the manuscript.
+
 [Read the PDF](paper/main.pdf) · [Single-file LaTeX](paper/main.tex) · [NeurIPS style](paper/neurips_2026.sty) · [Review findings](review/report.md) · [Research responses](review/responses.md) · [Reproduction and evidence](verification/README.md)
 
 Joint design can save up to one purchase in four when a freely chosen noiseless question has limited answers. A one-bit image study tests a related question with noisy responses. Its first comparison was inconclusive. A frozen transfer to 50,000 further images reduced worst-class error, with an important cost in mean accuracy.

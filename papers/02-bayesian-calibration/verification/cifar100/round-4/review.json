@@ -1,0 +1,14 @@
+{
+  "outcome": "REFUTED",
+  "anchors": [
+    "gain_cr_c_75",
+    "gain_l_c_75",
+    "macro_viol_c_75",
+    "dev_bstar_cr",
+    "gain_cr_c_375",
+    "dev_delta_cal"
+  ],
+  "finding": "Practical superiority of joint design is refuted under the registered falsifier. At 0.75 review, C beats fully refitted conditional questions by only 0.0014 worst-class error (mean paired SE 0.0029; 11 groups positive, 6 negative), beats the lottery by 0.0086, below the 0.01 bar, and breaches the macro guard in 6 of 20 groups. Only prediction verification clearly trails (0.094); constant-rate barely clears (0.0103). The negative-boundary prediction held on the headline but not its mechanism: only 2 of 20 groups saturate by 0.75 (mean dev_bstar_cr 0.873), and the 0.375 gain is zero, not positive.",
+  "limitation": "Why refitting suffices is unexplained: CR matches C without saturation, so its tied full-review face may be permissive enough to nearly reproduce C by construction. Held-out noise rivals the effects: dev_delta_cal is zero in 19 groups yet six breach +0.01, and C_75 beats C_100 in five groups. Dev regret is a weak predictor (my hand-computed rank correlation from the paired records is roughly 0.5 at 0.75 and 0.1 at 0.375). SEs ignore refit variability, groups are not independent, the archive is reused, and confidence-based deferral remains untested.",
+  "next_test": "Compute a worst-case refit gap: for each group, maximize t(CR_B)-t(C_B) over all P(m,h|y) inside the 95% multinomial confidence set of the development counts (bilevel search with exact LP inner solves), at both budgets, and prove a matching upper bound from the full-review-optimal face geometry. If every maximal gap is below 0.01, joint design is redundant given refitting here; if not, freeze the extremal confusion pattern as a predictor and test it on held-out halves with confidence-binned CLIP predictions. Strongest comparator: CR plus matched-budget confidence-thresholded full-label deferral under a cross-fitted macro guard."
+}

@@ -1,0 +1,176 @@
+{
+  "novelty": {
+    "astra": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "gain_cr_c_75",
+        "gain_cr_c_375",
+        "gain_l_c_75",
+        "gain_cf_c_75",
+        "dev_bstar_cr",
+        "macro_viol_c_75"
+      ],
+      "finding": "The strongest result is a boundary on the value of redesign. At 75% review, conditional design gains 1.03 points over constant review but only 0.14 points over fully refitted paid-optimal conditional questions. Only two groups reach predicted saturation, undermining saturation as the explanation for this near-tie. The distinction between implementability and practically consequential redesign is scientifically useful.",
+      "limitation": "The predicted widespread saturation failed, six groups breached the accuracy guard, and the independent archive did not reproduce the earlier selection rule. The lottery theorem establishes representational separation under its specified model. It leaves the practical advantage over adaptive refitting unresolved. Neither the constructed separation nor descriptive near-ties establish external prevalence or equivalence.",
+      "next_test": "Test whether joint design saves substantial review at matched worst-class risk. Freeze development-defined risk targets and invert the budget frontiers for conditional design and its strongest rival, fully refitted paid-optimal conditional questions. Evaluate frozen policies on an independent archived response dataset using paired simultaneous bounds. Require at least five percentage points less review, no worse worst-class risk and no macro accuracy loss versus raw prediction. Failure to sustain those savings defeats the practical efficiency claim."
+    },
+    "neon": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "gain_cr_c_75",
+        "gain_cr_c_375",
+        "dev_bstar_cr",
+        "dev_regret_75",
+        "gain_pv_c_75",
+        "gain_cf_c_75",
+        "gain_l_c_75",
+        "delta_l_c_75_375",
+        "se_gain_cr_c_75",
+        "se_gain_l_c_75",
+        "macro_viol_c_75"
+      ],
+      "finding": "In paid_cond_refit_boundary, full-review conditional refitting CR nearly matches budget-coupled joint design C (gain_cr_c_75=0.14pp, se_gain_cr_c_75=0.29pp; gain_cr_c_375=0.002pp; dev_regret_75=0.11pp) despite the saturation prediction failing (dev_bstar_cr=0.873, 18/20 groups unsaturated). Meanwhile, C strongly beats predicted-class verification (gain_pv_c_75=9.45pp), beats constant-rate routing (gain_cf_c_75=1.03pp), and gains over independent lotteries as budget rises (delta_l_c_75_375=0.47pp to gain_l_c_75=0.86pp). For novelty, this refutes budget-coupled joint design on real data even without saturation, isolating a clean budget-decoupling boundary while localizing large empirical gains to conditional question selection.",
+      "limitation": "The original distinctive claim—budget-coupled joint question design—produces negligible real-data gains (gain_cr_c_75=0.14pp, gain_cr_c_375=0.002pp), while conditional-vs-lottery gains stay noisy and sub-1pp (gain_l_c_75=0.86pp, se_gain_l_c_75=1.20pp) with 30% macro-guard breaches (macro_viol_c_75=0.30). Crucially, gain_pv_c_75=9.45pp only beats a strawman verification rule, leaving open whether minimax question design outperforms standard Bayes average-error or mutual-information binary questions refitted with minimax routing and decoders. All 20 CIFAR-100N groups are reused exploratory data without independent confirmation, and priority boundaries against absent-source rivals (e.g., randomized coverage and action-directed design) remain unverified.",
+      "next_test": "On the 20 CIFAR-100N groups at B in {0.375, 0.75, 1.0} under matched macro guards, test minimax conditional question design (C, CR) against the strongest objective-agnostic rivals: per-m Bayes average-error masks (BR) and conditional mutual-information masks (MIR), each refitted with optimal minimax routing and decoders. Failure condition: if mean held-out worst-class gains over BR or MIR stay below 1pp at both budgets or breach the +1pp macro guard, minimax question design is subsumed by standard querying plus minimax refitting, completing the negative boundary."
+    },
+    "fable": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "gain_cr_c_75",
+        "gain_cr_c_375",
+        "dev_regret_75",
+        "dev_regret_375",
+        "dev_bstar_cr",
+        "gain_l_c_75",
+        "se_gain_l_c_75",
+        "gain_pv_c_75",
+        "macro_viol_c_75"
+      ],
+      "finding": "Refitting routing and decoders on fully paid-optimal questions (CR) matches unrestricted conditional joint design: gain_cr_c_75 is 0.14pp (se_gain_cr_c_75 about 0.29pp), gain_cr_c_375 is about zero, and dev_regret_75 is 0.11pp. Routing itself matters (gain_pv_c_75 9.4pp); joint question choice does not. With three budget contrasts and two completed transfers agreeing, this is a meaningful negative boundary: on archived human labels, question choice decouples from review allocation. The sharp separation remains a constructed advantage, not a realized one.",
+      "limitation": "The predicted mechanism failed. Only 2 of 20 groups saturate (mean dev_bstar_cr 0.873), yet regret stays near zero, so the decoupling is unexplained. gain_cr_c_375 was not positive, gain_l_c_75 (0.86pp) sits inside se_gain_l_c_75 (1.2pp), and macro_viol_c_75 records guard breaches in 6 of 20 groups. Images are reused and groups overlap. No theorem covers informative free predictions, and priority against randomized-coverage and learning-to-defer work is unverified without source text.",
+      "next_test": "Prove a decoupling criterion by LP duality: C equals CR at budget B iff the least-favorable class weights at B and at full review (mean-cap multiplier included) share a Bayes-optimal mask for every reviewed prediction. Show the disconnected-interval construction is repeated crossing of these mask cells. Then check, on existing paid_cond_refit_boundary development duals only, that crossings coincide with dev_regret_75 and dev_regret_375 above tolerance. Strongest rival: saturation or 245-per-class noise. Failure: crossings without regret, regret without crossings, or validity only under a nonbinding mean cap; then consolidate as theory plus negative boundary."
+    }
+  },
+  "theory": {
+    "astra": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "dev_bstar_cr",
+        "dev_regret_75",
+        "gain_cr_c_75",
+        "gain_cr_c_375",
+        "gain_l_c_75",
+        "macro_viol_c_75"
+      ],
+      "finding": "The lottery implementability criterion establishes a genuine structural boundary. The stronger full-review conditional refit CR absorbs nearly all observed redesign gains, averaging just 0.14 percentage points at 75% review and 0.002 points at 37.5%. This suggests that prediction-dependent routing can capture most practical benefits even when exact lottery implementation fails.",
+      "limitation": "The predicted saturation mechanism failed. Only 2/20 groups reach the full-review optimum by 75% review. Small paid regret therefore needs a different explanation. Six groups violate the macro guard. The disconnected-interval construction establishes possibility without establishing prevalence, and previous independent transfer failed to reproduce the proposed selection rule.",
+      "next_test": "Derive an exact budget-uniform certificate for the maximum conditional advantage over CR using the piecewise-linear convex risk frontiers. Evaluate every breakpoint of the conditional frontier, since the CR gap is convex between consecutive breakpoints. Freeze the resulting budget selection and compare against CR, independent lottery and constant-rate conditional review on an independent archive. A certified maximum below one percentage point establishes a meaningful negative boundary. Otherwise require simultaneous positive held-out lower bounds, one-point gains and macro compliance."
+    },
+    "neon": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "dev_bstar_cr",
+        "dev_regret_75",
+        "dev_regret_375",
+        "gain_cr_c_75",
+        "gain_cr_c_375",
+        "gain_pv_c_75",
+        "gain_cf_c_75",
+        "gain_l_c_75",
+        "macro_viol_c_75",
+        "dev_delta_cal",
+        "se_gain_cr_c_75",
+        "se_gain_l_c_75"
+      ],
+      "finding": "paid_cond_refit_boundary refutes its own saturation prediction (dev_bstar_cr=0.873; 18/20 groups unsaturated at B=0.75) yet still finds negligible conditional joint-design gains (dev_regret_75=0.11pp, dev_regret_375=0.27pp, gain_cr_c_75=0.14pp, gain_cr_c_375=0.002pp), while question choice strongly beats fixed verification (gain_pv_c_75=9.45pp) and modestly beats constant-rate querying (gain_cf_c_75=1.03pp). Combined with the Lean-verified lottery threshold D<=1 and k-type separation, this points to a deeper structural boundary: prediction-conditional questions largely decouple from budget far below saturation, shifting the central insight from universal joint superiority to when decoupling holds versus breaks.",
+      "limitation": "No theorem currently explains why full-review conditional refitting CR matches joint C far below saturation (dev_bstar_cr=0.873), and constructed separations have not realized >=1pp guarded gains on independent archives (gain_l_c_75=0.86pp with se_gain_l_c_75=1.20pp; gain_cr_c_75=0.14pp with se_gain_cr_c_75=0.29pp). Core soundness and tightness gaps remain: thm:menu lacks a post-purchase information exclusion, the lottery dilution bound is 12x loose (3.94pp vs 0.32pp dev gap), finite-sample overfitting causes macro_viol_c_75=0.30 despite dev_delta_cal=0.00017, and priority against absent sources (becker, olea, kerrigan2026ared, poiani2024) stays unverified.",
+      "next_test": "Prove analytically (fixing thm:menu via post-purchase exclusion) the LP-duality decoupling theorem: t(CR_B)-t(C_B)=0 whenever B-optimal minimax duals stay in the B=1 per-m question cone, bounded by dual-evaluated per-m regret (with an exact finite dual-rotation separation), plus the dual-weighted lottery bound. On the 20 CIFAR-100N groups (B=0.375, 0.75), test this bound against dev_regret_375 and dev_regret_75, benchmarking C_B and CR_B against strongest decoupled rival local-Bayes conditional questions CB_B with adaptive routing. Fails if the bound exceeds 2x dev_regret, CB_B matches CR_B within 0.5pp, or CR_B fails to reduce macro_viol_c_75."
+    },
+    "fable": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "gain_cr_c_75",
+        "gain_cr_c_375",
+        "gain_l_c_75",
+        "gain_cf_c_75",
+        "gain_pv_c_75",
+        "macro_viol_c_75",
+        "dev_bstar_cr",
+        "dev_regret_75",
+        "dev_delta_cal",
+        "se_gain_cr_c_75",
+        "se_gain_l_c_75",
+        "delta_l_c_75_375"
+      ],
+      "finding": "Conditional refitting restricted to full-review-optimal questions (CR) matches fully joint conditional design: gain_cr_c_75=0.0014 and gain_cr_c_375≈0.00002, inside se_gain_cr_c_75=0.0029. Prediction-agnostic rivals lose (gain_pv_c_75=0.094, gain_cf_c_75=0.010). The predicted saturation mechanism failed: dev_bstar_cr=0.873 exceeds 0.75 in 18/20 groups, yet dev_regret_75=0.0011 stays negligible. Question choice therefore appears to decouple from routing on archived data without saturation. That is a meaningful negative boundary for the joint-design claim, and the analytic strict-advantage construction remains unrealized.",
+      "limitation": "No theorem explains the decoupling. dev_regret measures the full-review loss of C-optimal masks, not the CR−C gap, and the dilution bound is twelvefold loose and concerns lotteries, not refitting. C breaches its own guard (macro_viol_c_75=0.3) although dev_delta_cal≈0.0002 left almost no allowance, so the accuracy condition fails. gain_l_c_75=0.0086 is below se_gain_l_c_75=0.012, and delta_l_c_75_375 is negative in 8/20 groups. Groups are overlapping, reused CIFAR-100N refits. The construction's mean cap is nonbinding, whereas these fits ran at an essentially raw-level cap.",
+      "next_test": "Prove or refute a dual-stability decoupling theorem. With class multipliers π_B from the budgeted conditional LP and π_100 at full review, t(CR_B)−t(C_B) ≤ c·‖π_B−π_100‖₁, with zero gap when each reviewed prediction's π_B-optimal mask supports a full-review optimum. Establish sharpness with the analytic disconnected-interval construction. Evaluate tightness only on frozen CIFAR-100N development LPs, reporting the direct CR−C development gap. Strongest rival: saturation (dev_bstar_cr) and the dilution bound. Failure: the certificate exceeds the realized gap fivefold or ranks groups no better than dev_bstar_cr; then consolidate as a negative routing-subsumption boundary."
+    }
+  },
+  "empirical": {
+    "astra": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "gain_cr_c_75",
+        "gain_cr_c_375",
+        "gain_l_c_75",
+        "gain_cf_c_75",
+        "dev_bstar_cr",
+        "macro_viol_c_75"
+      ],
+      "finding": "Adaptive refitting of fully paid optimal questions captures nearly all observed conditional-design benefit. At 75% review, joint design gains 0.14 percentage points over CR, versus 0.86 over independent lotteries and 1.03 over constant review. This identifies a meaningful empirical boundary for distinguishing question redesign from routing.",
+      "limitation": "The predicted saturation mechanism failed. Only two of twenty groups saturated by 75% review, yet CR remained competitive. Six groups breached the macro guard. The disconnected-interval construction establishes possibility, while completed external transfer failed to validate the selection rule. Neither practical equivalence nor a portable redesign advantage is established.",
+      "next_test": "Test whether budget-dependent redesign saves review cost at matched worst-class risk. Freeze development-selected risk targets between free and full-review performance, then compare minimum required budgets for conditional design and fully refitted CR across the archived tasks. Evaluate frozen policies with paired uncertainty accounting for overlapping observations. Require a reproducible reduction of at least five review percentage points while maintaining matched risk and the macro guard. Failure would strengthen the empirical refitting boundary."
+    },
+    "neon": {
+      "recommendation": "CONSOLIDATE",
+      "oral_case": false,
+      "anchors": [
+        "gain_cr_c_75",
+        "se_gain_cr_c_75",
+        "gain_cr_c_375",
+        "dev_regret_75",
+        "dev_bstar_cr",
+        "gain_l_c_75",
+        "se_gain_l_c_75",
+        "gain_pv_c_75",
+        "gain_cf_c_75",
+        "worst_c_75",
+        "worst_c_100",
+        "macro_viol_c_75",
+        "dev_delta_cal"
+      ],
+      "finding": "Across all 20 CIFAR-100N groups, decoupling conditional question design from review budgets matches full joint optimization: gain_cr_c_75 is 0.14pp (se_gain_cr_c_75 0.29pp), gain_cr_c_375 is 0.002pp, dev_regret_75 is 0.11pp, and worst_c_75 (31.20%) nearly matches worst_c_100 (31.01%). This confirms an empirical decoupling boundary consistent with CIFAR-10H/N, ImageNet-16H, and WorFBench. Conversely, minimax conditional questions strongly beat naive verification (gain_pv_c_75 9.45pp) and modestly beat constant-budget review (gain_cf_c_75 1.03pp), showing adaptive routing and minimax questions, not budget coupling, drive empirical gains.",
+      "limitation": "The predicted saturation mechanism failed: 18/20 groups did not saturate by B=0.75 (mean dev_bstar_cr 0.873), yet dev_regret_75 remained 0.11pp. Conditional design missed its 1pp bar against ex-ante lotteries (gain_l_c_75 0.86pp, se_gain_l_c_75 1.20pp) and breached the +1pp macro guard in 6/20 groups (macro_viol_c_75 0.30) despite near-zero dev_delta_cal (0.00017). Three rounds reuse the same small CIFAR-100N table (245/class) without confidences or strong rivals (AR_75, macro-optimal questions, selective deferral), preventing external confirmation or an oral case.",
+      "next_test": "Stop exploring reused CIFAR-100N; consolidate the negative decoupling boundary and run a pre-registered confirmation study on an independent, higher-sample public multi-annotator archive with model confidences (e.g., ImageNet-ReaL). Compare joint conditional design (C) and decoupled paid-optimal refit (CR) against static paid-optimal refit (AR), macro-optimal questions, and confidence-based human-AI deferral (Kerrigan et al., 2021) at matched budgets with calibrated macro guards. Decoupling fails if C beats CR by >=1pp (simultaneous 95% CI > 0) within +1pp macro error; practical value fails if CR trails or stays within 1pp of AR or deferral rivals."
+    },
+    "fable": {
+      "recommendation": "CONSOLIDATE",
+      "oral_case": false,
+      "anchors": [
+        "gain_cr_c_75",
+        "gain_cr_c_375",
+        "gain_l_c_75",
+        "gain_pv_c_75",
+        "gain_cf_c_75",
+        "worst_c_75",
+        "worst_c_100",
+        "macro_viol_c_75",
+        "dev_bstar_cr",
+        "dev_regret_75",
+        "dev_regret_375",
+        "se_gain_l_c_75"
+      ],
+      "finding": "Refitting paid-optimal questions with adaptive routing (CR) matches fully joint conditional design: gain_cr_c_75 is 0.14pp and gain_cr_c_375 is 0.002pp, in line with dev_regret_75 (0.11pp) and dev_regret_375 (0.27pp). The realized value is in routing: gain_pv_c_75 is 9.4pp, and worst_c_75 (0.312) nearly equals worst_c_100 (0.310). With the two earlier budget studies and the ImageNet-16H transfers, this is a consistent negative boundary: the constructed joint advantage is not realized on the available archives.",
+      "limitation": "The saturation prediction failed: dev_bstar_cr averages 0.873 and only 2 of 20 groups fall at or below 0.75, so the null is unexplained. gain_cr_c_375 was predicted positive but is zero. The accuracy guard fails on held-out data: macro_viol_c_75 is 0.30 (6 of 20 groups) although dev_delta_cal is near zero. gain_l_c_75 is 0.86pp, negative in 8 groups, with se_gain_l_c_75 at 1.2pp; gain_cf_c_75 is only 1.03pp. Everything is descriptive, on reused images with 245 per class and no equivalence inference.",
+      "next_test": "Freeze the paid-regret diagnostic as a certificate, with no new fits. Try to prove a bound on t_CR - t_C in terms of that regret, then compute it exactly on the analytic disconnected-interval construction. On the existing frozen CIFAR-100N losses, run a pre-specified 1pp equivalence test of CR versus C with simultaneous paired bounds at 0.375 and 0.75. Strongest rival: budget saturation (dev_bstar_cr), already contradicted. Failure: the construction shows strict advantage at zero regret, any low-regret group has a simultaneous lower bound above 1pp, or the mean upper bound reaches 1pp."
+    }
+  }
+}

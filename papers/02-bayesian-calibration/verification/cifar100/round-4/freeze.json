@@ -1,0 +1,47 @@
+{
+  "design": {
+    "study": "paid_cond_refit_boundary",
+    "addresses": [
+      "import-empirical-1",
+      "import-empirical-4",
+      "import-novelty-10"
+    ],
+    "question": "On all 20 CIFAR-100N superclass tasks at review budgets 0.75 and 0.375, does joint prediction-conditioned binary-question design (C) improve held-out worst-class error over adaptive refitting of full-review-optimal prediction-conditioned questions (CR), independent lotteries (L), prediction verification (PV), and constant-rate conditional design (CF) without breaching the +0.01 macro-error guard, and does frozen development minimum full-review regret predict held-out CR-C gains?",
+    "why": "Earlier CIFAR-100N gains of C over static AR confounded budget-specific question coordination with access to prediction-conditioned questions. Testing CR isolates whether conditional questions optimized for full review must be redesigned when review budgets drop. This exploratory reused-archive test establishes a sharp mechanism boundary without assuming group independence or repeating failed transfers; missing confidence scores and citation/theory items remain outside scope.",
+    "prediction": "We predict a useful negative refitting boundary at B=0.75: on development data, most groups will saturate (dev_bstar_cr<=0.75), yielding near-zero dev_regret_75 and small dev_regret_375. On evaluation, mean gain_cr_c_75 will fall below 0.01 (near zero), with positive but shrinking gain_cr_c_375 correlated with dev_regret_375, while gain_l_c_75 increases over 0.375 and PV/CF trail C where conditional routing matters.",
+    "rival": "Primary rival CR solves one coupled LP over all tied full-review-optimal conditional question distributions w(m,u), allowing mask-dependent acceptance x(m,u)<=w(m,u) and unrestricted budgeted decoders under identical macro calibration. Additional matched-budget rivals are optimized independent lottery L (x(m,u)<=w(u)), singleton prediction verification PV (u=1<<m, 'h==m?'), and constant-rate conditional design CF (q_m=B), with full review C_100 (where CR_100=C_100 structurally) as control.",
+    "protocol": "Implement stateless deterministic single-threaded fit(data, seed) and score(state, data) in CPython 3.13/NumPy 2.2.5/SciPy 1.14.1 (csc_matrix, linprog method='highs', eps_tol=1e-7, eps_tie=1e-6; retry non-zero status once with presolve=False, abort if still failing) over [group, y, m, h] (y,m in 0..4; h in 0..5). Iterate over sorted observed groups, observed classes Y_g (size K, weights 1/K), and M_obs={m: p_dev(m)>0} without hardcoding counts so the 1-group pilot and 20-group run share identical code. Masks u=1..31 set b_u(h)=(u>>h)&1 for h<=4 and b_u(5)=0. Estimate empirical P(m,h|y), p_dev(m), P_u(m,b|y), and active branches A_obs={(m,u,b): m in M_obs, sum_y P_u(m,b|y)>0}. Unseen m or inactive branches use raw fallback I(a=m). Matched split-calibrated guard: per group g, seed default_rng(int(seed)*1009+int(g)) and split each class 50/50 into (D_tr, D_val) (floor(n_y/2) in D_tr; if any n_y<2 set delta_cal=0). For each B in {0.375, 0.75, 1.0}, fit C_cal(B) on D_tr with cap macro_raw_tr+0.01, score on D_val with unlabeled rebalancing to B, set opt_B=max(0,(macro_val-macro_raw_val)-(macro_tr-macro_raw_tr)), se_B=sqrt(sum_y Var_y(l_C-l_raw)/(K^2*n_{val,y})) (ddof=1; 0 if any n_{val,y}<2), delta_B=clip(0.01-opt_B-se_B/sqrt(2),0,0.01), shared delta_cal=min_B delta_B, and macro_cap=macro_raw_dev+delta_cal across all full-dev policies and budgets. Lossless sparse LPs: prune V_{m,u,b,y} and witness W_{m,u,b,y} wherever P_u(m,b|y)=0, using sum_{y: P_u>0} V_{m,u,b,y}<=x_{m,u} (and W<=w; assign positive slack to argmax_y P_u(m,b|y) before row normalization). Class errors e_y=1-sum_m P(m|y)U_{m,y}-sum_{A_obs} P_u(m,b|y)V_{m,u,b,y}<=t and (1/K)sum_y e_y<=macro_cap (feasible via a=m). Each policy runs Stage-1 min t (->t*) then Stage-2 min dev macro s.t. e_y<=t*+eps_tol. Fit per group: (1) full-review control C_100 (B=1, w_{m,u}>=0, sum_u w_{m,u}=1, W<=w -> t_100*, macro_100*) and independent CR_100 check verifying structural equality within eps_tie; (2) for B in {0.375, 0.75}: C_B (sum_a U_{m,a}+sum_u x_{m,u}=1, sum_m p_dev(m)sum_u x_{m,u}=B); CR_B (coupled LP adding w, W with sum_u w_{m,u}=1, e_y^{full}(W)<=t_100*+eps_tol, macro^{full}(W)<=macro_cap, x_{m,u}<=w_{m,u}); L_B (w_u>=0, sum_u w_u=1, x_{m,u}<=w_u); PV_B (x_{m,u}=0 for u!=1<<m); CF_B (sum_u x_{m,u}=B per m in M_obs). (3) Diagnostics: dev_bstar_cr = min sum_m p_dev(m)sum_u x_{m,u} over CR constraints with e_y^{bud}<=t_100*+eps_tol; for B in {0.375, 0.75}, dev_regret_B=max(0,t'-t_100*) from one coupled LP minimizing full-review risk t' over (x,U,V,w,W) satisfying C_B constraints, e_y^{bud}<=t_C*(B)+eps_tol, x_{m,u}<=w_{m,u}, sum_u w_{m,u}=1, e_y^{full}(W)<=t', macro^{full}(W)<=macro_cap. Workload: 33 sparse LPs/group (660 total, <300s, no dev bootstrap). Tie handling: if a rival attains both t_dev<=t_dev(C_B)+eps_tie and macro_dev<=macro_dev(C_B)+eps_tie, copy rival state into C_B (priority CR_B, L_B, CF_B, PV_B) and record copy flags. Recover K_0=U/(1-q) if 1-q>1e-9 else I(a=m), K_1=V/x if x>1e-9 and (m,u,b) in A_obs else I(a=m); clip negatives, renormalize rows. Serialize only active masks (>1e-12), kernels, flags, and dev diagnostics to plain JSON (<4MB). In score(state, data): estimate p_eval(m) from m alone. Copied policies reuse target decisions verbatim. CF_B uses q_eval=B; C_100 uses q_eval=1. For C_B, CR_B, L_B, PV_B with r=sum_m p_eval(m)q_dev(m): keep if |r-B|<=1e-12; scale x by B/r if r>B; if r<B, CR_B/L_B fill active slack (x_dev>1e-9) proportionally to w_dev-x_dev then inactive slack w_dev then unseen m uniformly (raw fallback), while C_B/PV_B fill active rows proportionally to 1-q_dev preserving mask ratios then inactive/unseen uniformly (raw fallback). Compute exact Rao-Blackwellized expected 0-1 losses, class means e_y, worst W=max_y e_y, and macro M=(1/K)sum_y e_y in error proportion units (err; positive gains favor C). Compute paired image-level SEs (se_gain_cr_c_75, se_gain_l_c_75) via 1000 vectorized class-stratified multinomial draws on frozen eval losses (default_rng(100003+int(g)); 0 if all n_{eval,y}<=1). Return one dict per group with 'group' and 16 finite metrics.",
+    "falsifier": "Practical superiority of C at B=0.75 is defeated if across the 20 groups any primary mean held-out worst-class gain (CR, L, PV, or CF) is below 0.01, mean delta_l_c_75_375<=0 (lottery gain fails to rise from 0.375), or any group breaches macro_delta_c_75>0.01 (mean macro_viol_c_75>0). Conversely, all four means >=0.01, rising lottery gain, zero guard breaches, and positive dev_regret-to-gain rank correlation reverse our negative boundary prediction.",
+    "checks": "Assert deterministic replay, finite JSON under 4 MB, and no evaluation labels or h in routing/rebalancing (p_eval uses m only). In fit assert t(C_100)<=t(C_75)<=t(C_375), t(C_B)<=min(CR,L,PV,CF)+1e-6, |t(CR_100)-t(C_100)|<=1e-6, dev_regret_B<=1e-7 iff t(CR_B)-t(C_B)<=1e-6, and valid stochastic kernels. In score assert |sum_m p_eval(m)q_eval(m)-B|<=1e-9, x_eval<=w_dev+1e-9 for CR/L, and exact 0-1 Rao-Blackwellized losses; retry non-zero HiGHS status once with presolve=False else abort.",
+    "metrics": {
+      "gain_cr_c_75": "Eval W(CR)-W(C) at 0.75 (err)",
+      "gain_l_c_75": "Eval W(L)-W(C) at 0.75 (err)",
+      "gain_pv_c_75": "Eval W(PV)-W(C) at 0.75 (err)",
+      "gain_cf_c_75": "Eval W(CF)-W(C) at 0.75 (err)",
+      "gain_cr_c_375": "Eval W(CR)-W(C) at 0.375 (err)",
+      "delta_l_c_75_375": "Eval gain_l_c_75 minus gain_l_c_375 (err)",
+      "worst_c_75": "Eval worst error C_75 (err)",
+      "worst_c_100": "Eval worst error C_100 (err)",
+      "macro_delta_c_75": "Eval M(C_75)-M(raw) change (err)",
+      "macro_viol_c_75": "Indicator macro_delta_c_75>0.01 (0/1)",
+      "dev_regret_75": "Dev min paid regret 0.75 (err)",
+      "dev_regret_375": "Dev min paid regret 0.375 (err)",
+      "dev_bstar_cr": "Dev CR saturation budget (rate)",
+      "dev_delta_cal": "Dev calibrated macro allowance (err)",
+      "se_gain_cr_c_75": "Paired boot SE gain_cr_c_75 (err)",
+      "se_gain_l_c_75": "Paired boot SE gain_l_c_75 (err)"
+    }
+  },
+  "attempt": 1,
+  "seed": 1744835146,
+  "data_hash": "dc7db26c20e723686d734f86fce2821ba735ffbc53fe76b5a69750f3ad087959",
+  "source_hash": "608e85bad53409f8507ccc17481d1a783616082f4025eb63ccac2bd5ebd659be",
+  "audit_hash": "4fe095f1159eb4c89f3a9ffb7a3a5e1e7f781a15e233449173be63d17ab74318",
+  "fit_hash": "2c016c90d6d63f9babaac782c053cc5b8dfa17d53e3757b94de6729c365a835f",
+  "runtime": {
+    "worker": "cd14d08b6c22c2642c2ec4ad54dd3bcb01b1a4869b94b24d8c924df41572559c",
+    "libraries": "ebed87d38970c8f22e530ffd570b972eb1fb67429243e92b3e2dae2b2c44f9f1",
+    "deno": "428008ea031e5de664a50d321e1f628bde45d6d40d333e861868b1af412340b2",
+    "host": "8d16290eff2066cb23736d1866730cd3104d709d537d21d87bcae26e08ec6fc2"
+  }
+}

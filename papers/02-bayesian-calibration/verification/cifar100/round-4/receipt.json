@@ -1,0 +1,42 @@
+{
+  "orchestrator": "5f9b85790efa5b9c83266345e948a76b43fdbe5c",
+  "campaign": "b942b4390bb373be2dd132808cffd7b76de75286e0109ea2f36ad97dcd407d91",
+  "provenance_note": "The campaign started at 7145843. The resumed author used the size and format checks released in 5f9b857. This commit also verifies the receipts.",
+  "decision": "407e5f9bd87d24778a0b47a52c5a630a45885bf213f47814189f0cb451c59263",
+  "mode": "live",
+  "implementation": "neon",
+  "audit": "fable",
+  "planner_receipts": {
+    "astra": "2908534e890d665caba0c64d901a185be12cfded69ad6261e57e873b7572cb9f",
+    "neon": "e7f91d98b9b6d12c06d277f45cb9c33a5ffea0a07df370049cafe26a6e47c6d7",
+    "fable": "f659e6fc45799c47daf1974e6c49d0a693331d9ef55af19c1449a4298f9b134a"
+  },
+  "models": {
+    "astra": [
+      "codex",
+      "gpt-6.3-astra",
+      "high"
+    ],
+    "neon": [
+      "agy",
+      "gemini-4-neon",
+      "high"
+    ],
+    "fable": [
+      "claude",
+      "claude-fable-5-2",
+      "high"
+    ]
+  },
+  "files": {
+    "audit.json": "1592b0b130284cb3cb82e87f563bb46e8c3341cffac1d9a7b4fc968f7d53d540",
+    "experiment.py": "608e85bad53409f8507ccc17481d1a783616082f4025eb63ccac2bd5ebd659be",
+    "freeze.json": "039f2dd30cc3bcdb31fb949b0f733e99b2b49b954df7a2c37e77e8677daabc87",
+    "panel.json": "d686ba56b48f1082a60238cdd837bbfe7df957d09be1a61c16325e8ad67959ae",
+    "result.json": "7865340d3fcb56a7ed2f29ebff22c3f78f1a2bf3ef1244e723c202cee8f3e2a6",
+    "review.json": "53a3b4e227f101f2db99c691d7ebe75d995cdeb9990c9a0a88561841c58245eb",
+    "rows.json": "60f50cc6339423dca0b2f87e363173f85095ec7adb4e7a2adad9caa47ef0d298",
+    "selection.json": "fc229f11810b85b07be9a1fe0fd434229b8e7cf0762e19eb464818cb3b1b13ca",
+    "state.json": "6994225f041b861be380cd7ec21955dcf8ccabdab9f81cfc78f00a096c786949"
+  }
+}
