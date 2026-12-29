@@ -10,6 +10,8 @@ The question is how often a decision requires a reference and which distinctions
 
 | Result | Code and records | Independent check or limitation |
 | --- | --- | --- |
+| Choosing a question under adaptive review | [CIFAR-100N studies](cifar100/README.md), [verification](cifar100/verify.py), [conditional sensitivity](cifar100/paired.py) | Exploratory studies on 20 related tasks in one archive. Development and evaluation use disjoint images. Later designs have seen earlier aggregate results. |
+| Which budgets favor joint selection? | [Exact example](routing/README.md), [disconnected intervals](routing/triangle.md), [Lean algebra](../lean/RoutingWitness.lean) | Direct optimization and exact finite checks. The rational gap lemmas have Lean proofs. The population derivations and interval construction have written proofs. |
 | Fixed-budget regret | [replay.py](replay.py), [paired.csv](paired.csv) | Nine methods, 60 paired worlds. Recompute paired intervals with [check.py](check.py). The global RMSE discrepancy is open. |
 | Perfect and noisy purchases | [frontier.py](frontier.py), [frontier.csv](frontier.csv), [questions.csv](questions.csv) | The first two rows are analytic controls. The remaining rows use recorded workflow scores. Prices are probabilities of a purchase, with a 0.95 completion floor and 0.05 unconditional error ceiling. |
 | Domain witnesses and binary partitions | [audit.py](audit.py), [tasks.csv](tasks.csv), [payoffs.csv](payoffs.csv), [subsets.csv](subsets.csv), [partitions.csv](partitions.csv) | Workflow IDs are zero based. Domain order is Seal tools, ToolAlpaca, ToolBench and WebShop. Read patterns as strings including leading zeros. A one in an acceptance pattern means the action qualifies. Partition 0001 isolates WebShop. |
