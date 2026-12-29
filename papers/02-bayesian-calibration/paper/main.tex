@@ -555,13 +555,14 @@ Q
 \maketitle
 
 \begin{abstract}
-Measurements can agree precisely while leaving the best action unresolved. How often must a decision maker buy a reference, and what must it reveal? We study states that produce identical cheap observations. Every pair of states can share an acceptable action even when no action works across the entire group. For a known class, we derive the minimum probability of purchasing a perfect reference under completion and error requirements. Its answers need only distinguish groups that require different actions. Designing the paid and unassisted decisions together can change which instrument is worth buying. In a retrospective study of agent workflows, a binary question can match a full domain label at one tolerance and fail at another. The best question depends on which tasks supply the calibration data. Tests with Raman spectra show how often an interval can fail even when the selected action remains correct.
+Precise measurements can leave a decision unresolved. When a costly reference can settle the choice, the designer must decide how often to buy it and what it should reveal. We derive the minimum purchase rate from the overlap of acceptable actions across states that produce identical observations. With a limited number of answers, the best measurement depends on what the decision maker does without it. We show that optimizing the two decisions separately can cost up to a quarter of all cases in extra purchases. This bound is sharp even for a noiseless bit. In workflow selection, a binary distinction can retain the value of a full domain label. In image classification, joint design changes which distinction to keep from a human response. The resulting gain in worst-class accuracy was uncertain in the first test and detectable on a larger transfer cohort. Protecting the hardest class came at a cost in average accuracy.
+
 \end{abstract}
 \noindent\pwoGraphic{opening}
 
 \section{Introduction}
 
-A chamber alarm tells the operator that the temperature has fallen below its operating range. A moderate heating pulse will correct a small deviation. A larger drop calls for a stronger pulse. If the allowed temperature range is wide enough, a single intermediate setting can handle both cases. With a tighter tolerance the same alarm leaves the choice unresolved. A thermometer can distinguish the cases, but each reading requires a costly interruption. How often must the operator interrupt the process to act on most alarms while rarely making a mistake?
+A chamber alarm tells the operator that the temperature has fallen below its operating range. A moderate heating pulse will correct a small deviation. A larger drop calls for a stronger pulse. If the allowed temperature range is wide enough, a single intermediate setting can handle both cases. With a tighter tolerance the same alarm leaves the choice unresolved. A thermometer can distinguish the cases, but each reading requires a costly interruption. The operator wants to interrupt the process as rarely as possible while responding to most alarms and keeping mistakes infrequent.
 
 This problem arises whenever the measurements available for fitting a model differ from the quantities needed to act. In computer model calibration, a discrepancy between a simulator and the physical system can be difficult to distinguish from an error in its parameters~\cite{kennedy2001,brynjarsdottir2014}. A second ambiguity arises if the instrument itself has a persistent bias. A sensor can repeatedly disagree with the simulator by the same amount in two physically different systems. A designer who cares only about the relative performance of two alternatives can tolerate a large shared offset. A much smaller differential error may still change the decision.
 
@@ -570,8 +571,7 @@ Experimental design offers good reasons to concentrate on the comparison. Classi
 Best-arm identification makes the error requirement explicit~\cite{garivier2016}. Its extensions allow the measured directions to differ from the actions~\cite{fiez2019}, several answers to be correct~\cite{degenne2019}, and more accurate measurements to cost more~\cite{poiani2024}. Under partial identification, the observations themselves may leave irreducible uncertainty~\cite{altschuler,olea}. Abstention can then prevent a costly mistake~\cite{franc}. But an operator who must respond to most alarms has little room to abstain. The probability of buying a reference links these considerations. Even a single purchase can incur a fixed setup cost, regardless of the number of readings eventually taken.
 
 \paragraph{Our contribution.}
-We bound how frequently a policy must purchase a reference to meet a minimum completion rate and an unconditional error limit in every state. The key calculation is a finite game. The decision maker randomizes over actions, and an adversary chooses a state consistent with the cheap observations. The value of this game determines the exact purchase requirement when a single reference resolves the choice and the class of possible states is known. With imperfect information, it gives a lower bound that we refine for a specified signal. This view exposes a failure of pairwise reasoning. Each pair of states can share a good action even though no action works across all states. For a reference with a limited number of answers, the decision also determines what to measure. We show when designing the paid and unassisted choices together changes the preferred instrument.
-
+We ask how much reference information the decision itself requires. The overlap of acceptable actions gives the exact purchase frequency for a perfect reference within a known class of indistinguishable states. With a limited number of answers, a measurement can concentrate on precisely those states where unaided decisions fail. We give a sharp bound on the cost of ignoring this interaction, even when the designer can resolve every tie in favor of the separate decisions. For a binary reference this cost can approach 25 extra purchases per hundred decisions, even at a fixed success target. It can change which instrument is worth buying.
 
 \section{Methods}
 
@@ -596,7 +596,7 @@ A candidate action is acceptable throughout this set precisely when, for every c
 \end{equation}
 Each comparison is a linear program. An unbounded contrast rules out that action. An empty set indicates a conflict with the model and triggers a separate check. When two gradients share a large component, that component disappears from their difference. This cancellation explains why calibrating all directions of the discrepancy can waste measurements.
 
-For two actions let $g=U_a(w)-U_b(w)$. Suppose every gap in $[m-B,m+B]$ is compatible with cheap mean $m$ and none outside is possible. A common action exists exactly when $|m|+\eps\ge B$. Equality is delicate. The endpoint is acceptable, yet an arbitrarily small change in the observable mean can remove that common action when $B>\eps$. A population calculation that includes equality need not yield a rule that stops after finitely many noisy observations.
+For two actions let $g=U_a(w)-U_b(w)$. Suppose every gap in $[m-B,m+B]$ is compatible with cheap mean $m$ and none outside is possible. A common action exists exactly when $|m|+\eps\ge B$. Equality is delicate. The endpoint is acceptable, yet an arbitrarily small change in the observable mean can remove that common action when $B>\eps$. The population criterion alone provides no stopping time for noisy measurements.
 
 \subsection{From acceptable actions to a purchase probability}
 
@@ -657,7 +657,7 @@ The first line of constraints allocates the mass remaining after abstention. The
 
 \subsection{Designing a reference for the decision}
 
-The reference need not identify the state. Suppose the designer can ask any one question with at most $k$ possible answers. The response is noiseless and the question may depend on private randomization known to the decision maker. For a list $S\subseteq\calA$ with $1\le |S|\le k$, a useful question is which action in the list is acceptable. If several qualify, return the first in a fixed ordering. If none qualifies, return the first anyway. The error event is exactly $S\cap A_w=\varnothing$. Define
+The reference need not identify the state. Suppose the designer can ask any one question with at most $k$ possible answers. The response is noiseless. The state is fixed before the policy draws its private coins. The question can depend on those coins. Its answer is the only additional information before the terminal decision. Without purchase the policy must act on the common history and private coins alone. For a list $S\subseteq\calA$ with $1\le |S|\le k$, a useful question is which action in the list is acceptable. If several qualify, return the first in a fixed ordering. If none qualifies, return the first anyway. The error event is exactly $S\cap A_w=\varnothing$. Define
 \[
  \rho_k=\min_{\nu}\max_w\Prob_{S\sim\nu}\{S\cap A_w=\varnothing\},
 \]
@@ -678,19 +678,32 @@ where $\nu_1$ selects singletons and $\nu_k$ lists of size at most $k$.
 Condition on all random choices and the cheap history at the time of purchase. Without purchase the policy returns one action. With purchase, each possible answer leads to one action, hence the range contains at most $k$ actions. The policy must err whenever this list misses $A_w$. The law of the list before receiving an answer is common across states. Conversely the question constructed above realizes exactly this error for any chosen list.
 \end{proof}
 
-Consequently a perfect $k$-answer measurement exists exactly when some $k$ actions together cover all states, meaning each state accepts at least one. This is a set cover problem with one set of states per action. The randomized calculation has one variable per list and one risk constraint per state. The hardest states can differ across the two branches. This creates a reason to optimize them together. The freedom to choose any question is substantial. A physical sensor may offer only a small menu of possible partitions, in which case~\eqref{eq:signal} evaluates each fixed candidate directly.
+A perfect $k$-answer measurement therefore exists exactly when $k$ actions together cover the states. The paid branch is a randomized coverage problem, related to maximin reach under randomized seeding~\cite{becker}. Here we can also change the action taken without a measurement. This freedom matters when the two branches struggle on different states.
 
-\paragraph{When does joint design matter?}
+\paragraph{Joint versus separate design.}
 Let $f_j(\lambda)$ be the smallest probability of missing an acceptable action with a list of size at most $j$ when the state has distribution $\lambda$. Let $J$ be the risk in~\eqref{eq:list}, $S$ the smallest risk when each lottery must be minimax on its own branch, and $H=(1-q)\rho_1+q\rho_k$ the sum of the weighted worst-case errors.
 \begin{proposition}\label{prop:joint}
 For $0<q<1$, $J\le S\le H$. Equality $J=H$ holds exactly when a state distribution maximizes both $f_1$ and $f_k$. Strict inequality $J<H$ alone need not imply $J<S$.
 \end{proposition}
 Restricting the lotteries gives the first inequality. Taking the worst state separately on each branch gives the second. By finite game duality $J=\max_\lambda\{(1-q)f_1(\lambda)+qf_k(\lambda)\}$. Compactness gives a maximizer. It attains $H$ exactly when both terms attain their individual maxima. Appendix~\ref{app:joint} gives a case with $J=S<H$ and a test for $J<S$.
 
-\paragraph{A change in which instrument to buy.}
-Take a special state requiring action $a_0$ and three ordinary states. Ordinary state $i$ accepts both of the other ordinary actions and rejects $a_i$ and $a_0$. Without a reference the optimal worst-case error is $3/5$. With one freely chosen binary question it is $1/4$. At full completion and error budget $1/3$, separately minimizing each branch's worst-case error requires buying the bit with probability $16/21$. Joint design reduces this to $2/3$ (Appendix~\ref{app:joint}).
+\begin{theorem}[Cost of separate design]\label{thm:sharp}
+Under Theorem~\ref{thm:menu}, let $x=1-\rho_1$, $y=1-\rho_k$, and require success at least $t$ in every state, where $x<t\le y$ and $k\ge2$. Let $q_J$ and $q_S$ be the minimum purchase probabilities under joint and separately minimax design, respectively, allowing the best tie breaking. Then
+\[
+ 1\le \frac{q_S}{q_J}\le \frac{1}{1-(1-1/k)^{k-1}} .
+\]
+For every $k$ the upper bound is a sharp supremum over finite classes. In absolute terms,
+\[
+ q_S-q_J\le q_J(1-q_J)\le 1/4.
+\]
+The constant $1/4$ is sharp already for a bit at fixed target $t=3/4$.
+\end{theorem}
+A bit can nearly halve the number of purchases. This relative limit requires infrequent purchases. The largest absolute saving arises elsewhere, when a joint policy buys on half the cases. The two limits follow by testing the same policy against two different adversaries. One makes any single action unreliable. The other makes a list of $k$ actions unreliable. Appending random actions to a single choice connects these adversaries (Appendix~\ref{app:sharp}).
 
-The joint rule always asks whether the state is special when it buys. Without the bit it chooses uniformly among ordinary actions. It answers the special state correctly whenever it buys and chooses uniformly among ordinary actions on a negative reply. In ordinary states the error is one third on either branch. A perfect full label would require purchase with probability $4/9$. If a binary reply costs one and the full label costs $1.6$, the separate design favors the full label at expected cost $0.711$ over the bit at $0.762$. Joint design favors the bit at $0.667$. The distinction has a financial consequence even though all three strategies face the same service requirement.
+\paragraph{A change in which instrument to buy.}
+Consider two groups of states. The unaided policy succeeds on the entire first group and half the time on the second. A binary instrument reverses these roles. Mixing them equally delivers success $3/4$ everywhere. A paid policy optimized in isolation would sacrifice some protection of the second group to improve the first, duplicating coverage already available for free.
+
+In the ten-action construction of Appendix~\ref{app:absolute}, joint design buys the bit on half the cases, whereas separate design needs $70\%$. Even allowing either branch one point of excess error above its optimum still requires more than $69\%$. A perfect label also needs purchase half the time. If a label costs $1.25$ and a bit costs one, the expected cost of a label policy is $0.625$. Separate design favors the label. Joint design favors the bit.
 
 \subsection{A finite-sample decision rule}
 
@@ -714,35 +727,11 @@ Returning to the binary gap model, the same geometry gives a forecast before cho
 
 \section{Experiments}
 
-We first ask whether improvements in overall calibration predict better choices. We then hold the cheap information fixed and change what the decision requires. The resulting purchase bounds describe a known class of states. To assess their practical relevance, we test how well a short pilot identifies ambiguity, compare acquisition rules at a common stopping criterion, and examine what happens when a bias limit is estimated in a different setting. All costs are in units of one cheap observation.
-
-\subsection{Better global calibration can produce worse choices}
-
-We constructed a Gaussian discrepancy with 60 coordinates in a randomly rotated basis. Only three coordinates affect the ranking of eight actions. The remaining coordinates have larger prior variance, so measuring them offers considerable gains in global accuracy. Each policy can choose among the same 120 probes, including directions that mix the two subspaces. Across 60 paired instances we compared actions after 30 observations, with no option to abstain.
-
-\begin{table}[ht]
-\caption{After 30 unit-cost probes, regret is the utility gap to the true best action in unscaled simulator units. Root mean square error (RMSE) is measured over the full discrepancy or its decision subspace. The policy acts on the posterior mean. Entries are means across the same 60 instances.}
-\label{tab:regret}
-\centering\small
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
-\toprule
-Acquisition rule & Global RMSE & Decision RMSE & Regret\\
-\midrule
-Uniform sampling & 2.735 & 0.354 & 0.1100\\
-Global A-optimality & 2.374 & 0.859 & 0.7071\\
-Knowledge gradient (KG) & 3.403 & 0.178 & 0.0096\\
-Decision-directed calibration (DDC-Joint) & 3.403 & 0.194 & 0.0036\\
-\bottomrule
-\end{tabular*}
-\end{table}
-
-Global A-optimality selects the measurement that most reduces the posterior covariance trace. DDC-Joint instead prioritizes uncertain comparisons with the current leader. The two rules reverse order when we change the endpoint from global error to regret (Table~\ref{tab:regret}). The paired mean regret difference, DDC-Joint minus global A-optimality, was $-0.703$ with a $95\%$ bootstrap interval of $[-0.960,-0.472]$. This is a deliberately unfavorable geometry for a global objective. It shows how easily nuisance variation can consume a budget.
-
-KG estimates the expected gain in the best posterior utility after a measurement. It recovered the decision subspace slightly more accurately than DDC-Joint. Their regrets differed on only seven instances and the interval for the mean difference included zero ($[-0.0161,0.0012]$). The paired decision RMSE difference was $0.016$ with interval $[-0.012,0.044]$. These results say little about whether a policy can justify its recommendation when each probe may have a persistent bias.
+We begin with a workflow decision whose acceptable actions can be read directly from a score table. We then test whether joint design changes which information to retain from a human classification. The final two studies examine what changes when measurements must be repeated or the assumed bias bound fails.
 
 \subsection{A conflict can first appear across four domains}
 
-We evaluated the overlap calculation on measured workflow scores from WorFBench~\cite{qiao2025worfbench}. The action is one of 81 Qwen3 workflow configurations. Its utility in each of four domains is its mean archived score on eight evaluation tasks. We pose a retrospective decision problem. The designer knows this payoff table and a common history of 64 other tasks, but does not know which domain will be served. A reference reveals the domain, either exactly or with a specified error rate. This deliberately hides the domain label. In a deployment where the request already supplies the label, the information constraint would disappear.
+We evaluated the overlap calculation on measured workflow scores from WorFBench~\cite{qiao2025worfbench}. The action is one of 81 Qwen3 workflow configurations. Only the 27 using graph repair supplied acceptable actions on this grid. Restricting to them preserved the unassisted values. Its utility in each of four domains is its mean archived score on eight evaluation tasks. We pose a retrospective decision problem. The designer knows this payoff table and a common history of 64 other tasks, but does not know which domain will be served. A reference reveals the domain, either exactly or with a specified error rate. This deliberately hides the domain label. In a deployment where the request already supplies the label, the information constraint would disappear.
 
 For each tolerance we asked how many domains must be considered together before they have no common acceptable workflow. We also solved the purchase problem twice, once via the game and once by optimizing the entire randomized decision rule in~\eqref{eq:signal}. With a perfect label the two answers agreed to numerical precision.
 
@@ -782,7 +771,7 @@ The noise mechanism matters. At tolerance $0.100$ with a $5\%$ probability of fl
 \begin{figure}[ht]
 \centering
 \pwoGraphic{figure-1}
-\caption{The best fixed bit matches the full label with (a) perfect answers and requires more purchases under (b) independent $5\%$ bit flips. Points give linear program minima on 81 workflows at $95\%$ completion and $5\%$ unconditional error. Errors flip the bit or select uniformly among incorrect labels. Rows identify tolerance and instrument.}
+\caption{Minimum purchase rates for 81 workflows at $95\%$ completion and $5\%$ unconditional error. Rows give regret tolerance and instrument. The best fixed bit matches the full label with (a) perfect answers and requires more purchases with (b) a $5\%$ chance of a flipped bit or a uniformly chosen incorrect label.}
 \label{fig:binary}
 \end{figure}
 
@@ -791,23 +780,47 @@ We resampled tasks within each domain 4,000 times, keeping the workflow scores f
 
 We also selected the binary partition and responses that minimized the largest domain regret on the 64 historical tasks alone. This selected a split isolating Seal tools. Maximum regret rose from $0.015$ on history to $0.330$ on the disjoint evaluation tasks. Even allowing four answers gave the same transferred maximum. Even a precise domain label can lead to a poor choice when the payoff table changes.
 
-\subsection{A pilot can locate ambiguity before a costly measurement}
+\subsection{Which bit to keep from a human response}\label{sec:cifar}
 
-We next varied the gap and the bias independently of the observation noise. In 12,000 new scalar instances, the true gap was uniform on $[-0.4,0.4]$, the declared bound $B$ was uniform on $[0.05,0.35]$, and the realized bias was uniform inside that bound. The tolerance was $0.05$. Given only the declared bound and a fixed sample of cheap readings with noise standard deviation $0.1$, we applied the three-way forecast with a two-sided $95\%$ Gaussian interval. If the entire interval implied sufficiency or the entire interval implied insufficiency, we recorded that answer. The evaluator used the exact cheap mean.
+The workflow example shows that a bit can suffice even when joint design buys nothing. We next studied a decision for which the free observation is informative. Work on human--machine classification asks how to combine a person's answer with a model prediction~\cite{kerrigan2021}. We asked which distinction to retain if the decision maker gets only one bit of that answer on a random half of images.
 
-Four readings allowed a forecast on $59.3\%$ of instances. With 25 readings this rose to $82.6\%$. Among all 12,000 cases the latter forecast made five erroneous claims of sufficiency and seven of insufficiency. The remaining 2,088 undecided cases would require more precision or a conservative purchase. Assuming zero bias makes the population test declare every mean resolvable, incorrectly including all 4,274 ambiguous cases, regardless of sample size. More repetitions cannot repair that omission.
+We ran frozen CLIP ViT-B/32~\cite{radford} on CIFAR-10 with the prompt \texttt{a photo of a \{label\}.} The unassisted rule saw the top prediction. The assisted rule also learned whether a recorded human response belonged to a fixed subset of classes. We averaged over each image's CIFAR-10H response histogram~\cite{peterson}. This tests coarsening. Asking a person a binary question directly could elicit a different answer.
 
-To separate ambiguity from the economics of sampling, we fixed the gap magnitude at $0.10$ and the realized bias at zero. We varied the declared bound and the price of an unbiased reference, holding both noise levels at $0.10$. The policy has to allow for bias even when none is present. At $B=0.10$ the cheap mean has a margin of $0.05$ to the boundary of an unacceptable alternative. The reference has margin $0.15$. The squared margin ratio predicts an information-per-cost crossover at price nine (Appendix~\ref{app:price}).
+On 500 development images per class we fitted randomized decision rules for all 511 binary partitions. Joint design minimized the largest class error across the mixture of assisted and unassisted decisions. Separate design first required each rule to be minimax alone, then optimized the mixture over all ties and partitions. Joint design grouped frog, horse and ship together. Separate design added airplane and dog. Each winning partition was unique up to taking complements, but both rankings were sensitive to the development sample (Appendix~\ref{app:cifar}). To isolate the effect of the question, we jointly refitted both rules while retaining the separately selected partition.
 
-We compared buying only cheap readings, going straight to the reference, and starting with up to 25 cheap readings before choosing one channel for the remaining budget. All three use~\eqref{eq:radius} with $\delta=0.05$. The pilot charges every reading and switches if the estimated information per cost favors the reference. Only reference readings count toward endorsement after a switch. Across 4,096 paired runs per setting, all three rules completed at $B=0.10$. Cheap-only cost averaged $77.5$. Reference-only cost rose from $41.9$ at price eight to $167.7$ at price 32. The pilot cost $58.4$ and $80.9$, respectively. It adapted to the price but lost to the better fixed rule at both prices. At the boundary $B=0.15$, cheap-only completed on just $1.0\%$ of runs within the 1,024-unit cap. Weak population acceptability is a poor proxy for prompt completion.
+\begin{table}[ht]
+\centering\small
+\caption{Error in percent with the same frozen rules on two disjoint image sets. Worst denotes the largest class error and mean weights classes equally. The last four rules receive a report with probability one half. The refit changes the decision rules while keeping the separate question.}
+\label{tab:image}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{CIFAR-10H, 5,000 images}&\multicolumn{2}{c}{CIFAR-10N, 50,000 images}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Decision rule & Worst & Mean & Worst & Mean\\
+\midrule
+Raw machine prediction &28.60&11.20&28.32&11.94\\
+Unassisted minimax &25.41&23.51&27.26&24.13\\
+Separate bit &19.61&17.50&22.84&20.52\\
+Same bit, joint refit &18.64&16.45&21.95&19.64\\
+Joint bit &17.37&15.06&19.17&17.24\\
+Full human response &15.15&13.14&21.70&17.33\\
+\bottomrule
+\end{tabular*}
+\end{table}
 
-At price nine the reference still cost much less than cheap-only. The fixed rules were closest near price 15. On fresh noise streams at that price, the pilot saved a mean $1.84$ units against cheap-only and $1.83$ against reference-only. The paired $95\%$ interval for savings against the reference was $[-0.15,3.81]$. We cannot establish an advantage over both controls. The information ratio describes the distance to an alternative, whereas finite stopping also depends on the confidence radius and the cost of the pilot.
+\paragraph{The first test was inconclusive.}
+On the other 500 images per class, the estimated reduction in worst-class error was $2.24$ percentage points against separate design and $1.27$ against the refit. The simultaneous $95\%$ intervals were $[-1.74,6.76]$ and $[-3.03,5.90]$ points. Neither comparison resolved the gain.
 
-\subsection{Buying a reference once and collecting enough evidence are different tasks}
+\paragraph{Transfer to a second annotation source.}
+We then fixed a transfer test on the 50,000 disjoint CIFAR-10 training images with three recorded responses per image from CIFAR-10N~\cite{wei}. We froze the questions and all decision rules before transfer. Worst-class error fell by $3.68$ points against separate design and $2.79$ against the refit (Table~\ref{tab:image}). The simultaneous intervals were $[1.23,6.12]$ and $[0.34,5.24]$ points. The second contrast shows that changing the grouping mattered even after giving both designs the same freedom to coordinate their decisions.
+
+The worst class changed from cat for the refit to horse for joint design. The improvement in the maximum therefore need not help each class. The joint bit also had lower worst-class error than the frozen full-response rule on this cohort. A full response can always reproduce a bit. The reversal concerns how the fitted rules transferred when the response distribution changed, and implies no advantage over an optimal full-information rule.
+
+\subsection{A first purchase need not settle the choice}
 
 Consider two states with gaps $-0.2$ and $+0.4$. Biases of $+0.3$ and $-0.3$ give both cheap sensors the same mean of $0.1$. We coupled their entire cheap streams. The reference directly measures the gap and costs four units. The independent Gaussian noise standard deviations are $0.15$ and $0.22$. A single reference distinguishes these two simple hypotheses with minimax error $8.6\%$ at full completion, even with the midpoint threshold. Repeated purchases may therefore matter after the first.
 
-We next allowed repeated measurements and abstention under the full scalar bias model. All eight acquisition rules used the same interval test~\eqref{eq:radius}, with $\eps=\delta=0.05$. We charged each observation, ran 256 paired trials in each state, and assigned cost 96 to runs exhausting the budget. We used the acquisition component of each method, including a one-step approximation to action-robust design (ARED) and a multi-fidelity screening heuristic. Neither proxy represents a comparison with the full published policy.
+We next allowed repeated measurements and abstention under the full scalar bias model. All eight acquisition rules used the same interval test~\eqref{eq:radius}, with $\eps=\delta=0.05$. We charged each observation, ran 256 paired trials in each state, and assigned cost 96 to runs exhausting the budget. We compared measurement choices, including knowledge gradient (KG), decision-directed calibration (DDC) and a one-step approximation to action-robust design (ARED) and a multi-fidelity screening heuristic. Neither proxy represents a comparison with the full published policy.
 
 \begin{table}[ht]
 \caption{Of 256 trials per state, completion counts only endorsed decisions. Cost averages all trials, charging one unit per cheap reading and four per reference. The first row never bought a reference. All other rows bought one or more on every trial.}
@@ -828,7 +841,7 @@ Reference only / DDC-OptW / MF screen & 94.5 & 42.4 & 100 & 10.4\\
 \end{tabular*}
 \end{table}
 
-Without a reference the rule always abstained. Apart from global A-optimality, every rule offered a reference purchased one on every run. DDC-Joint, a strong choice for fixed-budget regret, used an average of 83.6 cheap probes in the negative-gap state and 82.5 in the positive one. DDC-OptW instead targets a combination of probes with a small worst-case error radius. Here it behaved like the simple reference-only rule, as did the multi-fidelity screen. In the negative-gap state these three used an average of 10.6 reference readings. The reference-only completion interval was $[91.0,97.0]\%$, so the experiment does not establish $95\%$ completion. No wrong endorsements occurred. With 256 trials the two-sided exact $95\%$ upper endpoint is still $1.43\%$ per rule and state.
+Without a reference the rule always abstained. Apart from global A-optimality, every rule offered a reference purchased one on every run. DDC-Joint, which targets uncertain comparisons with the current leader, used an average of 83.6 cheap probes in the negative-gap state and 82.5 in the positive one. DDC-OptW instead targets a combination of probes with a small worst-case error radius. Here it behaved like the simple reference-only rule, as did the multi-fidelity screen. In the negative-gap state these three used an average of 10.6 reference readings. The reference-only completion interval was $[91.0,97.0]\%$, so the experiment does not establish $95\%$ completion. No wrong endorsements occurred. With 256 trials the two-sided exact $95\%$ upper endpoint is still $1.43\%$ per rule and state.
 
 \subsection{A stable choice can hide the failure of a bias limit}
 
@@ -837,7 +850,7 @@ A bound on systematic error is often estimated from historical comparisons. We t
 
 
 \paragraph{Raman spectroscopy.}
-We used spectra of sugar mixtures~\cite{fernandezgaliana_raman} to choose the well with the higher sucrose concentration after subtracting half its fructose concentration. Five pure wells supplied a linear spectral basis for each acquisition setting. We reserved 120 mixtures for calibration and 120 for evaluation, keeping all replicates of a well together. The target was the nominal recipe and the tolerance was zero. Reusing the slow-acquisition radius with faster, aged measurements increased the miss fraction from $4.8\%$ to $30.1\%$ (Appendix Figure~\ref{fig:transfer}a). Recalibrating on fast spectra brought it down to $10.4\%$.
+We used spectra of sugar mixtures~\cite{fernandezgaliana_raman} to choose the well with the higher sucrose concentration after subtracting half its fructose concentration. Five pure wells supplied a linear spectral basis for each acquisition setting. We reserved 120 mixtures for calibration and 120 for evaluation, keeping all replicates of a well together. The target was the nominal recipe and the tolerance was zero. Acquisition speed and age changed together. Reusing the slow-acquisition radius with faster, aged measurements increased the miss fraction from $4.8\%$ to $30.1\%$ (Appendix Figure~\ref{fig:transfer}a). Recalibrating on fast spectra brought it down to $10.4\%$.
 
 Yet of the 6,586 pairs endorsed with the transferred radius, just one had the wrong ordering. Most misses occurred without crossing the boundary that determines the choice. A check based only on observed decision errors would give little warning that the original interval was unreliable. Even the maximum calibration discrepancy from slow acquisition missed 23 fast gaps.
 
@@ -851,15 +864,14 @@ Resampling whole wells confirmed that the acquisition shift changed the Raman mi
 
 \section{Discussion}
 
-The cost of calibration depends on which distinctions matter to the decision. For a known group of indistinguishable states, the overlap of acceptable actions determines how often a perfect reference is needed. A finite budget brings two further constraints. Learning which group applies takes observations, and resolving a noisy reference can take many more. The pilot illustrates the first cost, and the single-reference calculation explains why repeated purchases may be necessary. A noiseless reference needs only as many answers as the smallest collection of actions covering all states. In the applications the tolerance and target population define which distinctions matter in the first place.
+A reference can protect the cases where the unaided decision fails. Optimizing each branch in isolation can spend the same information twice. Our sharp purchase bounds quantify the cost of this duplication for indistinguishable states and freely chosen noiseless questions. The relative cost is largest when purchases are rare. Substantial absolute savings are also possible at a fixed service requirement.
 
-The most consequential choice can precede the first observation. When buying a measurement, one can afford to concentrate on states where the unassisted choice is weak. The special-state construction makes this precise. On its own, the decision rule that always chooses an ordinary action looks indefensible because it always fails in the special state. As part of the joint policy, it leaves the paid measurement free to protect exactly that state. A common least favorable distribution rules out any such gain. Its absence alone does not establish one. We observe a strict gain in the constructed family. The workflow scores illustrate compression but show no strict gain from joint optimization on our grid.
+The workflows illustrate when coordination cannot help. At the three smallest tolerances the best single action lottery succeeds with probability $1/3$ and the best pair with $2/3$. A hardest prior for singletons therefore also certifies the pair optimum by the union bound. At the remaining six tolerances a pair always succeeds. In both regimes a common hardest prior rules out any gain at every purchase probability.
 
-The workflow calculation has a deliberately narrow interpretation. The domain utilities are known averages on eight tasks each. A different set of tasks could change which actions almost tie and hence how many answers the reference must supply. The example identifies an information requirement for these scores. A prospective designer would also need to allow for uncertainty in the scores themselves. Likewise, if the sensor and the reference share an unknown offset, agreement between them cannot validate the bias box. A reference earns its role through a separate constraint on what errors it can make.
+The image study asks a different question. The machine already distinguishes some classes and the human response can be wrong. The purchase bounds do not apply directly. On the larger cohort the grouping mattered even after refitting, but the mean error of joint design exceeded that of the raw machine. The value of protecting the hardest class depends on who bears these additional errors. A buyer concerned only with average accuracy would have little reason to purchase this bit.
 
 \paragraph{Outlook.}
-The binary workflow questions suggest a practical design goal. Build a measurement that separates incompatible choices, even if it cannot identify the full state. The one-signal program can compare such questions if their response laws are known. Learning these laws under changes in the instrument or task population, while reserving enough independent checks to detect a failed bound, is the central obstacle to using this approach prospectively.
-
+A practical design could cap mean error while protecting a vulnerable class. Estimating the relevant response laws requires separating a change in the images from a change in the annotators. The Raman example gives a related warning. Correct decisions far from a boundary can conceal a failed bias bound. Independent measurements near the boundary would help distinguish a reliable instrument from a fortunate choice.
 
 \clearpage
 \begin{thebibliography}{99}
@@ -877,10 +889,16 @@ The binary workflow questions suggest a practical design goal. Build a measureme
 \bibitem{altschuler} J. Altschuler, V.-E. Brunel and A. Malek. \href{https://jmlr.org/papers/v20/18-395.html}{Best arm identification for contaminated bandits}. \emph{JMLR}, 20, 2019.
 \bibitem{olea} J. L. Montiel Olea, C. Qiu and J. Stoye. \href{https://arxiv.org/abs/2312.17623}{Decision theory for treatment choice problems with partial identification}. arXiv:2312.17623, 2023.
 \bibitem{franc} V. Franc, D. Pr\r{u}\v{s}a and V. Vor\'a\v{c}ek. \href{https://jmlr.org/papers/v24/21-0048.html}{Optimal strategies for reject option classifiers}. \emph{JMLR}, 24, 1--49, 2023.
+\bibitem{becker} R. Becker, G. D'Angelo, S. Ghobadi and H. Gilbert. \href{https://arxiv.org/abs/2010.03438}{Fairness in influence maximization through randomization}. \emph{JAIR}, 73, 2022.
 \bibitem{howard2021} S. R. Howard, A. Ramdas, J. McAuliffe and J. Sekhon. Time-uniform, nonparametric, nonasymptotic confidence sequences. \emph{Annals of Statistics}, 49, 1055--1080, 2021.
 \bibitem{qiao2025worfbench} S. Qiao, R. Fang, Z. Qiu, X. Wang, N. Zhang, Y. Jiang, P. Xie, F. Huang and H. Chen. \href{https://arxiv.org/abs/2410.07869}{Benchmarking agentic workflow generation}. \emph{ICLR}, 2025.
+\bibitem{kerrigan2021} G. Kerrigan, P. Smyth and M. Steyvers. \href{https://arxiv.org/abs/2109.14591}{Combining human predictions with model probabilities via confusion matrices and calibration}. \emph{NeurIPS}, 2021.
+\bibitem{radford} A. Radford et al. \href{https://proceedings.mlr.press/v139/radford21a.html}{Learning transferable visual models from natural language supervision}. \emph{ICML}, 2021.
+\bibitem{peterson} J. C. Peterson, R. M. Battleday, T. L. Griffiths and O. Russakovsky. \href{https://arxiv.org/abs/1908.07086}{Human uncertainty makes classification more robust}. \emph{ICCV}, 2019.
+\bibitem{wei} J. Wei et al. \href{https://arxiv.org/abs/2110.12088}{Learning with noisy labels revisited: A study using real-world human annotations}. \emph{ICLR}, 2022.
 \bibitem{fernandezgaliana_raman} A. Fernandez Galiana and collaborators. \href{https://github.com/Alvaro-FG/Raman_Sugars}{Raman\_Sugars: Dataset of Raman spectra collected from a set of sugar mixtures}. Data repository.
 \bibitem{mozannar} H. Mozannar and D. Sontag. \href{https://proceedings.mlr.press/v119/mozannar20b.html}{Consistent estimators for learning to defer to an expert}. \emph{ICML}, 2020.
+
 \end{thebibliography}
 \clearpage
 \appendix
@@ -888,6 +906,8 @@ The binary workflow questions suggest a practical design goal. Build a measureme
 
 \section{Extended related work}
 \label{app:related}
+
+A decision maker chooses a single action. A state $w$ specifies which actions are acceptable, collected in $A_w$. When the cheap observations have the same law across states, the unassisted decision must use one distribution across them. A paid measurement may distinguish the states. We first relate this problem to earlier work, then give the extremal constructions and describe how the recorded decisions and measurements were evaluated.
 
 Consider an organization deciding whether to install a second sensor. The design depends on which discrepancies affect the choice and whether the existing instruments can reveal them. If they cannot, we need to know how often to use a reference and which distinctions its answers must preserve.
 
@@ -899,6 +919,9 @@ In contaminated bandits~\cite{altschuler}, a neighborhood of plausible observati
 
 \paragraph{Charging for an answer.}
 Pure exploration permits multiple correct answers~\cite{degenne2019} and measurement sets distinct from the options being ranked~\cite{fiez2019}. Degenne and Koolen~\cite{degenne2019} study the sample complexity of finding any one correct answer and how the target answer affects optimal sampling. Poiani et al.~\cite{poiani2024} study the total cost of identifying the best arm when a pull can be made at different fidelities. In these fixed-confidence problems, information against alternatives drives sample complexity~\cite{garivier2016}. We study the event that an entire class of probes must be accessed at least once, at finite error and completion targets. Two systems with identical first-purchase requirements can have different sample costs after purchase. The opposite-gap example below makes the difference explicit.
+
+\paragraph{Randomized coverage.}
+Choosing a distribution over action lists to protect the least covered state is a maximin coverage problem. In the set-based formulation of Becker et al.~\cite{becker}, a distribution over seed sets seeks to reach underserved communities. A bipartite graph with deterministic edges from actions to the states they cover gives the same coverage probabilities on singleton state communities. Our cost comparison constrains the possible list sizes to one and $k$ and prices the probability of using the larger list. It asks what is lost when each conditional lottery must already be optimal in isolation.
 
 \paragraph{Deferring or requesting a measurement.}
 Selective classification studies tradeoffs between coverage and risk~\cite{franc}. Learning to defer~\cite{mozannar} trains a choice between a prediction and recourse to an expert. Here deferring a choice and buying a measurement are separate events, and a policy can do both. The robust action objective of Kerrigan et al.~\cite{kerrigan2026ared} motivates comparing acquisition rules under misspecification. Our decision program fixes a hard tolerance and a collection of possible states, then prices a particular signal. It is a finite statistical decision problem. In particular a general finite randomized decision program can represent both the paid and unpaid branches. The contribution is the condition for a strict improvement over separate minimax design and the explicit change in instrument selection. The linear programming machinery is classical. The object of interest is how the feasible purchase rate changes as the acceptable sets intersect, the allowed number of answers changes, or the response law deteriorates.
@@ -961,7 +984,63 @@ Balancing the two errors separately yields
 \]
 In each optimum the special-state error equals the worst-case value, since the opposing linear bounds cross at a unique $p$. Hence independently minimax branches incur exactly $(1-q)\rho_1+q\rho_2$, even when we choose their tie breaking. The best purchase probability under this restriction is $(\rho_1-1/n)/(\rho_1-\rho_2)$.
 
-For the joint optimum use a uniform prior over all $n+1$ states as a lower-bound witness. A singleton misses at least two states. A pair misses at least one. Thus worst-case error is at least $(2-q)/(n+1)$, forcing $q\ge(n-1)/n$. Equality follows by choosing a uniform ordinary action without purchase and using a list of $a_0$ and a uniform ordinary action with purchase. At $q=(n-1)/n$ the special state fails exactly on the unassisted branch. Each ordinary state fails whenever its own action was sampled, with probability $1/n$. For $n=3$ this gives the instrument reversal in the main text. For $n=20$ it gives a $5\%$ error target with joint purchase probability $0.95$ versus $0.9949$ for the separately optimized design. In the four-state example, any full-label price strictly between $3/2$ and $12/7$ reverses the preferred instrument when the bit costs one. On the measured workflow grid we found no such gain at $q\in\{1/4,1/2,3/4\}$. The strict advantage here is a constructed example.
+For the joint optimum use a uniform prior over all $n+1$ states as a lower-bound witness. A singleton misses at least two states. A pair misses at least one. Thus worst-case error is at least $(2-q)/(n+1)$, forcing $q\ge(n-1)/n$. Equality follows by choosing a uniform ordinary action without purchase and using a list of $a_0$ and a uniform ordinary action with purchase. At $q=(n-1)/n$ the special state fails exactly on the unassisted branch. Each ordinary state fails whenever its own action was sampled, with probability $1/n$. For $n=3$ the joint rate is $2/3$ and the separate rate is $16/21$. For $n=20$ it gives a $5\%$ error target with joint purchase probability $0.95$ versus $0.9949$ for the separately optimized design. In the four-state example, any full-label price strictly between $3/2$ and $12/7$ reverses the preferred instrument when the bit costs one. On the measured workflow grid we found no such gain at $q\in\{1/4,1/2,3/4\}$. The strict advantage here is a constructed example.
+
+\subsection{Sharp bounds on savings from coordination}\label{app:sharp}
+
+\begin{proof}[Proof of Theorem~\ref{thm:sharp}]
+The unassisted minimax rule hits every acceptable set with probability at least $x$. Drawing it $k$ times independently and discarding duplicates gives $y\ge 1-(1-x)^k$. Mixing separately optimal branches thus gives $q_S\le(t-x)/(y-x)$. Against a least favorable prior for single actions, each action succeeds with probability at most $x$. The union bound limits any list to $\min(kx,1)$. Consequently
+\[
+ q_J\ge \frac{t-x}{\min((k-1)x,1-x)},\qquad
+ \frac{q_S}{q_J}\le \frac{\min((k-1)x,1-x)}{1-(1-x)^k-x}.
+\]
+Here $0<x<1$ by finiteness, nonempty acceptable sets and $t>x$. Up to $x=1/k$ the ratio on the right increases because its denominator is concave and vanishes at zero. Above $1/k$ it equals $1/[1-(1-x)^{k-1}]$, which decreases. Evaluating at the junction proves the bound. The lower bound follows by inclusion of policies.
+
+\emph{Why the bound is sharp.}
+Fix $k$. Divide $kn$ actions into $k$ colors of equal size, with $n$ a sufficiently large multiple of $k$. Each pure state accepts one whole color. Include every mixed state accepting exactly $r=n/k+1$ actions in each color. The pure states force $x=1/k$ and every optimal singleton rule allocates $x$ to each color. Set $t=r/n$. Uniform singleton sampling attains $t$ on all mixed states. A paid list drawing one action uniformly and independently from each color hits every pure state and attains at least $t$ on mixed states. Hence $q_J=(t-x)/(1-x)$.
+
+To control ties, let $m=n-r\ge k$. Under the uniform distribution on mixed states, a list with $d_i$ distinct actions of color $i$ misses with probability
+\[
+ \prod_{i=1}^{k}\prod_{j=0}^{d_i-1}\frac{m-j}{n-j}.
+\]
+The factors decrease strictly with $j$. Adding an action reduces the product, as does moving one from a smaller nonempty group to an equally large or larger group. Thus only lists of $k$ distinct actions of one color attain the largest average mixed-state success $M$. Uniformly choosing a color and then such a list gives success $M$ on every mixed state. We have $y<M$, since attaining $M$ would force all lists to be monochromatic, giving average pure-state success $x<y$.
+
+If every pure state had slack under an optimal paid rule, mixing in a little of this monochromatic lottery would improve the minimum. Some pure state therefore binds for every paid optimum. On that state every optimal singleton rule has success $x$, forcing $q_S=(t-x)/(y-x)$ even with favorable tie breaking. Finally, $1-(1-x)^k\le y\le M$ and the displayed product gives $M\to1-(1-1/k)^k$ as $n\to\infty$. The claimed ratio follows.
+\end{proof}
+
+\paragraph{A bound at the actual purchase rate.}
+In the limiting family $q_J$ tends to zero. A near doubling therefore need not imply a large absolute saving. The following refinement quantifies the distinction. Write $j=q_J$, $s=q_S$ and $u_0=(1-1/k)^{k-1}$. Then
+\[
+ s-j\ \le\ \frac{j(1-j)u_0}{ju_0+(1-j)(1-u_0)}
+ \ \le\ j(1-j).
+\]
+For a bit this implies $s/j\le 2-j$. In particular the saving cannot exceed one quarter of all cases. We do not claim sharpness at a fixed positive rate.
+
+To prove the refinement, take $a=1-x$, $u=a^{k-1}$, $A=y-x>0$, $m=\min((k-1)x,a)$ and $s_0=(t-x)/A$. The singleton prior above gives $s\le s_0\le jm/A$. Now consider a least favorable prior for lists of size at most $k$. If a fixed action succeeds with probability $z$ under this prior, appending $k-1$ independent draws from an optimal singleton rule gives success at least $1-(1-z)u$. This cannot exceed $y$. Thus the unassisted rule of the joint policy succeeds with probability at most $1-(1-y)/u$ under the same prior. Its paid rule achieves at most $y$, giving
+\[
+ t\le y-(1-j)(1-y)(1-u)/u,\qquad
+ s_0\le 1-(1-j)(a/A-1)(1-u)/u.
+\]
+Use $1/A\ge s_0/(jm)$ in the last inequality. With $h=a(1-u)/m$, rearrangement gives
+\[
+ \frac{s_0}{j}-1\le\frac{(1-j)(1-h)}{ju+(1-j)h}.
+\]
+For $x\le1/k$, $h=(a+\cdots+a^{k-1})/(k-1)$. Both $u$ and $h$ decrease with $x$, so the bound increases. For $x\ge1/k$, $h=1-u$ and the bound decreases. At $x=1/k$ we obtain the stated expression. Finally $u_0\le1/2$ follows from $(1+1/(k-1))^{k-1}\ge2$.
+
+
+\subsection{A sharp absolute saving at a fixed target}\label{app:absolute}
+The quarter bound can be approached while keeping the service target at $t=3/4$ and the joint purchase rate at $1/2$. For even $n\ge4$ introduce two states $A_0,A_1$ and states $B(S,b_0,b_1)$ for every $n/2$-element subset $S$ of $\{1,\ldots,n\}$ and every pair of bits. Action $X_i$ succeeds on both $A$ states and on the $B$ states with $i\in S$. Action $Y_{gb}$ succeeds on $A_g$ alone among the two $A$ states and on the $B$ states with $b_g=b$.
+
+Every action succeeds on half the $B$ states, and a uniform $X$ guarantees at least this success everywhere. Thus $x=1/2$ and reaching the target requires purchase at least half the time. On purchase choose a fair $g$ and offer the matched pair $\{Y_{g0},Y_{g1}\}$. This succeeds on every $B$ state and half the time on each $A$ state. Mixing it equally with the uniform $X$ rule gives $q_J=1/2$.
+
+For distinct $X$ actions the probability of missing a uniform $B$ state is
+$d=(n-2)/(4(n-1))$. Put $p=2d/(1+2d)$ and assign prior mass $p$ uniformly to the $A$ states and the rest uniformly to the $B$ states. Distinct $X$ pairs and matched $Y$ pairs both miss with probability $p/2=(1-p)d$. A mixed pair or two $Y$ actions from different groups miss on a quarter of the $B$ states, which is already enough for this lower bound. Shorter lists do no better. A lottery choosing a uniform distinct $X$ pair with probability $1-p$ and a uniform matched pair otherwise misses with probability $p/2$ in every state. Since the prior has full support, every optimal paid rule must attain this error everywhere.
+
+The unaided optimum has success $1/2$ on average over $B$ under every tie breaking. Hence $q_S=(1/4)/(1/2-p/2)=1/2+d$. The saving $d$ tends to $1/4$. Even allowing each branch worst-case error up to $\eta$ above its own minimum, average paid error on $B$ is at least $p/2-p\eta/(1-p)$ by the same prior. The relaxed separate rate therefore satisfies
+\[
+ q_{S,\eta}\ \ge\ \frac{1/4}{1/2-p/2+p\eta/(1-p)}.
+\]
+For $n=6$ the game has ten actions and 82 states. The separate rate is $0.70$ and remains above $0.692$ at $\eta=0.01$. This example has a fixed positive gap even under approximate branch optimization.
 
 \subsection{What a compressed reference must retain}
 
@@ -973,7 +1052,31 @@ At tolerance $0.025$ on the workflow table, one configuration can serve both Sea
 \section{Reproducibility}
 \label{app:repro}
 
-The numerical work has three different units of analysis. For the controlled comparisons it is a random world or a noise stream. For a purchase program it is a complete, fixed payoff table. For transfer it is a pair of measurements sharing one or more underlying units with other pairs. We give uncertainty intervals for repeated trials and report finite-table counts for the other two.
+The independent unit depends on the question. In the controlled comparisons we sample worlds or noise streams. The workflow optimization takes a fixed payoff table as given, and its stability analysis resamples tasks within domains. Image comparisons pair the predictions and responses on each image. Spectral comparisons share wells, so we resample wells instead of treating all pairs as independent.
+
+\subsection{Better global calibration can produce worse choices}
+
+We constructed a Gaussian discrepancy with 60 coordinates in a randomly rotated basis. Only three coordinates affect the ranking of eight actions. The remaining coordinates have larger prior variance, so measuring them offers considerable gains in global accuracy. Each policy can choose among the same 120 probes, including directions that mix the two subspaces. Across 60 paired instances we compared actions after 30 observations, with no option to abstain.
+
+\begin{table}[ht]
+\caption{Four illustrative policies are shown. After 30 unit-cost probes, regret is the utility gap to the true best action in unscaled simulator units. Root mean square error (RMSE) is measured over the full discrepancy or its decision subspace. The policy acts on the posterior mean. Entries are means across the same 60 instances.}
+\label{tab:regret}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Acquisition rule & Global RMSE & Decision RMSE & Regret\\
+\midrule
+Uniform sampling & 2.735 & 0.354 & 0.1100\\
+Global A-optimality & 2.374 & 0.859 & 0.7071\\
+Knowledge gradient (KG) & 3.403 & 0.178 & 0.0096\\
+Decision-directed calibration (DDC-Joint) & 3.403 & 0.194 & 0.0036\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Global A-optimality selects the measurement that most reduces the posterior covariance trace. DDC-Joint instead prioritizes uncertain comparisons with the current leader. The two rules reverse order when we change the endpoint from global error to regret (Table~\ref{tab:regret}). The paired mean regret difference, DDC-Joint minus global A-optimality, was $-0.703$ with a $95\%$ bootstrap interval of $[-0.960,-0.472]$. This is a deliberately unfavorable geometry for a global objective. It shows how easily nuisance variation can consume a budget.
+
+KG estimates the expected gain in the best posterior utility after a measurement. It recovered the decision subspace slightly more accurately than DDC-Joint. Their regrets differed on only seven instances and the interval for the mean difference included zero ($[-0.0161,0.0012]$). The paired decision RMSE difference was $0.016$ with interval $[-0.012,0.044]$. These results say little about whether a policy can justify its recommendation when each probe may have a persistent bias.
 
 \subsection{Rotated calibration problems}
 
@@ -1010,6 +1113,18 @@ DDC-OptW / MF screen & 242 & $[91.0,97.0]$ & $0\ [0,0]$\\
 \bottomrule
 \end{tabular*}
 \end{table}
+
+\subsection{A pilot can locate ambiguity before a costly measurement}
+
+We next varied the gap and the bias independently of the observation noise. In 12,000 new scalar instances, the true gap was uniform on $[-0.4,0.4]$, the declared bound $B$ was uniform on $[0.05,0.35]$, and the realized bias was uniform inside that bound. The tolerance was $0.05$. Given only the declared bound and a fixed sample of cheap readings with noise standard deviation $0.1$, we applied the three-way forecast with a two-sided $95\%$ Gaussian interval. If the entire interval implied sufficiency or the entire interval implied insufficiency, we recorded that answer. The evaluator used the exact cheap mean.
+
+Four readings allowed a forecast on $59.3\%$ of instances. With 25 readings this rose to $82.6\%$. Among all 12,000 cases the latter forecast made five erroneous claims of sufficiency and seven of insufficiency. The remaining 2,088 undecided cases would require more precision or a conservative purchase. Assuming zero bias makes the population test declare every mean resolvable, incorrectly including all 4,274 ambiguous cases, regardless of sample size. More repetitions cannot repair that omission.
+
+To separate ambiguity from the economics of sampling, we fixed the gap magnitude at $0.10$ and the realized bias at zero. We varied the declared bound and the price of an unbiased reference, holding both noise levels at $0.10$. The policy has to allow for bias even when none is present. At $B=0.10$ the cheap mean has a margin of $0.05$ to the boundary of an unacceptable alternative. The reference has margin $0.15$. The squared margin ratio predicts an information-per-cost crossover at price nine (Appendix~\ref{app:price}).
+
+We compared buying only cheap readings, going straight to the reference, and starting with up to 25 cheap readings before choosing one channel for the remaining budget. All three use~\eqref{eq:radius} with $\delta=0.05$. The pilot charges every reading and switches if the estimated information per cost favors the reference. Only reference readings count toward endorsement after a switch. Across 4,096 paired runs per setting, all three rules completed at $B=0.10$. Cheap-only cost averaged $77.5$. Reference-only cost rose from $41.9$ at price eight to $167.7$ at price 32. The pilot cost $58.4$ and $80.9$, respectively. It adapted to the price but lost to the better fixed rule at both prices. At the boundary $B=0.15$, cheap-only completed on just $1.0\%$ of runs within the 1,024-unit cap. Weak population acceptability is a poor proxy for prompt completion.
+
+At price nine the reference still cost much less than cheap-only. The fixed rules were closest near price 15. On fresh noise streams at that price, the pilot saved a mean $1.84$ units against cheap-only and $1.83$ against reference-only. The paired $95\%$ interval for savings against the reference was $[-0.15,3.81]$. We cannot establish an advantage over both controls. The information ratio describes the distance to an alternative, whereas finite stopping also depends on the confidence radius and the cost of the pilot.
 
 \subsection{Pilots, prices and stopping}
 
@@ -1058,6 +1173,57 @@ For a binary question fix the first domain's bit at zero and enumerate the seven
 For task resampling use seed 64032, independently drawing eight columns with replacement per domain and preserving all scores in each column. At $0.175$ the central 95 percent of the 4,000 perfect-label purchase minima ranged from zero to $0.85$. The median was zero. At $0.025$ the corresponding range was $0.85$ to $0.883$. These are sensitivity summaries conditional on the small task collection. For the separate historical design calculation enumerate partitions, choose a minimax action in each group using history alone, and minimize the maximum of the resulting group regrets. Break ties by the first indexed action and lexicographic partition. Testing the resulting assignment on disjoint tasks checks transfer. Both analyses are exploratory.
 
 For interval transfer, alternate historical tasks in stored order within each domain to form two halves of 32. For each unordered workflow pair, compute the difference between its two half-sample score gaps. The empirical 90th percentile of the absolute differences is $0.0951$. Predict evaluation gaps from the mean on all 64 historical tasks. Endorse the higher predicted score when the magnitude of the predicted gap plus tolerance reaches the radius. Count a mistake only when the preferred workflow loses by more than $0.025$. Always acting gives 54 mistakes on the pooled target. With the maximum historical radius $0.1887$, 1,370 decisions remain and none is wrong on that target. The same decisions still yield four mistakes on WebShop. Reusing a task matrix across targets precludes interpreting those rows as independent replications.
+
+\subsection{A binary report from a human classification}\label{app:cifar}
+
+\paragraph{Images and observations.}
+We used all 10,000 CIFAR-10 test images in release order, aligned with CIFAR-10H. The state $y$ and the required action are the original class. We verified the archive digest and checked each response distribution against its integer counts. We applied the released OpenAI CLIP ViT-B/32 preprocessing and scored the ten class names in the prompt \texttt{a photo of a \{label\}.} by cosine similarity in single precision. There was no tuning. A single NumPy generator seeded with 20261229 permuted indices within each class in release class order. The first 500 per class formed the development set. We reserved the rest for evaluation.
+
+\paragraph{An extension to informative free observations.}
+Let $M$ denote the machine prediction and $H$ one human response. Here $M$ can distinguish states, so the common-history assumption of Theorem~\ref{thm:menu} need not hold. We estimated the joint law of $(M,H)$ within each class by averaging the empirical human histogram attached to each image with its machine prediction. This keeps their dependence. For a subset $B$ define $Z=\ind\{H\in B\}$. With unassisted and assisted stochastic decision rules $U$ and $V$, success on class $y$ is
+\[
+ \tfrac12\sum_m P_y(m)U(y\mid m)+\tfrac12\sum_{m,z}P_y(m,z)V(y\mid m,z).
+\]
+The review coin is independent. We integrated over the human histograms and decision randomization, with the image as the sampling unit.
+
+\paragraph{Selection and controls.}
+We enumerated all nonempty subsets excluding truck to remove complements. For each subset a linear program maximized minimum class success. For separate design we first maximized each branch's minimum success alone, then optimized the mixture subject to both optima. The refit removed those constraints on every separately optimal subset. We used a $10^{-9}$ slack on accuracy floors and a $10^{-8}$ tie tolerance across subsets. Both selections were unique. We maximized mean accuracy within $10^{-9}$ of the selected value and froze the rules before evaluation.
+
+\begin{table}[ht]
+\centering\small
+\caption{Image classification error in percent. The last four policies receive a report on half the images in expectation. The refit keeps the separately chosen subset. The full report discloses a recorded human class, which can itself be wrong.}
+\label{tab:cifar}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+& Development worst & Held-out worst & Held-out mean\\
+\midrule
+Raw machine prediction & 28.20 & 28.60 & 11.20\\
+Unassisted minimax & 24.30 & 25.41 & 23.51\\
+Separate bit & 18.32 & 19.61 & 17.50\\
+Same bit, joint refit & 17.33 & 18.64 & 16.45\\
+Joint bit & 16.07 & 17.37 & 15.06\\
+Full report, joint & 13.74 & 15.15 & 13.14\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{What the comparison resolves.}
+The two primary CIFAR-10H gains in worst-class error were $2.24$ percentage points against separate design and $1.27$ against refitting. Their simultaneous approximate $95\%$ intervals were $[-1.74,6.76]$ and $[-3.03,5.90]$ points. Both estimates exceeded the one-point practical target. Neither lower bound cleared zero as required for confirmation. Truck had the largest held-out error for all three fitted bit policies.
+
+For 10,000 paired bootstrap draws (seed 20261230), we resampled images within class. We took the 95th percentile of the largest absolute centered deviation over the 30 class errors and 20 paired differences. The common radius was $3.65$ points. For each contrast we projected the error bands through the two maxima and intersected the result with the range from the smallest paired lower bound to the largest paired upper bound. This uses $\min_i d_i\le\max_i(a_i+d_i)-\max_i a_i\le\max_i d_i$. The intervals condition on the fitted rules and recorded response distributions. They omit uncertainty from selecting a question on another training set or collecting new annotations.
+
+\paragraph{Which distinction changed?}
+In an exploratory check we added airplane or dog separately to the joint subset, refitting on development images in each case. Adding airplane moved held-out worst-class error from $17.37\%$ to $17.40\%$. Adding dog moved it to $18.60\%$, close to the $18.64\%$ with both additions. This local comparison suggests which distinction to investigate independently. It reuses the evaluation images and supplies no additional confirmation.
+
+\paragraph{How stable was the question?}
+The joint winner beat its runner-up by just $0.004$ percentage points on development images. In an exploratory check we drew 24 bootstrap samples of the development images within classes and repeated the full search. The original joint partition won once and the separate partition four times. The two methods chose different questions in every resample. Those comparisons were evaluated in sample. They show why a transfer result for a frozen rule cannot identify a uniquely reliable grouping. The review rate matters too. When we raised it from half to nine tenths on the original development data, the two methods selected the same question.
+
+\paragraph{Transfer without refitting.}
+After the inconclusive CIFAR-10H comparison, we specified a separate transfer analysis before scoring CIFAR-10N. The original training batches contain 5,000 images per class. A subsequent check of SHA-256 digests of the decoded pixels found no exact image repeats within or between the two archives. Visually similar images may remain. All 50,000 reference labels agreed with the clean labels in CIFAR-10N in batch order. For each image we constructed its histogram from the three individual responses, excluding the aggregate and worst-label fields. We used the same prompt, subsets, full-response rule and both branches of every decision rule frozen on CIFAR-10H. The original training images served only for evaluation here. We make no assumption that CLIP pretraining excluded related images.
+
+We repeated the simultaneous procedure with 5,000 images per class. Its radius was $1.22$ points. Both lower bounds exceeded zero, although the lower bound for the question contrast fell below the one-point practical target. A prespecified sensitivity analysis took the largest centered deviation over just the 20 paired differences and used their range without projecting the individual risks. That interval included zero against the refit ($[-0.78,5.52]$ points). This construction loses information about which classes can determine the maximum. For example, the joint bit raised horse error relative to the refit while lowering cat error. The primary result concerns the maximum error across classes, with no claim of uniform classwise improvement.
+
+Both cohorts are from CIFAR-10. They differ in the images and in how responses were collected. The comparison cannot separate those changes. Resampling images does not capture dependence through shared workers or variation across fitted classifiers.
 
 \subsection{Raman data, preprocessing and quality control}
 

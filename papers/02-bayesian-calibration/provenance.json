@@ -41,12 +41,14 @@
   "orchestrator": {
     "repository": "https://github.com/AI-MathPhys/paper-writer-orchestrator",
     "profile": "machine-learning",
-    "commit": "85f1a5a75856108b7fc3dc04158016f1234bd378",
-    "mode": "codex-only",
+    "commit": "c4c8eb6f3424c70cd92d2454b628b714937c607c",
+    "mode": "live",
     "cycle": "import",
     "verdict": "PIVOT_TO_RESEARCH",
-    "reviewed_pdf_sha256": "b60e406b5ef25f52a6a6109015b0fbe65d25ed3ffd389f41995380a5d1f08ccb",
-    "record": "review/rounds.json"
+    "reviewed_pdf_sha256": "4a13cb8747c1e48508ca30da5f4f9cbe734084ef3764896588c269b2caaa6088",
+    "record": "review/mixed.json",
+    "followup_pdf_sha256": "92904897cb39106a0eedd946e5f2f8fa43c0a5b5c7dd4849a700fa78de96b614",
+    "followup": "Focused manuscript reassessment after transfer and fixed-rate proof. No submission authorization."
   },
   "models": [
     {
@@ -60,6 +62,18 @@
       "configured_id": "gpt-6.3-astra",
       "reported_version": null,
       "harness": "Codex CLI"
+    },
+    {
+      "key": "neon",
+      "configured_id": "gemini-4-neon",
+      "reported_version": null,
+      "harness": "Antigravity CLI"
+    },
+    {
+      "key": "fable",
+      "configured_id": "claude-fable-5-2",
+      "reported_version": null,
+      "harness": "Claude Code"
     }
   ],
   "contributions": [
@@ -121,6 +135,105 @@
       "evidence": [
         "lean/Purchase.lean"
       ]
+    },
+    {
+      "component": "implementation",
+      "model": "host",
+      "task": "CLIP GPU inference on both archives, locked LP design, paired resampling, transfer and development stability checks",
+      "evidence": [
+        "verification/cifar/README.md"
+      ]
+    },
+    {
+      "component": "implementation",
+      "model": "neon",
+      "task": "Independent LP formulation for all 511 masks and matched refits",
+      "evidence": [
+        "verification/cifar/neon.py",
+        "verification/cifar/run/audit.json"
+      ]
+    },
+    {
+      "component": "investigation",
+      "model": "astra",
+      "task": "Sharpness constructions and review of purchase bounds",
+      "evidence": [
+        "paper/main.tex",
+        "review/mixed.json"
+      ]
+    },
+    {
+      "component": "investigation",
+      "model": "host",
+      "task": "General response-alphabet extension, finite-rate refinement, proof integration and exact incidence checks",
+      "evidence": [
+        "verification/absolute.py",
+        "paper/main.tex"
+      ]
+    },
+    {
+      "component": "preparation",
+      "model": "neon",
+      "task": "CIFAR-10H prose proposal and scientific context",
+      "evidence": [
+        "paper/main.tex"
+      ]
+    },
+    {
+      "component": "preparation",
+      "model": "astra",
+      "task": "CIFAR-10H prose proposal and comparator interpretation",
+      "evidence": [
+        "paper/main.tex"
+      ]
+    },
+    {
+      "component": "preparation",
+      "model": "host",
+      "task": "Manuscript revision and assembly of transfer evidence, uncertainty, proofs and layout",
+      "evidence": [
+        "paper/main.tex"
+      ]
+    },
+    {
+      "component": "formalization",
+      "model": "fable",
+      "task": "Rational arithmetic for the binary purchase ratio",
+      "evidence": [
+        "lean/FactorTwo.lean"
+      ]
+    },
+    {
+      "component": "formalization",
+      "model": "host",
+      "task": "Fixed-rate arithmetic and local Lean checks",
+      "evidence": [
+        "lean/FixedRate.lean"
+      ]
+    },
+    {
+      "component": "review",
+      "model": "astra",
+      "task": "Independent planning, scientific review, risk assessment, chair vote, transfer check and revised-paper assessment",
+      "evidence": [
+        "review/mixed.json"
+      ]
+    },
+    {
+      "component": "review",
+      "model": "neon",
+      "task": "Independent planning, scientific review, risk assessment, chair vote, transfer check and revised-paper assessment",
+      "evidence": [
+        "review/mixed.json"
+      ]
+    },
+    {
+      "component": "review",
+      "model": "fable",
+      "task": "Independent planning, scientific review, risk assessment, chair vote, transfer check and revised-paper assessment",
+      "evidence": [
+        "review/mixed.json"
+      ]
     }
   ],
   "publication": {
@@ -131,13 +244,12 @@
     "automated": {
       "report": "review/report.md",
       "responses": "review/responses.md",
-      "model_overlap": "One provider. Separate Codex sessions share the Astra model family across visual design and review. No independent model-family or human clearance.",
+      "model_overlap": "Three signed-in model families. Separate sessions, shared evidence, overlapping writing and reviewing roles. Earlier Codex-only review retained in rounds.json.",
       "open_issues": [
-        "External novelty and primary-source audit",
-        "Out-of-sample stability of utility estimates and question choice",
-        "Matched-service evidence against full prior policies",
-        "Partial formal coverage",
-        "Global RMSE drift in replay"
+        "Retraining and question-selection uncertainty",
+        "Worst-class versus macro-error constraint and prediction-dependent budgets",
+        "External validation beyond CIFAR and a single zero-shot classifier",
+        "Independent priority check, partial formalization, and inherited global RMSE drift"
       ]
     },
     "human": {
@@ -164,10 +276,18 @@
         "Purchase.four",
         "Purchase.binary_floor",
         "Purchase.separate_floor",
-        "Purchase.ranking"
+        "Purchase.ranking",
+        "FactorTwo.factor_two",
+        "FixedRate.quarter",
+        "FixedRate.exact_separate",
+        "FixedRate.relaxed_floor"
       ],
       "file": "lean/Purchase.lean",
-      "limits": "Rational implications given risk and mass hypotheses. No formalization of statistical validity or execution."
+      "limits": "Rational implications only. The minimax reductions, sharpness constructions and empirical claims are not fully formalized.",
+      "extra_files": [
+        "lean/FactorTwo.lean",
+        "lean/FixedRate.lean"
+      ]
     }
   },
   "release": {
@@ -179,10 +299,20 @@
   },
   "candidate": {
     "sha256": {
-      "paper/main.tex": "375393f7ec9fea33e01fa97ae83506c4e256df8c68ef2514df148cfb3702aad7",
-      "paper/main.pdf": "1632b3e94f788a932c4a65af06d63123c7a79bef77acc80e6b606047b0f65e43",
+      "paper/main.tex": "fe4eefef73bfe9fc81e2c50ff345d320af406f35ddee7746e0d88dda2f6804d0",
+      "paper/main.pdf": "92904897cb39106a0eedd946e5f2f8fa43c0a5b5c7dd4849a700fa78de96b614",
       "paper/neurips_2026.sty": "44e434a8686f64e7f79ab7c2cbf6eeb3d47576bed75b6bb1f60ee1ea47140cf2"
     },
     "statements": "Placeholders pending human input"
+  },
+  "previous_orchestrator": {
+    "repository": "https://github.com/AI-MathPhys/paper-writer-orchestrator",
+    "profile": "machine-learning",
+    "commit": "85f1a5a75856108b7fc3dc04158016f1234bd378",
+    "mode": "codex-only",
+    "cycle": "import",
+    "verdict": "PIVOT_TO_RESEARCH",
+    "reviewed_pdf_sha256": "b60e406b5ef25f52a6a6109015b0fbe65d25ed3ffd389f41995380a5d1f08ccb",
+    "record": "review/rounds.json"
   }
 }

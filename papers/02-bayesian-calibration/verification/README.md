@@ -2,6 +2,8 @@
 
 [Manuscript](../paper/main.pdf) · [Automated review](../review/report.md) · [Response log](../review/responses.md)
 
+The [CIFAR study](cifar/README.md) provides the new locked comparison, independent replay, transfer and exploratory checks. Run `python -B absolute.py` for the fixed-target construction. From `../lean` check `FactorTwo.lean` and `FixedRate.lean` with the same Lean toolchain as `Purchase.lean`. They verify rational implications conditional on the mathematical hypotheses. The general sharpness proofs are in the manuscript.
+
 The question is how often a decision requires a reference and which distinctions the reference must reveal. This is a research candidate. The calculated workflow policies know a finite payoff table and lack a domain label. The experimental record gives no independent evidence that those payoffs will hold on future tasks.
 
 ## Evidence map

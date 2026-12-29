@@ -10,9 +10,9 @@
 
 [Read the PDF](paper/main.pdf) · [Single-file LaTeX](paper/main.tex) · [NeurIPS style](paper/neurips_2026.sty) · [Review findings](review/report.md) · [Research responses](review/responses.md) · [Reproduction and evidence](verification/README.md)
 
-The candidate asks how often a policy must buy a reference and what distinctions its answers must preserve. A constructed example changes the preferred instrument when the paid and unassisted decisions are optimized together. A retrospective workflow study illustrates the distinction and reveals how easily a chosen question can fail on new tasks.
+Joint design can save up to one purchase in four when a freely chosen noiseless question has limited answers. A one-bit image study tests a related question with noisy responses. Its first comparison was inconclusive. A frozen transfer to 50,000 further images reduced worst-class error, with an important cost in mean accuracy.
 
-**Status — research reopened after automated review.** The PDF contains ten pages of main text, one reference page and eight pages of supplementary material. The original brief and source links below preserve the starting assumptions. The candidate has no release number. Human review and the publication statements are pending.
+**Research remains open.** [Mixed-model findings](review/mixed.md) · [Frozen experiments](verification/cifar/README.md) · [Exact example](verification/absolute.py). The candidate has ten pages of main text, one reference page and thirteen supplementary pages. It has no release number. Human review and publication statements remain pending.
 
 | Item | Plan |
 | --- | --- |

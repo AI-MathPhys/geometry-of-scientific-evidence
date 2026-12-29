@@ -1,0 +1,16 @@
+{
+  "cross_archive_hashes": 0,
+  "cross_archive_rows": 0,
+  "repeated_test_rows": 0,
+  "repeated_training_rows": 0,
+  "dev_held_shared_hashes": 0,
+  "unique_transfer_images": 50000,
+  "worst_without_shared_or_repeated": {
+    "raw": 0.2832,
+    "free": 0.2726130941620592,
+    "J": 0.19165675326564865,
+    "S": 0.2284076408578915,
+    "R": 0.21951564018349173,
+    "full": 0.21701119898431456
+  }
+}

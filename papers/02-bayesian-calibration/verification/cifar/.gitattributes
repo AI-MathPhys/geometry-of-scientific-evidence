@@ -1,0 +1,5 @@
+*.md text eol=lf
+*.py text eol=lf
+# The lock records SHA-256 over the original Windows NumPy output.
+*.csv -text whitespace=cr-at-eol
+*.json text eol=lf

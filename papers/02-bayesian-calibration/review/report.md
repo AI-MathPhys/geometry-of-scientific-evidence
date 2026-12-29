@@ -1,5 +1,7 @@
 # BED-002 automated scientific review
 
+**Update.** The [mixed-team review and transfer study](mixed.md) cover the current paper. The remainder of this page records the earlier Codex-only assessment and its original scope.
+
 [Paper](../paper/main.pdf) · [Research responses](responses.md) · [Comparison with prior work](literature.md) · [Machine-readable rounds](rounds.json) · [Evidence and checks](../verification/README.md)
 
 **Recommendation — continue research. Human review is pending.** The strongest new result is a constructed example in which designing the paid and unassisted choices together changes the preferred instrument. The measured workflow example establishes a different point. Coarsening the answer can preserve its value for a decision. It has yet to demonstrate the strict joint-design advantage on an independent application.

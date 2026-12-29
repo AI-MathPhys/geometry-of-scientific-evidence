@@ -13,3 +13,11 @@ These checks use the linked primary sources. The scope here is narrower than a p
 The price reversal is proved for a constructed family against a baseline restricted to separate minimax decisions. An unrestricted finite randomized decision program contains the joint policy. The novelty of the result relative to broader decision theory and information design still needs scrutiny.
 
 The application sources are [WorFBench](https://arxiv.org/abs/2410.07869) and [Raman Sugars](https://github.com/Alvaro-FG/Raman_Sugars). The actual score matrices, processed spectra and task identities come from the pinned research companion. The benchmark citation alone does not establish the provenance of the recorded Qwen3 scores.
+
+## New comparisons for the mixed run
+
+The primary records above were revisited after the novelty panel. In particular [Kerrigan, Huang and Rainforth](https://arxiv.org/abs/2612.11038) discuss misspecified experimental design and learning robust decision policies in their abstract. The proxy in the scalar comparison remains an implementation-specific approximation. A source match cannot validate it as a reproduction.
+
+[Becker and colleagues](https://arxiv.org/abs/2010.03438) study randomized seeding with a maximin objective. This is close to the paid list problem. The contribution here concerns the penalty for separately optimizing the conditional lotteries and its sharp absolute and relative bounds. Priority against the broader coverage and information-design literature remains open.
+
+[Kerrigan, Smyth and Steyvers](https://arxiv.org/abs/2109.14591) combine model probabilities and human predictions. Our experiment keeps only the top machine class and one bit of a human label. It does not implement their full method. [Peterson et al.](https://arxiv.org/abs/1908.07086) and [Wei et al.](https://arxiv.org/abs/2110.12088) provide the distinct human-response sources. [Radford et al.](https://proceedings.mlr.press/v139/radford21a.html) describe CLIP. The new numerical claims arise from our own archived-data analysis.

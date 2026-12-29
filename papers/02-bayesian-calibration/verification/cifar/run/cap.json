@@ -1,0 +1,68 @@
+{
+  "scope": "Post-review exploratory. Both branches subject to the same development ceiling. No evaluation constraint or significance claim.",
+  "development_ceiling": 0.12200000000000022,
+  "distinct_unassisted_optima_possible": false,
+  "winning_masks": {
+    "raw": null,
+    "J": 63,
+    "S": 481,
+    "R": 481
+  },
+  "separate_ties": [
+    481
+  ],
+  "development": {
+    "raw": {
+      "worst": 0.282,
+      "mean": 0.122
+    },
+    "J": {
+      "worst": 0.17228308963522376,
+      "mean": 0.12199999528426854
+    },
+    "S": {
+      "worst": 0.20267989240138817,
+      "mean": 0.12199980280192708
+    },
+    "R": {
+      "worst": 0.1835183364366287,
+      "mean": 0.12199998959600566
+    }
+  },
+  "internal": {
+    "raw": {
+      "worst": 0.286,
+      "mean": 0.112
+    },
+    "J": {
+      "worst": 0.1809427603876003,
+      "mean": 0.11223430558194913
+    },
+    "S": {
+      "worst": 0.20706737398877276,
+      "mean": 0.11272658026280592
+    },
+    "R": {
+      "worst": 0.1923358330818414,
+      "mean": 0.11098008574227711
+    }
+  },
+  "transfer": {
+    "raw": {
+      "worst": 0.2832,
+      "mean": 0.11944
+    },
+    "J": {
+      "worst": 0.2286566301153532,
+      "mean": 0.1474689891637787
+    },
+    "S": {
+      "worst": 0.2305327263094815,
+      "mean": 0.14360346054612746
+    },
+    "R": {
+      "worst": 0.24026366554558545,
+      "mean": 0.14264053432807683
+    }
+  }
+}

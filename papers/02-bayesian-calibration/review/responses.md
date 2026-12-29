@@ -1,5 +1,7 @@
 # Response log for BED-002
 
+[Current responses to the three-provider review](mixed.md) cover the joint-design bounds, transfer and remaining questions. The following log covers earlier work.
+
 [Review report](report.md) · [Evidence](../verification/README.md) · [Literature](literature.md)
 
 This record distinguishes checks run on the earlier manuscript, the reviewed candidate, and changes made after the research decision. None constitutes a human sign-off.
