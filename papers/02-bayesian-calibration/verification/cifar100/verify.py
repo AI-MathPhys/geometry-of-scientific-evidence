@@ -43,6 +43,25 @@ def verify(folder, table=None):
     panel = read(folder/'panel.json')
     assert set(panel) == {'theory', 'novelty', 'empirical'}
     assert all(set(lens) == {'astra', 'neon', 'fable'} for lens in panel.values())
+    if freeze['design']['study'] == 'cond_lottery_boundary':
+        decision = read(folder/'selection.json')
+        assert set(decision['votes']) == {'astra','neon','fable'}
+        assert decision['selected']['action']=='CONTINUE'
+        other = {r['group']:r for r in read(HERE/'lottery.json')}
+        assert len(other)==20
+        for row in rows:
+            test = other[row['group']]
+            assert test['frozen_cross'] == test['checked_cross'] == bool(row['dev_cross'])
+            for k in ('125','375'):
+                dev = test['development'][k]
+                assert abs(dev['d']-row['dev_d_'+k]) < 1e-6
+                assert dev['gap'] <= dev['dilution_bound']+1e-8
+            assert state['state']['groups'][str(row['group'])]['budgets']['0.125']['C']['copy_from']=='L'
+        cross = [r for r in rows if r['dev_cross']]
+        assert len(cross)==18 and sum(r['gain_l_c_375']>0 for r in cross)==15
+        assert sum(max(r['macro_delta_c_125'],r['macro_delta_c_375'])<=.01 for r in cross)==13
+        assert sum(min(r['gain_l_c_375'],r['gain_a_c_375'],r['gain_ar_c_375'])>=.01
+                   and max(r['macro_delta_c_125'],r['macro_delta_c_375'])<=.01 for r in cross)==2
     print(folder.name, len(rows), 'tasks,', len(metrics), 'measurements checked')
     if table is None:
         return

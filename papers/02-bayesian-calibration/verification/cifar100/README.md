@@ -1,6 +1,6 @@
 # When does the choice of a question survive adaptive review?
 
-[First study](round-1/freeze.json) · [Second study](round-2/freeze.json) · [20 refits](stability.json) · [Theory](../routing/README.md)
+[First study](round-1/freeze.json) · [Second study](round-2/freeze.json) · [20 refits](stability.json) · [Third study](round-3/freeze.json) · [Theory](../routing/README.md)
 
 When human review is scarce, a question that works well on every case may be a poor choice for the cases that actually reach review. We tested this idea on 20 five-way classification tasks from the same archive. The largest gain came from deciding which predictions to review. Choosing the question jointly with that decision helped a smaller set of tasks that could sometimes be identified in advance.
 
@@ -55,6 +55,26 @@ We [reran the frozen second program](resplit.py) with seeds 20270104 through 202
 
 The rule flagged at least one task in 19 splits. In all 19 the average AR gain was higher in the flagged set. Only six splits flagged at least three tasks, the original minimum for the subgroup test. Fish and aquatic mammals supplied 23 of the 43 flags. The estimated benefit is concentrated in a few related problems. Thirteen flagged cases exceeded the mean-error limit. The rule can help prioritize further experiments, but would be unsafe to treat as a certificate of accuracy.
 
+## Can the model choose a different question for each prediction?
+
+[Research decision](round-3/selection.json) · [Frozen design](round-3/freeze.json) · [Python implementation](round-3/experiment.py) · [Outcomes](round-3/rows.json) · [Panel](round-3/panel.json)
+
+The first two experiments fixed one question for an entire task. A third experiment let the machine prediction determine which binary question to ask. This conditional policy C could randomize over all 31 questions. Its strongest comparator L instead drew a question independently before seeing the prediction. L could then use both the question and the prediction to decide whether to spend a review. Both policies learned the final decisions. We included the best single question A and an adaptive refit AR on all questions tied for optimal performance under full review. This last comparator allows more ties than the earlier selection rule.
+
+The [implementation criterion](../routing/lottery/README.md) identifies whether any conditional optimum can be implemented by the independent lottery. For each question take the largest probability of reviewing with it across the machine states. Sum those maxima, then minimize that sum over policies achieving optimal worst-class risk. A value above one forces a strict gap in the fitted problem, up to solver tolerances. The practical question is how much that gap matters on evaluation.
+
+At 12.5% review, all 20 fitted problems admitted an optimal independent lottery. The program reused the same policy on ties, so the identical evaluation results at this budget follow mechanically. At 37.5%, 18 tasks crossed the threshold. These were the tasks selected by the predeclared two-budget comparison.
+
+| Comparator at 37.5% review | Mean gain of C across 20 tasks (pp) | Mean gain of C on 18 crossing tasks (pp) |
+| --- | ---: | ---: |
+| Independent question lottery L | 0.42 | 0.46 |
+| Single jointly selected question A | 0.81 | 0.90 |
+| Adaptive refit AR | 0.92 | 1.03 |
+
+Among the 18 crossing tasks, C improved on the lottery in 15 and lost in three. The average advantage missed the one-point requirement against both L and A. Five crossing tasks exceeded the one-point mean-error allowance at the larger budget. Only two met all three gain targets and the allowance at both budgets. The [experimental review](round-3/review.json) therefore rejected the practical prediction.
+
+An [independent solver](lottery.py) eliminated the review-rate variables and recomputed the development optima from the original table with tighter solver tolerances. It reproduced all 20 classifications. Only two fitted problems at the higher budget showed gains over the lottery larger than a point. The [numerical results](lottery.json) include the bound obtained by mixing a conditional optimum with a policy that never requests review. At 37.5% the mean bound was 3.94 points, compared with a mean fitted gap of 0.32 points. The bound leaves appreciable slack. These are exploratory measurements on previously used images.
+
 ## What the evidence leaves open
 
 A [finite population construction](../routing/triangle.md) shows that the same fixed binary question can lose and regain optimality several times as the review budget increases. That construction allows every binary question of a three-symbol response and has a known population law. It establishes a possibility. The image experiment observes two budget levels, estimated channels and noisy decisions. It does not show repeated crossings in a real task.
@@ -83,8 +103,9 @@ python verify.py
 python paired.py OUTPUT/study-data.json
 python paired.py OUTPUT/study-data.json --round 2
 python stability.py
+python lottery.py OUTPUT/study-data.json
 ```
 
-Use the [orchestrator checkout](https://github.com/AI-MathPhys/paper-writer-orchestrator/tree/8c2490141caed02dd8db6cc3f21098ff8fb403bf) on the Python import path and its [offline guest](https://github.com/AI-MathPhys/paper-writer-orchestrator/blob/main/docs/python-research.md) to run `python verify.py --table OUTPUT/study-data.json`. The verifier runs generated programs only inside the guest. The plain `verify.py` command checks saved hashes and arithmetic with the standard library. Both the scientific interpretation and source code remain subject to review.
+Use the [orchestrator checkout](https://github.com/AI-MathPhys/paper-writer-orchestrator/tree/714584315be1ceb27ec1e786f15f241694a430c9) on the Python import path and its [offline guest](https://github.com/AI-MathPhys/paper-writer-orchestrator/blob/main/docs/python-research.md) to run `python verify.py --table OUTPUT/study-data.json`. The verifier runs generated programs only inside the guest. The plain `verify.py` command checks saved hashes and arithmetic with the standard library. The independent lottery calculation requires NumPy and SciPy. Both the scientific interpretation and source code remain subject to review.
 
 In that same environment, `python resplit.py OUTPUT/study-data.json --workers 2` prints the complete 20-split result. Compare the parsed JSON to `resplit.json`. The file paths in these commands are relative to this directory.

@@ -1,0 +1,17 @@
+{
+  "outcome": "REFUTED",
+  "anchors": [
+    "gain_l_c_375",
+    "gain_a_c_375",
+    "gain_ar_c_375",
+    "macro_delta_c_375",
+    "macro_delta_c_125",
+    "dev_cross",
+    "dev_d_375",
+    "gain_l_c_125",
+    "se_gain_l_c_375"
+  ],
+  "finding": "The structural boundary held: 18 of 20 groups cross (mean D 0.49 at B=0.125, 1.43 at 0.375), and the lottery equals conditional design exactly at 0.125. The practical claim failed. Across crossing groups, the mean held-out gain is 0.0046 over the lottery (15 positive, 3 negative), 0.0090 over the static mask and 0.0103 over the refit; two of three miss 1pp. The macro guard broke in five crossing groups at 0.375 (up to +2.4pp) and two at 0.125. Conditioning questions on predictions is real but small here, so the objections stand.",
+  "limitation": "Per-group lottery gains are about one paired standard error (mean 0.0043), with no simultaneous interval and a single split. C and L use different evaluation rebalancing rules, which could produce a 0.5pp difference. Held-out gains exceed near-zero development gaps in groups 1 and 11, a noise signature. The lottery breaks the guard in the same groups, so the split-calibrated cap (mostly zero) does not transfer for any policy. The free signal is a 5-way argmax without confidence, so confidence-based deferral remains untested.",
+  "next_test": "Prove the dilution bound t_L - t_C <= (1 - 1/D)(t_free - t_C), by mixing C with the free optimum. Then test whether a richer free signal approaches it: recompute CLIP logits on CIFAR-100, set m = (argmax, confidence tercile), reuse CIFAR-100N votes, and apply one rebalancing rule to all policies. Frozen prediction: crossing-group mean gain >= 1pp, simultaneous paired-bootstrap lower bound > 0, held-out guard met. Strongest comparator: independent lottery with confidence-ranked routing at matched budget. Falsified if the gain stays below 1pp or the bound leaves under 1pp headroom."
+}

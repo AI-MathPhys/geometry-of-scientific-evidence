@@ -1,0 +1,602 @@
+[
+  {
+    "task": "aquatic_mammals",
+    "group": 0,
+    "checked_cross": true,
+    "frozen_cross": true,
+    "development": {
+      "125": {
+        "conditional": 0.8106702096481659,
+        "lottery": 0.8106702096481659,
+        "gap": 0.0,
+        "d": 0.4425560767216254,
+        "d_one_point": 0.32523322471313176,
+        "free": 0.8734693877551021,
+        "dilution_bound": 1e-07,
+        "solver_delta": 9.992007221626409e-16,
+        "crosses_one": false
+      },
+      "375": {
+        "conditional": 0.6991919215133505,
+        "lottery": 0.7124037828184044,
+        "gap": 0.013211861305053918,
+        "d": 1.4243042879001062,
+        "d_one_point": 1.0908382017016165,
+        "free": 0.8734693877551021,
+        "dilution_bound": 0.0519178218018027,
+        "solver_delta": -2.398081733190338e-14,
+        "crosses_one": true
+      }
+    }
+  },
+  {
+    "task": "fish",
+    "group": 1,
+    "checked_cross": true,
+    "frozen_cross": true,
+    "development": {
+      "125": {
+        "conditional": 0.6796613084884988,
+        "lottery": 0.6796613084884988,
+        "gap": 0.0,
+        "d": 0.2789157938958056,
+        "d_one_point": 0.2371764659337303,
+        "free": 0.9102040816326531,
+        "dilution_bound": 1e-07,
+        "solver_delta": -5.551115123125783e-17,
+        "crosses_one": false
+      },
+      "375": {
+        "conditional": 0.5274435598654477,
+        "lottery": 0.5278658699730079,
+        "gap": 0.0004223101075602198,
+        "d": 1.1219069143281228,
+        "d_one_point": 0.5195936268167098,
+        "free": 0.9102040816326531,
+        "dilution_bound": 0.04159102109037838,
+        "solver_delta": 1.4432899320127035e-14,
+        "crosses_one": true
+      }
+    }
+  },
+  {
+    "task": "flowers",
+    "group": 2,
+    "checked_cross": true,
+    "frozen_cross": true,
+    "development": {
+      "125": {
+        "conditional": 0.3312074088571785,
+        "lottery": 0.3312074088571785,
+        "gap": 0.0,
+        "d": 0.4138492847903832,
+        "d_one_point": 0.23472539674598908,
+        "free": 0.36734693877551017,
+        "dilution_bound": 1e-07,
+        "solver_delta": -3.7192471324942744e-15,
+        "crosses_one": false
+      },
+      "375": {
+        "conditional": 0.2877800840037722,
+        "lottery": 0.2899084475862125,
+        "gap": 0.0021283635824402847,
+        "d": 1.3359797937350886,
+        "d_one_point": 0.7832012566446656,
+        "free": 0.36734693877551017,
+        "dilution_bound": 0.02000999983661366,
+        "solver_delta": 1.1546319456101628e-14,
+        "crosses_one": true
+      }
+    }
+  },
+  {
+    "task": "food_containers",
+    "group": 3,
+    "checked_cross": true,
+    "frozen_cross": true,
+    "development": {
+      "125": {
+        "conditional": 0.38607105376585915,
+        "lottery": 0.38607105376585915,
+        "gap": 0.0,
+        "d": 0.5975894827755686,
+        "d_one_point": 0.3051817794603331,
+        "free": 0.4448979591836735,
+        "dilution_bound": 1e-07,
+        "solver_delta": -1.2656542480726785e-14,
+        "crosses_one": false
+      },
+      "375": {
+        "conditional": 0.28127618638828583,
+        "lottery": 0.29178707849375873,
+        "gap": 0.010510892105472902,
+        "d": 1.2866283666804663,
+        "d_one_point": 1.0107266453722497,
+        "free": 0.4448979591836735,
+        "dilution_bound": 0.03645088411248406,
+        "solver_delta": 8.992806499463768e-14,
+        "crosses_one": true
+      }
+    }
+  },
+  {
+    "task": "fruit_and_vegetables",
+    "group": 4,
+    "checked_cross": true,
+    "frozen_cross": true,
+    "development": {
+      "125": {
+        "conditional": 0.20558651472494482,
+        "lottery": 0.20558651472494482,
+        "gap": 0.0,
+        "d": 0.5087199479771997,
+        "d_one_point": 0.41049539444121663,
+        "free": 0.2679911120132632,
+        "dilution_bound": 1e-07,
+        "solver_delta": -9.992007221626409e-16,
+        "crosses_one": false
+      },
+      "375": {
+        "conditional": 0.16083146711964158,
+        "lottery": 0.16154627469423227,
+        "gap": 0.0007148075745906923,
+        "d": 1.6209915438724785,
+        "d_one_point": 0.7790033944285738,
+        "free": 0.2679911120132632,
+        "dilution_bound": 0.041052239646076585,
+        "solver_delta": -1.603162047558726e-13,
+        "crosses_one": true
+      }
+    }
+  },
+  {
+    "task": "household_electrical_devices",
+    "group": 5,
+    "checked_cross": true,
+    "frozen_cross": true,
+    "development": {
+      "125": {
+        "conditional": 0.12221180823318094,
+        "lottery": 0.12221180823318094,
+        "gap": 0.0,
+        "d": 0.573357781109796,
+        "d_one_point": 0.19404352689772325,
+        "free": 0.1551020408163265,
+        "dilution_bound": 1e-07,
+        "solver_delta": 1.532107773982716e-14,
+        "crosses_one": false
+      },
+      "375": {
+        "conditional": 0.09194413681416384,
+        "lottery": 0.09807185134849837,
+        "gap": 0.006127714534334527,
+        "d": 1.7692079359390227,
+        "d_one_point": 0.8414130628175149,
+        "free": 0.1551020408163265,
+        "dilution_bound": 0.027459554068726997,
+        "solver_delta": 2.4424906541753444e-15,
+        "crosses_one": true
+      }
+    }
+  },
+  {
+    "task": "household_furniture",
+    "group": 6,
+    "checked_cross": false,
+    "frozen_cross": false,
+    "development": {
+      "125": {
+        "conditional": 0.2678723893658794,
+        "lottery": 0.2678723893658795,
+        "gap": 5.551115123125783e-17,
+        "d": 0.4195095293009051,
+        "d_one_point": 0.17122511079136854,
+        "free": 0.3070341793215916,
+        "dilution_bound": 1e-07,
+        "solver_delta": 1.532107773982716e-14,
+        "crosses_one": false
+      },
+      "375": {
+        "conditional": 0.22611964458351336,
+        "lottery": 0.22611964458351336,
+        "gap": 0.0,
+        "d": 0.9999838503532044,
+        "d_one_point": 0.6096769736111751,
+        "free": 0.3070341793215916,
+        "dilution_bound": 1e-07,
+        "solver_delta": 1.1102230246251565e-15,
+        "crosses_one": false
+      }
+    }
+  },
+  {
+    "task": "insects",
+    "group": 7,
+    "checked_cross": true,
+    "frozen_cross": true,
+    "development": {
+      "125": {
+        "conditional": 0.3036348610316628,
+        "lottery": 0.3036348610316628,
+        "gap": 0.0,
+        "d": 0.5824836635648067,
+        "d_one_point": 0.18439397326258344,
+        "free": 0.34285714285714286,
+        "dilution_bound": 1e-07,
+        "solver_delta": -5.995204332975845e-15,
+        "crosses_one": false
+      },
+      "375": {
+        "conditional": 0.2689513605589601,
+        "lottery": 0.27789309303155374,
+        "gap": 0.008941732472593666,
+        "d": 1.808131982824244,
+        "d_one_point": 0.9484915140970016,
+        "free": 0.34285714285714286,
+        "dilution_bound": 0.03303172940811417,
+        "solver_delta": -7.549516567451064e-15,
+        "crosses_one": true
+      }
+    }
+  },
+  {
+    "task": "large_carnivores",
+    "group": 8,
+    "checked_cross": true,
+    "frozen_cross": true,
+    "development": {
+      "125": {
+        "conditional": 0.4725046135475466,
+        "lottery": 0.4725046135475466,
+        "gap": 0.0,
+        "d": 0.40724715581591775,
+        "d_one_point": 0.38878637904455576,
+        "free": 0.7102040816326531,
+        "dilution_bound": 1e-07,
+        "solver_delta": 2.7755575615628914e-16,
+        "crosses_one": false
+      },
+      "375": {
+        "conditional": 0.2967766815054699,
+        "lottery": 0.29892796079747114,
+        "gap": 0.0021512792920012624,
+        "d": 1.2747595548228334,
+        "d_one_point": 0.8878764665500376,
+        "free": 0.7102040816326531,
+        "dilution_bound": 0.0891095328375817,
+        "solver_delta": -1.199040866595169e-14,
+        "crosses_one": true
+      }
+    }
+  },
+  {
+    "task": "large_man-made_outdoor_things",
+    "group": 9,
+    "checked_cross": true,
+    "frozen_cross": true,
+    "development": {
+      "125": {
+        "conditional": 0.12588233000241267,
+        "lottery": 0.12588233000241267,
+        "gap": 0.0,
+        "d": 0.5902720288572084,
+        "d_one_point": 0.125,
+        "free": 0.13724087731131104,
+        "dilution_bound": 1e-07,
+        "solver_delta": 1.673106098110111e-13,
+        "crosses_one": false
+      },
+      "375": {
+        "conditional": 0.10836697365248865,
+        "lottery": 0.10977221762394572,
+        "gap": 0.001405243971457068,
+        "d": 1.4826221832413604,
+        "d_one_point": 0.5661694068100256,
+        "free": 0.13724087731131104,
+        "dilution_bound": 0.009399081289918215,
+        "solver_delta": 3.730349362740526e-14,
+        "crosses_one": true
+      }
+    }
+  },
+  {
+    "task": "large_natural_outdoor_scenes",
+    "group": 10,
+    "checked_cross": true,
+    "frozen_cross": true,
+    "development": {
+      "125": {
+        "conditional": 0.32508529193517255,
+        "lottery": 0.32508529193517255,
+        "gap": 0.0,
+        "d": 0.4116258251497722,
+        "d_one_point": 0.35973271916248745,
+        "free": 0.4105307604451573,
+        "dilution_bound": 1e-07,
+        "solver_delta": -7.216449660063518e-16,
+        "crosses_one": false
+      },
+      "375": {
+        "conditional": 0.2327440633338339,
+        "lottery": 0.23282036612710189,
+        "gap": 7.63027932679794e-05,
+        "d": 1.1121188721829676,
+        "d_one_point": 0.7753624966815923,
+        "free": 0.4105307604451573,
+        "dilution_bound": 0.017923752997851275,
+        "solver_delta": -4.929390229335695e-13,
+        "crosses_one": true
+      }
+    }
+  },
+  {
+    "task": "large_omnivores_and_herbivores",
+    "group": 11,
+    "checked_cross": true,
+    "frozen_cross": true,
+    "development": {
+      "125": {
+        "conditional": 0.17208649390052244,
+        "lottery": 0.17208649390052244,
+        "gap": 0.0,
+        "d": 0.4861094185718615,
+        "d_one_point": 0.3209152950625723,
+        "free": 0.21881749213940715,
+        "dilution_bound": 1e-07,
+        "solver_delta": 1.0547118733938987e-15,
+        "crosses_one": false
+      },
+      "375": {
+        "conditional": 0.12700907204134965,
+        "lottery": 0.12740739422427216,
+        "gap": 0.000398322182922517,
+        "d": 1.6194122586440403,
+        "d_one_point": 0.6729494701838776,
+        "free": 0.21881749213940715,
+        "dilution_bound": 0.03511604938886572,
+        "solver_delta": 5.262457136723242e-14,
+        "crosses_one": true
+      }
+    }
+  },
+  {
+    "task": "medium_mammals",
+    "group": 12,
+    "checked_cross": true,
+    "frozen_cross": true,
+    "development": {
+      "125": {
+        "conditional": 0.431087367951411,
+        "lottery": 0.43108736795141034,
+        "gap": -6.661338147750939e-16,
+        "d": 0.5939243596653874,
+        "d_one_point": 0.39942739874635774,
+        "free": 0.5102040816326531,
+        "dilution_bound": 1e-07,
+        "solver_delta": -8.881784197001252e-15,
+        "crosses_one": false
+      },
+      "375": {
+        "conditional": 0.3629915508513504,
+        "lottery": 0.3643327387611396,
+        "gap": 0.0013411879097892099,
+        "d": 1.513395120662968,
+        "d_one_point": 0.6537482634396587,
+        "free": 0.5102040816326531,
+        "dilution_bound": 0.04993956566376366,
+        "solver_delta": -8.881784197001252e-15,
+        "crosses_one": true
+      }
+    }
+  },
+  {
+    "task": "non-insect_invertebrates",
+    "group": 13,
+    "checked_cross": true,
+    "frozen_cross": true,
+    "development": {
+      "125": {
+        "conditional": 0.4746773493459793,
+        "lottery": 0.47467734934597955,
+        "gap": 2.220446049250313e-16,
+        "d": 0.4598345724047397,
+        "d_one_point": 0.43359182526711254,
+        "free": 0.6653061224489796,
+        "dilution_bound": 1e-07,
+        "solver_delta": 3.3306690738754696e-16,
+        "crosses_one": false
+      },
+      "375": {
+        "conditional": 0.36489079855187095,
+        "lottery": 0.3696744905682183,
+        "gap": 0.0047836920163473184,
+        "d": 1.4298325198162014,
+        "d_one_point": 0.8209813199338916,
+        "free": 0.6653061224489796,
+        "dilution_bound": 0.09031014043427506,
+        "solver_delta": 4.085620730620576e-14,
+        "crosses_one": true
+      }
+    }
+  },
+  {
+    "task": "people",
+    "group": 14,
+    "checked_cross": true,
+    "frozen_cross": true,
+    "development": {
+      "125": {
+        "conditional": 0.2553204840984245,
+        "lottery": 0.25532048409842434,
+        "gap": -1.6653345369377348e-16,
+        "d": 0.503873388944893,
+        "d_one_point": 0.32382666595919496,
+        "free": 0.363265306122449,
+        "dilution_bound": 1e-07,
+        "solver_delta": -2.2426505097428162e-14,
+        "crosses_one": false
+      },
+      "375": {
+        "conditional": 0.23010566397582866,
+        "lottery": 0.23177321028220488,
+        "gap": 0.001667546306376222,
+        "d": 1.642001170966982,
+        "d_one_point": 0.5954232308419094,
+        "free": 0.363265306122449,
+        "dilution_bound": 0.05206375470081416,
+        "solver_delta": 4.529709940470639e-14,
+        "crosses_one": true
+      }
+    }
+  },
+  {
+    "task": "reptiles",
+    "group": 15,
+    "checked_cross": true,
+    "frozen_cross": true,
+    "development": {
+      "125": {
+        "conditional": 0.41717724462085376,
+        "lottery": 0.41717724462085376,
+        "gap": 0.0,
+        "d": 0.37622407542204606,
+        "d_one_point": 0.22637616301210883,
+        "free": 0.5020408163265306,
+        "dilution_bound": 1e-07,
+        "solver_delta": 1.609823385706477e-15,
+        "crosses_one": false
+      },
+      "375": {
+        "conditional": 0.3277249710766872,
+        "lottery": 0.33015236235886025,
+        "gap": 0.0024273912821730637,
+        "d": 1.4043644437880334,
+        "d_one_point": 0.619619907189092,
+        "free": 0.5020408163265306,
+        "dilution_bound": 0.05019155114591663,
+        "solver_delta": 6.439293542825908e-15,
+        "crosses_one": true
+      }
+    }
+  },
+  {
+    "task": "small_mammals",
+    "group": 16,
+    "checked_cross": true,
+    "frozen_cross": true,
+    "development": {
+      "125": {
+        "conditional": 0.5746674789318714,
+        "lottery": 0.5746674789318713,
+        "gap": -1.1102230246251565e-16,
+        "d": 0.45708902202611923,
+        "d_one_point": 0.40406828357215674,
+        "free": 0.6816326530612244,
+        "dilution_bound": 1e-07,
+        "solver_delta": 3.885780586188048e-16,
+        "crosses_one": false
+      },
+      "375": {
+        "conditional": 0.43046883071960895,
+        "lottery": 0.4321933866265971,
+        "gap": 0.0017245559069881677,
+        "d": 1.4345158882130016,
+        "d_one_point": 0.9485210677753015,
+        "free": 0.6816326530612244,
+        "dilution_bound": 0.0760777710783604,
+        "solver_delta": 1.554312234475219e-14,
+        "crosses_one": true
+      }
+    }
+  },
+  {
+    "task": "trees",
+    "group": 17,
+    "checked_cross": false,
+    "frozen_cross": false,
+    "development": {
+      "125": {
+        "conditional": 0.5688879210220674,
+        "lottery": 0.5688879210220674,
+        "gap": 0.0,
+        "d": 0.6224348495930662,
+        "d_one_point": 0.125,
+        "free": 0.5714285714285714,
+        "dilution_bound": 1e-07,
+        "solver_delta": -4.518607710224387e-14,
+        "crosses_one": false
+      },
+      "375": {
+        "conditional": 0.5673469387755101,
+        "lottery": 0.5673469387755101,
+        "gap": 0.0,
+        "d": 0.9999754999994889,
+        "d_one_point": 0.375,
+        "free": 0.5714285714285714,
+        "dilution_bound": 1e-07,
+        "solver_delta": -4.078959392472825e-13,
+        "crosses_one": false
+      }
+    }
+  },
+  {
+    "task": "vehicles_1",
+    "group": 18,
+    "checked_cross": true,
+    "frozen_cross": true,
+    "development": {
+      "125": {
+        "conditional": 0.16752450980392147,
+        "lottery": 0.16752450980392145,
+        "gap": -2.7755575615628914e-17,
+        "d": 0.6004864284342635,
+        "d_one_point": 0.27715163280785615,
+        "free": 0.19999999999999996,
+        "dilution_bound": 1e-07,
+        "solver_delta": -3.552713678800501e-15,
+        "crosses_one": false
+      },
+      "375": {
+        "conditional": 0.12392869556581754,
+        "lottery": 0.12562627988492023,
+        "gap": 0.0016975843191026907,
+        "d": 1.7456736605838252,
+        "d_one_point": 0.8133908431671164,
+        "free": 0.19999999999999996,
+        "dilution_bound": 0.032494313985268225,
+        "solver_delta": -1.9162449405030202e-13,
+        "crosses_one": true
+      }
+    }
+  },
+  {
+    "task": "vehicles_2",
+    "group": 19,
+    "checked_cross": true,
+    "frozen_cross": true,
+    "development": {
+      "125": {
+        "conditional": 0.21392628306943678,
+        "lottery": 0.21392628306943678,
+        "gap": 0.0,
+        "d": 0.4557270025252271,
+        "d_one_point": 0.27917406402551936,
+        "free": 0.2612244897959184,
+        "dilution_bound": 1e-07,
+        "solver_delta": -5.551115123125783e-17,
+        "crosses_one": false
+      },
+      "375": {
+        "conditional": 0.17356454424970777,
+        "lottery": 0.1781211512013547,
+        "gap": 0.004556606951646919,
+        "d": 1.6199579941287698,
+        "d_one_point": 0.9009175152734953,
+        "free": 0.2612244897959184,
+        "dilution_bound": 0.033547526666266154,
+        "solver_delta": -1.3322676295501878e-15,
+        "crosses_one": true
+      }
+    }
+  }
+]

@@ -28,6 +28,16 @@ There is also a version for a meaningful effect size. Let $d_\epsilon$ be the le
 
 **Small budgets.** If $b\le\min_m p_m$, every feasible mass table can be implemented. Indeed $D(x)\le\sum_{m,u}x_{mu}\le b/\min_m p_m$. With two or more observations and questions this budget is sharp for reproducing *every* table. Above it, assign one question to the least probable observation with probability one and a different question to another observation with any positive probability small enough to respect the budget. The sum of maxima exceeds one. Whether this table yields strictly lower risk depends on the response law.
 
+## A bound on the cost of drawing the question early
+
+Let $t_C,t_I$ be optimal conditional and independent worst-class risks, and let $t_0$ be the best risk without review under the same mean ceiling. Assume this free policy exists. For $\alpha=1/\max(1,d_\epsilon)$,
+
+$$
+0\le t_I-t_C\le (1-\alpha)(t_0-t_C)+\alpha\epsilon .
+$$
+
+Take a policy attaining $d_\epsilon$ and mix it with the free policy, drawing the first with probability $\alpha$. Its review table is scaled by $\alpha$, so its column maxima sum to at most one. The implementation criterion gives an independent lottery. The mean ceiling is preserved, and the maximum class error is at most the corresponding mixture of worst errors. If the budget must be spent exactly, add reviews on declined cases and ignore their answers. This last step requires a decoder that can retain the original free decision. At $\epsilon=0$ and $d_0>1$ the bound becomes $(1-1/d_0)(t_0-t_C)$. A large implementation cost can coexist with a small risk difference.
+
 ## An exact family of risk curves
 
 Consider $k\ge1$ equally likely machine states. Independently of the state, the label $Y$ is a fair sign. Conditional on state $i$ and label $Y$, a human response $H$ consists of $k$ signs. Coordinate $i$ is $Y$ and the remaining signs are independent fair coins. Every deterministic Boolean question on these $k$ signs is available. Both policies minimize the larger of the two class errors under expected budget $b\in[0,1]$. A common mean-error ceiling of one half is feasible.

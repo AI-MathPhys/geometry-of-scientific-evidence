@@ -1,0 +1,41 @@
+{
+  "votes": {
+    "astra": {
+      "action": "CONTINUE",
+      "direction": "conditional_question_lottery",
+      "value": 5,
+      "test": "At review budgets 0.125 and 0.375 across all 20 groups, jointly optimize prediction-conditioned randomized binary questions, routing and decoders by LP. For review masses x(m,u), minimize D=sum_u max_m x(m,u) among development optima. An independent question lottery can implement these masses exactly iff D<=1. Test whether development-predicted separation survives held-out scoring with matched split-calibrated macro guards and feasible unlabeled budget rebalancing.",
+      "rival": "Optimize an independent randomized question lottery with question-dependent adaptive routing and fully refitted decoders by imposing x(m,u)<=w(u), sum_u w(u)=1. Also compare budget-specific optimal static questions and adaptive refits over every tied fully paid-optimal mask.",
+      "falsifier": "Require at least three groups with D<=1 at 0.125 and D>1 at 0.375. There, require mean held-out worst-class gains of at least one percentage point over each rival at 0.375, larger lottery gains than at 0.125, and macro deterioration within one point per group. Report all groups and failures. Insufficient crossings leave empirical prevalence unresolved.",
+      "reason": "The portable flag failed transfer despite additional responses, overlapping refits were unstable, and disconnected static-mask advantage intervals already exist theoretically. This tests a different mechanism with an exact implementability boundary. Scarce review may let independent lotteries simulate conditional questions through selective routing. Separation establishes when prediction access changes the useful question itself. Collapse identifies a strong simpler alternative. Existing columns suffice, but archive reuse supports exploratory mechanism evidence only, without external generalization."
+    },
+    "neon": {
+      "action": "CONTINUE",
+      "direction": "state_conditioned_bit_design",
+      "value": 4,
+      "test": "Across all 20 CIFAR-100N groups at paired budgets B=0.25 and B=0.50 under the split-calibrated +0.01 macro guard, solve a single convex LP for joint prediction-conditioned 1-bit query kernels q(m,u) (A_cond) choosing review rate and mask distribution per prediction m, with unlabeled deployment rebalancing. Evaluate held-out worst-class error, macro harm, dev-eval shrinkage, and compression-gap recovery toward uncompressed Full_A to test whether conditioning the 1-bit question on m unlocks gains missed by static global masks.",
+      "rival": "Matched-budget, macro-guarded rivals: (1) zero-search verification-bit routing V fixing u(m)=1[h=m] with refitted q(m) and decoders; (2) decoupled state-conditioned refit AR_cond freezing the full-review (B=1) state-conditioned mask kernel and refitting q(m) and decoders at budget B; (3) static global joint A and adaptive refit AR over tied separately optimal masks; plus uncompressed Full_A as ceiling.",
+      "falsifier": "A_cond fails if, at both B=0.25 and B=0.50, mean held-out worst-class gain is under 0.01 against any of AR, static A, V, or AR_cond, or mean held-out macro error exceeds raw CLIP + 0.01. If V or AR_cond beats static A by >=0.01 while matching A_cond within 0.01, reject joint state-conditioned coupling for simple verification or decoupled refitting; if all miss 0.01 over AR, conclude 1-bit question redesign is subsumed by routing.",
+      "reason": "Static-mask diagnostics failed ImageNet-16H transfer and static A gained only 0.07-0.57pp over AR while trailing Full_A by 3.2pp, because one global bit cannot resolve state-specific confusions. Since m is already observed for q(m), joint state-conditioned 1-bit kernels q(m,u) use identical inputs and 1-bit bandwidth in one tractable LP. Positive gains rescue the joint-design thesis with a new capability (warranting independent-archive confirmation); negative or V/AR_cond-subsumption outcomes establish a sharp boundary across all 1-bit policies without repeating static-mask tuning."
+    },
+    "fable": {
+      "action": "CONTINUE",
+      "direction": "state_conditioned_question_envelope",
+      "value": 4,
+      "test": "On CIFAR-100N, all 20 groups, budgets 0.125, 0.25 and 0.5 (control), solve one exact LP per group for prediction-conditioned randomized one-bit questions C: masses w(m,u) over all 31 masks, both decoders, worst-class objective, same split-calibrated macro guard. C's development value bounds every one-bit question policy, including A. Also fit Cp (one mask per m, refit) and route-then-ask RA (AR's q frozen, best of 31 masks, refit). Report held-out paired gains C-AR, C-A, A-RA, macro change, and a two-fold cross-fitted development gap as predictor.",
+      "rival": "Fully refitted AR over every tied fully paid-optimal mask, plus decoupled route-then-ask RA with matched 31-mask search multiplicity. The rival explanation is that scarce-budget gains are selection optimism or sequential slice-specific question choice, so neither joint coupling nor state-conditioning is needed and well-refit routing remains the default.",
+      "falsifier": "At B=0.125 and 0.25, the conditional-question claim fails if mean held-out gain of C over AR is below 0.01, fewer than 12 of 20 groups are positive, mean macro change exceeds 0.01, or RA lies within 0.003 of C. The prediction fails if the cross-fitted development gap has Spearman below 0.4 with held-out gain across groups, or gains do not shrink at 0.5. A development envelope gap under 0.01 ceilings all question redesign.",
+      "reason": "Earlier rounds compared static masks only; the ImageNet-16H transfers and single-budget flag failed, while the analytic construction shows strict windows exist. Letting the question depend on the machine state turns joint design into one convex LP, an envelope over all one-bit policies. Positive: a new capability with broad, not three-group, gains. Negative: a quantitative ceiling showing refit routing suffices here, after which the paper consolidates as existence theorem plus boundary. Reuse is exploratory; no intervals are licensed."
+    }
+  },
+  "selected": {
+    "action": "CONTINUE",
+    "direction": "conditional_question_lottery",
+    "value": 5,
+    "test": "At review budgets 0.125 and 0.375 across all 20 groups, jointly optimize prediction-conditioned randomized binary questions, routing and decoders by LP. For review masses x(m,u), minimize D=sum_u max_m x(m,u) among development optima. An independent question lottery can implement these masses exactly iff D<=1. Test whether development-predicted separation survives held-out scoring with matched split-calibrated macro guards and feasible unlabeled budget rebalancing.",
+    "rival": "Optimize an independent randomized question lottery with question-dependent adaptive routing and fully refitted decoders by imposing x(m,u)<=w(u), sum_u w(u)=1. Also compare budget-specific optimal static questions and adaptive refits over every tied fully paid-optimal mask.",
+    "falsifier": "Require at least three groups with D<=1 at 0.125 and D>1 at 0.375. There, require mean held-out worst-class gains of at least one percentage point over each rival at 0.375, larger lottery gains than at 0.125, and macro deterioration within one point per group. Report all groups and failures. Insufficient crossings leave empirical prevalence unresolved.",
+    "reason": "The portable flag failed transfer despite additional responses, overlapping refits were unstable, and disconnected static-mask advantage intervals already exist theoretically. This tests a different mechanism with an exact implementability boundary. Scarce review may let independent lotteries simulate conditional questions through selective routing. Separation establishes when prediction access changes the useful question itself. Collapse identifies a strong simpler alternative. Existing columns suffice, but archive reuse supports exploratory mechanism evidence only, without external generalization.",
+    "model": "astra"
+  }
+}

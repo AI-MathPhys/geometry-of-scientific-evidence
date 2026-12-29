@@ -1,0 +1,175 @@
+{
+  "novelty": {
+    "astra": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "dev_cross",
+        "dev_d_125",
+        "dev_d_375",
+        "gain_l_c_125",
+        "gain_l_c_375",
+        "gain_a_c_375",
+        "macro_delta_c_375"
+      ],
+      "finding": "The lottery implementability criterion identifies a meaningful boundary. Eighteen of twenty groups cross it as review increases, yet conditional design gains only 0.46 percentage points over the optimized independent lottery among crossings. This distinguishes the ability to implement a policy from its practical decision value. The analytic construction establishes potentially disconnected advantage intervals, leaving their empirical relevance open.",
+      "limitation": "The predicted one-point conditional advantage failed, and five crossing groups violated the mean-error guard. Independent ImageNet transfer also failed to reproduce the earlier subgroup predictor. The construction establishes possibility under a nonbinding mean constraint. Neither practical prevalence nor priority over existing randomized coverage results is established.",
+      "next_test": "Freeze a matched 37.5% versus 75% review contrast on all archived CIFAR-100N groups. Predict that increasing review restricts the independent lottery’s ability to compensate through routing. Compare conditional design against the fully optimized lottery, adaptive paid-question refit and constant-rate conditional design under identical calibration. Require a growing lottery contrast, one-point gains against every rival and compliance with the mean guard. Failure establishes a stronger practical boundary. Treat archive reuse as exploratory."
+    },
+    "neon": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "dev_cross",
+        "dev_d_125",
+        "dev_d_375",
+        "gain_l_c_125",
+        "gain_l_c_375",
+        "gain_a_c_375",
+        "gain_ar_c_375",
+        "dev_gap_l_c_375",
+        "se_gain_l_c_375",
+        "macro_delta_c_375"
+      ],
+      "finding": "The cond_lottery_boundary study establishes a sharp structural boundary between prediction-conditional binary questioning (C) and pre-prediction independent lotteries (L) via implementability index D<=1. Across 20 CIFAR-100N groups, dev_d_125 averages 0.489 with exact equivalence (gain_l_c_125=0 everywhere), while dev_cross=0.90 cross D>1 at B=0.375 (dev_d_375=1.432), yielding mean worst-class gains gain_ar_c_375=0.92pp, gain_a_c_375=0.81pp, and gain_l_c_375=0.42pp at macro_delta_c_375=0.38pp. This clarifies when randomized pre-prediction questioning cannot replicate conditional question selection.",
+      "limitation": "Conditional design failed its falsifier at B=0.375: dev_gap_l_c_375 averages 0.32pp, held-out gain_l_c_375 (0.42pp; 0.46pp on crossings) equals se_gain_l_c_375 (0.43pp), gain_a_c_375 (0.81pp; 0.90pp on crossings) misses 1pp, and 5/18 crossing groups violate macro_delta_c_375<=1pp. For novelty, C is evaluated only against pre-prediction rivals (L, A, AR) on reused exploratory CIFAR-100N data, omitting prediction-conditional verification and separately chosen per-prediction mask rivals, independent archived replication (prior ImageNet-16H static transfer failed), and source-verified priority boundaries against randomized-coverage and deferral literature.",
+      "next_test": "Run a paired high-D budget contrast (B=0.75 vs 0.375) on all 20 CIFAR-100N groups under the calibrated macro guard, comparing conditional joint C against lottery L, static A, Full_A, and two conditional rivals with adaptive routing: 1-bit confirmation V (b=1[h=m]) and separately chosen per-prediction masks C_sep. C fails if mean held-out worst-class gain at B=0.75 over L, V, or C_sep is <1pp, does not exceed B=0.375 and SE, or breaches the +1pp macro guard; failure supports consolidating a boundary paper, while success warrants independent archived confirmation."
+    },
+    "fable": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "gain_l_c_375",
+        "gain_a_c_375",
+        "gain_ar_c_375",
+        "gain_l_c_125",
+        "macro_delta_c_375",
+        "macro_delta_c_125",
+        "dev_cross",
+        "dev_d_125",
+        "dev_d_375",
+        "dev_gap_l_c_375",
+        "se_gain_l_c_375"
+      ],
+      "finding": "On development, the conditional-only regime is common: dev_cross=0.9, with the implementability index rising from dev_d_125=0.49 to dev_d_375=1.43. Held out, conditional question choice beats routing refit on paid-optimal questions by gain_ar_c_375=0.92pp (1.03pp among the 18 crossing groups) at mean macro_delta_c_375=0.38pp. This gives a budget-indexed map of where question design can matter beyond prediction-dependent review, the strongest rival. It is a regime boundary, not a confirmed advantage.",
+      "limitation": "The 1pp prediction failed against the mask lottery (gain_l_c_375=0.42pp, about one se_gain_l_c_375=0.43pp) and static joint A (gain_a_c_375=0.81pp). Five crossing groups breach the 1pp macro guard (macro_delta_c_375 up to 2.37pp). gain_l_c_125=0 follows from the copy rule, so it is constructed, not independent confirmation. Groups are reused and correlated. The analytic construction shows existence, not prevalence. Priority against randomized-coverage work cannot be checked from the supplied sources.",
+      "next_test": "Budget contrast on the 20 CIFAR-100N groups. Freeze each group's development D(B) and C-minus-L gap over B in {0.125,...,0.875} under the calibrated cap, including any non-monotone intervals the construction implies. Predict held-out gain is zero where D<=1 and ordered by development gap where D>1. Rivals: mask lottery L and routing refit AR. Fails if the group-clustered slope of held-out on development gap includes zero, peak-budget mean gain is below 1pp, or macro change exceeds 1pp. Then report routing-plus-lottery sufficiency as the boundary. Prove D<=1 equivalence analytically."
+    }
+  },
+  "theory": {
+    "astra": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "dev_cross",
+        "dev_d_125",
+        "dev_d_375",
+        "dev_gap_l_c_375",
+        "gain_l_c_375",
+        "gain_l_c_125",
+        "macro_delta_c_375"
+      ],
+      "finding": "The lottery characterization gives an exact implementability boundary. Independent mask weights exist precisely when the sum of column maxima of the review masses is at most one. Eighteen groups crossed this boundary. The separate analytic construction establishes that strict redesign advantages can occupy arbitrarily many disconnected budget intervals, undermining any universal single-threshold explanation.",
+      "limitation": "The predicted practical separation failed. Across crossing groups, conditional design gained only 0.46 percentage points over the independent lottery, and five groups violated the higher-budget macro guard. Low-budget equality follows partly from policy copying. The construction establishes possibility under a nonbinding accuracy constraint. Neither it nor the failed external subgroup prediction establishes transferable practical advantages.",
+      "next_test": "Derive parametric LP dual certificates identifying budget intervals where joint redesign beats every fully paid optimal question after adaptive refitting under a binding accuracy cap. Freeze a contrast between 10%, 30% and 45% review, predicting an interior advantage and its disappearance. Test against adaptive refitting and matched constant-rate joint optimization on independent archived responses. Require both interior gains of at least one percentage point, positive simultaneous lower bounds, and preserved macro accuracy. Failure of the predicted budget reversal defeats the mechanism."
+    },
+    "neon": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "dev_min_p",
+        "dev_d_125",
+        "dev_d_375",
+        "dev_cross",
+        "gain_l_c_125",
+        "dev_gap_l_c_375",
+        "gain_l_c_375",
+        "gain_a_c_375",
+        "se_gain_l_c_375",
+        "macro_delta_c_375"
+      ],
+      "finding": "The implementability index D = sum_u max_m x(m,u) cleanly characterizes when conditional binary questions (C) escape independent question lotteries (L): B <= dev_min_p structurally guarantees D <= 1 and exact equivalence. On CIFAR-100N, dev_d_125 averages 0.489 (20/20 <= 1) with gain_l_c_125 = 0 identically, while dev_d_375 reaches 1.432 (dev_cross = 0.9, 18/20 crossing D > 1). This sharpens the theory by isolating independent lotteries L (which reject-sample masks using routing slack) as the strongest rival between static masks (A, AR) and conditional design (C).",
+      "limitation": "Feasibility crossing (D > 1) failed to produce decisive value separation: dev_gap_l_c_375 averages 0.32 pp and held-out gain_l_c_375 = 0.42 pp (0.46 pp on crossings), matching se_gain_l_c_375 = 0.43 pp. Both gain_l_c_375 and gain_a_c_375 (0.81 pp; 0.90 pp on crossings) miss the 1 pp falsifier, and 5/18 crossings violate macro_delta_c_375 <= 0.01. Theory still lacks an analytic value-gap bound explaining why t(L)-t(C) collapses despite D > 1, leaves thm:menu/thm:sharp with the post-purchase leakage gap, and relies on reused CIFAR-100N data rather than independent external replication.",
+      "next_test": "Prove an exact value-gap bound on t(L)-t(C) in budget slack (1-B) and D (fixing thm:menu/thm:sharp post-purchase scope), then test high-budget slack collapse at B in {0.75, 1.0} vs 0.375 on the 20 CIFAR-100N groups with matched calibrated guards. Compare C against strongest rival independent lottery L (forced to x(m,u)=w_u at B=1), A, AR, and Full. Fails (confirming a full-[0,1] boundary for consolidation) if mean gain over L, A, or AR stays <1 pp, does not beat gain_l_c_375, or exceeds +1 pp macro error; positive gains still require independent archive confirmation."
+    },
+    "fable": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "dev_cross",
+        "dev_d_125",
+        "dev_d_375",
+        "gain_l_c_375",
+        "gain_a_c_375",
+        "gain_ar_c_375",
+        "gain_l_c_125",
+        "dev_gap_l_c_375",
+        "se_gain_l_c_375",
+        "macro_delta_c_375"
+      ],
+      "finding": "The implementability index behaved as derived: dev_d_125 stayed below one in all 20 groups and dev_d_375 exceeded one in 18 (dev_cross 0.9), so prediction-conditional questions cannot be reproduced by a lottery at moderate budget. The value attached to that separation is small: gain_l_c_375 is 0.42pp against se_gain_l_c_375 of 0.43pp, in line with dev_gap_l_c_375 of 0.32pp. The prediction of at least 1pp over every rival failed. Feasibility separation without a value margin is a meaningful boundary.",
+      "limitation": "gain_l_c_125 is zero by the copy rule, so lottery equivalence at scarce budget is constructed, not observed. Across the 18 crossing groups, gain_l_c_375 averages about 0.46pp and gain_a_c_375 about 0.9pp; only gain_ar_c_375 reaches 1pp. macro_delta_c_375 exceeds 1pp in five of them, triggering the falsifier. No theorem converts D above one into a value gap. The analytic interval construction has a nonbinding mean cap and claims no prevalence. CIFAR-100N is reused, so nothing here is independent confirmation.",
+      "next_test": "Prove, not simulate, a value modulus: scaling C by 1/D and mixing with the free optimum should give V_L(B)−V_C(B) ≤ (1−1/D(B))(t_F−V_C(B)); seek a matching lower bound by extending the interval construction to a binding mean cap. Then trace the exact parametric-LP budget path per group on development data, freeze the budget with the largest L−C gap in standard-error units and a matched control with D≤1, and score once. Rival: lottery L, then AR. Failure: in-interval gain under 1pp, no excess over control, or macro change above 1pp; then report routing-or-lottery sufficiency."
+    }
+  },
+  "empirical": {
+    "astra": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "dev_cross",
+        "dev_gap_l_c_375",
+        "gain_l_c_375",
+        "gain_l_c_125",
+        "gain_a_c_375",
+        "gain_ar_c_375",
+        "macro_delta_c_375"
+      ],
+      "finding": "Eighteen of twenty groups crossed the predicted lottery implementability boundary. Among crossings, conditional questions improved worst-class error by 0.46 percentage points over the independent lottery at 37.5% review, versus zero at 12.5%. This identifies a potentially useful distinction between when conditional questions become necessary for optimality and when their practical value becomes substantial.",
+      "limitation": "The predicted one-point advantage failed against both the lottery and static joint design. Five crossing groups violated the macro guard. The independent transfer flag also failed. The construction establishes possible disconnected advantage intervals, while the implementability criterion establishes feasibility. Neither establishes practically meaningful gains on independent archived data. Reused CIFAR-100N comparisons remain exploratory.",
+      "next_test": "Freeze a matched comparison at 37.5%, 75% and 100% review on CIFAR-100N. Test whether declining routing flexibility amplifies conditional question gains against the optimal independent lottery, adaptive separate-question refit and constant-rate joint design. Full review isolates question conditioning from routing. Require a one-point mean gain over every rival at 75%, improvement over 37.5%, and macro deterioration within one point per group. Failure supports a practical lottery-sufficiency boundary. Reserve confirmation for an untouched archive."
+    },
+    "neon": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "dev_cross",
+        "dev_d_125",
+        "dev_d_375",
+        "gain_l_c_125",
+        "gain_l_c_375",
+        "gain_a_c_375",
+        "gain_ar_c_375",
+        "dev_gap_l_c_375",
+        "se_gain_l_c_375",
+        "macro_delta_c_375",
+        "macro_delta_c_125",
+        "dev_delta_cal",
+        "worst_c_375",
+        "worst_raw"
+      ],
+      "finding": "In cond_lottery_boundary, the structural lottery-implementability boundary held sharply on CIFAR-100N: dev_d_125 averaged 0.489 (all 20 groups <= 1) with exact gain_l_c_125 = 0.0, while dev_d_375 averaged 1.432 with dev_cross = 0.90 (18/20 crossings). At B=0.375, conditional policy C cut worst-class error from worst_raw = 0.452 to worst_c_375 = 0.332, beating static AR by gain_ar_c_375 = 0.92pp (1.03pp on crossings), static A by gain_a_c_375 = 0.81pp, and lottery L by gain_l_c_375 = 0.42pp (positive in 15/18 crossings), isolating a clean phase transition into the conditional-only regime.",
+      "limitation": "The falsifier failed on three fronts: crossing-group means for gain_l_c_375 (0.46pp; overall 0.42pp, near dev_gap_l_c_375 0.32pp and se_gain_l_c_375 0.43pp) and gain_a_c_375 (0.90pp) missed the 1pp target, and 5/18 crossing groups violated macro_delta_c_375 > 0.01 (plus 2/18 on macro_delta_c_125) despite dev_delta_cal hitting 0 in 15/20 groups. Crucially, AR uses one static mask, confounding C's 1.03pp crossing gain over AR with per-prediction questioning rather than joint design. All three CIFAR-100N studies reuse the same 20 correlated groups, while independent ImageNet-16H static redesign failed (0.13-0.35pp, flag 0/60).",
+      "next_test": "On CIFAR-100N at B in {0.125, 0.375}, test C against its strongest missing rival CR (choose paid-only conditional masks pi_P(u|m) separately at B=1, then refit adaptive routing and decoders) alongside L, AR, and uncompressed Full_A, using unclipped split calibration (allowing dev_delta_cal < 0). Failure condition: joint conditional design collapses into routing subsumption if crossing-group mean worst(CR)-worst(C) < 0.01 (or fails to exceed B=0.125 and se_gain_l_c_375), or if crossing groups still violate macro_delta_c_375 > 0.01. Any surviving effect remains exploratory and requires pre-registered confirmation on a fresh independent multi-annotator archive."
+    },
+    "fable": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "gain_l_c_375",
+        "gain_a_c_375",
+        "gain_ar_c_375",
+        "gain_l_c_125",
+        "dev_cross",
+        "dev_d_125",
+        "dev_d_375",
+        "dev_gap_l_c_375",
+        "se_gain_l_c_375",
+        "macro_delta_c_375"
+      ],
+      "finding": "Development structure predicted held-out behavior where the prediction is structural: dev_cross=0.9 (18/20 groups), dev_d_125=0.49 versus dev_d_375=1.43, and gain_l_c_125=0 identically. At B=0.375, conditional mask choice beats adaptive refit by gain_ar_c_375=0.92pp (1.03pp among crossings) with mean macro_delta_c_375=0.38pp. This gives a computable no-gain region and a budget-dependent onset, a boundary researchers can use. It remains a constructed advantage on reused CIFAR-100N subtasks, not an independent realization.",
+      "limitation": "The frozen falsifier triggers. Against the strongest rival, the lottery, gain_l_c_375=0.42pp is about one se_gain_l_c_375 (0.43pp) and exceeds its development gap (dev_gap_l_c_375=0.32pp), so differing rebalancing rules or noise may explain it. gain_a_c_375=0.81pp misses 1pp, and five crossing groups exceed the 1pp macro guard. Groups overlap, images are reused, and the completed ImageNet-16H transfers gave 0.13-0.35pp versus refit with a non-portable flag. No held-out evidence shows joint question choice beating adaptive refit by a practically meaningful margin.",
+      "next_test": "Within-group budget interaction on CIFAR-100N, no new seeds. Per group, using only a development split, trace AR and A value curves over a budget grid; freeze B_in (largest split-validated AR-A gap) and B_out (first grid budget >= dev_b_star_ar, predicted zero gap). Score held-out difference-in-differences gain(B_in)-gain(B_out) under one shared calibrated cap and one common rebalancing rule. Strongest rival: adaptive refit AR, with lottery L as ceiling. Fails if mean interaction <1pp, paired simultaneous lower bound <=0, or macro change >1pp; then consolidate as a routing-sufficiency boundary plus the analytic existence construction."
+    }
+  }
+}
