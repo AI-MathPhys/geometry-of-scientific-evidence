@@ -1,0 +1,35 @@
+{
+  "design": {
+    "study": "external_confidence_refit",
+    "question": "Does a fixed development flag predict an advantage from redesigning a binary question when both methods can route by model confidence on ImageNet-16H?",
+    "why": "Test whether routing on the predicted class alone understated the best adaptive competitor.",
+    "prediction": "At least three flagged settings. In flagged settings A improves mean worst-class error by at least 0.01 vs both AR and J, with a larger gain against AR than in unflagged settings, and every flagged setting has mean error no more than 0.01 above raw. Require the same thresholds in both the exact transported classifier-only experiment and the binned confidence stress test. These are descriptive gates for continuing and do not establish significance.",
+    "rival": "AR can route and refit both decoders on all tied fully-paid optimal questions. J chooses any mask with q=0.25 fixed.",
+    "falsifier": "Fewer than three flags is insufficient evidence. Failure on either rival or mean-error guard defeats a portable performance guarantee. Settings share images.",
+    "schema": "Rows [group, y, m, h, c, delta]. group integer. y true class 0..4, m machine argmax 0..4, h one recorded human response coded 0..4 or 5 for outside the group. c observed reliability bin 0 or 1, from model top-two probability margin above the development median. delta in [0,0.01], one shared cap slack per group determined by the frozen previous calibration fit on development rows only. Evaluation rows repeat each image equally to integrate six responses. The development-only pilot uses fewer rows. All rows equally weighted within each class.",
+    "protocol": "Implement the CONFIDENCE comparison only. Fit independently per observed group. Machine state i=2*m+c. Average uniformly over present true classes and within each class over its rows (all classes balanced in the actual full data); keep 5 actions. Raw predicts m. For each single fixed question mask u=1..31, answer z=(u>>h)&1 including 0 for h=5. LP variables q_i in [0,1], nonnegative free action masses X_ia and paid masses Z_iza, 0<=t<=1. Sum_a X_ia=1-q_i, sum_a Z_iza=q_i per i,z. The class y error e_y=1-E[X_iy+Z_izy|y]. Require e_y<=t and mean e_y<= raw mean error + delta. Exact development budget sum_i p_i q_i=B using class-balanced empirical state probabilities. For absent states pin q_i=B. Minimize t. Solve all masks with q_i=1 to define the paid-optimal mask set S (within 1e-6 of global minimum t), then all masks at B=0.25 with adaptive q to define A and restricted to S to define AR, and all masks with q_i=0.25 to define J. Within 1e-6 of each best t prefer a mask in S then lowest mask integer. For each selected mask refit minimizing mean e_y with t no more than that mask's own minimax value + 1e-7 under same constraints. If A and AR have same mask copy same policy. Check solver status, nesting and stochasticity. Recover randomized decoders X/(1-q) and Z/q; clip roundoff, renormalize; for unseen state or unseen paid answer, and zero denominators use raw m. Score adaptive policies using evaluation frequencies of i alone: if observed q mean r exceeds B scale by B/r, otherwise if r<B set q'=1-(1-B)*(1-q)/(1-r); J stays fixed. Check budget. Score exact expected 0-1 errors by class. Do not refit on evaluation labels. No uncertainty calculation or flag computation inside the program. Keep short and efficient for ~60 groups, 31 masks each. Use scipy linprog method highs. Return just the metrics below, plus group.",
+    "checks": "Check mask nesting A <= AR and A <= J on training within 2e-6. Verify stochasticity and exact deployment rate. Verify unseen rows fallback and copied-policy ties.",
+    "metrics": {
+      "gain_ar": "worst(AR) minus worst(A), evaluation proportion",
+      "gain_j": "worst(J) minus worst(A), evaluation proportion",
+      "macro_change": "equal-class error A minus raw, evaluation proportion",
+      "worst_a": "worst class error of A on evaluation",
+      "worst_raw": "worst class error of raw m on evaluation",
+      "dev_gap": "minimax t(AR) minus t(A) at 0.25 on development",
+      "mask_change": "1 if A and AR select different masks, 0 otherwise"
+    },
+    "sampling": "Use source image identity. Retain disjoint five-way animal and vehicle tasks and the first five remaining household classes alphabetically (omit oven). For each class sort source names, seed NumPy default_rng(20270124) and take 37 development and 38 evaluation sources by permutation. Keep all noise levels (80,95,110,125) and all five baseline models as separate crossed settings. Sample one recorded human answer per development image and six distinct records per evaluation image, same draws for all models. Fix source splits across noise levels and models. Restrict model predictions to the known five-way task, normalize within task. Use the frozen CIFAR-100N round 2 program and seed 2099872129 to select flags, deltas and class-only policies unchanged. No group-specific choices based on test results."
+  },
+  "attempt": 1,
+  "seed": 1429683613,
+  "data_hash": "158699f37339a08220d604164449792b1d3df1b1005c5555ca37d3ca5032fbcd",
+  "source_hash": "1f183dfd69e3b45c8e40b8eff616a1a2904f46d63652857e9b3a74994575ed4c",
+  "audit_hash": "1968ef405f7630605ea36cb173708683ba6dddeed2f40d85d4810b1e631e95d0",
+  "fit_hash": "f0f9cfb98362615b40af46d1e3513e570c1708010ce688538707fd89f5a63cf5",
+  "runtime": {
+    "worker": "cd14d08b6c22c2642c2ec4ad54dd3bcb01b1a4869b94b24d8c924df41572559c",
+    "libraries": "ebed87d38970c8f22e530ffd570b972eb1fb67429243e92b3e2dae2b2c44f9f1",
+    "deno": "428008ea031e5de664a50d321e1f628bde45d6d40d333e861868b1af412340b2",
+    "host": "8d16290eff2066cb23736d1866730cd3104d709d537d21d87bcae26e08ec6fc2"
+  }
+}

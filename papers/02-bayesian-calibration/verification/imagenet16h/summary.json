@@ -1,0 +1,237 @@
+{
+  "scope": "Descriptive equal-weighted task/model/noise settings. Only three disjoint tasks. The same test images are reused across models and noise levels.",
+  "flags": [],
+  "class_only": {
+    "outcome": "INSUFFICIENT",
+    "all": {
+      "n": 60,
+      "ar_gain": 0.0012727148743778291,
+      "j_gain": 0.01659184824153308,
+      "mean_harm": 0.00474119039028413,
+      "max_harm": 0.06201336658092288,
+      "guard": 33,
+      "both_and_guard": 3,
+      "ar_half_gain": 0.002360036897344832
+    },
+    "flagged": {
+      "n": 0
+    },
+    "others": {
+      "n": 60,
+      "ar_gain": 0.0012727148743778291,
+      "j_gain": 0.01659184824153308,
+      "mean_harm": 0.00474119039028413,
+      "max_harm": 0.06201336658092288,
+      "guard": 33,
+      "both_and_guard": 3,
+      "ar_half_gain": 0.002360036897344832
+    },
+    "by_task": [
+      {
+        "classes": [
+          "airplane",
+          "bicycle",
+          "boat",
+          "car",
+          "truck"
+        ],
+        "n": 20,
+        "ar_gain": 0.001825601393030929,
+        "j_gain": 0.03157456966690121,
+        "mean_harm": -0.008977229719770666,
+        "max_harm": 0.06201336658092288,
+        "guard": 16,
+        "both_and_guard": 2,
+        "ar_half_gain": 0.004042363061257074
+      },
+      {
+        "classes": [
+          "bear",
+          "bird",
+          "cat",
+          "dog",
+          "elephant"
+        ],
+        "n": 20,
+        "ar_gain": 0.0016383099475702795,
+        "j_gain": 0.007564197630597067,
+        "mean_harm": 0.011597724762575094,
+        "max_harm": 0.0549011524980626,
+        "guard": 8,
+        "both_and_guard": 0,
+        "ar_half_gain": -0.0002463575217492686
+      },
+      {
+        "classes": [
+          "bottle",
+          "chair",
+          "clock",
+          "keyboard",
+          "knife"
+        ],
+        "n": 20,
+        "ar_gain": 0.00035423328253227917,
+        "j_gain": 0.010636777427100962,
+        "mean_harm": 0.011603076128047963,
+        "max_harm": 0.04920890572024872,
+        "guard": 9,
+        "both_and_guard": 1,
+        "ar_half_gain": 0.0032841051525266895
+      }
+    ],
+    "by_level": {
+      "80": {
+        "n": 15,
+        "ar_gain": -0.00011686743169851966,
+        "j_gain": 0.023935813506469887,
+        "mean_harm": 0.010282699013199288,
+        "max_harm": 0.04914361257912353,
+        "guard": 6,
+        "both_and_guard": 1,
+        "ar_half_gain": 0.002829953203834251
+      },
+      "95": {
+        "n": 15,
+        "ar_gain": -0.0022111148124091245,
+        "j_gain": 0.033865506332096694,
+        "mean_harm": 0.007759899778690084,
+        "max_harm": 0.06201336658092288,
+        "guard": 7,
+        "both_and_guard": 0,
+        "ar_half_gain": 0.002770929618519802
+      },
+      "110": {
+        "n": 15,
+        "ar_gain": 0.00010224186302960625,
+        "j_gain": 0.002334994872753556,
+        "mean_harm": 0.008909268101117881,
+        "max_harm": 0.0549011524980626,
+        "guard": 9,
+        "both_and_guard": 1,
+        "ar_half_gain": 0.0015662611693885756
+      },
+      "125": {
+        "n": 15,
+        "ar_gain": 0.007316599878589355,
+        "j_gain": 0.006231078254812187,
+        "mean_harm": -0.007987105331870732,
+        "max_harm": 0.04188018076832911,
+        "guard": 11,
+        "both_and_guard": 1,
+        "ar_half_gain": 0.002273003597636699
+      }
+    }
+  },
+  "confidence": {
+    "outcome": "INSUFFICIENT",
+    "all": {
+      "n": 60,
+      "ar_gain": 0.0035195298157733403,
+      "j_gain": 0.026749573741096926,
+      "mean_harm": -0.018745890603319926,
+      "max_harm": 0.0981648020583763,
+      "guard": 47,
+      "both_and_guard": 8
+    },
+    "flagged": {
+      "n": 0
+    },
+    "others": {
+      "n": 60,
+      "ar_gain": 0.0035195298157733403,
+      "j_gain": 0.026749573741096926,
+      "mean_harm": -0.018745890603319926,
+      "max_harm": 0.0981648020583763,
+      "guard": 47,
+      "both_and_guard": 8
+    },
+    "by_task": [
+      {
+        "classes": [
+          "airplane",
+          "bicycle",
+          "boat",
+          "car",
+          "truck"
+        ],
+        "n": 20,
+        "ar_gain": -0.0015289042358137273,
+        "j_gain": 0.029156881885999502,
+        "mean_harm": -0.027337465842199787,
+        "max_harm": 0.03968652406011991,
+        "guard": 17,
+        "both_and_guard": 0
+      },
+      {
+        "classes": [
+          "bear",
+          "bird",
+          "cat",
+          "dog",
+          "elephant"
+        ],
+        "n": 20,
+        "ar_gain": 0.006621869658985202,
+        "j_gain": 0.02270042626911945,
+        "mean_harm": -0.008190083147347964,
+        "max_harm": 0.0981648020583763,
+        "guard": 14,
+        "both_and_guard": 3
+      },
+      {
+        "classes": [
+          "bottle",
+          "chair",
+          "clock",
+          "keyboard",
+          "knife"
+        ],
+        "n": 20,
+        "ar_gain": 0.0054656240241485465,
+        "j_gain": 0.028391413068171827,
+        "mean_harm": -0.020710122820412024,
+        "max_harm": 0.04358518166790204,
+        "guard": 16,
+        "both_and_guard": 5
+      }
+    ],
+    "by_level": {
+      "80": {
+        "n": 15,
+        "ar_gain": 0.009180922707788789,
+        "j_gain": 0.05535958524331294,
+        "mean_harm": -0.012608514967862826,
+        "max_harm": 0.04105971504504141,
+        "guard": 10,
+        "both_and_guard": 1
+      },
+      "95": {
+        "n": 15,
+        "ar_gain": 0.0071682941164727025,
+        "j_gain": 0.02442479934593287,
+        "mean_harm": -0.028558969422188003,
+        "max_harm": 0.028841765699788635,
+        "guard": 13,
+        "both_and_guard": 3
+      },
+      "110": {
+        "n": 15,
+        "ar_gain": 0.005424067484842736,
+        "j_gain": 0.019260298152289537,
+        "mean_harm": -0.020603382055676068,
+        "max_harm": 0.0981648020583763,
+        "guard": 14,
+        "both_and_guard": 4
+      },
+      "125": {
+        "n": 15,
+        "ar_gain": -0.007695165046010866,
+        "j_gain": 0.007953612222852357,
+        "mean_harm": -0.013212695967552805,
+        "max_harm": 0.06263896616283415,
+        "guard": 10,
+        "both_and_guard": 0
+      }
+    }
+  }
+}

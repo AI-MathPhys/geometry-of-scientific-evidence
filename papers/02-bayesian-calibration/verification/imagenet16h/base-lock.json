@@ -1,0 +1,15 @@
+{
+  "seed": 2099872129,
+  "split_seed": 20270124,
+  "files": {
+    "base-state.json": "d2ef184d4311710c1d54eea6b50c1d02076a31b668045f9858fb239e019bcd6b",
+    "confidence-data.json": "94b7eb061592a884c991d5580e3583988402b41c68fcd704bc7346039b2d0a9a",
+    "map.json": "91e3e111fdc5ba5719dee478d1f4ddea934517102a1ec7d716aa5a71d2b3d5d4"
+  },
+  "policy": "e53fd670e5607e9f6db860ead6d327f3d461b9d86e076cc9989594a714d97ce5",
+  "specification": "541343d41a5143aee4bae6669e215049c03f3cabf396c7be4ba550e1bf682cfb",
+  "inputs": [
+    "cb8321e05a99b1df8956ce3a7c2c88074898a23e028d928cfa7d118a7f560ec8",
+    "4f197144e299fbe24efb43c68eb65f9f45b082bc651f78ab2b1cd8678f07ad2e"
+  ]
+}

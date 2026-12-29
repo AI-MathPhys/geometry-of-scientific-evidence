@@ -59,7 +59,7 @@ The rule flagged at least one task in 19 splits. In all 19 the average AR gain w
 
 A [finite population construction](../routing/triangle.md) shows that the same fixed binary question can lose and regain optimality several times as the review budget increases. That construction allows every binary question of a three-symbol response and has a known population law. It establishes a possibility. The image experiment observes two budget levels, estimated channels and noisy decisions. It does not show repeated crossings in a real task.
 
-The [combined assessment](assessment.json) reviewed the stability checks and the theoretical construction. All nine assessments favored further exploration. The [ImageNet-16H transfer protocol](../imagenet16h/transfer.json) asks whether a development flag predicts a useful change of question on a new archive after both methods can see model confidence. A further rival could fix the routing first and then select the best question for those routed cases.
+The [combined assessment](assessment.json) reviewed the stability checks and the theoretical construction. All nine assessments favored further exploration. The [ImageNet-16H transfer](../imagenet16h/README.md) found that the rule flagged no settings on an independent archive, leaving the predicted subgroup advantage unconfirmed. A further rival could fix the routing first and then select the best question for those routed cases.
 
 ## The experiment
 

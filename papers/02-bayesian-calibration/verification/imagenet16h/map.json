@@ -1,0 +1,782 @@
+[
+  {
+    "group": 0,
+    "classes": [
+      "bear",
+      "bird",
+      "cat",
+      "dog",
+      "elephant"
+    ],
+    "level": 80,
+    "model": "alexnet",
+    "threshold": 0.5223393708192864
+  },
+  {
+    "group": 1,
+    "classes": [
+      "bear",
+      "bird",
+      "cat",
+      "dog",
+      "elephant"
+    ],
+    "level": 80,
+    "model": "densenet161",
+    "threshold": 0.9715911155623742
+  },
+  {
+    "group": 2,
+    "classes": [
+      "bear",
+      "bird",
+      "cat",
+      "dog",
+      "elephant"
+    ],
+    "level": 80,
+    "model": "googlenet",
+    "threshold": 0.7607568321476905
+  },
+  {
+    "group": 3,
+    "classes": [
+      "bear",
+      "bird",
+      "cat",
+      "dog",
+      "elephant"
+    ],
+    "level": 80,
+    "model": "resnet152",
+    "threshold": 0.9833107657590603
+  },
+  {
+    "group": 4,
+    "classes": [
+      "bear",
+      "bird",
+      "cat",
+      "dog",
+      "elephant"
+    ],
+    "level": 80,
+    "model": "vgg19",
+    "threshold": 0.7682301019006428
+  },
+  {
+    "group": 5,
+    "classes": [
+      "bear",
+      "bird",
+      "cat",
+      "dog",
+      "elephant"
+    ],
+    "level": 95,
+    "model": "alexnet",
+    "threshold": 0.45365724694594545
+  },
+  {
+    "group": 6,
+    "classes": [
+      "bear",
+      "bird",
+      "cat",
+      "dog",
+      "elephant"
+    ],
+    "level": 95,
+    "model": "densenet161",
+    "threshold": 0.6780664621500192
+  },
+  {
+    "group": 7,
+    "classes": [
+      "bear",
+      "bird",
+      "cat",
+      "dog",
+      "elephant"
+    ],
+    "level": 95,
+    "model": "googlenet",
+    "threshold": 0.4885040073692788
+  },
+  {
+    "group": 8,
+    "classes": [
+      "bear",
+      "bird",
+      "cat",
+      "dog",
+      "elephant"
+    ],
+    "level": 95,
+    "model": "resnet152",
+    "threshold": 0.6848832194497003
+  },
+  {
+    "group": 9,
+    "classes": [
+      "bear",
+      "bird",
+      "cat",
+      "dog",
+      "elephant"
+    ],
+    "level": 95,
+    "model": "vgg19",
+    "threshold": 0.45823779149914545
+  },
+  {
+    "group": 10,
+    "classes": [
+      "bear",
+      "bird",
+      "cat",
+      "dog",
+      "elephant"
+    ],
+    "level": 110,
+    "model": "alexnet",
+    "threshold": 0.36423868766401934
+  },
+  {
+    "group": 11,
+    "classes": [
+      "bear",
+      "bird",
+      "cat",
+      "dog",
+      "elephant"
+    ],
+    "level": 110,
+    "model": "densenet161",
+    "threshold": 0.433116989725031
+  },
+  {
+    "group": 12,
+    "classes": [
+      "bear",
+      "bird",
+      "cat",
+      "dog",
+      "elephant"
+    ],
+    "level": 110,
+    "model": "googlenet",
+    "threshold": 0.2912313642872283
+  },
+  {
+    "group": 13,
+    "classes": [
+      "bear",
+      "bird",
+      "cat",
+      "dog",
+      "elephant"
+    ],
+    "level": 110,
+    "model": "resnet152",
+    "threshold": 0.31874651003230337
+  },
+  {
+    "group": 14,
+    "classes": [
+      "bear",
+      "bird",
+      "cat",
+      "dog",
+      "elephant"
+    ],
+    "level": 110,
+    "model": "vgg19",
+    "threshold": 0.3403729752107425
+  },
+  {
+    "group": 15,
+    "classes": [
+      "bear",
+      "bird",
+      "cat",
+      "dog",
+      "elephant"
+    ],
+    "level": 125,
+    "model": "alexnet",
+    "threshold": 0.3457448096350531
+  },
+  {
+    "group": 16,
+    "classes": [
+      "bear",
+      "bird",
+      "cat",
+      "dog",
+      "elephant"
+    ],
+    "level": 125,
+    "model": "densenet161",
+    "threshold": 0.33025530994506525
+  },
+  {
+    "group": 17,
+    "classes": [
+      "bear",
+      "bird",
+      "cat",
+      "dog",
+      "elephant"
+    ],
+    "level": 125,
+    "model": "googlenet",
+    "threshold": 0.20454905250292774
+  },
+  {
+    "group": 18,
+    "classes": [
+      "bear",
+      "bird",
+      "cat",
+      "dog",
+      "elephant"
+    ],
+    "level": 125,
+    "model": "resnet152",
+    "threshold": 0.27987622959208047
+  },
+  {
+    "group": 19,
+    "classes": [
+      "bear",
+      "bird",
+      "cat",
+      "dog",
+      "elephant"
+    ],
+    "level": 125,
+    "model": "vgg19",
+    "threshold": 0.40014256417146543
+  },
+  {
+    "group": 20,
+    "classes": [
+      "airplane",
+      "bicycle",
+      "boat",
+      "car",
+      "truck"
+    ],
+    "level": 80,
+    "model": "alexnet",
+    "threshold": 0.6571448129276602
+  },
+  {
+    "group": 21,
+    "classes": [
+      "airplane",
+      "bicycle",
+      "boat",
+      "car",
+      "truck"
+    ],
+    "level": 80,
+    "model": "densenet161",
+    "threshold": 0.9731714718411985
+  },
+  {
+    "group": 22,
+    "classes": [
+      "airplane",
+      "bicycle",
+      "boat",
+      "car",
+      "truck"
+    ],
+    "level": 80,
+    "model": "googlenet",
+    "threshold": 0.8364494939244221
+  },
+  {
+    "group": 23,
+    "classes": [
+      "airplane",
+      "bicycle",
+      "boat",
+      "car",
+      "truck"
+    ],
+    "level": 80,
+    "model": "resnet152",
+    "threshold": 0.9477172295933162
+  },
+  {
+    "group": 24,
+    "classes": [
+      "airplane",
+      "bicycle",
+      "boat",
+      "car",
+      "truck"
+    ],
+    "level": 80,
+    "model": "vgg19",
+    "threshold": 0.8989603160269164
+  },
+  {
+    "group": 25,
+    "classes": [
+      "airplane",
+      "bicycle",
+      "boat",
+      "car",
+      "truck"
+    ],
+    "level": 95,
+    "model": "alexnet",
+    "threshold": 0.4476308495455278
+  },
+  {
+    "group": 26,
+    "classes": [
+      "airplane",
+      "bicycle",
+      "boat",
+      "car",
+      "truck"
+    ],
+    "level": 95,
+    "model": "densenet161",
+    "threshold": 0.8297804228600738
+  },
+  {
+    "group": 27,
+    "classes": [
+      "airplane",
+      "bicycle",
+      "boat",
+      "car",
+      "truck"
+    ],
+    "level": 95,
+    "model": "googlenet",
+    "threshold": 0.5159271192955676
+  },
+  {
+    "group": 28,
+    "classes": [
+      "airplane",
+      "bicycle",
+      "boat",
+      "car",
+      "truck"
+    ],
+    "level": 95,
+    "model": "resnet152",
+    "threshold": 0.6558134737858851
+  },
+  {
+    "group": 29,
+    "classes": [
+      "airplane",
+      "bicycle",
+      "boat",
+      "car",
+      "truck"
+    ],
+    "level": 95,
+    "model": "vgg19",
+    "threshold": 0.7577260924452016
+  },
+  {
+    "group": 30,
+    "classes": [
+      "airplane",
+      "bicycle",
+      "boat",
+      "car",
+      "truck"
+    ],
+    "level": 110,
+    "model": "alexnet",
+    "threshold": 0.35759712226959467
+  },
+  {
+    "group": 31,
+    "classes": [
+      "airplane",
+      "bicycle",
+      "boat",
+      "car",
+      "truck"
+    ],
+    "level": 110,
+    "model": "densenet161",
+    "threshold": 0.471349353680848
+  },
+  {
+    "group": 32,
+    "classes": [
+      "airplane",
+      "bicycle",
+      "boat",
+      "car",
+      "truck"
+    ],
+    "level": 110,
+    "model": "googlenet",
+    "threshold": 0.2756475416550406
+  },
+  {
+    "group": 33,
+    "classes": [
+      "airplane",
+      "bicycle",
+      "boat",
+      "car",
+      "truck"
+    ],
+    "level": 110,
+    "model": "resnet152",
+    "threshold": 0.3927493350618627
+  },
+  {
+    "group": 34,
+    "classes": [
+      "airplane",
+      "bicycle",
+      "boat",
+      "car",
+      "truck"
+    ],
+    "level": 110,
+    "model": "vgg19",
+    "threshold": 0.6048627954056319
+  },
+  {
+    "group": 35,
+    "classes": [
+      "airplane",
+      "bicycle",
+      "boat",
+      "car",
+      "truck"
+    ],
+    "level": 125,
+    "model": "alexnet",
+    "threshold": 0.23566457612242436
+  },
+  {
+    "group": 36,
+    "classes": [
+      "airplane",
+      "bicycle",
+      "boat",
+      "car",
+      "truck"
+    ],
+    "level": 125,
+    "model": "densenet161",
+    "threshold": 0.15638613901374374
+  },
+  {
+    "group": 37,
+    "classes": [
+      "airplane",
+      "bicycle",
+      "boat",
+      "car",
+      "truck"
+    ],
+    "level": 125,
+    "model": "googlenet",
+    "threshold": 0.10488551653857109
+  },
+  {
+    "group": 38,
+    "classes": [
+      "airplane",
+      "bicycle",
+      "boat",
+      "car",
+      "truck"
+    ],
+    "level": 125,
+    "model": "resnet152",
+    "threshold": 0.3057386368055584
+  },
+  {
+    "group": 39,
+    "classes": [
+      "airplane",
+      "bicycle",
+      "boat",
+      "car",
+      "truck"
+    ],
+    "level": 125,
+    "model": "vgg19",
+    "threshold": 0.43627078432640987
+  },
+  {
+    "group": 40,
+    "classes": [
+      "bottle",
+      "chair",
+      "clock",
+      "keyboard",
+      "knife"
+    ],
+    "level": 80,
+    "model": "alexnet",
+    "threshold": 0.5068370984965888
+  },
+  {
+    "group": 41,
+    "classes": [
+      "bottle",
+      "chair",
+      "clock",
+      "keyboard",
+      "knife"
+    ],
+    "level": 80,
+    "model": "densenet161",
+    "threshold": 0.9502965371062921
+  },
+  {
+    "group": 42,
+    "classes": [
+      "bottle",
+      "chair",
+      "clock",
+      "keyboard",
+      "knife"
+    ],
+    "level": 80,
+    "model": "googlenet",
+    "threshold": 0.7568923340909822
+  },
+  {
+    "group": 43,
+    "classes": [
+      "bottle",
+      "chair",
+      "clock",
+      "keyboard",
+      "knife"
+    ],
+    "level": 80,
+    "model": "resnet152",
+    "threshold": 0.8978682451901836
+  },
+  {
+    "group": 44,
+    "classes": [
+      "bottle",
+      "chair",
+      "clock",
+      "keyboard",
+      "knife"
+    ],
+    "level": 80,
+    "model": "vgg19",
+    "threshold": 0.6769463505168724
+  },
+  {
+    "group": 45,
+    "classes": [
+      "bottle",
+      "chair",
+      "clock",
+      "keyboard",
+      "knife"
+    ],
+    "level": 95,
+    "model": "alexnet",
+    "threshold": 0.31454590437347685
+  },
+  {
+    "group": 46,
+    "classes": [
+      "bottle",
+      "chair",
+      "clock",
+      "keyboard",
+      "knife"
+    ],
+    "level": 95,
+    "model": "densenet161",
+    "threshold": 0.758185820445398
+  },
+  {
+    "group": 47,
+    "classes": [
+      "bottle",
+      "chair",
+      "clock",
+      "keyboard",
+      "knife"
+    ],
+    "level": 95,
+    "model": "googlenet",
+    "threshold": 0.4507183964740622
+  },
+  {
+    "group": 48,
+    "classes": [
+      "bottle",
+      "chair",
+      "clock",
+      "keyboard",
+      "knife"
+    ],
+    "level": 95,
+    "model": "resnet152",
+    "threshold": 0.7348576204961684
+  },
+  {
+    "group": 49,
+    "classes": [
+      "bottle",
+      "chair",
+      "clock",
+      "keyboard",
+      "knife"
+    ],
+    "level": 95,
+    "model": "vgg19",
+    "threshold": 0.3755110070457597
+  },
+  {
+    "group": 50,
+    "classes": [
+      "bottle",
+      "chair",
+      "clock",
+      "keyboard",
+      "knife"
+    ],
+    "level": 110,
+    "model": "alexnet",
+    "threshold": 0.3345944525773461
+  },
+  {
+    "group": 51,
+    "classes": [
+      "bottle",
+      "chair",
+      "clock",
+      "keyboard",
+      "knife"
+    ],
+    "level": 110,
+    "model": "densenet161",
+    "threshold": 0.43814417615394174
+  },
+  {
+    "group": 52,
+    "classes": [
+      "bottle",
+      "chair",
+      "clock",
+      "keyboard",
+      "knife"
+    ],
+    "level": 110,
+    "model": "googlenet",
+    "threshold": 0.2258322707618793
+  },
+  {
+    "group": 53,
+    "classes": [
+      "bottle",
+      "chair",
+      "clock",
+      "keyboard",
+      "knife"
+    ],
+    "level": 110,
+    "model": "resnet152",
+    "threshold": 0.43170247105456966
+  },
+  {
+    "group": 54,
+    "classes": [
+      "bottle",
+      "chair",
+      "clock",
+      "keyboard",
+      "knife"
+    ],
+    "level": 110,
+    "model": "vgg19",
+    "threshold": 0.2808018937383177
+  },
+  {
+    "group": 55,
+    "classes": [
+      "bottle",
+      "chair",
+      "clock",
+      "keyboard",
+      "knife"
+    ],
+    "level": 125,
+    "model": "alexnet",
+    "threshold": 0.3088101841996015
+  },
+  {
+    "group": 56,
+    "classes": [
+      "bottle",
+      "chair",
+      "clock",
+      "keyboard",
+      "knife"
+    ],
+    "level": 125,
+    "model": "densenet161",
+    "threshold": 0.23957864984109656
+  },
+  {
+    "group": 57,
+    "classes": [
+      "bottle",
+      "chair",
+      "clock",
+      "keyboard",
+      "knife"
+    ],
+    "level": 125,
+    "model": "googlenet",
+    "threshold": 0.13330627540179452
+  },
+  {
+    "group": 58,
+    "classes": [
+      "bottle",
+      "chair",
+      "clock",
+      "keyboard",
+      "knife"
+    ],
+    "level": 125,
+    "model": "resnet152",
+    "threshold": 0.3257431389368436
+  },
+  {
+    "group": 59,
+    "classes": [
+      "bottle",
+      "chair",
+      "clock",
+      "keyboard",
+      "knife"
+    ],
+    "level": 125,
+    "model": "vgg19",
+    "threshold": 0.20473096396471646
+  }
+]

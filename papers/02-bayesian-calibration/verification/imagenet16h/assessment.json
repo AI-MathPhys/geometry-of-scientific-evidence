@@ -1,0 +1,207 @@
+{
+  "inputs": {
+    "transfer.json": "541343d41a5143aee4bae6669e215049c03f3cabf396c7be4ba550e1bf682cfb",
+    "summary.json": "c2e3ebbd1ffa53a6f0b4183c3436b05c0f921728bcf371187b2c4608844a56d1",
+    "base-rows.json": "9c66b213b392a4649b2c852ea2c6522a24df9a1683c0f5a91db2a6c8fc256c4f",
+    "rows.json": "a16dff4d22dc818bb8ab143299ddccc0f4c135002d1603107f3e15945859667d"
+  },
+  "metrics": {
+    "class_only_all_n": 60,
+    "class_only_all_ar_gain": 0.0012727148743778291,
+    "class_only_all_j_gain": 0.01659184824153308,
+    "class_only_all_mean_harm": 0.00474119039028413,
+    "class_only_all_max_harm": 0.06201336658092288,
+    "class_only_all_guard": 33,
+    "class_only_all_both_and_guard": 3,
+    "class_only_all_ar_half_gain": 0.002360036897344832,
+    "class_only_flagged_n": 0,
+    "class_only_others_n": 60,
+    "class_only_others_ar_gain": 0.0012727148743778291,
+    "class_only_others_j_gain": 0.01659184824153308,
+    "class_only_others_mean_harm": 0.00474119039028413,
+    "class_only_others_max_harm": 0.06201336658092288,
+    "class_only_others_guard": 33,
+    "class_only_others_both_and_guard": 3,
+    "class_only_others_ar_half_gain": 0.002360036897344832,
+    "confidence_all_n": 60,
+    "confidence_all_ar_gain": 0.0035195298157733403,
+    "confidence_all_j_gain": 0.026749573741096926,
+    "confidence_all_mean_harm": -0.018745890603319926,
+    "confidence_all_max_harm": 0.0981648020583763,
+    "confidence_all_guard": 47,
+    "confidence_all_both_and_guard": 8,
+    "confidence_flagged_n": 0,
+    "confidence_others_n": 60,
+    "confidence_others_ar_gain": 0.0035195298157733403,
+    "confidence_others_j_gain": 0.026749573741096926,
+    "confidence_others_mean_harm": -0.018745890603319926,
+    "confidence_others_max_harm": 0.0981648020583763,
+    "confidence_others_guard": 47,
+    "confidence_others_both_and_guard": 8
+  },
+  "assessments": {
+    "novelty": {
+      "astra": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "class_only_flagged_n",
+          "confidence_flagged_n",
+          "class_only_all_ar_gain",
+          "confidence_all_ar_gain",
+          "confidence_all_j_gain",
+          "confidence_all_both_and_guard",
+          "confidence_all_max_harm"
+        ],
+        "finding": "The construction establishes arbitrarily many disconnected advantage intervals with three responses and unrestricted deterministic fixed questions. This makes budget-specific question selection theoretically consequential even after adaptive refitting. External evidence sharpens the distinction between routing and question design. Confidence-aware joint optimization gains 2.67 percentage points against constant review but only 0.35 against adaptive refitting.",
+        "limitation": "The frozen diagnostic produced zero flags against a prediction of at least three, leaving conditional enrichment untested. Confidence-aware gains reverse on vehicles and at the highest noise level. Only eight of 60 correlated settings meet both targets and the guard. The known-law construction establishes possibility, while three external tasks cannot establish portable diagnostic value or distinguish insufficient development data from absent opportunities.",
+        "next_test": "Run a preregistered development-size learning curve on a larger independent archive with disjoint tasks, frozen thresholds, repeated source-level refits and untouched evaluation images. Compare against confidence-aware AR over every tied paid-optimal question and J. Require at least three flags, one-point gains against both rivals, enrichment over unflagged settings and the mean-error guard in both arms. If coverage or enrichment still fails at adequate development size, retire the portable diagnostic and recommend adaptive refitting as the default."
+      },
+      "neon": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "class_only_flagged_n",
+          "confidence_flagged_n",
+          "class_only_all_ar_gain",
+          "class_only_all_j_gain",
+          "confidence_all_ar_gain",
+          "confidence_all_j_gain",
+          "confidence_all_mean_harm",
+          "confidence_all_max_harm",
+          "class_only_all_both_and_guard",
+          "confidence_all_both_and_guard"
+        ],
+        "finding": "The theorem establishes a sharp conceptual phenomenon: even across all deterministic one-bit questions on three responses, joint question-routing selection strictly improves worst-class error over adaptive refitting of the unique full-review optimum on n disjoint budget intervals. However, external ImageNet-16H transfer shows adaptive routing and confidence signals drive nearly all gains (class_only_all_j_gain=0.0166, confidence_all_j_gain=0.0267, confidence_all_mean_harm=-0.0187), whereas static question redesign adds minimal average gain (class_only_all_ar_gain=0.0013, confidence_all_ar_gain=0.0035), underscoring why theoretical intermittency alone does not establish practical novelty.",
+        "limitation": "The pre-specified external transfer failed: the frozen diagnostic triggered zero times (class_only_flagged_n=0, confidence_flagged_n=0), only class_only_all_both_and_guard=3 and confidence_all_both_and_guard=8 of 60 correlated settings met targets, and worst mean harm reached confidence_all_max_harm=0.0982. With 37 development images per class and unrefit confidence flags, ImageNet-16H cannot distinguish true null transfer from underpowered flagging. Conceptually, restricting to one static deterministic mask sidesteps the strongest rival—machine-conditioned one-bit queries or randomized question mixtures—which the theory admits alters the comparison, while post-hoc bit mappings of 16-way choices remain a proxy.",
+        "next_test": "On an independent, better-powered archived multi-annotator dataset (e.g., CIFAR-10H with >=200 development items/class), recompute the development diagnostic inside the confidence state space and compare static joint design (A) against two rivals: confidence-routed AR on all tied paid-optimal masks and state-conditioned one-bit queries u(m,c) (plus randomized mask mixtures) at equal budget. Failure condition: fewer than three independent tasks flag, flagged gains over AR fall below 1pp, or u(m,c) subsumes A. If failed, stop pursuing static-question diagnostics and reframe around the boundary where adaptive routing and state-conditioned queries eliminate static-mask gains."
+      },
+      "fable": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "class_only_flagged_n",
+          "confidence_flagged_n",
+          "class_only_all_ar_gain",
+          "confidence_all_ar_gain",
+          "confidence_all_j_gain",
+          "class_only_all_guard",
+          "confidence_all_both_and_guard",
+          "confidence_all_max_harm"
+        ],
+        "finding": "The theorem gives a clean constructed mechanism: question choice can help on n disjoint budget windows, so single-budget tests can miss it. Externally, refit routing absorbs nearly all the benefit: class_only_all_ar_gain is 0.0013 and confidence_all_ar_gain 0.0035, against confidence_all_j_gain 0.027. The silent flag is consistent with this, but that only shows no false alarms. The constructed advantage is not realised on independent archived data.",
+        "limitation": "The prediction of at least three flags failed: class_only_flagged_n and confidence_flagged_n are 0 of 60, so external sensitivity is untested. With 37 development sources per class, the 1.5 SE threshold is plausibly unreachable (my inference), so silence may reflect power, not a boundary. Guards are weak (class_only_all_guard 33, confidence_all_max_harm 0.098), the AR gain at noise 125 reverses sign between arms, and only three tasks share images. The intermittent-window prediction was never tested beyond one budget.",
+        "next_test": "On CIFAR-10H (public, many labels per image, larger per-class development sets), freeze the flag rule and first verify from development data alone that its SE threshold can fire. Then sweep a preregistered budget grid to test whether flags localise windows where A beats AR. Rival: confidence-routed AR refit over all tied paid-optimal masks. Failure: fewer than three flags despite adequate power, flagged gain_ar below 0.01 or not above unflagged, or macro_change above 0.01. If it fails, retire the portable diagnostic and present the theorem with a routing-suffices boundary."
+      }
+    },
+    "theory": {
+      "astra": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "class_only_flagged_n",
+          "confidence_flagged_n",
+          "confidence_all_ar_gain",
+          "confidence_all_j_gain",
+          "confidence_all_both_and_guard",
+          "confidence_all_max_harm"
+        ],
+        "finding": "The inverse-cost construction establishes arbitrarily many disconnected budget intervals where joint question selection strictly improves worst-class error, even allowing every Boolean question and randomized routing and decoding. This rules out simple budget interpolation as a general diagnostic. External confidence-aware refitting reinforces the importance of the comparator. Joint selection gains 2.67 percentage points over constant routing but only 0.35 over adaptive refitting.",
+        "limitation": "The theorem assumes a known joint law and one fixed question, without establishing finite-sample detectability. The prediction of at least three external flags failed completely. Both arms reused the same zero flags, leaving conditional enrichment untested. Confidence-aware gains reverse at the highest noise level. Only eight of sixty correlated settings meet both gain targets and the guard. Three disjoint tasks cannot establish portability.",
+        "next_test": "Derive a finite-sample certificate for positive separation between budget-specific and fully paid optimal questions, accounting for uncertainty in paid-mask ties. Freeze it before testing on independent archived tasks with source-disjoint development and evaluation samples. Require meaningful coverage, greater flagged gains, and a one-point advantage over confidence-aware AR with all tied paid masks and over J, respecting the mean-error guard. If coverage or enrichment fails, retain adaptive refitting as the default and delimit the theorem as an existence result."
+      },
+      "neon": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "class_only_flagged_n",
+          "confidence_flagged_n",
+          "class_only_all_ar_gain",
+          "confidence_all_ar_gain",
+          "class_only_all_j_gain",
+          "confidence_all_j_gain",
+          "class_only_all_max_harm",
+          "confidence_all_max_harm",
+          "class_only_all_both_and_guard",
+          "confidence_all_both_and_guard"
+        ],
+        "finding": "The inverse-cost LP reduction proves an exact population phenomenon: across all eight deterministic Boolean questions on a three-response channel, joint question-routing design beats adaptive refitting of the unique full-review-optimal question on arbitrarily many (n) disjoint open budget intervals. This formally refutes selecting questions at full review or coarse grids (0, 1/2, 1). However, on ImageNet-16H external transfer, gains come mainly from adaptive routing (class_only_all_j_gain=0.0166, confidence_all_j_gain=0.0267), whereas unconditional gains over AR are tiny (class_only_all_ar_gain=0.0013, confidence_all_ar_gain=0.0035), leaving the diagnostic claim unsupported.",
+        "limitation": "The theorem only proves an existential known-law counterexample for one deterministic task-wide question, omitting stronger rivals (state-conditioned binary questions u(i) and randomized question mixtures) and providing no finite-sample detectability or generalization theory for minimax LP mask selection. Consequently, the external transfer failed its falsifier with zero flags (class_only_flagged_n=0, confidence_flagged_n=0), sparse joint successes (class_only_all_both_and_guard=3, confidence_all_both_and_guard=8 of 60), task/noise reversals, and large mean harm (class_only_all_max_harm=0.0620, confidence_all_max_harm=0.0982), leaving undetermined whether natural confusion laws lack population gaps or n=37/class caused power collapse.",
+        "next_test": "Prove finite-sample minimax selection bounds characterizing when empirical fixed-mask optimization beats AR under the mean guard, and analyze the strongest rivals: state-conditioned one-bit questions u(i) and randomized question mixtures. Test the resulting diagnostic retrospectively on larger-sample independent archived human-response data (e.g., CIFAR-10H) exceeding the proved sample threshold against AR, mixtures, and u(i). Failure condition: if u(i) or mixtures dominate A, or flagged settings miss >=1pp worst-class gain over AR within the 1pp guard, pivot to a sharp boundary result showing why adaptive routing suffices."
+      },
+      "fable": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "class_only_flagged_n",
+          "confidence_flagged_n",
+          "class_only_all_ar_gain",
+          "confidence_all_ar_gain",
+          "confidence_all_j_gain",
+          "confidence_all_both_and_guard",
+          "class_only_all_guard",
+          "confidence_all_max_harm"
+        ],
+        "finding": "If the unsupplied windows.md inverse-cost derivation holds, the construction shows joint question choice can beat adaptive refit on n disjoint budget windows that tests at zero, half and full review miss, even with all Boolean questions and randomized policies. Externally, pooled gain over AR is small (class_only_all_ar_gain 0.0013, confidence_all_ar_gain 0.0035) while confidence_all_j_gain is 0.027. Routing refits, not question redesign, carry most of the benefit here.",
+        "limitation": "The prediction of at least three flags failed: class_only_flagged_n and confidence_flagged_n are 0, so the diagnostic is untested externally, not refuted. The flag is a heuristic unconnected to the theorem, which is an existence result for a known law and one fixed question, with no frequency or finite-sample guarantee. LP checks do not prove it. Eight unflagged confidence settings passed both gains and guard (possible misses), confidence_all_max_harm is 0.098, and the three tasks share images.",
+        "next_test": "Prove a population criterion: advantage at budget B iff a mask outside S has strictly lower inverse cost, with a finite-sample false-flag bound. Precompute whether the SE gate can fire at 37 sources per class, then freeze a budget-sweep flag and test on a larger archived multi-annotator set such as CIFAR-10H. Rival: confidence-routed AR over all tied paid-optimal masks, plus randomized mask mixtures. Failure: under three flags despite adequate power, flagged gain_ar below 0.01, or guard breach. Then drop the portable diagnostic and report the theorem with the boundary that refit routing suffices."
+      }
+    },
+    "empirical": {
+      "astra": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "class_only_flagged_n",
+          "confidence_flagged_n",
+          "confidence_all_ar_gain",
+          "confidence_all_j_gain",
+          "confidence_all_both_and_guard",
+          "confidence_all_max_harm"
+        ],
+        "finding": "The construction establishes arbitrarily many advantage intervals for a fixed question under a known joint law. On external archived data, confidence-aware joint selection improves worst-class error by 2.67 percentage points against constant routing but only 0.35 against fully refitted adaptive routing. Eight settings meet both gain targets and the guard. This establishes a meaningful empirical boundary for attributing improvements to question design.",
+        "limitation": "The prediction of at least three flags failed completely. Zero flags leave conditional transfer untested. Adaptive-refit gains reverse sign for vehicles and at the highest noise level under confidence routing. Maximum macro-error harm reaches 9.82 percentage points. Three independent tasks and sparse development responses cannot distinguish inadequate estimation from genuine absence of predictable advantage. The theorem establishes possibility only.",
+        "next_test": "Test whether development-response scarcity explains diagnostic failure. On ImageNet-16H, compare one versus six archived responses per development image with identical source splits, frozen thresholds, image-clustered uncertainty and paired full refits. Require at least three flags, flagged gains exceeding one percentage point against confidence-aware AR over all paid-optimal masks and J, enrichment over unflagged settings, and every flagged guard passing. If increased information fails these gates, retire the portable diagnostic and consolidate the theoretical boundary."
+      },
+      "neon": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "class_only_flagged_n",
+          "confidence_flagged_n",
+          "class_only_all_ar_gain",
+          "confidence_all_ar_gain",
+          "class_only_all_j_gain",
+          "confidence_all_j_gain",
+          "class_only_all_both_and_guard",
+          "confidence_all_both_and_guard",
+          "class_only_all_max_harm",
+          "confidence_all_max_harm",
+          "confidence_all_mean_harm"
+        ],
+        "finding": "Constructive theory proves intermittent budget intervals where joint one-bit question selection beats adaptive refitting, and prior CIFAR-100N splits showed 2.02pp mean flagged AR gain versus 0.14pp unflagged. On external ImageNet-16H, however, the strongest realized effect is adaptive routing, not question redesign: A beats fixed-rate J (class_only_all_j_gain=0.0166, confidence_all_j_gain=0.0267) and confidence routing cuts mean error (confidence_all_mean_harm=-0.0187), whereas average gains over AR stay negligible (class_only_all_ar_gain=0.0013, confidence_all_ar_gain=0.0035; class_only_all_both_and_guard=3, confidence_all_both_and_guard=8). This separates theoretical existence from practical routing dominance.",
+        "limitation": "The pre-registered transfer prediction failed: zero settings were flagged (class_only_flagged_n=0, confidence_flagged_n=0 vs >=3 required), leaving diagnostic portability untested. ImageNet-16H provides only 3 disjoint tasks and 37 dev images/class across correlated model-noise repeats, starving the 1.5-SE flag gate and overfitting the 10-state LP (confidence_all_max_harm=0.0982, class_only_all_max_harm=0.0620), with negative AR reversals in vehicles and noise 125. Furthermore, the confidence arm reused class-only flags, and prior CIFAR-100N evidence relied on fixed-policy bootstraps with only 24/43 flagged settings passing all guards.",
+        "next_test": "Run a powered offline test on independent public human-choice archives with >=300 dev items/class and >=10 disjoint tasks (e.g., CIFAR-10H/CIFAR-10N plus multi-class human-labeled archives like GoEmotions) across pretrained models and budgets B in {0.15,0.25,0.35,0.50}, using confidence-aware dev flags and independent split-refit CIs. Rival: regularized confidence-binned AR over all tied paid-optimal masks (and observation-conditioned 1-bit questions). Failure condition: <3 flags, <0.01 mean flagged AR gain, or >0.01 mean-harm violations. If it fails, consolidate into a negative-boundary paper showing confidence routing and finite-sample estimation erase global one-bit question gains."
+      },
+      "fable": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "class_only_flagged_n",
+          "confidence_flagged_n",
+          "class_only_all_ar_gain",
+          "confidence_all_ar_gain",
+          "confidence_all_j_gain",
+          "class_only_all_guard",
+          "confidence_all_guard",
+          "confidence_all_max_harm",
+          "class_only_all_both_and_guard",
+          "confidence_all_both_and_guard"
+        ],
+        "finding": "The strongest support is on the negative side. With zero flags, across 60 unflagged ImageNet-16H settings A's worst-class gain over AR was 0.0013 (class-only) and 0.0035 (confidence), below the 0.01 target, while its gain over J was 0.017 and 0.027. This matches the CIFAR-100N unflagged mean of 0.14pp and suggests refit routing, not question choice, carries almost all realized benefit. The theorem's windows remain a constructed advantage, not an observed one.",
+        "limitation": "The positive prediction was never tested: class_only_flagged_n=0 fails the three-flag gate, so the outcome is insufficient, not a refutation. With 37 development images per class and one response each, the 1.5 SE rule probably cannot fire (my estimate), so non-firing is uninformative. Only three disjoint tasks share images across 60 settings, with no uncertainty. The guard held in 33/60 and 47/60, max harm reached 0.098, and level-125 AR gain reverses sign between arms. Only B=0.25 was tested, though theory predicts narrow windows.",
+        "next_test": "Rerun the frozen flag rule unchanged on an archive with enough development data for it to fire (CIFAR-10H or CIFAR-10N, repeated human labels, several public models), on a pre-fixed budget grid with image-level splits and task-level resampling uncertainty. Rival: confidence-routed AR over all tied paid-optimal masks. Failure: fewer than three flags, flagged gain_ar below 0.01 or not above unflagged, or macro_change above 0.01. If it fails, drop the diagnostic claim and consolidate as a boundary result: windows exist in theory, but well-refit routing suffices on archived data."
+      }
+    }
+  }
+}
