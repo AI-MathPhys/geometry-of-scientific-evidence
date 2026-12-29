@@ -1,0 +1,224 @@
+{
+  "source": {
+    "id": "uci_360",
+    "url": "https://archive.ics.uci.edu/static/public/360/air+quality.zip",
+    "sha256": "d4a64013fb385288a8a48d9d193ca7079b2e1bbddf6f8d458feb8c08ab2b8a2a",
+    "bytes": 1543989,
+    "citation": "Air Quality. UCI Machine Learning Repository. https://doi.org/10.24432/C59K5F",
+    "terms": "CC BY 4.0 (archive notes restrict use to noncommercial research)"
+  },
+  "freeze": {
+    "adapter": {
+      "members": [
+        {
+          "name": "AirQualityUCI.csv",
+          "columns": [
+            "Date",
+            "CO(GT)",
+            "PT08.S1(CO)",
+            "PT08.S2(NMHC)",
+            "PT08.S3(NOx)",
+            "PT08.S4(NO2)",
+            "PT08.S5(O3)"
+          ],
+          "header": true,
+          "delimiter": ";",
+          "decimal": ",",
+          "timestamps": {
+            "Date": "%d/%m/%Y"
+          }
+        }
+      ],
+      "split": {
+        "kind": "time",
+        "columns": [
+          0
+        ],
+        "dev_until": 1098662400,
+        "test_from": 1099267200
+      },
+      "source": "import math\nimport numpy as np\n\nK = 3\nM_BINS = 5\nMIN_TS = 946684800.0\nMAX_TS = 1893456000.0\nCAND_QS = (\n    0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50,\n    0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90,\n)\n\n\ndef _extract(data):\n    rids = []\n    blocks = []\n    vals = []\n    for row in data:\n        if len(row) < 8:\n            continue\n        if row[0] is None or row[1] is None:\n            continue\n        r0 = float(row[0])\n        if not math.isfinite(r0) or r0 < 0.0:\n            continue\n        ts = float(row[1])\n        if not math.isfinite(ts) or ts < MIN_TS or ts >= MAX_TS:\n            continue\n        ok = True\n        v = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]\n        for i in range(6):\n            raw_x = row[2 + i]\n            if raw_x is None:\n                ok = False\n                break\n            x = float(raw_x)\n            if not math.isfinite(x) or x <= -199.0 or x < 0.0:\n                ok = False\n                break\n            v[i] = x\n        if not ok:\n            continue\n        day = int(math.floor((ts + 1e-3) / 86400.0))\n        block = (day + 3) // 7\n        if block < 0:\n            continue\n        rids.append(int(round(r0)))\n        blocks.append(int(block))\n        vals.append(v)\n    if not vals:\n        return [], [], np.empty((0, 6), dtype=np.float64)\n    return rids, blocks, np.asarray(vals, dtype=np.float64)\n\n\ndef fit(data, seed=0):\n    _ = seed\n    _, _, arr = _extract(data)\n    n = int(arr.shape[0])\n    if n == 0:\n        raise ValueError('No eligible development rows')\n    y_raw = arr[:, 0]\n    s1 = arr[:, 1]\n    paid = arr[:, 2:6]\n\n    y_edges = [float(q) for q in np.quantile(y_raw, [1.0 / 3.0, 2.0 / 3.0])]\n    m_edges = [float(q) for q in np.quantile(s1, [0.2, 0.4, 0.6, 0.8])]\n\n    y_dev = np.searchsorted(np.asarray(y_edges, dtype=np.float64), y_raw, side='right')\n    m_dev = np.searchsorted(np.asarray(m_edges, dtype=np.float64), s1, side='right')\n\n    global_maj = int(np.argmax(np.bincount(y_dev, minlength=K)))\n    raw_map = []\n    for mv in range(M_BINS):\n        sub = y_dev[m_dev == mv]\n        if sub.size > 0:\n            raw_map.append(int(np.argmax(np.bincount(sub, minlength=K))))\n        else:\n            raw_map.append(global_maj)\n\n    thresholds = []\n    best_qs = []\n    for j in range(4):\n        xj = paid[:, j]\n        best_key = None\n        best_tau = float(np.quantile(xj, 0.50))\n        best_q = 0.50\n        for q in CAND_QS:\n            tau = float(np.quantile(xj, q))\n            b = (xj >= tau).astype(np.int64)\n            idx = (m_dev * 2 + b) * K + y_dev\n            cnt = np.bincount(idx, minlength=M_BINS * 2 * K).reshape(M_BINS, 2, K)\n            correct = int(cnt.max(axis=2).sum())\n            cf = cnt.astype(np.float64)\n            n_m = cf.sum(axis=(1, 2), keepdims=True)\n            n_mb = cf.sum(axis=2, keepdims=True)\n            n_my = cf.sum(axis=1, keepdims=True)\n            num = cf * n_m\n            den = n_mb * n_my\n            nz = cf > 0.0\n            cmi = float(np.sum(cf[nz] * np.log(num[nz] / den[nz]))) / float(n)\n            key = (correct, round(cmi, 12), -abs(q - 0.50))\n            if best_key is None or key > best_key:\n                best_key = key\n                best_tau = tau\n                best_q = float(q)\n        thresholds.append(best_tau)\n        best_qs.append(best_q)\n\n    return {\n        'k': int(K),\n        'm_bins': int(M_BINS),\n        'y_edges': y_edges,\n        'm_edges': m_edges,\n        'raw_map': raw_map,\n        'thresholds': thresholds,\n        'threshold_quantiles': best_qs,\n        'channels': ['PT08.S2(NMHC)', 'PT08.S3(NOx)', 'PT08.S4(NO2)', 'PT08.S5(O3)'],\n        'dev_n': n,\n    }\n\n\ndef score(state, data):\n    rids, blocks, arr = _extract(data)\n    n = int(arr.shape[0])\n    if n == 0:\n        return []\n    y_edges = np.asarray(state['y_edges'], dtype=np.float64)\n    m_edges = np.asarray(state['m_edges'], dtype=np.float64)\n    raw_map = [int(v) for v in state['raw_map']]\n    thresholds = [float(v) for v in state['thresholds']]\n\n    y_arr = np.searchsorted(y_edges, arr[:, 0], side='right')\n    m_arr = np.searchsorted(m_edges, arr[:, 1], side='right')\n    b0 = (arr[:, 2] >= thresholds[0]).astype(np.int64)\n    b1 = (arr[:, 3] >= thresholds[1]).astype(np.int64)\n    b2 = (arr[:, 4] >= thresholds[2]).astype(np.int64)\n    b3 = (arr[:, 5] >= thresholds[3]).astype(np.int64)\n\n    out = []\n    for i in range(n):\n        mv = int(m_arr[i])\n        out.append([\n            int(rids[i]),\n            int(blocks[i]),\n            int(y_arr[i]),\n            mv,\n            int(raw_map[mv]),\n            int(b0[i]),\n            int(b1[i]),\n            int(b2[i]),\n            int(b3[i]),\n        ])\n    return out\n",
+      "schema": "Each output row is [original_row_id, block, y, m, raw_action, bit1, bit2, bit3, bit4] of plain nonnegative Python ints. original_row_id: host-assigned raw CSV row index (passthrough only, never a feature). block: Monday-aligned UTC calendar week number since 1969-12-29 computed as (floor((Date + 1e-3)/86400) + 3) // 7 from Date (%d/%m/%Y UTC midnight Unix seconds), yielding complete non-straddling weekly resampling blocks (development <= 1816, embargo week 1817 excluded, evaluation >= 1818). y: 3-class CO(GT) reference analyzer concentration level in {0,1,2} (0=Low < q33.3, 1=Moderate in [q33.3, q66.7), 2=High >= q66.7, tertiles fitted once on development). m: free prior state in {0,1,2,3,4} given by 5 development-fit quintile bins of primary CO sensor PT08.S1(CO). raw_action: fixed baseline prediction in {0,1,2} determined solely by m via development majority class per m. bit1..bit4: four distinct optional 1-bit paid channel indicators (unit proxy cost = 1 per bit; no observed financial cost assumed) for PT08.S2(NMHC), PT08.S3(NOx), PT08.S4(NO2), and PT08.S5(O3), respectively, each coded 1[channel_j >= tau_j] where tau_j is a single development-fit threshold selected once from the 10%..90% development quantile grid (5% steps) maximizing development conditional Bayes accuracy of (m, bit_j) for y (tie-broken by conditional mutual information I(y; bit_j | m) and proximity to the median).",
+      "brief": "Tests on UCI Air Quality (uci_360, hourly Italian city multisensor archive) whether designing a scarce-budget one-bit measurement given a 5-level PT08.S1(CO) prior state m beats a pre-m lottery L, greedy value-of-information acquisition, and adaptive routing with fully refitted decoders CR over four distinct full-access-optimal binary metal-oxide sensor questions (PT08.S2-S5) at proxy budget B=0.75 (and B=1). Development falsifier requires L-C >= 0.01 and CR-C >= 0.01 before embargoed evaluation with weekly block-bootstrap intervals and mean error guarded within raw_action + 0.01. Limits and reuse disclosure: Air Quality (doi:10.24432/C59K5F, CC BY 4.0 noncommercial) is a reused public benchmark whose four PT08 sensors are strongly collinear and subject to summer-to-winter seasonal drift across the 2004-2005 chronological split; if development gain falls below 0.01, weekly block-bootstrap intervals include zero, or the mean-error cap is breached, lottery sufficiency is reported as the empirical boundary.",
+      "qc": "Eligibility: retains only rows with finite nonnegative row ID, valid UTC Date in [2000-01-01, 2030-01-01), and all six required fields (CO(GT), PT08.S1-S5) finite and >= 0, explicitly masking both the UCI -200 sentinel, host missing value -1e30, and trailing empty CSV rows without imputation. Exclusions: all simultaneous reference co-pollutants (NMHC(GT), C6H6(GT), NOx(GT), NO2(GT)), meteorological fields (T, RH, AH), and Time are omitted from member columns and never loaded. Split and embargo: host splits chronologically on column 0 (Date) before fit with development < 2004-10-25 00:00:00 UTC (1098662400), a full 7-day embargo covering Monday 2004-10-25 through Sunday 2004-10-31 (calendar week 1817), and evaluation >= 2004-11-01 00:00:00 UTC (1099267200). Block integrity: Monday-aligned calendar weeks align exactly with both Monday split boundaries so block IDs are globally disjoint (dev <= 1816, eval >= 1818) with no incomplete straddling boundary weeks. Leakage checks: all target tertiles, prior quintiles, raw_action mappings, and four paid scalar thresholds are fitted once solely on development inside fit(data, seed), passed as compact JSON state, and applied row-wise without retraining in score(state, data); neither block nor original_row_id enters any feature or prediction.",
+      "budget": 0.75
+    },
+    "attempt": 1,
+    "source": "uci_360",
+    "archive": "d4a64013fb385288a8a48d9d193ca7079b2e1bbddf6f8d458feb8c08ab2b8a2a",
+    "fit": "6b0a6ec10b4144e697d5e74617566bee0e55d61ee2123bdf69fee23d0f09bfc3",
+    "audit": "f1d9e84f94e8d875e6750a8b7c56482578c9b415199273633466a93406cb7dca",
+    "runtime": {
+      "worker": "cd14d08b6c22c2642c2ec4ad54dd3bcb01b1a4869b94b24d8c924df41572559c",
+      "libraries": "ebed87d38970c8f22e530ffd570b972eb1fb67429243e92b3e2dae2b2c44f9f1",
+      "deno": "428008ea031e5de664a50d321e1f628bde45d6d40d333e861868b1af412340b2",
+      "host": "8d16290eff2066cb23736d1866730cd3104d709d537d21d87bcae26e08ec6fc2"
+    },
+    "split_hashes": [
+      "7ba3a94a08b02570e73ff1f6a3e46cbd7b7b04894e277a105d60c35401b09a31",
+      "c3f19a9cb89ad7a380e476302856ecf364386da01d2e0eb527f16ea317287a75"
+    ]
+  },
+  "fit": {
+    "state": {
+      "k": 3,
+      "m_bins": 5,
+      "y_edges": [
+        1.3,
+        2.3
+      ],
+      "m_edges": [
+        915.0,
+        1016.0,
+        1113.0,
+        1268.0
+      ],
+      "raw_map": [
+        0,
+        0,
+        1,
+        2,
+        2
+      ],
+      "thresholds": [
+        842.0,
+        839.0,
+        1656.0,
+        986.0
+      ],
+      "threshold_quantiles": [
+        0.35,
+        0.5,
+        0.6,
+        0.55
+      ],
+      "channels": [
+        "PT08.S2(NMHC)",
+        "PT08.S3(NOx)",
+        "PT08.S4(NO2)",
+        "PT08.S5(O3)"
+      ],
+      "dev_n": 3931
+    },
+    "count": 3931,
+    "width": 9,
+    "hash": "46b32092d8f11a78d84a3004c471f10f6465ec3a07bd58eb949fd1cd6a5fe935"
+  },
+  "audit": {
+    "pass": true,
+    "findings": "Checked by reading the code and recomputing the dates; nothing was run. Column mapping is correct: ID, Date, CO(GT) target, PT08.S1 as m, S2–S5 as paid bits. Both cutoffs are Mondays (blocks: development ≤1816, embargo 1817, evaluation ≥1818), and raw sizes 5478/3711 match the archive's hourly span. Tertiles, quintiles, raw_action and thresholds are fitted only on development; score applies frozen state row-wise, and ID and block never enter a feature. The -200 and -1e30 sentinels are masked without imputation, and GT co-pollutants are never loaded. No file, network, dynamic-execution or mutable-global use. Non-blocking notes: unit costs are proxies; one city, one year and seasonal drift limit external validity; about 23 evaluation blocks, the last (2005-04-04) holding at most 15 rows; the S3 bit has inverse polarity to NOx concentration; thresholds are per-channel grid optima given m, so 'full-access-optimal' overstates; 'CC BY 4.0 noncommercial' is self-contradictory.",
+    "repairs": []
+  },
+  "screen": {
+    "metrics": {
+      "gain_ar": 0.0,
+      "gain_j": -0.0015930386235568084,
+      "mean_delta": -0.0019241323820355372,
+      "worst_a": 0.36294866297335115
+    },
+    "details": {
+      "scope": "Early descriptive screen on one holdout. Positive gains favor A on worst-class error. Positive mean_delta increases error versus raw. No generalization claim.",
+      "design": "A optimizes one question and state-dependent rate. AR refits adaptively over all full-purchase minimizers. J optimizes one question at a constant rate. All fit randomized decoders. Natural row weights. Missing arms use raw.",
+      "budget": 0.75,
+      "guard_margin": 0.01,
+      "raw_mean": 0.2878228782287823,
+      "evaluation": {
+        "A": {
+          "worst": 0.36294866297335115,
+          "mean": 0.28589874584674674,
+          "initial_rate": 0.7813902170711846,
+          "rate": 0.75,
+          "guard_pass": true,
+          "bit": 0
+        },
+        "AR": {
+          "worst": 0.36294866297335115,
+          "mean": 0.28589874584674674,
+          "initial_rate": 0.7813902170711846,
+          "rate": 0.75,
+          "guard_pass": true,
+          "bit": 0
+        },
+        "J": {
+          "worst": 0.36135562434979435,
+          "mean": 0.2860868238994134,
+          "initial_rate": 0.75,
+          "rate": 0.75,
+          "guard_pass": true,
+          "bit": 0
+        }
+      },
+      "heldout_guard_pass": true,
+      "guard_rule": "Mean error at most raw + 0.01. Keep failures visible without reselection.",
+      "development_n": 3931,
+      "evaluation_n": 3252,
+      "classes": 3,
+      "development_worst": {
+        "full": [
+          0.23746095075439014,
+          0.2621462284979602,
+          0.2563039647336969,
+          0.27022912756103445
+        ],
+        "adaptive": [
+          0.23746095075439008,
+          0.26214622849796027,
+          0.2563039647336969,
+          0.2702291275610344
+        ],
+        "constant": [
+          0.24001361565130985,
+          0.26261920023142904,
+          0.2594728545481831,
+          0.27100237811798844
+        ]
+      },
+      "ties": {
+        "tolerance": 1e-07,
+        "full": [
+          0
+        ],
+        "development": {
+          "A": [
+            0
+          ],
+          "AR": [
+            0
+          ],
+          "J": [
+            0
+          ]
+        },
+        "rule": "Zero-based bits. Break worst-error ties by mean error then index.",
+        "heldout_ar": true,
+        "heldout_j": false
+      },
+      "sensitivity": {
+        "blocks": 23,
+        "draws": 500,
+        "valid_all_classes": 500,
+        "seed": 1719,
+        "p025_p975": {
+          "gain_ar": [
+            0.0,
+            0.0
+          ],
+          "gain_j": [
+            -0.006031165395121857,
+            0.005623972692463121
+          ],
+          "mean_delta": [
+            -0.01949669781149327,
+            0.017056551323836506
+          ],
+          "worst_a": [
+            0.3333056138831054,
+            0.3929793646044907
+          ]
+        },
+        "method": "Paired block resampling with fixed fits and batch rebalancing. Ranges omitted below 100 complete draws. Descriptive sensitivity only."
+      }
+    }
+  },
+  "prepared_rows_sha256": "0c0fa12a9d47e871942fa1025b789182b1b8216ed56007906236469a3eb85051"
+}

@@ -1,0 +1,169 @@
+{
+  "novelty": {
+    "astra": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "dev_max_gap_5pp",
+        "dev_max_saving",
+        "gain_cr5_c",
+        "gain_cr5_c_lo",
+        "gain_cr5_c_hi",
+        "gain_cr_eq_c",
+        "mean_err_delta_hi"
+      ],
+      "finding": "The electricity frontier establishes a meaningful negative boundary. Across all development budgets, joint redesign saved at most 0.208 percentage points of review against fully refitted conditional questions. Held-out mean accuracy improved substantially, yet equal-budget redesign reduced asymmetric loss by only 0.00018. This isolates the limited operational value of redesign despite substantial value from purchasing information.",
+      "limitation": "The five-point saving prediction failed even on development. The held-out comparison reversed direction, although its simultaneous interval includes zero. The lottery criterion characterizes implementability, and disconnected advantage intervals establish possibility. Neither predicts consequential gains against fully refitted conditional questions. Repeated threshold ties across archives further weaken the practical novelty claim.",
+      "next_test": "Test whether one full-review-optimal question policy can serve changing wearable transmission budgets without redesign. Optimize a single shared full-review witness across the entire development frontier, then freeze it and compare against joint redesign and budget-specific adaptive refitting on unseen people. Use simultaneous participant-clustered bounds on maximum transmission savings at matched worst-activity risk and preserved mean accuracy. An upper bound below five percentage points would establish practical sufficiency of the shared policy. Gains against only the shared witness would isolate commitment costs."
+    },
+    "neon": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "dev_max_gap_5pp",
+        "dev_max_saving",
+        "dev_gap_eq",
+        "gain_cr5_c",
+        "gain_cr5_c_hi",
+        "gain_cr_eq_c",
+        "gain_cf_eq_c",
+        "mean_err_delta_c",
+        "mean_err_delta_hi"
+      ],
+      "finding": "On UCI 235 electricity under asymmetric loss, exact frontier search certified a clean negative boundary: dev_max_gap_5pp=-0.00182 and dev_max_saving=0.00208 prove no five-point review saving exists anywhere on [0,0.95], with equal-budget dev_gap_eq=7.9e-5. While querying cuts loss and mean error (worst_c=0.143 vs worst_raw=0.222; mean_err_delta_c=-0.081), held-out gains over full-review conditional refit (gain_cr_eq_c=0.00018, gain_cr5_c=-0.00128) and constant-rate querying (gain_cf_eq_c=0.00039) vanish. Alongside CIFAR-100N (gain_cr_c_75=0.0014), this shifts the story toward when modular question design suffices, though no real-data joint-redesign win yet supports an oral claim.",
+      "limitation": "The central positive prediction—joint question redesign beating modular full-review refitting (CR/AR)—failed on every archive, including electricity's certified null (dev_max_saving=0.00208, gain_cr5_c_hi=1.5e-5). Yet electricity tested only four nested thresholds of one scalar sensor, leaving unclear whether modularity is general or a 1D-menu artifact, with no theorem bounding CR-C regret or closing thm:menu's post-purchase gap. Meanwhile, priority against Becker (2022), Kerrigan et al. (2026), Poiani et al. (2024), and Franc et al. (2023) remains unverified from absent sources, and faithful published action-directed or selective-deferral rivals remain untested.",
+      "next_test": "Run the exact frontier protocol on an independent public multi-channel archive with non-nested binary queries (distinct archived sensors or diagnostic features resolving conflicting class pairs) under asymmetric costs where unreviewed and full-review worst classes diverge. Benchmark joint C against strongest rivals: full-review conditional refit CR, lottery L, and a faithful published selective-deferral or action-directed policy (Kerrigan et al. 2026; Franc et al. 2023). Failure condition: dev_max_saving<0.05, held-out simultaneous 95% lower bound <=0 versus any rival, or mean_err_delta_hi>0; failure closes the mechanism loophole and motivates proving a general CR-sufficiency bound."
+    },
+    "fable": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "dev_max_gap_5pp",
+        "dev_max_saving",
+        "dev_gap_eq",
+        "gain_cr5_c",
+        "gain_cr5_c_hi",
+        "gain_cr_eq_c",
+        "gain_cf_eq_c",
+        "mean_err_delta_c",
+        "dev_b_star"
+      ],
+      "finding": "The strongest evidence is an exact negative. dev_max_gap_5pp=-0.0018 certifies that at no budget on [0,0.95] does joint question choice beat refitted full-review questions (CR) given five extra review points. dev_max_saving=0.0021 bounds redesign value across the frontier, and dev_gap_eq=7.9e-5. Held out, gain_cr5_c=-0.0013 and gain_cr_eq_c=0.0002. The strict-positive-gap prediction failed. Together with the CIFAR-100N CR null, question choice looks inert against the strongest rival; mean_err_delta_c=-0.081 reflects buying the bit, not joint design.",
+      "limitation": "The null may be structural: one group, four nested thresholds of one scalar on three ordinal bands, and dev_b_star=0.95 at the search edge, where gain_cf_eq_c=0.0004 shows routing is inert too. gain_cr5_c_hi=1.5e-5 is marginally positive, so held-out reversal is not certified, and the frontier certificate is in-sample. The analytic construction of strict joint advantage is unrealized on any independent archive. No theorem states when CR suffices. Novelty against randomized-coverage and learning-to-defer work cannot be verified from the supplied sources.",
+      "next_test": "Prove, not simulate, a dual condition: C equals CR whenever each prediction's Bayes-optimal question under the budget-B least-favorable band weights lies in a full-review optimum's support; determine whether nested single-sensor thresholds satisfy it. Then run one frozen frontier test where it fails: UCI 235 with non-nested bits from its three sub-metering channels, same asymmetric loss and weekly blocks. Strongest rival: CR with five extra review points, plus CF. Failure: dev_max_gap_5pp<=1e-6 or gain_cr5_c_lo<=0; then consolidate as theory plus a negative boundary and drop empirical superiority."
+    }
+  },
+  "theory": {
+    "astra": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "dev_max_gap_5pp",
+        "dev_max_saving",
+        "gain_cr5_c",
+        "gain_cr5_c_lo",
+        "gain_cr5_c_hi",
+        "gain_cr_eq_c",
+        "mean_err_delta_hi"
+      ],
+      "finding": "The electricity frontier establishes a meaningful negative boundary. Across development budgets, the maximum review saving against fully refitted conditional questions was only 0.208 percentage points. The convex breakpoint argument supports this finite-distribution certificate. Held-out mean accuracy improved, but equal-budget redesign reduced worst-band loss by only 0.000178.",
+      "limitation": "The predicted five-point saving failed even in development. Held-out superiority reversed numerically, with the simultaneous interval spanning zero. The lottery implementability theorem and disconnected-advantage construction establish feasibility and possibility, respectively. Neither explains when full-review question refitting becomes practically insufficient. The observed boundary remains specific to one estimated distribution and threshold menu.",
+      "next_test": "Prove a breakpoint certificate for whether one fixed full-review-optimal conditional question distribution can support every budget through adaptive thinning and decoder refitting. Compare this reusable design with unrestricted joint redesign and the stronger budget-specific full-review refit. Freeze the certificate on development data and test its predicted savings under archived temporal drift. A uniform saving below one percentage point or failure of held-out accuracy preservation defeats the operational redesign claim."
+    },
+    "neon": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "dev_max_gap_5pp",
+        "dev_max_saving",
+        "dev_gap_eq",
+        "gain_cr5_c",
+        "gain_cr5_c_lo",
+        "gain_cr5_c_hi",
+        "gain_cr_eq_c",
+        "worst_c",
+        "worst_raw",
+        "mean_err_delta_c",
+        "macro_viol_c"
+      ],
+      "finding": "Exact piecewise-linear frontier certification on UCI electricity with asymmetric loss establishes a clean negative boundary against full-review conditional refitting (CR): dev_max_gap_5pp=-0.00182 certifies zero strict 5pp review savings anywhere on [0,0.95], bounding maximum horizontal saving to dev_max_saving=0.00208 and equal-budget gain to dev_gap_eq=7.89e-5. Held-out transfer confirms this collapse (gain_cr5_c=-0.00128, gain_cr5_c_lo=-0.0559, gain_cr5_c_hi=1.45e-5; gain_cr_eq_c=0.00018) even though review improves both worst-band loss (worst_c=0.143 vs worst_raw=0.222) and mean error (mean_err_delta_c=-0.0813). Together with paid_cond_refit_boundary, this identifies CR—not independent lotteries—as the decisive theoretical benchmark.",
+      "limitation": "No theorem characterizes when budget-aware question redesign beats CR under informative predictions M. Current proofs address uninformative free signals (thm:menu and thm:sharp still lack the post-purchase non-informativeness restriction, alongside unproved stopping and coarsening claims) or lottery separation (D<=1 with a loose dilution bound), leaving CR unanalyzed beyond a synthetic construction. Because electricity tested four nested thresholds and CIFAR-100N used symmetric loss, current nulls cannot distinguish general CR sufficiency from absent dual-prior rotation across non-nested incomparable questions.",
+      "next_test": "First, prove analytically (closing thm:menu/thm:sharp's post-purchase gap) the minimax dual-prior rotation theorem for C(B) versus strongest rival CR(B): fixed dual class weights make Bayes-optimal questions budget-invariant, so C=CR inside the full-review normal cone and f_CR(B)-f_C(B) is bounded by rotated value-of-information regret. Second, test this necessary condition via exact frontier certification on an existing archive combining non-nested incomparable binary probes with asymmetric class costs that rotate bottleneck classes between B=1 and B<1. Failure condition: dev_max_gap_5pp<=0, dev_max_saving<0.05, gain_cr5_c_lo<=0, or macro_viol_c>0 defeats practical redesign and certifies CR sufficiency."
+    },
+    "fable": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "dev_max_gap_5pp",
+        "dev_max_saving",
+        "dev_gap_eq",
+        "gain_cr_eq_c",
+        "gain_cr5_c",
+        "gain_cr5_c_lo",
+        "gain_cr5_c_hi",
+        "gain_cf_eq_c",
+        "dev_b_star",
+        "mean_err_delta_hi"
+      ],
+      "finding": "Exact frontier enumeration certifies the null across all budgets, not one. dev_max_gap_5pp=-0.0018 and dev_max_saving=0.0021 mean refitting full-review-optimal thresholds costs at most 0.2pp of review rate anywhere on the development frontier; dev_gap_eq=7.9e-5 and held-out gain_cr_eq_c=0.0002 agree. Review helps without accuracy loss (mean_err_delta_hi=-0.053), but that credits buying the bit, not joint design. With earlier ties and nulls on the image and threshold archives, this is a meaningful boundary: the constructed joint-over-refit advantage remains unrealized on archived data.",
+      "limitation": "The strict-gap branch of a two-sided prediction failed, and no theorem explains why. The certificate is an exact LP statement about one development sample (one group, three bands, four nested thresholds), not a population result. Held-out reversal is unresolved: gain_cr5_c_hi=1.5e-5 barely exceeds zero while gain_cr5_c_lo=-0.056. dev_b_star=0.95 is a degenerate endpoint where routing is also inert (gain_cf_eq_c=0.0004). The analytic separation uses a nonbinding mean cap and claims no prevalence, so theory and data currently describe disjoint regimes.",
+      "next_test": "Prove, not simulate, a conjectured dual-drift separation theorem. By Lagrangian decoupling over m, each prediction's optimal question depends only on dual class weights. Under any fixed-weight (Bayes) objective, adaptive refit then equals joint at every budget, and a strict gap requires multipliers at B selecting a question outside the full-review optimal support. With the rule frozen, read multipliers from existing CIFAR-100N and electricity LPs, no new archive. Strongest rival: nested-menu dominance alone explains ties. Fails if supports coincide yet development regret exceeds 1e-6; conflict without regret shows the condition is only necessary."
+    }
+  },
+  "empirical": {
+    "astra": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "dev_max_gap_5pp",
+        "dev_max_saving",
+        "gain_cr_eq_c",
+        "gain_cr5_c",
+        "gain_cr5_c_lo",
+        "gain_cr5_c_hi",
+        "mean_err_delta_hi"
+      ],
+      "finding": "The electricity frontier establishes a meaningful negative boundary. Across development budgets, redesign saves at most 0.208 percentage points of review against fully refitted conditional questions. Held-out mean accuracy improves substantially over raw prediction, yet equal-budget redesign reduces worst-band loss by only 0.000178. The strongest rival captures nearly all the benefit.",
+      "limitation": "The five-point saving prediction failed even in development. Held-out superiority remains unresolved, with a simultaneous interval of approximately [-0.05591, 0.000015]. Earlier image experiments also showed reversals and frequent accuracy violations. Constructed separations establish possibility, while their practical occurrence on independent archives remains unconfirmed. The frontier permits different full-review-optimal question distributions at different budgets.",
+      "next_test": "Test whether one full-review-optimal question distribution can serve an entire changing budget schedule. Optimize the strongest such committed rival jointly across development frontier breakpoints, allowing budget-specific routing and decoder refits. Freeze it and compare against budget-specific joint design on archived chronological blocks with simultaneous uncertainty and identical transmission accounting. Failure occurs if redesign cannot save five review points at matched worst-band loss without worsening mean accuracy. This distinguishes operational commitment costs from the already-small per-budget redesign benefit."
+    },
+    "neon": {
+      "recommendation": "CONSOLIDATE",
+      "oral_case": false,
+      "anchors": [
+        "dev_max_gap_5pp",
+        "dev_max_saving",
+        "dev_gap_eq",
+        "dev_b_star",
+        "gain_cr_eq_c",
+        "gain_cr5_c",
+        "gain_cr5_c_lo",
+        "gain_cr5_c_hi",
+        "gain_cf_eq_c",
+        "mean_err_delta_c",
+        "macro_viol_c"
+      ],
+      "finding": "Exact [0, 0.95] frontier search on asymmetric-loss household electricity certifies a decisive negative boundary for budget-coupled question redesign: dev_max_gap_5pp (-0.00182) rules out any 5pp review-rate saving and dev_max_saving caps maximum horizontal saving across [0, 1] at 0.21pp (dev_gap_eq 0.008pp). Held-out 2010 evaluation confirms this null (gain_cr_eq_c 0.00018; gain_cr5_c -0.00128, 4-week block CI gain_cr5_c_lo -0.05591 to gain_cr5_c_hi 0.000015) without mean-error harm (mean_err_delta_c -0.08125, macro_viol_c 0.0). Together with CIFAR-100N, CIFAR-10H/N, and ImageNet-16H nulls, full-review conditional refitting (CR) empirically matches joint redesign (C).",
+      "limitation": "The positive joint-redesign hypothesis fails across every archived dataset, leaving the analytic separation unrealized empirically. Meanwhile, the electricity frontier study provides narrow confirmation for a general negative boundary: it evaluates one household with four nested thresholds of a single scalar sensor, and negative dev_max_gap_5pp forces dev_b_star to 0.95, where adaptive routing nearly vanishes (gain_cf_eq_c 0.00039), mean_err_delta_c reflects 95% review, and 4-week block uncertainty remains wide (gain_cr5_c_lo -0.05591). Elsewhere, unregularized LP routing fails robustness, breaching the 1pp macro guard on 30% of CIFAR-100N groups and reversing under temporal shift on air.",
+      "next_test": "Consolidate into a pre-registered confirmation study of the decoupled-CR boundary. Compute exact [0, 1] frontier dev_max_saving certificates on the non-nested 31-mask CIFAR-100N groups alongside the underway multi-domain results, and test frozen interior-budget policies (not boundary dev_b_star=0.95) comparing joint C against decoupled CR and constant-rate CF under regularized guards with cluster/block simultaneous CIs. The negative redesign boundary holds if 95% upper bounds on C minus CR stay below 0.01; decoupled CR routing is practically confirmed only if its lower bound over CF exceeds 0.01 with zero macro_viol_c and non-positive mean_err_delta_c."
+    },
+    "fable": {
+      "recommendation": "CONSOLIDATE",
+      "oral_case": false,
+      "anchors": [
+        "dev_max_gap_5pp",
+        "dev_max_saving",
+        "dev_gap_eq",
+        "gain_cr5_c_hi",
+        "gain_cr5_c_lo",
+        "gain_cr_eq_c",
+        "gain_cf_eq_c",
+        "dev_b_star",
+        "mean_err_delta_hi"
+      ],
+      "finding": "The exact frontier certifies a boundary. dev_max_gap_5pp=-0.0018 means joint design absorbs a five-point review handicap at no budget in [0,0.95]; dev_max_saving=0.0021 caps the review saving from redesigning the question at 0.2 points. Held out, gain_cr5_c_hi=1.5e-5 gives no support for superiority and gain_cr_eq_c=0.0002. Asymmetric loss, the lever expected to make question choice budget-dependent, did not. Refitting full-review conditional questions suffices here, a certifiable decoupling rule consistent with the 25/50% nulls and CIFAR-100N.",
+      "limitation": "The strict-gap branch of the prediction failed, so no archive shows a constructed joint advantage realized on independent data. The certificate is in-sample, one group, on nested thresholds of one scalar. dev_b_star=0.95 is an endpoint argmax of a negative gap, so held-out gain_cr_eq_c, gain_cf_eq_c and mean_err_delta_hi=-0.053 sit near full review, where policies nearly coincide. gain_cr5_c_lo=-0.056 shows a wide band, and no two-sided equivalence interval exists at interior budgets. The certificate has never returned a positive, so its discriminating power is untested.",
+      "next_test": "Consolidate as theory plus a certified sufficiency boundary. On the same electricity table, freeze interior budgets at the development frontier breakpoints. Report weekly moving-block simultaneous two-sided intervals for equal-budget W(CR_eq)-W(C), and block-bootstrap dev_max_saving. Strongest rival: adaptive refit CR of full-review conditional questions. Sufficiency stands if every upper bound is below 0.01 and resampled dev_max_saving stays below 0.05. An upper bound of 0.01 or more, or a resampled saving of 0.05 or more, leaves the boundary unestablished and reopens exploration."
+    }
+  }
+}

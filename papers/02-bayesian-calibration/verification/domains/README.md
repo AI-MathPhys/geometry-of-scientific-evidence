@@ -8,6 +8,8 @@ A monitoring station can [request a second sensor reading](air/README.md) to est
 
 The two forecasting and monitoring splits move forward in time. The wearable test uses people excluded from both model training and policy fitting. The evaluation sets contain 3,252 air monitoring hours, 7,468 electricity forecasts and 1,387 overlapping movement windows from nine people. All measurements come from the linked UCI archives. We model the charge for a bit. We have no observations of the energy cost of requesting it or of the outcome of a deployment.
 
+Two further studies probe the same distinction. A [continuous budget comparison](electricity/round-5/README.md) tests whether redesigning a meter query can save access when underestimating load costs more. Three [exploratory screens](screens/README.md) expand the measurement menu to valve diagnosis, heterogeneous air sensors and next-hour traffic volume.
+
 ## When routing helps
 
 The [common protocol](shared/design.json) minimized the largest of the three class errors at a fixed expected purchase rate. It constrained overall error on development data to at most one percentage point above the free prediction. Overall error uses the observed class frequencies. The constraint need not survive a change in population. During evaluation, each policy adjusted its purchase probabilities to the target rate using only the frequencies of the free predictions in the entire evaluation batch. This comparison requires batch access and does not establish online forecasting performance.

@@ -1,0 +1,8 @@
+{
+  "name": "electricity",
+  "table": {
+    "schema": "Post-split rows [group, y, m, h, block]. One household (group=0). The target y is the next hour's mean power band, m is the same hour yesterday's band (both 0,1,2), and h is the last completed hour's power quintile (0..4). Only m is free. Buy at most one bit h >= k with k in 1..4. Never observe h directly to route or predict. Block is a week index for uncertainty only.",
+    "brief": "Can a household energy planner choose a load band more reliably when the threshold requested from a smart meter depends on the day-lag forecast? Use UCI 235, DOI 10.24432/C58K54. All bands fixed on 2007. Policy development 2008-09 and evaluation 2010. Compare joint design with adaptive routing of a threshold chosen for full coverage and constant-rate review at matched expected query rates. Report worst-band error, mean error and achieved rate. Use weekly blocks for uncertainty. This is a historical replay in one home. Costs represent access to information, not observed tariffs. Rebalancing on evaluation-wide m frequencies is an offline comparison only.",
+    "data_sha256": "d02b78573809b9383fed6836aedf4ed5f073eca893b00c98e15df0ca29457ab8"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "outcome": "REFUTED",
+  "anchors": [
+    "dev_max_gap_5pp",
+    "dev_max_saving",
+    "gain_cr5_c",
+    "gain_cr5_c_hi",
+    "gain_cr_eq_c",
+    "mean_err_delta_hi"
+  ],
+  "finding": "Joint question selection did not beat adaptive routing with refitting. The development frontier gap is negative at every budget (dev_max_gap_5pp=-0.0018), so the registered falsifier fires: no five-point review saving exists, and the largest equal-loss saving is 0.21 review points (dev_max_saving). On 2010 data the handicapped rival is slightly better (gain_cr5_c=-0.0013) and equal-budget redesign is worth 0.0002 (gain_cr_eq_c). Mean accuracy was not sacrificed (mean_err_delta_hi=-0.053). Asymmetric loss does not rescue superiority; only the prediction's negative branch held.",
+  "limitation": "The certificate is exact only for plug-in 2008-09 frequencies of one household, three bands and four nested thresholds. It carries no sampling uncertainty and says nothing about non-nested questions. Because the maximum is negative, B*=0.95 is a corner where the rival gets full review, so gain_cr_eq_c and gain_cf_eq_c barely probe redesign or routing at scarce budgets. gain_cr5_c_hi=1.5e-5 is marginally positive, so held-out reversal is not formally established. The either/or prediction could not fail as registered.",
+  "next_test": "Prove a regret-transfer bound: for any question family, the review saving of joint design over CR at any budget is at most a computable function of the full-review regret of budget-optimal questions, with a matching constructed lower-bound instance. Then freeze that regret from development data for every group in the electricity, CIFAR-10H and CIFAR-100N archives and predict held-out savings. Falsified if any group's saving exceeds the bound with simultaneous confidence, or if no synthetic instance reaches five points. Strongest comparator: CR_plus5 and matched-budget confidence-based learning-to-defer."
+}

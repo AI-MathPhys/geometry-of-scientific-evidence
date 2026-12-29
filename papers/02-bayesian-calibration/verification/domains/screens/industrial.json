@@ -1,0 +1,323 @@
+{
+  "source": {
+    "id": "uci_447",
+    "url": "https://archive.ics.uci.edu/static/public/447/condition+monitoring+of+hydraulic+systems.zip",
+    "sha256": "24128aad2ee45eea7e6b63ebbd9992cdf25d0483a2cebefbfc13bc69079af1f2",
+    "bytes": 76601704,
+    "citation": "Condition monitoring of hydraulic systems. UCI Machine Learning Repository. https://doi.org/10.24432/C5CW21",
+    "terms": "CC BY 4.0"
+  },
+  "freeze": {
+    "adapter": {
+      "members": [
+        {
+          "name": "profile.txt",
+          "header": false,
+          "delimiter": "\t",
+          "decimal": "."
+        },
+        {
+          "name": "EPS1.txt",
+          "header": false,
+          "delimiter": "\t",
+          "decimal": ".",
+          "stats": [
+            "mean",
+            "std",
+            "min",
+            "max"
+          ]
+        },
+        {
+          "name": "VS1.txt",
+          "header": false,
+          "delimiter": "\t",
+          "decimal": ".",
+          "stats": [
+            "mean",
+            "std",
+            "min",
+            "max"
+          ]
+        },
+        {
+          "name": "FS1.txt",
+          "header": false,
+          "delimiter": "\t",
+          "decimal": ".",
+          "stats": [
+            "mean",
+            "std",
+            "min",
+            "max"
+          ]
+        },
+        {
+          "name": "PS1.txt",
+          "header": false,
+          "delimiter": "\t",
+          "decimal": ".",
+          "stats": [
+            "mean",
+            "std",
+            "min",
+            "max"
+          ]
+        },
+        {
+          "name": "PS2.txt",
+          "header": false,
+          "delimiter": "\t",
+          "decimal": ".",
+          "stats": [
+            "mean",
+            "std",
+            "min",
+            "max"
+          ]
+        },
+        {
+          "name": "PS3.txt",
+          "header": false,
+          "delimiter": "\t",
+          "decimal": ".",
+          "stats": [
+            "mean",
+            "std",
+            "min",
+            "max"
+          ]
+        }
+      ],
+      "split": {
+        "kind": "groups",
+        "columns": [
+          0,
+          2,
+          3
+        ]
+      },
+      "source": "import math\nimport numpy as np\n\n_MISSING = -1e29\n_NUM_STATES = 16\n_Q_GRID = (50, 25, 75)\n\n\ndef _valid_row(row):\n    if len(row) < 30:\n        return False\n    for idx in (0, 1, 2, 3, 4, 6, 7, 9, 10, 11, 14, 15, 18, 21, 22, 23, 27):\n        v = row[idx]\n        if v is None:\n            return False\n        fv = float(v)\n        if not math.isfinite(fv) or fv <= _MISSING:\n            return False\n    if row[0] < 0 or row[1] < 0 or row[2] < 0 or row[3] < 0 or row[4] < 0:\n        return False\n    return True\n\n\ndef _block_id(row):\n    cooler = int(round(float(row[1])))\n    pump = int(round(float(row[3])))\n    accum = int(round(float(row[4])))\n    return cooler * 100000 + pump * 1000 + accum\n\n\ndef _eps_feats(row):\n    mean_v = float(row[6])\n    std_v = float(row[7])\n    peak_v = float(row[9]) - mean_v\n    return mean_v, std_v, peak_v\n\n\ndef _paid_vals(row):\n    return (\n        float(row[10]),\n        float(row[11]),\n        float(row[14]),\n        float(row[15]),\n        float(row[21]) - float(row[18]),\n        float(row[22]),\n        float(row[23]),\n        float(row[27]),\n    )\n\n\ndef _assign_state(f0, f1, f2, e0, e1, e2):\n    q0 = 0\n    if f0 > e0[0]:\n        q0 += 1\n    if f0 > e0[1]:\n        q0 += 1\n    if f0 > e0[2]:\n        q0 += 1\n    q1 = 1 if f1 > e1[q0] else 0\n    q2 = 1 if f2 > e2[2 * q0 + q1] else 0\n    return 4 * q0 + 2 * q1 + q2\n\n\ndef _cmi(m_arr, y_arr, b_arr, k):\n    n = len(y_arr)\n    if n == 0:\n        return 0.0\n    total = 0.0\n    for s in range(_NUM_STATES):\n        mask_s = m_arr == s\n        ns = int(np.sum(mask_s))\n        if ns == 0:\n            continue\n        ys = y_arr[mask_s]\n        bs = b_arr[mask_s]\n        ny = np.bincount(ys, minlength=k)\n        for bv in (0, 1):\n            mask_b = bs == bv\n            nb = int(np.sum(mask_b))\n            if nb == 0:\n                continue\n            nby = np.bincount(ys[mask_b], minlength=k)\n            for c in range(k):\n                cnt = int(nby[c])\n                if cnt > 0:\n                    total += cnt * math.log((cnt * ns) / (nb * int(ny[c])))\n    return total / float(n)\n\n\ndef fit(data, seed):\n    rows = [r for r in data if _valid_row(r)]\n    if not rows:\n        raise ValueError('No eligible development rows')\n    raw_y = [int(round(float(r[2]))) for r in rows]\n    classes = sorted(set(raw_y))\n    k = len(classes)\n    if k < 2 or k > 6:\n        raise ValueError('Unexpected class count')\n    c2i = {c: i for i, c in enumerate(classes)}\n    y_arr = np.array([c2i[v] for v in raw_y], dtype=np.int64)\n\n    eps = np.array([_eps_feats(r) for r in rows], dtype=np.float64)\n    f0 = eps[:, 0]\n    f1 = eps[:, 1]\n    f2 = eps[:, 2]\n\n    e0 = [float(x) for x in np.percentile(f0, [25.0, 50.0, 75.0])]\n    q0_arr = np.zeros(len(rows), dtype=np.int64)\n    q0_arr += (f0 > e0[0]).astype(np.int64)\n    q0_arr += (f0 > e0[1]).astype(np.int64)\n    q0_arr += (f0 > e0[2]).astype(np.int64)\n\n    f1_med = float(np.median(f1))\n    e1 = []\n    q1_arr = np.zeros(len(rows), dtype=np.int64)\n    for i in range(4):\n        idx = q0_arr == i\n        t = float(np.median(f1[idx])) if np.any(idx) else f1_med\n        e1.append(t)\n        q1_arr[idx] = (f1[idx] > t).astype(np.int64)\n\n    f2_med = float(np.median(f2))\n    e2 = []\n    q2_arr = np.zeros(len(rows), dtype=np.int64)\n    for i in range(4):\n        for j in range(2):\n            idx = (q0_arr == i) & (q1_arr == j)\n            t = float(np.median(f2[idx])) if np.any(idx) else f2_med\n            e2.append(t)\n            q2_arr[idx] = (f2[idx] > t).astype(np.int64)\n\n    m_arr = 4 * q0_arr + 2 * q1_arr + q2_arr\n\n    g_counts = [int(np.sum(y_arr == c)) for c in range(k)]\n    g_best = max(range(k), key=lambda c: (g_counts[c], -c))\n    raw_action = []\n    for s in range(_NUM_STATES):\n        idx = m_arr == s\n        if np.any(idx):\n            ys = y_arr[idx]\n            cnts = [int(np.sum(ys == c)) for c in range(k)]\n            best = max(range(k), key=lambda c: (cnts[c], g_counts[c], -c))\n            raw_action.append(int(best))\n        else:\n            raw_action.append(int(g_best))\n\n    paid = np.array([_paid_vals(r) for r in rows], dtype=np.float64)\n    bit_thresholds = []\n    bit_percentiles = []\n    for j in range(paid.shape[1]):\n        col = paid[:, j]\n        best_t = float(np.percentile(col, 50.0))\n        best_q = 50\n        best_score = -1.0\n        for q in _Q_GRID:\n            t = float(np.percentile(col, float(q)))\n            b = (col > t).astype(np.int64)\n            rate = float(np.mean(b))\n            if rate < 0.15 or rate > 0.85:\n                continue\n            sc = _cmi(m_arr, y_arr, b, k)\n            if sc > best_score:\n                best_score = sc\n                best_t = t\n                best_q = int(q)\n        bit_thresholds.append(float(best_t))\n        bit_percentiles.append(int(best_q))\n\n    return {\n        'classes': [int(c) for c in classes],\n        'e0': e0,\n        'e1': e1,\n        'e2': e2,\n        'raw_action': raw_action,\n        'bit_thresholds': bit_thresholds,\n        'bit_percentiles': bit_percentiles,\n    }\n\n\ndef score(state, data):\n    c2i = {int(c): i for i, c in enumerate(state['classes'])}\n    e0 = [float(x) for x in state['e0']]\n    e1 = [float(x) for x in state['e1']]\n    e2 = [float(x) for x in state['e2']]\n    raw_action = [int(a) for a in state['raw_action']]\n    thresholds = [float(t) for t in state['bit_thresholds']]\n\n    out = []\n    for r in data:\n        if not _valid_row(r):\n            continue\n        yv = int(round(float(r[2])))\n        if yv not in c2i:\n            continue\n        orig_id = int(round(float(r[0])))\n        blk = int(_block_id(r))\n        y = int(c2i[yv])\n        f0, f1, f2 = _eps_feats(r)\n        m = int(_assign_state(f0, f1, f2, e0, e1, e2))\n        act = int(raw_action[m])\n        pvals = _paid_vals(r)\n        bits = [1 if pvals[j] > thresholds[j] else 0 for j in range(len(thresholds))]\n        out.append([orig_id, blk, y, m, act] + bits)\n    return out\n",
+      "schema": "Each output row is [original_row_id, block, y, m, raw_action, bit1, bit2, bit3, bit4, bit5, bit6, bit7, bit8] of plain nonnegative Python ints. original_row_id: 0-based cycle index prepended by host (2205 hydraulic 60s working cycles, no timestamps). block: unique operating-condition cell cooler*100000 + pump*1000 + accumulator from profile.txt columns (c0,c2,c3), globally disjoint across development and evaluation. y: 4-class hydraulic valve fault grade from profile.txt c1 sorted ascending (0=73 close to failure, 1=80 severe lag, 2=90 small lag, 3=100 optimal switching). m: 16-state free prior (0..15) built strictly from cheap motor-power EPS1.txt per-cycle summaries via development-fitted hierarchical conditional quantiles (4 quartiles of EPS1_mean x 2 conditional medians of EPS1_std x 2 conditional medians of EPS1_max - EPS1_mean). raw_action: fixed development majority-class prediction (0..3) determined solely by m (tie-broken by global development class frequency then lowest class index). bit1..bit8: 8 distinct unit-cost paid binary indicators (1 if channel statistic > fixed development threshold, else 0), each threshold chosen once on development from {50th, 25th, 75th} percentiles maximizing conditional mutual information I(y; bit | m) subject to marginal positive rate in [0.15, 0.85]: bit1=VS1_mean (vibration mean, mm/s), bit2=VS1_std (vibration cycle std, mm/s), bit3=FS1_mean (working-circuit volume flow mean, l/min), bit4=FS1_std (working-circuit flow cycle std, l/min), bit5=PS1_max - PS1_mean (primary pressure peak overshoot above cycle mean, bar), bit6=PS2_mean (valve-branch pressure mean, bar), bit7=PS2_std (valve-branch pressure cycle std, bar), bit8=PS3_std (working/pilot pressure cycle std, bar).",
+      "brief": "Tests whether scarce-budget (25% purchase rate) joint one-bit measurement design over 8 distinct physical hydraulic/vibration sensor bits (VS1, FS1, PS1, PS2, PS3) given cheap motor-power prior EPS1 outperforms fully refitted adaptive routing (AR) and joint (J) decoders restricted to full-access-optimal questions on held-out cooler x pump x accumulator operating cells of UCI 447. Prespecified falsifiers: paired block-level worst-class gain below 1 percentage point, mean error exceeding raw_action by more than 1 percentage point, development-only class-heterogeneity diagnostic failing to predict held-out advantage, or EPS1-only saturation leaving no headroom. Limits: single physical hydraulic test rig (transfer across disjoint operating configurations rather than separate machines); 1 Hz VS1 sampling precludes spectral frequency bands, so VS1 cycle mean/std are paired with distinct working-circuit flow and pressure channels; unit bit costs are information proxies rather than observed financial costs; finite number of operating-condition cells limits paired block power.",
+      "qc": "Eligibility: keep cycles with length >= 30, finite values strictly above -1e29 on all used fields, nonnegative IDs and profile codes, and valve label present in the development class set. Exclusions: all profile.txt columns (cooler, valve, pump, accumulator, stability) are strictly excluded from m, raw_action inputs, and paid bits; thermal/cooling-circuit sensors (TS1..TS4, CE, CP, SE, FS2, PS5, PS6) and sparse PS4 are excluded to avoid cooler-regime proxy features. Split and embargo: host performs deterministic SHA256 one-third group holdout on raw matrix columns [0,2,3] (cooler, pump, accumulator) before fit, keeping every operating configuration intact and ensuring globally disjoint block IDs across development and evaluation (no temporal embargo applies because splitting is by physical operating-condition group rather than time). Leakage checks: fit estimates all EPS1 state edges, raw_action(m) lookup entries, and paid-bit thresholds exclusively on development rows; score is stateless, transforms each row independently from its own measurements and fixed JSON state, never uses block or original_row_id to predict, and never trains on evaluation data.",
+      "budget": 0.25
+    },
+    "attempt": 1,
+    "source": "uci_447",
+    "archive": "24128aad2ee45eea7e6b63ebbd9992cdf25d0483a2cebefbfc13bc69079af1f2",
+    "fit": "b60a737080bbb61225e169cb360c2991f760160b06491b63f3ba559add409a4f",
+    "audit": "87240f64d92291249b30f964d4d54513b412228c9b390b2895cd0994dcc77495",
+    "runtime": {
+      "worker": "cd14d08b6c22c2642c2ec4ad54dd3bcb01b1a4869b94b24d8c924df41572559c",
+      "libraries": "ebed87d38970c8f22e530ffd570b972eb1fb67429243e92b3e2dae2b2c44f9f1",
+      "deno": "428008ea031e5de664a50d321e1f628bde45d6d40d333e861868b1af412340b2",
+      "host": "8d16290eff2066cb23736d1866730cd3104d709d537d21d87bcae26e08ec6fc2"
+    },
+    "split_hashes": [
+      "3038acc1d4284b956bd6c6d5b292b560cd60c260a3e2074b21b06eea102727a7",
+      "e29a904960562041ff1713905d9483634e18285c353c7663e3c182b7a4bba4e8"
+    ]
+  },
+  "fit": {
+    "state": {
+      "classes": [
+        73,
+        80,
+        90,
+        100
+      ],
+      "e0": [
+        2447.451325,
+        2487.9689166666667,
+        2550.563708333333
+      ],
+      "e1": [
+        199.24702121127223,
+        196.04779807288187,
+        187.47604333000646,
+        190.63228434045624
+      ],
+      "e2": [
+        439.72093333333305,
+        448.86709999999994,
+        430.9282999999996,
+        435.0805333333333,
+        408.027066666667,
+        410.7985999999996,
+        413.22310000000016,
+        220.5889000000002
+      ],
+      "raw_action": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        0,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        3,
+        0,
+        3
+      ],
+      "bit_thresholds": [
+        0.6053666666666666,
+        0.025395515415745994,
+        6.3960175,
+        3.016506914232,
+        30.714467083333332,
+        107.19859658333334,
+        47.17979296550553,
+        0.8961696731912491
+      ],
+      "bit_percentiles": [
+        50,
+        25,
+        25,
+        75,
+        25,
+        25,
+        75,
+        50
+      ]
+    },
+    "count": 1432,
+    "width": 13,
+    "hash": "658bf6f78695fdeacfe3e933d4431abd92a2e1e7faabf4be86bb045df15907bc"
+  },
+  "audit": {
+    "pass": true,
+    "findings": "Indices match the ID-shifted 30-column layout: block uses cooler/pump/accumulator (rows 1,3,4), consistent with split columns [0,2,3]; y is the valve grade (row 2); the stability flag (row 5) is never read. m and raw_action depend only on EPS1 summaries; the eight bits come from distinct VS1/FS1/PS1/PS2/PS3 statistics of the same cycle. Labels are used only in fit, on development rows, for majority actions and one-time CMI threshold choice. score is row-wise, stateless, and predicts without block or ID. No I/O, dynamic execution or mutable globals; seed is unused, so fit is deterministic. Notes: the code does not enforce four grades per cell or per half, so the host must verify class coverage. If every grid threshold fails the rate filter, the fallback is an unfiltered median. PS2/PS3 location glosses are unverified. About 12 evaluation cells gives low paired power. Whole-cycle summaries replace spectral bands. Unit costs are proxies; single-rig external validity.",
+    "repairs": []
+  },
+  "screen": {
+    "metrics": {
+      "gain_ar": 0.0,
+      "gain_j": 0.0766257630369328,
+      "mean_delta": 0.014562028245429293,
+      "worst_a": 0.6979886678256358
+    },
+    "details": {
+      "scope": "Early descriptive screen on one holdout. Positive gains favor A on worst-class error. Positive mean_delta increases error versus raw. No generalization claim.",
+      "design": "A optimizes one question and state-dependent rate. AR refits adaptively over all full-purchase minimizers. J optimizes one question at a constant rate. All fit randomized decoders. Natural row weights. Missing arms use raw.",
+      "budget": 0.25,
+      "guard_margin": 0.01,
+      "raw_mean": 0.47477360931435963,
+      "evaluation": {
+        "A": {
+          "worst": 0.6979886678256358,
+          "mean": 0.4893356375597889,
+          "initial_rate": 0.2535575679172057,
+          "rate": 0.25,
+          "guard_pass": false,
+          "bit": 6
+        },
+        "AR": {
+          "worst": 0.6979886678256358,
+          "mean": 0.4893356375597889,
+          "initial_rate": 0.2535575679172057,
+          "rate": 0.25,
+          "guard_pass": false,
+          "bit": 6
+        },
+        "J": {
+          "worst": 0.7746144308625686,
+          "mean": 0.49280863084795756,
+          "initial_rate": 0.25,
+          "rate": 0.25,
+          "guard_pass": false,
+          "bit": 6
+        }
+      },
+      "heldout_guard_pass": false,
+      "guard_rule": "Mean error at most raw + 0.01. Keep failures visible without reselection.",
+      "development_n": 1432,
+      "evaluation_n": 773,
+      "classes": 4,
+      "development_worst": {
+        "full": [
+          0.6377820840183287,
+          0.7230026191723407,
+          0.5824503970924753,
+          0.593401008746728,
+          0.6404684324504413,
+          0.6364173913043478,
+          0.5417393059272582,
+          0.6661106122001968
+        ],
+        "adaptive": [
+          0.6534380504756399,
+          0.7230026191723409,
+          0.6271935216798661,
+          0.6232314255912519,
+          0.6435668832250538,
+          0.6364173913043477,
+          0.553111218356513,
+          0.6765091359709349
+        ],
+        "constant": [
+          0.730437149033604,
+          0.7701209976407146,
+          0.7093719806763282,
+          0.6991122729774351,
+          0.7443397317298802,
+          0.7302406471183024,
+          0.6801170568561865,
+          0.7507620908646776
+        ]
+      },
+      "ties": {
+        "tolerance": 1e-07,
+        "full": [
+          6
+        ],
+        "development": {
+          "A": [
+            6
+          ],
+          "AR": [
+            6
+          ],
+          "J": [
+            6
+          ]
+        },
+        "rule": "Zero-based bits. Break worst-error ties by mean error then index.",
+        "heldout_ar": true,
+        "heldout_j": false
+      },
+      "sensitivity": {
+        "blocks": 13,
+        "draws": 500,
+        "valid_all_classes": 500,
+        "seed": 1719,
+        "p025_p975": {
+          "gain_ar": [
+            0.0,
+            0.0
+          ],
+          "gain_j": [
+            -0.04638831765383736,
+            0.12931985808189828
+          ],
+          "mean_delta": [
+            -0.03716369557407057,
+            0.06308395379748075
+          ],
+          "worst_a": [
+            0.6531173460435792,
+            0.9074757464948312
+          ]
+        },
+        "method": "Paired block resampling with fixed fits and batch rebalancing. Ranges omitted below 100 complete draws. Descriptive sensitivity only."
+      }
+    }
+  },
+  "prepared_rows_sha256": "ca90435a024aba24c167dc503d0c945eadeadb22292e25ca10d515cc0b5b6e68"
+}

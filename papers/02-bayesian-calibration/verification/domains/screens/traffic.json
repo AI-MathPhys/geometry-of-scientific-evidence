@@ -1,0 +1,289 @@
+{
+  "source": {
+    "id": "uci_492",
+    "url": "https://archive.ics.uci.edu/static/public/492/metro+interstate+traffic+volume.zip",
+    "sha256": "b99aeabcbd6cc86f642da3a79d90883425798f58abd3b3302da2fa19dda73768",
+    "bytes": 405547,
+    "citation": "Metro Interstate Traffic Volume. UCI Machine Learning Repository. https://doi.org/10.24432/C5X60B",
+    "terms": "CC BY 4.0"
+  },
+  "freeze": {
+    "adapter": {
+      "members": [
+        {
+          "name": "Metro_Interstate_Traffic_Volume.csv.gz",
+          "header": true,
+          "delimiter": ",",
+          "decimal": ".",
+          "timestamps": {
+            "date_time": "%Y-%m-%d %H:%M:%S"
+          },
+          "columns": [
+            "temp",
+            "rain_1h",
+            "snow_1h",
+            "clouds_all",
+            "date_time",
+            "traffic_volume"
+          ]
+        }
+      ],
+      "split": {
+        "kind": "time",
+        "columns": [
+          4
+        ],
+        "dev_until": 1514160000,
+        "test_from": 1514764800
+      },
+      "source": "import math\nimport numpy as np\n\nMISSING = -1e29\nHOUR = 3600\nWEEK = 604800\nMON_OFFSET = 345600\n\n\ndef _to_valid_float(x):\n    try:\n        v = float(x)\n    except (TypeError, ValueError):\n        return None\n    if not math.isfinite(v) or v <= MISSING:\n        return None\n    return v\n\n\ndef _build_hourly_table(data):\n    records = {}\n    ambiguous = set()\n    for row in data:\n        if len(row) < 7:\n            continue\n        rid_f = _to_valid_float(row[0])\n        ts_f = _to_valid_float(row[5])\n        if rid_f is None or ts_f is None:\n            continue\n        rid = int(round(rid_f))\n        if rid < 0:\n            continue\n        ts = int(round(ts_f))\n        if ts < 1000000000 or abs(ts_f - ts) > 1e-3 or (ts % HOUR) != 0:\n            continue\n        temp = _to_valid_float(row[1])\n        rain = _to_valid_float(row[2])\n        snow = _to_valid_float(row[3])\n        clouds = _to_valid_float(row[4])\n        vol = _to_valid_float(row[6])\n        ok_vals = (\n            temp is not None and 200.0 <= temp <= 340.0\n            and rain is not None and 0.0 <= rain <= 500.0\n            and snow is not None and 0.0 <= snow <= 500.0\n            and clouds is not None and 0.0 <= clouds <= 100.0\n            and vol is not None and 0.0 <= vol <= 1000000.0\n        )\n        if not ok_vals:\n            ambiguous.add(ts)\n            continue\n        if ts in ambiguous:\n            continue\n        vals = (temp, rain, snow, clouds, vol)\n        prev = records.get(ts)\n        if prev is None:\n            records[ts] = (rid, vals)\n        else:\n            prev_rid, prev_vals = prev\n            same = True\n            for a, b in zip(prev_vals, vals):\n                if abs(a - b) > 1e-6:\n                    same = False\n                    break\n            if same:\n                if rid < prev_rid:\n                    records[ts] = (rid, prev_vals)\n            else:\n                ambiguous.add(ts)\n    for ts in ambiguous:\n        records.pop(ts, None)\n    return records\n\n\ndef _hour_regime(ts_target):\n    day = ts_target // 86400\n    dow = (day + 3) % 7\n    hr = (ts_target // HOUR) % 24\n    if dow < 5:\n        if hr >= 22 or hr <= 4:\n            return 0\n        if hr <= 6:\n            return 1\n        if hr <= 9:\n            return 2\n        if hr <= 14:\n            return 3\n        if hr <= 18:\n            return 4\n        return 5\n    if hr >= 22 or hr <= 7:\n        return 6\n    return 7\n\n\ndef _collect_eligible(records):\n    out = []\n    for ts in sorted(records.keys()):\n        r_cur = records[ts]\n        r_nxt = records.get(ts + HOUR)\n        r_m1 = records.get(ts - HOUR)\n        r_w1_nxt = records.get(ts + HOUR - WEEK)\n        r_w1_cur = records.get(ts - WEEK)\n        if r_nxt is None or r_m1 is None or r_w1_nxt is None or r_w1_cur is None:\n            continue\n        rid = r_cur[0]\n        temp0, rain0, snow0, clouds0, vol0 = r_cur[1]\n        vol_nxt = r_nxt[1][4]\n        vol_m1 = r_m1[1][4]\n        vol_w1_nxt = r_w1_nxt[1][4]\n        vol_w1_cur = r_w1_cur[1][4]\n        ts_nxt = ts + HOUR\n        block = (ts_nxt - MON_OFFSET) // WEEK\n        if block < 0:\n            continue\n        reg = _hour_regime(ts_nxt)\n        out.append((\n            rid, block, reg, vol_nxt, vol_w1_nxt,\n            vol0, vol0 - vol_w1_cur, vol0 - vol_m1,\n            temp0, rain0 + snow0, clouds0\n        ))\n    return out\n\n\ndef _tercile_bin(val, edges):\n    if val < edges[0]:\n        return 0\n    if val < edges[1]:\n        return 1\n    return 2\n\n\ndef _fit_cut(arr, q):\n    a = np.asarray(arr, dtype=np.float64)\n    cut = float(np.quantile(a, q))\n    min_v = float(np.min(a))\n    if cut <= min_v:\n        return [cut, 1]\n    return [cut, 0]\n\n\ndef _apply_cut(val, spec):\n    if spec[1]:\n        return 1 if val > spec[0] else 0\n    return 1 if val >= spec[0] else 0\n\n\ndef fit(data, seed):\n    records = _build_hourly_table(data)\n    obs = _collect_eligible(records)\n    if len(obs) < 100:\n        raise ValueError(\"Insufficient eligible development observations\")\n\n    y_vals = np.asarray([o[3] for o in obs], dtype=np.float64)\n    y_edges = [\n        float(np.quantile(y_vals, 1.0 / 3.0)),\n        float(np.quantile(y_vals, 2.0 / 3.0)),\n    ]\n\n    gw1 = np.asarray([o[4] for o in obs], dtype=np.float64)\n    gw1_edges = [\n        float(np.quantile(gw1, 1.0 / 3.0)),\n        float(np.quantile(gw1, 2.0 / 3.0)),\n    ]\n    regime_w1_edges = []\n    for reg in range(8):\n        vals = [o[4] for o in obs if o[2] == reg]\n        if len(vals) >= 12:\n            arr = np.asarray(vals, dtype=np.float64)\n            regime_w1_edges.append([\n                float(np.quantile(arr, 1.0 / 3.0)),\n                float(np.quantile(arr, 2.0 / 3.0)),\n            ])\n        else:\n            regime_w1_edges.append(list(gw1_edges))\n\n    counts = [[0, 0, 0] for _ in range(24)]\n    global_counts = [0, 0, 0]\n    for o in obs:\n        y = _tercile_bin(o[3], y_edges)\n        reg = o[2]\n        w_bin = _tercile_bin(o[4], regime_w1_edges[reg])\n        m = 3 * reg + w_bin\n        counts[m][y] += 1\n        global_counts[y] += 1\n\n    global_maj = 0\n    for k in (1, 2):\n        if global_counts[k] > global_counts[global_maj]:\n            global_maj = k\n\n    raw_action = []\n    for m in range(24):\n        c = counts[m]\n        if c[0] + c[1] + c[2] == 0:\n            raw_action.append(int(global_maj))\n        else:\n            best = 0\n            for k in (1, 2):\n                if c[k] > c[best]:\n                    best = k\n            raw_action.append(int(best))\n\n    return {\n        \"y_edges\": y_edges,\n        \"regime_w1_edges\": regime_w1_edges,\n        \"raw_action\": raw_action,\n        \"vol_q33\": _fit_cut([o[5] for o in obs], 1.0 / 3.0),\n        \"vol_q50\": _fit_cut([o[5] for o in obs], 0.5),\n        \"vol_q67\": _fit_cut([o[5] for o in obs], 2.0 / 3.0),\n        \"anom_q25\": _fit_cut([o[6] for o in obs], 0.25),\n        \"dvol_q50\": _fit_cut([o[7] for o in obs], 0.5),\n        \"temp_q33\": _fit_cut([o[8] for o in obs], 1.0 / 3.0),\n        \"clouds_q50\": _fit_cut([o[10] for o in obs], 0.5),\n    }\n\n\ndef score(state, data):\n    records = _build_hourly_table(data)\n    obs = _collect_eligible(records)\n    y_edges = state[\"y_edges\"]\n    regime_w1_edges = state[\"regime_w1_edges\"]\n    raw_action = state[\"raw_action\"]\n    vol_q33 = state[\"vol_q33\"]\n    vol_q50 = state[\"vol_q50\"]\n    vol_q67 = state[\"vol_q67\"]\n    anom_q25 = state[\"anom_q25\"]\n    dvol_q50 = state[\"dvol_q50\"]\n    temp_q33 = state[\"temp_q33\"]\n    clouds_q50 = state[\"clouds_q50\"]\n\n    rows = []\n    for o in obs:\n        rid, block, reg, vol_nxt, vol_w1_nxt, vol0, anom0, dvol0, temp0, precip0, clouds0 = o\n        y = _tercile_bin(vol_nxt, y_edges)\n        w_bin = _tercile_bin(vol_w1_nxt, regime_w1_edges[reg])\n        m = 3 * reg + w_bin\n        ra = raw_action[m]\n        b1 = _apply_cut(vol0, vol_q33)\n        b2 = _apply_cut(vol0, vol_q50)\n        b3 = _apply_cut(vol0, vol_q67)\n        b4 = _apply_cut(anom0, anom_q25)\n        b5 = _apply_cut(dvol0, dvol_q50)\n        b6 = _apply_cut(temp0, temp_q33)\n        b7 = 1 if precip0 > 0.0 else 0\n        b8 = _apply_cut(clouds0, clouds_q50)\n        rows.append([\n            int(rid), int(block), int(y), int(m), int(ra),\n            int(b1), int(b2), int(b3), int(b4), int(b5), int(b6), int(b7), int(b8)\n        ])\n    return rows\n",
+      "schema": "Output row format: [original_row_id, block, y, m, raw_action, bit1, bit2, bit3, bit4, bit5, bit6, bit7, bit8], all plain nonnegative Python integers. original_row_id: deduplicated minimum input row ID of decision hour t. block: Monday-aligned calendar week index of target hour t+1h, computed as (t_target - 345600) // 604800 (weeks <=2502 in development, weeks >=2505 in 2018 evaluation; globally disjoint). y: next-hour westbound I-94 traffic_volume(t+1h) discretized into K=3 development-fitted terciles (0=low < y_q33, 1=medium [y_q33, y_q67), 2=high >= y_q67). m: free prior state in 0..23 encoding 3*regime + week_old_tercile, where regime in 0..7 partitions target hour-of-week (0: weekday 22-04, 1: weekday 05-06, 2: weekday 07-09, 3: weekday 10-14, 4: weekday 15-18, 5: weekday 19-21, 6: weekend 22-07, 7: weekend 08-21) and week_old_tercile in 0..2 bins week-old same-hour volume traffic_volume(t+1h-168h) against development-fitted within-regime terciles. raw_action: 0..2 fixed prediction determined solely by m via development majority class. Paid optional binary questions (each purchased bit costs 1 unit as an information proxy, budget 0.5 bits/observation, all strictly observed at <= t before target t+1h, all quantile thresholds fitted once on development): bit1 = traffic_volume(t) >= dev_q33 (low vs mid/high meter cut); bit2 = traffic_volume(t) >= dev_q50 (median meter cut); bit3 = traffic_volume(t) >= dev_q67 (low/mid vs high meter cut); bit4 = (traffic_volume(t) - traffic_volume(t-168h)) >= dev_q25 (week-over-week level maintenance vs sharp drop); bit5 = (traffic_volume(t) - traffic_volume(t-1h)) >= dev_q50 (1-hour volume momentum); bit6 = temp(t) >= dev_q33 (lagged temperature cut); bit7 = (rain_1h(t) + snow_1h(t)) > 0.0 (lagged active precipitation indicator); bit8 = clouds_all(t) >= dev_q50 (lagged cloud cover median cut).",
+      "brief": "Testable prediction: on archived hourly westbound I-94 traffic-volume tercile forecasts (UCI 492), development-estimated conflict strata between conditional decision thresholds and scarce-budget lottery capacities will predict whether designing a budget-aware one-bit measurement from recent meter readings or lagged weather beats optimized lottery L and refitted full-access-optimal routing CR at mean purchase budget 0.5 under a mean-error guard of raw + 0.01 (alongside seasonal-naive and gradient-boosting references). Falsifier: predicted high-conflict strata fail to sustain at least a 1-percentage-point worst-class accuracy advantage over both L and CR under paired Monday-week block bootstrap on held-out 2018 weeks. Limits: UCI 492 is a single westbound interstate station in Minneapolis-St Paul with evaluation covering Jan-Sep 2018 only; no claims about spatial congestion dynamics or multi-station transfer are supported, and unit bit costs are information proxies rather than observed financial costs.",
+      "qc": "Eligibility: exact hourly Unix timestamps (ts % 3600 == 0, ts >= 1e9) with finite, physically valid measurements (200<=temp<=340 K rejecting 0 K sensor faults; 0<=rain_1h<=500 mm rejecting the 9831.3 mm outlier; 0<=snow_1h<=500 mm; 0<=clouds_all<=100; 0<=traffic_volume<=1e6) and complete exact-timestamp records at t, t+1h, t-1h, t-167h (t+1h-168h), and t-168h. Exclusions and deduplication: repeated timestamps arising purely from dropped weather-text duplicates with identical numeric columns (within 1e-6) are deduplicated to the smallest original_row_id; any timestamp with conflicting numeric measurements (e.g. DST fall-back repeated hours) or any corrupted record is marked ambiguous and excluded completely as observation, target, and lag. Missing lags and data gaps are never interpolated or inferred from row order. Split, embargo, and blocks: chronological split on date_time (matrix column 4) with development < 2017-12-25 00:00:00 UTC (1514160000, Monday) and evaluation >= 2018-01-01 00:00:00 UTC (1514764800, Monday), imposing a full 168-hour embargo (week 2503) plus a 168-hour evaluation lag warm-up (week 2504); Monday-aligned week blocks never straddle cutoffs and are globally disjoint (dev <= 2502, eval >= 2505). Leakage checks: all tercile edges, per-regime week-old edges, raw_action majority maps, and bit thresholds are fit solely in fit() on development and frozen in state; score() performs no fitting or normalization, derives all features strictly from timestamps <= t (plus known target calendar clock), and uses t+1h only for label y.",
+      "budget": 0.5
+    },
+    "attempt": 1,
+    "source": "uci_492",
+    "archive": "b99aeabcbd6cc86f642da3a79d90883425798f58abd3b3302da2fa19dda73768",
+    "fit": "2be732aedf9df9988280c274093c4b9b6a2b74020a67dd3ddf54b507a9ba544e",
+    "audit": "0b9e4e47a90ec3fa18a73972ce69f72c6dd69d6361174753622c2f90259e20ac",
+    "runtime": {
+      "worker": "cd14d08b6c22c2642c2ec4ad54dd3bcb01b1a4869b94b24d8c924df41572559c",
+      "libraries": "ebed87d38970c8f22e530ffd570b972eb1fb67429243e92b3e2dae2b2c44f9f1",
+      "deno": "428008ea031e5de664a50d321e1f628bde45d6d40d333e861868b1af412340b2",
+      "host": "8d16290eff2066cb23736d1866730cd3104d709d537d21d87bcae26e08ec6fc2"
+    },
+    "split_hashes": [
+      "f7fd2d4db0ce06467185a5a917bab4ad54cc059cd36275247af1d94a81198d2d",
+      "2e4d8101f38089a09c0df74b0bdadadaba30712b7bfb7f2ea2a0633d11994783"
+    ]
+  },
+  "fit": {
+    "state": {
+      "y_edges": [
+        2197.0,
+        4555.0
+      ],
+      "regime_w1_edges": [
+        [
+          397.0,
+          871.0
+        ],
+        [
+          2826.0,
+          5424.0
+        ],
+        [
+          5237.0,
+          6004.0
+        ],
+        [
+          4642.0,
+          5032.0
+        ],
+        [
+          5264.666666666666,
+          6039.0
+        ],
+        [
+          2752.333333333333,
+          3183.0
+        ],
+        [
+          672.0,
+          1241.0
+        ],
+        [
+          3385.333333333333,
+          4264.0
+        ]
+      ],
+      "raw_action": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "vol_q33": [
+        2217.0,
+        0
+      ],
+      "vol_q50": [
+        3343.0,
+        0
+      ],
+      "vol_q67": [
+        4550.0,
+        0
+      ],
+      "anom_q25": [
+        -155.0,
+        0
+      ],
+      "dvol_q50": [
+        -79.0,
+        0
+      ],
+      "temp_q33": [
+        275.93,
+        0
+      ],
+      "clouds_q50": [
+        40.0,
+        0
+      ]
+    },
+    "count": 27013,
+    "width": 13,
+    "hash": "a39003c7d8866c7b445eef5119ae78b60c08f4d60855bb7cd08bcee29879dd35"
+  },
+  "audit": {
+    "pass": true,
+    "findings": "Indices match the ID-prefixed layout (ts=row[5], volume=row[6]). Weekday and Monday-block arithmetic are correct: development targets end in week 2502, evaluation starts in 2505 after embargo and lag warm-up, so blocks are disjoint. Target is volume(t+1h); prior m uses the target clock and volume(t-167h); all bits use channels at t or earlier, with thresholds, edges and majority map fit only in fit(). score() is stateless, with no I/O, dynamic execution or fabricated rows. Caveats: 'observed at <= t' assumes zero reporting latency, and if stamps are hour-beginning the decision time is really t+1h, though the intervals never overlap; bits 1-3 are nested cuts of one channel; eligibility is complete-case and also requires valid weather at the target hour, so report exclusion counts; holidays are treated as weekdays, which may inflate bit4's value; confirm raw_action covers all three classes. Single station, unit costs are proxies.",
+    "repairs": []
+  },
+  "screen": {
+    "metrics": {
+      "gain_ar": 0.0,
+      "gain_j": 0.012360722572884064,
+      "mean_delta": -0.00546691192323584,
+      "worst_a": 0.1448969591373684
+    },
+    "details": {
+      "scope": "Early descriptive screen on one holdout. Positive gains favor A on worst-class error. Positive mean_delta increases error versus raw. No generalization claim.",
+      "design": "A optimizes one question and state-dependent rate. AR refits adaptively over all full-purchase minimizers. J optimizes one question at a constant rate. All fit randomized decoders. Natural row weights. Missing arms use raw.",
+      "budget": 0.5,
+      "guard_margin": 0.01,
+      "raw_mean": 0.14281185607861785,
+      "evaluation": {
+        "A": {
+          "worst": 0.1448969591373684,
+          "mean": 0.137344944155382,
+          "initial_rate": 0.5139148433225658,
+          "rate": 0.5,
+          "guard_pass": true,
+          "bit": 0
+        },
+        "AR": {
+          "worst": 0.1448969591373684,
+          "mean": 0.137344944155382,
+          "initial_rate": 0.5139148433225658,
+          "rate": 0.5,
+          "guard_pass": true,
+          "bit": 0
+        },
+        "J": {
+          "worst": 0.15725768171025245,
+          "mean": 0.15155241383594759,
+          "initial_rate": 0.5,
+          "rate": 0.5,
+          "guard_pass": true,
+          "bit": 0
+        }
+      },
+      "heldout_guard_pass": true,
+      "guard_rule": "Mean error at most raw + 0.01. Keep failures visible without reselection.",
+      "development_n": 27013,
+      "evaluation_n": 6309,
+      "classes": 3,
+      "development_worst": {
+        "full": [
+          0.1376381446401633,
+          0.15759381360262792,
+          0.14001371164047074,
+          0.15385647132366048,
+          0.15540011847592888,
+          0.16681601662550707,
+          0.17055844391759037,
+          0.17147398124266144
+        ],
+        "adaptive": [
+          0.1376445999127547,
+          0.1575938136026278,
+          0.14001371164047083,
+          0.15385647132366045,
+          0.15540011847592888,
+          0.16681601662550724,
+          0.17055844391759026,
+          0.1714739812426614
+        ],
+        "constant": [
+          0.14971754092324505,
+          0.16344575155897753,
+          0.1507283915326701,
+          0.16125194837670254,
+          0.16300657959808532,
+          0.16904112258115397,
+          0.17093038675714553,
+          0.1715784750441463
+        ]
+      },
+      "ties": {
+        "tolerance": 1e-07,
+        "full": [
+          0
+        ],
+        "development": {
+          "A": [
+            0
+          ],
+          "AR": [
+            0
+          ],
+          "J": [
+            0
+          ]
+        },
+        "rule": "Zero-based bits. Break worst-error ties by mean error then index.",
+        "heldout_ar": true,
+        "heldout_j": false
+      },
+      "sensitivity": {
+        "blocks": 38,
+        "draws": 500,
+        "valid_all_classes": 500,
+        "seed": 1719,
+        "p025_p975": {
+          "gain_ar": [
+            0.0,
+            0.0
+          ],
+          "gain_j": [
+            0.00924227687616917,
+            0.018901770943973155
+          ],
+          "mean_delta": [
+            -0.010621817871916572,
+            -0.0006736763996752224
+          ],
+          "worst_a": [
+            0.13349729760799342,
+            0.16675206681842183
+          ]
+        },
+        "method": "Paired block resampling with fixed fits and batch rebalancing. Ranges omitted below 100 complete draws. Descriptive sensitivity only."
+      }
+    }
+  },
+  "prepared_rows_sha256": "aeac4af13e66af4ff4fe0ff5f44e659831197c9d491d7e937ba8880c99d6d194"
+}
