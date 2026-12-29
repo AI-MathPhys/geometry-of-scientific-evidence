@@ -8,8 +8,9 @@
 
 | Item | Plan |
 | --- | --- |
-| First task | Reproduce the preprint |
-| Candidate venue | **ICLR**. Structured decision-making and experimental design. Establish what a revision adds to the existing preprint. |
+| Public preprint | [arXiv:2612.02877v1](https://arxiv.org/abs/2612.02877v1) |
+| First task | Reproduce the preprint results |
+| Possible venue for a revision | **ICLR** |
 | Human manuscript review | [Pending for the next version](review/human.md) |
 | Writing and records | [Generation guide](../../PUBLICATION_GUIDE.md) · [Provenance](provenance.json) · [Templates](../../templates/) |
 
@@ -23,7 +24,7 @@ For reachable terminals $S(a)$, bound $\max_z\mu_z(w)-\max_{y\in S(a)}\mu_y(w)$ 
 
 ## Starting evidence
 
-The [existing preprint](https://arxiv.org/abs/2612.02877) is linked by the companion project. The proposal reports a depth-10 benchmark with 52.2 million terminals and mean counts of 181.2 versus 292.4 evaluations across 30 completed runs per method. Trace these figures to the archived runs, definitions and version before using them in a revision.
+The proposal reports a depth-10 benchmark with 52.2 million terminals and mean counts of 181.2 versus 292.4 evaluations across 30 completed runs per method. Trace these figures to the archived runs, definitions and version before using them in a revision.
 
 - [Working manuscript](https://github.com/AI-MathPhys/dag-cert/blob/4ad9933337e2e5cfbd36c0c409bff8edc76a751b/manuscript/dag_cert_manuscript.pdf) · [LaTeX](https://github.com/AI-MathPhys/dag-cert/blob/4ad9933337e2e5cfbd36c0c409bff8edc76a751b/manuscript/dag_cert_manuscript.tex) · revision `4ad9933`
 - [Companion project](https://github.com/AI-MathPhys/dag-cert/tree/4ad9933337e2e5cfbd36c0c409bff8edc76a751b) · [Experimental record](https://github.com/AI-MathPhys/dag-cert/blob/4ad9933337e2e5cfbd36c0c409bff8edc76a751b/REPRODUCIBILITY.md) · [Lean record](https://github.com/AI-MathPhys/dag-cert/blob/4ad9933337e2e5cfbd36c0c409bff8edc76a751b/lean/README.md)
@@ -48,4 +49,4 @@ If a structured comparator with equal information achieves the same cost, report
 
 ## Version history
 
-The linked manuscript is prior work. Preserve its authorship, provenance and publication history. Record each new reviewed version using the [version table](../../templates/version.md).
+The first public version is available on [arXiv:2612.02877v1](https://arxiv.org/abs/2612.02877v1). The working manuscript above is tracked separately. Record subsequent versions in the [version table](../../templates/version.md).

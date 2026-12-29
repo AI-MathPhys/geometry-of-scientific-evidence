@@ -12,7 +12,7 @@ This programme studies how to choose experiments, establish when the evidence ju
 
 | ID | Paper | Decision under study | Starting material |
 | --- | --- | --- | --- |
-| BED-001 | [Certify the Decision, Not the Outcome](papers/01-dag-cert/) | Which first step preserves a winning design? | [DAG-Cert](https://github.com/AI-MathPhys/dag-cert) · preprint and code |
+| BED-001 | [Certify the Decision, Not the Outcome](papers/01-dag-cert/) | Which first step preserves a winning design? | [arXiv:2612.02877v1](https://arxiv.org/abs/2612.02877v1) · [DAG-Cert code](https://github.com/AI-MathPhys/dag-cert) |
 | BED-002 | [Learn What Matters](papers/02-bayesian-calibration/) | Which probe can resolve a choice under sensor bias? | [DDC](https://github.com/AI-MathPhys/bayesian-calibration) · manuscript and benchmarks |
 | BED-003 | [Discover What Matters](papers/03-discovery-cert/) | Could an omitted mechanism reverse an intervention? | [Discovery-Cert](https://github.com/AI-MathPhys/discovery-cert) · working manuscript |
 | BED-004 | [Certify the Policy, Not the Trajectory](papers/04-policy-cert/) | Which rare disagreements determine the better policy? | [Policy-Cert](https://github.com/AI-MathPhys/policy-cert) · working manuscript |
