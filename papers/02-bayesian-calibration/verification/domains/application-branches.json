@@ -1,0 +1,54 @@
+{
+  "primary_domain": "image_classification",
+  "branches": {
+    "air": {
+      "domain": "environmental_monitoring",
+      "decision": "Remote station estimates a CO regime with an optional sensor threshold.",
+      "source": "UCI https://doi.org/10.24432/C59K5F"
+    },
+    "wearable": {
+      "domain": "wearable_sensing",
+      "decision": "Activity recognizer can request a gyroscope bit in addition to accelerometry.",
+      "source": "UCI https://doi.org/10.24432/C54S4K"
+    },
+    "electricity": {
+      "domain": "energy_forecasting",
+      "decision": "Forecast a load band with a day lag and an optional recent smart-meter threshold.",
+      "source": "UCI https://doi.org/10.24432/C58K54"
+    }
+  },
+  "shared_design": {
+    "plan": {
+      "study": "threshold_transfer",
+      "addresses": [
+        "real_application"
+      ],
+      "question": "When does a scarce query budget change the choice of a threshold bit?",
+      "why": "Test a mechanism at matched expected cost beyond images.",
+      "prediction": "At 25% purchases A improves worst-class error over both AR and J by at least .01 with mean error <= raw+.01 on at least two of three archives.",
+      "rival": "Refit routing and both decoders for every threshold tied for optimal full purchase.",
+      "protocol": "Each archive independently. Natural frequencies. For each k=1..4 and budget B=1,.25,.5, use scipy LPs to fit stochastic decoders and purchase probabilities q_m minimizing maximum empirical class error subject to development overall (prevalence weighted) error <= raw(m) + .01 and sum P(m) q_m=B. Use mass variables U[m,a] summing to 1-q_m and V[m,b,a] summing to q_m for EACH b=0,1. Correctness = U[m,y]+V[m,h>=k,y]. Secondly minimize overall error within 1e-7 of optimal worst error, breaking k ties by smallest index. A selects best k jointly with adaptive q. AR restricts the same fits to k within 1e-6 of best full-review worst error (no mean tiebreak restriction on full-review set). J optimizes k and both decoders at constant q=B, same guard. Save k,q,normalized decoders, full optimum k list and development worst error. Empty branch or unseen m fallback raw. Score exact expected losses no coin draws. Match expected batch cost using only unlabeled m frequencies: for fitted purchase rate r above B multiply q by B/r, below B add (1-q)*(B-r)/(1-r). No bootstrap inside guest. Use proportions. Keep compact <=16000 source bytes.",
+      "falsifier": "Fewer than two passing domains at quarter budget. Half is a sensitivity control.",
+      "checks": "LP success, normalized probabilities, matched budgets and dev nesting. Handle absent categories in pilots.",
+      "metrics": {
+        "gain_ar_25": "worst AR - A",
+        "gain_j_25": "worst J - A",
+        "worst_a_25": "worst A",
+        "mean_delta_25": "overall A minus raw",
+        "k_a_25": "threshold A",
+        "k_ar_25": "threshold AR",
+        "k_j_25": "threshold J",
+        "dev_gain_ar_25": "dev worst AR minus A",
+        "gain_ar_50": "worst AR - A",
+        "gain_j_50": "worst J - A",
+        "worst_a_50": "worst A",
+        "mean_delta_50": "overall A minus raw",
+        "k_a_50": "threshold A",
+        "k_ar_50": "threshold AR",
+        "k_j_50": "threshold J",
+        "dev_gain_ar_50": "dev worst AR minus A"
+      }
+    },
+    "schema": "Development or evaluation rows [group,y,m,h,block]. Single group 0. Truth y=0..2, free predicted class m=0..2. Optional reading h=0..4. Pay one unit for binary test h>=k for one fixed global k in 1..4. Block is subject or week, never a predictor. Monitoring, wearable and load forecasting."
+  }
+}

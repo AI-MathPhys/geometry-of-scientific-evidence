@@ -1,0 +1,569 @@
+{
+  "freeze": {
+    "design": {
+      "study": "threshold_transfer",
+      "addresses": [
+        "real_application"
+      ],
+      "question": "When does a scarce query budget change the choice of a threshold bit?",
+      "why": "Test a mechanism at matched expected cost beyond images.",
+      "prediction": "At 25% purchases A improves worst-class error over both AR and J by at least .01 with mean error <= raw+.01 on at least two of three archives.",
+      "rival": "Refit routing and both decoders for every threshold tied for optimal full purchase.",
+      "protocol": "Each archive independently. Natural frequencies. For each k=1..4 and budget B=1,.25,.5, use scipy LPs to fit stochastic decoders and purchase probabilities q_m minimizing maximum empirical class error subject to development overall (prevalence weighted) error <= raw(m) + .01 and sum P(m) q_m=B. Use mass variables U[m,a] summing to 1-q_m and V[m,b,a] summing to q_m for EACH b=0,1. Correctness = U[m,y]+V[m,h>=k,y]. Secondly minimize overall error within 1e-7 of optimal worst error, breaking k ties by smallest index. A selects best k jointly with adaptive q. AR restricts the same fits to k within 1e-6 of best full-review worst error (no mean tiebreak restriction on full-review set). J optimizes k and both decoders at constant q=B, same guard. Save k,q,normalized decoders, full optimum k list and development worst error. Empty branch or unseen m fallback raw. Score exact expected losses no coin draws. Match expected batch cost using only unlabeled m frequencies: for fitted purchase rate r above B multiply q by B/r, below B add (1-q)*(B-r)/(1-r). No bootstrap inside guest. Use proportions. Keep compact <=16000 source bytes.",
+      "falsifier": "Fewer than two passing domains at quarter budget. Half is a sensitivity control.",
+      "checks": "LP success, normalized probabilities, matched budgets and dev nesting. Handle absent categories in pilots.",
+      "metrics": {
+        "gain_ar_25": "worst AR - A",
+        "gain_j_25": "worst J - A",
+        "worst_a_25": "worst A",
+        "mean_delta_25": "overall A minus raw",
+        "k_a_25": "threshold A",
+        "k_ar_25": "threshold AR",
+        "k_j_25": "threshold J",
+        "dev_gain_ar_25": "dev worst AR minus A",
+        "gain_ar_50": "worst AR - A",
+        "gain_j_50": "worst J - A",
+        "worst_a_50": "worst A",
+        "mean_delta_50": "overall A minus raw",
+        "k_a_50": "threshold A",
+        "k_ar_50": "threshold AR",
+        "k_j_50": "threshold J",
+        "dev_gain_ar_50": "dev worst AR minus A"
+      }
+    },
+    "attempt": 1,
+    "seed": 1450507097,
+    "data_hash": "c98be715d4cbca539cac3b2952c2bf9f3bbe846592a6722aa8ae5aa393ee36b8",
+    "source_hash": "bbb3c4ad47aeb0870eb52fde5546ce78bb3fa086b149cfd2daf66f33ce89b66a",
+    "audit_hash": "d2ef035f2cc51f98cb1fb51a85fe1e34c31071d605f02e24a1fc21b04a435661",
+    "fit_hash": "4e96d16fc3002725df4e4ec041698e2bb96eb467afc63b29097f51b6951b5986",
+    "runtime": {
+      "worker": "cd14d08b6c22c2642c2ec4ad54dd3bcb01b1a4869b94b24d8c924df41572559c",
+      "libraries": "ebed87d38970c8f22e530ffd570b972eb1fb67429243e92b3e2dae2b2c44f9f1",
+      "deno": "428008ea031e5de664a50d321e1f628bde45d6d40d333e861868b1af412340b2",
+      "host": "8d16290eff2066cb23736d1866730cd3104d709d537d21d87bcae26e08ec6fc2"
+    }
+  },
+  "table": {
+    "data_sha256": "f6aa0b350f06067e47d4733bc5ae8124e5787200dde3007f3747d045f1511e12",
+    "schema": "UCI Air Quality, Italy. Each post-split row [group,y,m,h,block] is one complete hour. Group 0. y=0..2 analyzer CO concentration regime (target only), m=0..2 always available PT08.S2(NMHC) regime and cheap prediction, h=0..4 PT08.S1(CO) bin seen ONLY through one paid bit h>=k for k in 1..4, block=calendar week (uncertainty only). Development empirical tertiles for y,m and quintiles for h, ties to lower bin. Through Oct 24 2004 for development, 7-day embargo, Nov 1 2004 onward for evaluation. Hours correlated. Keep observed prevalence.",
+    "brief": "Can budget-specific choice of a one-bit sensor threshold improve worst-regime error over adaptive routing with a full-budget threshold? Compare at equal query rates, include mean error and cheap prediction, and respect temporal drift. At decision time only m and the requested threshold bit are available. Block, label and unqueried sensor bins cannot guide a decision. Complete-case historical replay, a telemetry cost proxy with no measured field savings."
+  },
+  "fit": {
+    "ok": true,
+    "seed": 1450507097,
+    "state": {
+      "version": 1,
+      "seed": 1450507097,
+      "thresholds": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "budgets": [
+        0.25,
+        0.5
+      ],
+      "groups": {
+        "0": {
+          "n_dev": 3931,
+          "n_classes": 3,
+          "obs_m": [
+            0,
+            1,
+            2
+          ],
+          "obs_y": [
+            0,
+            1,
+            2
+          ],
+          "dev_raw_error": 0.1518697532434495,
+          "full_opt_ks": [
+            3
+          ],
+          "full_best_worst": 0.1583087605608835,
+          "policies": {
+            "25": {
+              "A": {
+                "k": 3,
+                "budget": 0.25,
+                "constant_q": false,
+                "q": [
+                  -0.0,
+                  -0.0,
+                  0.7530651340996168
+                ],
+                "p0": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0910990065245646,
+                    0.9089009934754354
+                  ]
+                ],
+                "p1": [
+                  [
+                    [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      1.0,
+                      0.0,
+                      0.0
+                    ]
+                  ],
+                  [
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ]
+                  ],
+                  [
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  ]
+                ],
+                "dev_worst": 0.17388263541495502,
+                "dev_overall": 0.16186958407642926
+              },
+              "AR": {
+                "k": 3,
+                "budget": 0.25,
+                "constant_q": false,
+                "q": [
+                  -0.0,
+                  -0.0,
+                  0.7530651340996168
+                ],
+                "p0": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0910990065245646,
+                    0.9089009934754354
+                  ]
+                ],
+                "p1": [
+                  [
+                    [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      1.0,
+                      0.0,
+                      0.0
+                    ]
+                  ],
+                  [
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ]
+                  ],
+                  [
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  ]
+                ],
+                "dev_worst": 0.17388263541495502,
+                "dev_overall": 0.16186958407642926
+              },
+              "J": {
+                "k": 3,
+                "budget": 0.25,
+                "constant_q": true,
+                "q": [
+                  0.25,
+                  0.25,
+                  0.25
+                ],
+                "p0": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.04951883475204031,
+                    0.9504811652479597
+                  ]
+                ],
+                "p1": [
+                  [
+                    [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ]
+                  ],
+                  [
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ]
+                  ],
+                  [
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  ]
+                ],
+                "dev_worst": 0.19662062879217237,
+                "dev_overall": 0.1618695840764295
+              }
+            },
+            "50": {
+              "A": {
+                "k": 3,
+                "budget": 0.5,
+                "constant_q": false,
+                "q": [
+                  0.6305665344145026,
+                  -0.0,
+                  0.86928222807792
+                ],
+                "p0": [
+                  [
+                    0.9547766498997299,
+                    0.04522335010027012,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ],
+                "p1": [
+                  [
+                    [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ]
+                  ],
+                  [
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ]
+                  ],
+                  [
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  ]
+                ],
+                "dev_worst": 0.16082337765302374,
+                "dev_overall": 0.16082271254086872
+              },
+              "AR": {
+                "k": 3,
+                "budget": 0.5,
+                "constant_q": false,
+                "q": [
+                  0.6305665344145026,
+                  -0.0,
+                  0.86928222807792
+                ],
+                "p0": [
+                  [
+                    0.9547766498997299,
+                    0.04522335010027012,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.0,
+                    1.0
+                  ]
+                ],
+                "p1": [
+                  [
+                    [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ]
+                  ],
+                  [
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ]
+                  ],
+                  [
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  ]
+                ],
+                "dev_worst": 0.16082337765302374,
+                "dev_overall": 0.16082271254086872
+              },
+              "J": {
+                "k": 3,
+                "budget": 0.5,
+                "constant_q": true,
+                "q": [
+                  0.5,
+                  0.5,
+                  0.5
+                ],
+                "p0": [
+                  [
+                    1.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  [
+                    0.0,
+                    0.06527401483992555,
+                    0.9347259851600744
+                  ]
+                ],
+                "p1": [
+                  [
+                    [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ]
+                  ],
+                  [
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ]
+                  ],
+                  [
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  ]
+                ],
+                "dev_worst": 0.1799095730791851,
+                "dev_overall": 0.16186958407642962
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "group": 0,
+      "gain_ar_25": 0.0,
+      "gain_j_25": -0.01306316578173955,
+      "worst_a_25": 0.41420337271741703,
+      "mean_delta_25": 0.012077921893981325,
+      "k_a_25": 3,
+      "k_ar_25": 3,
+      "k_j_25": 3,
+      "dev_gain_ar_25": 0.0,
+      "gain_ar_50": 0.0,
+      "gain_j_50": 0.011166784222406634,
+      "worst_a_50": 0.3768437529549021,
+      "mean_delta_50": 0.006584686687818947,
+      "k_a_50": 3,
+      "k_ar_50": 3,
+      "k_j_50": 3,
+      "dev_gain_ar_50": 0.0
+    }
+  ],
+  "result": {
+    "result": {
+      "metrics": {
+        "gain_ar_25": 0.0,
+        "gain_j_25": -0.01306316578173955,
+        "worst_a_25": 0.41420337271741703,
+        "mean_delta_25": 0.012077921893981325,
+        "k_a_25": 3.0,
+        "k_ar_25": 3.0,
+        "k_j_25": 3.0,
+        "dev_gain_ar_25": 0.0,
+        "gain_ar_50": 0.0,
+        "gain_j_50": 0.011166784222406634,
+        "worst_a_50": 0.3768437529549021,
+        "mean_delta_50": 0.006584686687818947,
+        "k_a_50": 3.0,
+        "k_ar_50": 3.0,
+        "k_j_50": 3.0,
+        "dev_gain_ar_50": 0.0
+      },
+      "details": {
+        "groups": 1,
+        "scope": "Unweighted descriptive group means. No independence assumed.",
+        "paired": [
+          {
+            "group": 0,
+            "gain_ar_25": 0.0,
+            "gain_j_25": -0.01306316578173955,
+            "worst_a_25": 0.41420337271741703,
+            "mean_delta_25": 0.012077921893981325,
+            "k_a_25": 3,
+            "k_ar_25": 3,
+            "k_j_25": 3,
+            "dev_gain_ar_25": 0.0,
+            "gain_ar_50": 0.0,
+            "gain_j_50": 0.011166784222406634,
+            "worst_a_50": 0.3768437529549021,
+            "mean_delta_50": 0.006584686687818947,
+            "k_a_50": 3,
+            "k_ar_50": 3,
+            "k_j_50": 3,
+            "dev_gain_ar_50": 0.0
+          }
+        ]
+      }
+    },
+    "raw_sha256": "89c3d5afe8f685c0ae3273f4e47b34d3e101c52adc107fe3490b2681329e5780",
+    "freeze_sha256": "6a8ae34d37966e1c953db686756dc81d0df0152b1817c3c0e7a5be1863e14732"
+  }
+}

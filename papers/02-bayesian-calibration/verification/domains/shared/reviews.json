@@ -1,0 +1,65 @@
+{
+  "astra": {
+    "recommendation": "EXPLORE",
+    "oral_case": false,
+    "anchors": [
+      "air_gain_ar_25",
+      "electricity_gain_ar_25",
+      "wearable_gain_ar_25",
+      "air_gain_j_25",
+      "air_mean_delta_25",
+      "electricity_gain_j_50",
+      "wearable_dev_gain_ar_25"
+    ],
+    "finding": "The quarter-budget prediction failed on all three archives. Joint selection tied fully refitted AR at both budgets throughout. Electricity's 1.26 percentage-point half-budget improvement over J demonstrates a routing benefit without changing the question. Air reversed against J at quarter budget and exceeded the mean-error allowance. These results establish a useful empirical boundary for single-score threshold menus.",
+    "limitation": "No archive exhibited a development advantage from changing the question. The experiments therefore cannot establish whether a constructed joint-selection advantage transfers to independent observations. Proxy purchase costs and absent block-level uncertainty further limit external conclusions. No supplied theorem establishes when such an advantage should occur.",
+    "next_test": "Use archived industrial fault classification with cheap current measurements and competing binary vibration questions from distinct frequency bands. Prespecify a development-only diagnostic identifying when different predicted classes favor different questions. On held-out machines, compare joint selection against fully refitted AR and J at 25% purchases with paired machine-level uncertainty. Fail if either worst-class improvement falls below one percentage point or mean error exceeds raw by one point. Test whether the diagnostic predicts the advantage."
+  },
+  "fable": {
+    "recommendation": "EXPLORE",
+    "oral_case": false,
+    "anchors": [
+      "air_gain_ar_25",
+      "electricity_gain_ar_25",
+      "wearable_gain_ar_25",
+      "air_dev_gain_ar_25",
+      "electricity_dev_gain_ar_25",
+      "wearable_dev_gain_ar_25",
+      "air_k_a_25",
+      "air_k_ar_25",
+      "air_gain_j_25",
+      "air_mean_delta_25",
+      "electricity_gain_j_25",
+      "wearable_gain_j_25",
+      "electricity_gain_j_50",
+      "air_gain_j_50"
+    ],
+    "finding": "The only support is for routing, not for changing the question. Adaptive review beats constant-rate J on electricity (electricity_gain_j_25=0.0079, electricity_gain_j_50=0.0126) and wearable (wearable_gain_j_25=0.0054), with mean error at or below raw on electricity. Joint question selection contributes nothing: A and AR pick the same threshold everywhere (e.g. air_k_a_25=air_k_ar_25=3), so every *_gain_ar_* is exactly 0.",
+    "limitation": "The prediction failed on 0 of 3 archives. All *_dev_gain_ar_* are 0, so the joint-selection advantage never appeared even in development; this is a structural null, not a transfer failure. Routing gains over J are below .01 at quarter budget and reverse on air (air_gain_j_25=-0.013), where the mean guard is also breached (air_mean_delta_25=0.0121). No block-level uncertainty is reported, and costs are proxies. Four nested thresholds on one sensor make a narrow boundary.",
+    "next_test": "Widen the question family on the same archives to sensor-by-threshold bits (other PT08 channels, sub-meters, more gyroscope features), preregistering a development screen for whether the routed-budget optimum differs from the full-review optimum. Strongest rival: AR with fully refitted routing, plus a question chosen by conditional information on the routed m. Failure: dev gain over AR stays 0, or evaluation gain is below .01 with week/person block intervals including zero on two of three archives. That would establish question–routing separability as the boundary."
+  },
+  "neon": {
+    "recommendation": "EXPLORE",
+    "oral_case": false,
+    "anchors": [
+      "air_gain_ar_25",
+      "air_dev_gain_ar_25",
+      "air_gain_j_25",
+      "air_mean_delta_25",
+      "air_gain_j_50",
+      "air_k_a_25",
+      "electricity_gain_ar_25",
+      "electricity_dev_gain_ar_25",
+      "electricity_gain_j_25",
+      "electricity_gain_j_50",
+      "electricity_k_a_25",
+      "wearable_gain_ar_25",
+      "wearable_dev_gain_ar_25",
+      "wearable_gain_j_25",
+      "wearable_k_a_25"
+    ],
+    "finding": "Offline exploratory studies with proxy costs falsify the quarter-budget prediction (0/3 passing) and separate routing from question choice. Changing the question yields zero gain everywhere, even on development: air_gain_ar_25, electricity_gain_ar_25, wearable_gain_ar_25, air_dev_gain_ar_25, electricity_dev_gain_ar_25, wearable_dev_gain_ar_25, and all 50% AR gains equal 0.0, with identical thresholds (air_k_a_25=3, electricity_k_a_25=3, wearable_k_a_25=4). Only adaptive routing over constant J helps, exceeding 0.01 solely at half budget (electricity_gain_j_50=0.0126, air_gain_j_50=0.0112), while quarter-budget routing falls short (electricity_gain_j_25=0.0079, wearable_gain_j_25=0.0054) or reverses.",
+    "limitation": "Two empirical weaknesses block an oral case. First, all three schemas restrict queries to four nested thresholds of one scalar sensor on three ordinal classes, where one threshold dominates both full-review and routed strata even in-sample, leaving no conflict for joint selection to exploit. Second, unregularized LP routing fails to transfer across temporal shift on Air Quality, reversing against constant J (air_gain_j_25=-0.0131) and breaching the mean-error guard (air_mean_delta_25=0.0121 > 0.01), while omitted block-level CIs hide sampling uncertainty.",
+    "next_test": "Evaluate an archived multiclass setting with a heterogeneous menu of distinct optional binary features (e.g., separate sensors or lab tests in public UCI/OpenML datasets with natural time or subject blocks) where different cheap predictions face distinct class confusions needing different queries. Compare shift-regularized A against strongest rivals AR (adaptive routing on full-review query) and J (constant-budget joint query) at B=0.25 with block-bootstrap CIs. Failure condition: if A fails to beat AR and J by >=0.01 worst-class error (95% CI > 0, mean delta <= 0.01) on >=2 archives, conclude joint question selection fails empirically."
+  }
+}
