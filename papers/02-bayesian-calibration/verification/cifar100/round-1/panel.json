@@ -1,0 +1,163 @@
+{
+  "novelty": {
+    "astra": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "gain_ar_a",
+        "gain_j_a",
+        "gain_aj_a",
+        "macro_delta_a",
+        "dev_pred_adv",
+        "dev_sat_short"
+      ],
+      "finding": "Adaptive review improves worst-class error by 1.50 percentage points over constant-half joint design, yet fully refitting separately selected questions eliminates the advantage (−0.009 points). This suggests routing can absorb question-selection gains, a potentially useful boundary on the value of joint design.",
+      "limitation": "The frozen diagnostic failed. Its two predicted successes averaged −0.21 points against AR, with opposite signs. Mean error increased 1.44 points, exceeding the guard. The development bound does not establish population equivalence, and the constructed separation theorem does not establish a benefit under informative predictions and noisy responses. Priority relative to randomized coverage remains unresolved.",
+      "next_test": "Derive a population criterion for when adaptive routing cannot compensate for a separately selected question. Freeze a conservative estimate using independent development partitions, then test predicted separation on an untouched archived multi-annotator dataset against fully refitted AR and constant-half J at identical budgets. Require both gains of at least one point, simultaneous positive lower bounds and no mean accuracy loss. Failure to outperform either rival in predicted-positive tasks defeats the proposed criterion."
+    },
+    "neon": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "gain_ar_a",
+        "gain_j_a",
+        "gain_aj_a",
+        "macro_delta_a",
+        "dev_sat_short",
+        "dev_pred_adv"
+      ],
+      "finding": "Across 20 CIFAR-100N groups, adaptive review beats constant-half joint design (gain_j_a = 0.0150), while joint mask selection adds zero held-out value over adaptive refitting of separately chosen masks (gain_ar_a = -0.00009, gain_aj_a = 0.00004; identical masks on 15/20 groups). Small routing shortfall (dev_sat_short = 0.0071) suggests routing subsumes mask redesign. However, two pre-registered predictions failed: macro_delta_a = 0.0144 violated the 0.01 guard, and dev_pred_adv = 1 tasks averaged -0.0021 on gain_ar_a (below dev_pred_adv = 0 at +0.00014), leaving the subsumption boundary unverified.",
+      "limitation": "The distinctive novelty, joint binary-question design, yields no realized gain over separate-mask adaptive refits across CIFAR-10H, CIFAR-10N, and CIFAR-100N (gain_ar_a = -0.00009). The only observed gain (gain_j_a = 0.0150) stems from prediction-dependent routing that violates the macro guard (macro_delta_a = 0.0144) and omits stronger established rivals: continuous-confidence selective deferral (Franc et al., 2023) and calibrated human-AI combination (Kerrigan et al., 2021). Unverified priority boundaries against absent sources (Becker et al., 2022; Montiel Olea et al., 2023; Kerrigan et al., 2026) also block an oral novelty case.",
+      "next_test": "Evaluate joint mask-and-routing policy A (with a split-calibrated macro guard) on archived 10-to-20-class tasks (CIFAR-100N or ImageNet-ReaL) at low review budgets (0.10, 0.25) where dev_sat_short is large. Strongest rival: confidence-based selective deferral with calibrated human-AI combination (Franc et al., 2023; Kerrigan et al., 2021) on separately chosen masks. Failure condition: if held-out gain over this rival has simultaneous 95% lower bound <= 0, mean gain < 0.01, or macro_delta_a > 0.01, drop positive-gain claims and audit absent priority references before consolidating a routing-subsumption boundary."
+    },
+    "fable": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "gain_ar_a",
+        "gain_aj_a",
+        "gain_j_a",
+        "gain_r_j",
+        "macro_delta_a",
+        "dev_pred_adv",
+        "dev_gap_ar_a",
+        "dev_sat_short",
+        "worst_full_a"
+      ],
+      "finding": "Routing subsumption held: gain_ar_a is -0.00009 and gain_aj_a is 0.00004, and in 15 of 20 groups dev_gap_ar_a is exactly 0, so the adaptive optimum already uses a separately optimal mask. The only realized gain, gain_j_a of 0.015, comes from prediction-dependent review, which is the territory of existing deferral work, not joint question design. Together with the CIFAR-10H and CIFAR-10N studies, this bounds the sharp theorem's constructed advantage: it does not materialize on archived data when the free prediction is informative.",
+      "limitation": "Two predictions failed. The diagnostic failed: the two dev_pred_adv=1 groups have gain_ar_a of -0.036 and +0.031, averaging -0.002, no better than the rest. The guard failed: macro_delta_a is 0.0144, above the 0.01 ceiling, so even the routing gain costs average accuracy. Means are descriptive without intervals, gain_j_a is negative in 6 of 20 groups, and per-group evaluation sets are small. Priority against randomized coverage and deferral baselines cannot be judged from the supplied sources.",
+      "next_test": "Prove dev_gap_ar_a <= dev_sat_short as a theorem, with a condition for the gap to vanish. Then freeze a dose-response prediction on CIFAR-100N recorded votes: across archived frozen classifiers of differing strength, gain_ar_a rises with dev_sat_short, using repeated cross-fits and paired simultaneous intervals within shortfall strata. Strongest rival: AR, adaptive routing refitted on separately optimal masks, plus a confidence-based deferral baseline. Failure: top-stratum gain_ar_a upper bound below 0.01, or macro_delta_a above 0.01. Then report routing subsumption as the boundary."
+    }
+  },
+  "theory": {
+    "astra": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "gain_ar_a",
+        "gain_j_a",
+        "gain_aj_a",
+        "macro_delta_a",
+        "dev_gap_ar_a",
+        "dev_sat_short",
+        "dev_pred_adv"
+      ],
+      "finding": "Adaptive review reduces worst-class error by 1.50 percentage points against constant-half joint design, but gains only −0.009 points against fully refitted separate questions. Fifteen of twenty groups tie exactly. The development bound dev_gap_ar_a ≤ dev_sat_short follows from policy inclusion and the ability to ignore a purchased answer. It provides a meaningful sufficient condition for negligible question-selection gains under a fixed distribution.",
+      "limitation": "The bound supplies no positive separation guarantee or protection against distribution shift. The two groups forecast to benefit averaged −0.21 percentage points against AR, reversing the diagnostic prediction. Mean macro error increased 1.44 points, exceeding the guard. The original indistinguishability theorem cannot establish separation with informative predictions and noisy answers, and its decoder-range argument requires exclusion of subsequent informative observations.",
+      "next_test": "Derive a finite-sample separation certificate using a feasible joint policy and dual lower bounds for every separately optimal mask under adaptive review, accounting for channel uncertainty and budget rebalancing. Freeze the certificate and evaluate flagged tasks on an independent archive with recorded responses. Require gains of at least one percentage point over both AR and J, simultaneous lower bounds above zero, and macro error within the guard. Failure to identify qualifying tasks or reproduce their predicted separation defeats the proposed practical mechanism."
+    },
+    "neon": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "gain_ar_a",
+        "gain_j_a",
+        "macro_delta_a",
+        "macro_viol_a",
+        "dev_gap_ar_a",
+        "dev_sat_short",
+        "dev_route_comp",
+        "dev_pred_adv"
+      ],
+      "finding": "The paid-floor bound 0 <= dev_gap_ar_a <= dev_sat_short explains why joint mask redesign collapses under informative predictions and adaptive routing at half budget: mean dev_sat_short is 0.0071, dev_gap_ar_a is zero on 15/20 CIFAR-100N groups (mean 0.0029), and held-out gain_ar_a is -0.00009 while routing achieves gain_j_a = 0.0150. This identifies a structural routing-subsumption boundary: directing review to hard predictions nearly saturates the full-budget paid minimax floor, leaving minimal room for joint masks beyond separately chosen masks (AR).",
+      "limitation": "Two pre-registered falsifiers failed and the adaptive-regime theory remains unproved. Routing failed accuracy control: mean macro_delta_a is 0.0144 (>0.01), violating the guard in 14/20 groups (macro_viol_a = 0.0058). The dev_pred_adv diagnostic (0.1) also failed: its two flagged groups averaged gain_ar_a = -0.0021 (Group 0 reversed from 0.0184 dev gap to -0.0356 held-out), below dev_pred_adv = 0 (+0.00014). Moreover, thm:menu and thm:sharp omit informative M, adaptive q(M), and finite-sample macro control, thm:menu still permits post-purchase leakage, and dev_sat_short is only an in-sample bound.",
+      "next_test": "Patch thm:menu against post-purchase signals and prove a population LP-duality theorem for informative M and adaptive q(M), deriving budget threshold B* below which AR cannot saturate the paid floor. Test that frozen prediction on archived CIFAR-100N at tight budgets (0.15, 0.25) with a split-calibrated macro guard against rivals AR and matched-budget confidence-based selective deferral. Failure: if macro_delta_a > 0.01, or B < B* still gives gain_ar_a < 0.01 or trails selective deferral despite large dev_sat_short (absorbed by dev_route_comp or variance), reject joint-mask gains and consolidate the routing-subsumption boundary."
+    },
+    "fable": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "gain_ar_a",
+        "gain_aj_a",
+        "gain_j_a",
+        "gain_r_j",
+        "macro_delta_a",
+        "macro_viol_a",
+        "dev_gap_ar_a",
+        "dev_sat_short",
+        "dev_pred_adv",
+        "worst_full_a"
+      ],
+      "finding": "Adaptive review beats the constant-half joint policy (mean gain_j_a 0.0150), but question choice adds nothing: gain_ar_a is -0.00009 (exactly zero in 15 of 20 groups) and gain_aj_a is 0.00004. The exact development cap dev_sat_short averages 0.0071, so a one-point mask gain was mostly excluded in advance. With the two CIFAR-10 studies, this is a third null for joint question design once review depends on the prediction. It marks a candidate boundary of thm:sharp, not a confirmation.",
+      "limitation": "The answer to the question is no. Two frozen predictions failed. The accuracy guard broke: macro_delta_a is 0.0144 against a 0.01 limit, and macro_viol_a is positive in 15 of 20 groups. The dev_pred_adv diagnostic also failed: its two flagged groups gave gain_ar_a of -0.036 and +0.031, no better than unflagged groups. The theorems assume an uninformative free signal and a terminal answer, so they neither predict nor explain this null. Routing subsumption is therefore unproven, and the groups are not independent.",
+      "next_test": "Prove, under the corrected terminal-answer model, a population theorem for informative free predictions with prediction-dependent review. It should bound t(AR)-t(A) strictly tighter than dev_sat_short and give a matching instance with strict separation. Strongest rival: AR, meaning routing alone suffices on separately chosen questions. Then freeze the theorem's condition and score fresh seeded splits of the archived CIFAR-100N groups, with the macro guard enforced by a held-out margin. Failure: if no bound tighter than dev_sat_short exists, or condition-flagged groups show a gain_ar_a simultaneous lower bound at or below zero, report routing subsumption as the boundary and consolidate."
+    }
+  },
+  "empirical": {
+    "astra": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "gain_ar_a",
+        "gain_j_a",
+        "gain_aj_a",
+        "macro_delta_a",
+        "dev_pred_adv",
+        "dev_sat_short"
+      ],
+      "finding": "Adaptive review reduced mean worst-class error by 1.50 percentage points versus constant-half joint design. Yet fully adaptive refitting on separately selected questions matched it exactly in 15 of 20 groups, with a mean joint advantage of −0.009 points. This identifies a meaningful empirical boundary for question redesign, although the development bound cannot establish held-out equivalence.",
+      "limitation": "The frozen separation diagnostic failed. Its two predicted successes averaged −0.21 points against AR, including a 3.56-point reversal. Macro error increased 1.44 points, exceeding even the permitted one-point deterioration. No simultaneous uncertainty bounds establish practical equivalence, and the constructed separation theorem cannot resolve performance with informative predictions and noisy archived responses.",
+      "next_test": "On an independent non-CIFAR archive with recorded human responses, preregister a cross-fitted selection rule requiring stable question divergence and positive validation gains across development splits. Freeze policies with a conservative macro constraint. Compare A against fully refitted AR across every separately optimal mask and J at identical half-review budgets. Require both held-out gains of at least one point, positive simultaneous 95% lower bounds and no macro accuracy loss. An upper bound below one point against AR would establish a practical boundary for redesign."
+    },
+    "neon": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "gain_ar_a",
+        "gain_j_a",
+        "gain_s_a",
+        "gain_aj_a",
+        "gain_r_j",
+        "macro_delta_a",
+        "macro_viol_a",
+        "macro_viol_j",
+        "dev_sat_short",
+        "dev_pred_adv"
+      ],
+      "finding": "Across CIFAR-100N's 20 superclasses, adaptive routing lowers worst-class error over constant-half joint design (gain_j_a = 0.0150, positive in 14/20 groups) and separate design (gain_s_a = 0.0312), whereas joint mask choice adds no net gain over adaptive refitting on separately chosen masks (gain_ar_a = -0.00009, zero in 15/20 groups; gain_aj_a = 0.00004). Even where constant-half mask coordination helps (gain_r_j = 0.0035, 7/20 groups), adaptive routing usually absorbs it because dev_sat_short averages just 0.0071, indicating routing subsumption rather than a positive joint-mask effect.",
+      "limitation": "Both pre-registered falsifiers failed. First, adaptive routing violates its average-accuracy guard (macro_delta_a = 0.0144 > 0.01; macro_viol_a = 0.0058 across 15/20 groups, worse than constant-half macro_viol_j = 0.0042), confounding gain_j_a with finite-sample LP overfitting. Second, the frozen diagnostic failed: dev_pred_adv = 1 (groups 0 and 1) averaged gain_ar_a = -0.0021 (<= 0.005), losing to dev_pred_adv = 0 (+0.00014) due to group 0's -0.0356 reversal. Third, discrete-argmax routing ignores continuous CLIP confidence and evaluates only a 0.5 budget where routing nearly saturates paid-only error.",
+      "next_test": "Test scarce review budgets (0.10, 0.20, 0.35 vs 0.50, raising dev_sat_short) on an independent archived human-labeled dataset (e.g., LabelMe or ImageNet-16H) with cross-validated macro-guard slack ensuring held-out macro_delta_a <= 0.01. Compare A against regularized AR, constant-half J, and the strongest rival: continuous-confidence selective deferral using CLIP softmax margin on separately chosen masks (AR_conf). Failure condition: if gain_ar_a and A versus AR_conf fail to exceed 0.01 with simultaneous 95% lower bounds > 0 and macro_delta_a <= 0.01 even when dev_sat_short is large, conclude adaptive confidence routing subsumes joint binary-question design."
+    },
+    "fable": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "gain_ar_a",
+        "gain_aj_a",
+        "gain_j_a",
+        "gain_s_a",
+        "gain_r_j",
+        "macro_delta_a",
+        "macro_viol_a",
+        "dev_pred_adv",
+        "dev_gap_ar_a",
+        "dev_sat_short",
+        "worst_full_a",
+        "worst_a"
+      ],
+      "finding": "Across 20 CIFAR-100N superclass tasks, prediction-dependent review beats constant-half joint design (gain_j_a 0.0150, positive in 14 groups) and separate design (gain_s_a 0.0312). Its question choice adds nothing over refitting on separately optimal masks: gain_ar_a is -0.00009 and gain_aj_a 0.00004, with dev_gap_ar_a exactly zero in 15 groups. At constant half, gain_r_j is 0.0035, never negative and positive in 7 groups. Routing absorbs the small question effect when the free prediction is informative, matching the earlier CIFAR-10 nulls.",
+      "limitation": "The accuracy guard failed: macro_delta_a is 0.0144 against a 0.01 ceiling, and macro_viol_a is positive in 15 groups. The frozen diagnostic also failed: the two dev_pred_adv=1 groups gave gain_ar_a of -0.0356 and +0.0314 (mean -0.0021). worst_raw granularity implies about 245 evaluation images per class, so per-group contrasts are noise-dominated. No simultaneous interval is reported and groups share model and annotators. dev_sat_short averages 0.0071, leaving under one point of room for a mask effect. worst_full_a (0.304) versus worst_a (0.336) shows compression costs more than question choice.",
+      "next_test": "Realize the theorem's indistinguishable regime on the same CIFAR-100N rows: give the free branch only CLIP's superclass prediction, so routing cannot track the fine class. Keep fit and score frozen. At constant-half review, compare J with the strongest rival R (decoders refit on separately optimal masks, favorable ties) and the uncompressed control, using repeated cross-fitted splits and paired simultaneous intervals. Success: mean gain_r_j at least 0.01, lower bound above zero, macro error no worse than R. Failure: upper bound below 0.01. Then the separation is constructed only; consolidate as theory plus routing-subsumption boundary."
+    }
+  }
+}

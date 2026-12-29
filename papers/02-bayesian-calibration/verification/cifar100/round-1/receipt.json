@@ -1,0 +1,40 @@
+{
+  "orchestrator": "8c2490141caed02dd8db6cc3f21098ff8fb403bf",
+  "campaign": "b942b4390bb373be2dd132808cffd7b76de75286e0109ea2f36ad97dcd407d91",
+  "decision": "407e5f9bd87d24778a0b47a52c5a630a45885bf213f47814189f0cb451c59263",
+  "mode": "live",
+  "implementation": "neon",
+  "audit": "fable",
+  "planner_receipts": {
+    "astra": "cabd7997230b314a3d0291ddb12e5c736957f6281b4a1990486880ea8f3f08f4",
+    "neon": "03f3d707ccf2142848683b2b99db62878962060d3768c90c6cbe215dc3f4354d",
+    "fable": "9f1061f6f7d5f77a88c874e6b2346e17a5c01cf242093f0f6076d3292accc2cc"
+  },
+  "models": {
+    "astra": [
+      "codex",
+      "gpt-6.3-astra",
+      "high"
+    ],
+    "neon": [
+      "agy",
+      "gemini-4-neon",
+      "high"
+    ],
+    "fable": [
+      "claude",
+      "claude-fable-5-2",
+      "high"
+    ]
+  },
+  "files": {
+    "audit.json": "3c5627682d60efb84af19c3fc1f4514b80a17536f2bd46730df36475d7b4965d",
+    "experiment.py": "69bb07394bc3acae01f5f2f593842e4c4da8bcd9a4034000760e09d1e0337a98",
+    "freeze.json": "3cf5307e3e0b006b157eecea55d827847a9ae3a5719b6ba0acf0cc40f29120e1",
+    "panel.json": "ba95196756a0df11089b4c6e26c23a6e3014fef18fffade14e27d98e83bc2b70",
+    "result.json": "6de8463c81ee167aac91d880065b895078b9c19cdc93163d4919a5b90bc3b176",
+    "review.json": "107eb3a0d4824c770cde300b78902b7cb32e96e7902a5b9494bd8b950fa5e6f8",
+    "rows.json": "46376891b60e793649f8215e7dcffb8843fe90ec14254170d556cf48c18a22b9",
+    "state.json": "77f8c471459daa7a3e0789dc524fb9865ea100a74b2e34c7c53156fd29389e4b"
+  }
+}

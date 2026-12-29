@@ -1,0 +1,16 @@
+{
+  "outcome": "REFUTED",
+  "anchors": [
+    "gain_ar_a",
+    "gain_aj_a",
+    "gain_j_a",
+    "macro_delta_a",
+    "macro_viol_a",
+    "dev_pred_adv",
+    "dev_sat_short",
+    "worst_full_a"
+  ],
+  "finding": "Joint mask choice adds nothing beyond adaptive refitting on separately chosen masks: mean gain_ar_a is -0.00009, exactly zero in 15 of 20 tasks, and gain_aj_a is 0.00004. The 0.015 gain_j_a comes from routing, is negative in 6 tasks, and costs accuracy: macro_delta_a averages 0.0144, is positive in all 20 tasks and exceeds the 0.01 cap in 15. The frozen diagnostic failed its falsifier: the two dev_pred_adv=1 tasks gave -0.036 and +0.031. The registered collapse prediction held, but the joint-design claim did not.",
+  "limitation": "Headroom was small: dev_sat_short averages 0.007 and exceeds 0.01 in only 3 tasks, so the refutation covers only 5-class, 1-bit, prediction-only routing. In 15 tasks the separately chosen mask was already development-optimal for A. Compression costs far more than mask choice recovers (worst_a 0.336 versus worst_full_a 0.304). Development macro caps do not transfer, so every adaptive policy is under-constrained on held-out data. Confidence-based deferral remains untested. The tasks share one CLIP model and annotator pool, so no interval is licensed.",
+  "next_test": "Let the binary question depend on the machine prediction, u(m), and let review depend on recomputed CLIP confidence bins, on the 20-way CIFAR-100N coarse task where one bit binds harder. Freeze the prediction that joint u(m) beats adaptive refit on per-prediction separately chosen masks by at least 0.01 held-out worst-class error, simultaneous lower bound above zero, with a split-calibrated macro cap giving zero held-out violation. Strongest comparator: matched-budget confidence-based learning-to-defer using full labels. If it fails, prove a routing-sufficiency bound capping joint gain by the saturation shortfall."
+}

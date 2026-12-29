@@ -1,0 +1,150 @@
+{
+  "seed": 20270102,
+  "labels": "bd2d80409754d420292d622e15e25248ba21e37d27429efac49c8da723f44394",
+  "images": "58a81ae192c23a4be8b1804d68e518ed807d710a4eb253b1f2a199162a40d8ec",
+  "weights": "40d365715913c9da98579312b702a82c18be219cc2a73407c4526f58eba950af",
+  "predictions": "5dd77e431a5d02b3523893f96b84ee7ebc18d210b58cf3c5e7b7f2f21f03985e",
+  "data": "95f8f980e24424c41ef9901f904ed1acde3ff245418da1579557ac846d9838e7",
+  "tasks": {
+    "aquatic_mammals": [
+      "beaver",
+      "dolphin",
+      "otter",
+      "seal",
+      "whale"
+    ],
+    "fish": [
+      "aquarium_fish",
+      "flatfish",
+      "ray",
+      "shark",
+      "trout"
+    ],
+    "flowers": [
+      "orchid",
+      "poppy",
+      "rose",
+      "sunflower",
+      "tulip"
+    ],
+    "food_containers": [
+      "bottle",
+      "bowl",
+      "can",
+      "cup",
+      "plate"
+    ],
+    "fruit_and_vegetables": [
+      "apple",
+      "mushroom",
+      "orange",
+      "pear",
+      "sweet_pepper"
+    ],
+    "household_electrical_devices": [
+      "clock",
+      "keyboard",
+      "lamp",
+      "telephone",
+      "television"
+    ],
+    "household_furniture": [
+      "bed",
+      "chair",
+      "couch",
+      "table",
+      "wardrobe"
+    ],
+    "insects": [
+      "bee",
+      "beetle",
+      "butterfly",
+      "caterpillar",
+      "cockroach"
+    ],
+    "large_carnivores": [
+      "bear",
+      "leopard",
+      "lion",
+      "tiger",
+      "wolf"
+    ],
+    "large_man-made_outdoor_things": [
+      "bridge",
+      "castle",
+      "house",
+      "road",
+      "skyscraper"
+    ],
+    "large_natural_outdoor_scenes": [
+      "cloud",
+      "forest",
+      "mountain",
+      "plain",
+      "sea"
+    ],
+    "large_omnivores_and_herbivores": [
+      "camel",
+      "cattle",
+      "chimpanzee",
+      "elephant",
+      "kangaroo"
+    ],
+    "medium_mammals": [
+      "fox",
+      "porcupine",
+      "possum",
+      "raccoon",
+      "skunk"
+    ],
+    "non-insect_invertebrates": [
+      "crab",
+      "lobster",
+      "snail",
+      "spider",
+      "worm"
+    ],
+    "people": [
+      "baby",
+      "boy",
+      "girl",
+      "man",
+      "woman"
+    ],
+    "reptiles": [
+      "crocodile",
+      "dinosaur",
+      "lizard",
+      "snake",
+      "turtle"
+    ],
+    "small_mammals": [
+      "hamster",
+      "mouse",
+      "rabbit",
+      "shrew",
+      "squirrel"
+    ],
+    "trees": [
+      "maple_tree",
+      "oak_tree",
+      "palm_tree",
+      "pine_tree",
+      "willow_tree"
+    ],
+    "vehicles_1": [
+      "bicycle",
+      "bus",
+      "motorcycle",
+      "pickup_truck",
+      "train"
+    ],
+    "vehicles_2": [
+      "lawn_mower",
+      "rocket",
+      "streetcar",
+      "tank",
+      "tractor"
+    ]
+  }
+}

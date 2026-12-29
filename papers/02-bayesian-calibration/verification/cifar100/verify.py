@@ -1,0 +1,71 @@
+"""Verify saved group outputs with stdlib, optionally rerun in the offline guest."""
+import argparse
+import hashlib
+import json
+import math
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf8'))
+
+
+def encoded(obj):
+    return hashlib.sha256(json.dumps(obj, sort_keys=True).encode()).hexdigest()
+
+
+def verify(folder, table=None):
+    receipt = read(folder/'receipt.json')
+    for name, digest in receipt['files'].items():
+        assert Path(name).name == name and sha(folder/name) == digest, name
+    freeze = read(folder/'freeze.json')
+    state = read(folder/'state.json')
+    result = read(folder/'result.json')
+    rows = read(folder/'rows.json')
+    assert freeze['fit_hash'] == encoded(state)
+    assert freeze['audit_hash'] == encoded(read(folder/'audit.json'))
+    assert freeze['source_hash'] == sha(folder/'experiment.py')
+    assert result['raw_sha256'] == sha(folder/'rows.json')
+    assert result['freeze_sha256'] == sha(folder/'freeze.json')
+    assert state['seed'] == freeze['seed'] and state['ok'] and read(folder/'audit.json')['pass']
+    assert len(rows) == 20 and {r['group'] for r in rows} == set(range(20))
+    metrics = result['result']['metrics']
+    assert metrics.keys() == freeze['design']['metrics'].keys()
+    for k, mean in metrics.items():
+        assert all(math.isfinite(r[k]) for r in rows)
+        assert math.fsum(r[k] for r in rows)/len(rows) == mean
+    panel = read(folder/'panel.json')
+    assert set(panel) == {'theory', 'novelty', 'empirical'}
+    assert all(set(lens) == {'astra', 'neon', 'fable'} for lens in panel.values())
+    print(folder.name, len(rows), 'tasks,', len(metrics), 'measurements checked')
+    if table is None:
+        return
+    from pwo import python_guest
+    assert sha(table) == read(HERE/'inputs.json')['data']
+    data = read(table)
+    split = [[r[1:] for r in data if r[0] == i] for i in [0, 1]]
+    assert encoded(split) == freeze['data_hash']
+    source = (folder/'experiment.py').read_text(encoding='utf8')
+    fit = python_guest.execute(source, 'fit', split[0], seed=freeze['seed'], seconds=300)
+    assert fit == state['state']
+    assert rows == python_guest.execute(source, 'score', split[1], state=fit)
+    print('Guest replay matched every fitted parameter and group record.')
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--table', type=Path)
+    args = parser.parse_args()
+    meta = read(HERE/'inputs.json')
+    assert sha(HERE/'clip.csv') == meta['predictions']
+    assert meta['data'] == read(HERE/'python-study.json')['data_sha256']
+    folders = sorted(HERE.glob('round-*'))
+    assert folders
+    for directory in folders:
+        verify(directory, args.table)
