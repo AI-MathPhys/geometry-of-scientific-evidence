@@ -1,0 +1,64 @@
+{
+  "astra": {
+    "recommendation": "EXPLORE",
+    "oral_case": false,
+    "anchors": [
+      "air_gain_a_50",
+      "air_gain_l_50",
+      "air_gain_cr_50",
+      "air_mean_delta_25",
+      "electricity_copy_cr_50",
+      "electricity_gain_a_50",
+      "wearable_dev_gain_l_50",
+      "wearable_gain_l_50",
+      "wearable_gain_cr_50"
+    ],
+    "finding": "Air provides the strongest evidence. At half purchases, C improves worst-class error by 1.74 percentage points over a fixed threshold, but only 0.25 over the optimized lottery and 0.39 over full-review-compatible questions. The lottery comparison isolates the incremental value of conditioning beyond randomized routing. Electricity demonstrates that joint optimization can be unnecessary.",
+    "limitation": "Zero of three domains met the predicted one-point improvement over all rivals. The wearable lottery advantage reversed on evaluation, and electricity slightly favored the fixed threshold. Air violated the mean cap at quarter purchases. These observations establish a practical boundary for the tested settings. Without clustered uncertainty, they cannot establish equivalence or general necessity. Proxy costs further limit external relevance.",
+    "next_test": "Test whether development-estimated conflicts between conditional thresholds and lottery capacities predict transferable gains on archived multisite traffic congestion forecasts, using lagged local speed and one upstream occupancy bit. Freeze the diagnostic and policies before evaluating unseen stations and future weeks. Compare against optimized lottery L and full-review-compatible CR using paired station-week uncertainty. Fail if predicted high-conflict settings cannot sustain a one-point worst-class advantage over both rivals at half purchases within the mean cap."
+  },
+  "fable": {
+    "recommendation": "EXPLORE",
+    "oral_case": false,
+    "anchors": [
+      "air_gain_l_50",
+      "air_gain_cr_50",
+      "air_gain_a_50",
+      "air_dev_gain_l_50",
+      "air_gain_cr_25",
+      "air_dev_gain_cr_25",
+      "air_mean_delta_25",
+      "electricity_copy_cr_50",
+      "electricity_gain_a_50",
+      "wearable_gain_l_50",
+      "wearable_dev_gain_l_50"
+    ],
+    "finding": "The half-budget prediction failed in all three domains: no gain over both CR and L reaches .01. The only sizeable effect is air_gain_a_50=.0174 with air_mean_delta_50=.0025, but the pre-m lottery recovers nearly all of it (air_gain_l_50=.0025). The support is therefore for mixing thresholds rather than conditioning the question on m. Electricity copies CR (electricity_copy_cr_50=1), and wearable_gain_l_50 is negative.",
+    "limitation": "The advantage is not even constructed in development: air_dev_gain_l_50=.0004 and wearable_dev_gain_l_50=.0011. The one joint-budget signal, air_gain_cr_25=.0157, exceeds its development value (air_dev_gain_cr_25=.0021) sevenfold, violates the mean cap (air_mean_delta_25=.0121) and sits in the descriptive-only arm. That pattern suggests shift or rebalancing rather than a real effect. No intervals are reported and blocks are ignored despite correlated hours and overlapping windows. One household and three m levels may leave the lottery constraint nearly slack.",
+    "next_test": "Test a regime where the lottery capacity can bind: m with at least five levels choosing among heterogeneous paid channels (other PT08 sensors, gyroscope axes) at B=.75 and 1. Require development L-C and CR-C of at least .01 first, then score the embargoed evaluation with week or subject block-bootstrap intervals. Strongest rival: the pre-m lottery L, plus greedy value-of-information acquisition. Failure: development gain below .01, an interval including zero, or a mean-cap breach in two of three archives. In that case, report lottery sufficiency as the boundary."
+  },
+  "neon": {
+    "recommendation": "EXPLORE",
+    "oral_case": false,
+    "anchors": [
+      "air_gain_cr_50",
+      "air_gain_l_50",
+      "air_gain_a_50",
+      "air_gain_a_25",
+      "air_gain_l_25",
+      "air_gain_cr_25",
+      "air_dev_gain_cr_25",
+      "air_dev_gain_l_50",
+      "air_mean_delta_25",
+      "electricity_copy_cr_50",
+      "electricity_gain_l_50",
+      "electricity_gain_a_50",
+      "wearable_gain_l_50",
+      "wearable_dev_gain_l_50",
+      "wearable_gain_cr_50"
+    ],
+    "finding": "The primary prediction fails in 0/3 offline exploratory domains with proxy costs: at B=0.50, C beats CR and L by at most 0.0039 (air_gain_cr_50=0.00394, air_gain_l_50=0.00253, wearable_gain_cr_50=0.00161), collapses to CR in electricity (electricity_copy_cr_50=1.0, electricity_gain_l_50=0.0), and loses to L in wearable (wearable_gain_l_50=-0.00052). Since A and L already allow m-dependent routing, only air_gain_a_50=0.01743 shows >=0.01 question-changing gain, while air_gain_a_25=0.01567 with air_gain_l_25=0.0 shows that gain stems from a pre-m lottery rather than conditioning on m.",
+    "limitation": "All three studies query 1D nested scalar thresholds on 3-class tasks where routing plus a pre-m lottery L or fixed A suffices, leaving tiny dev headroom (air_dev_gain_l_50=0.00038, wearable_dev_gain_l_50=0.00111). Transfer failures and missing uncertainty weaken all comparisons: wearable reverses out-of-sample (wearable_gain_l_50=-0.00052), electricity loses to fixed-threshold A (electricity_gain_a_50=-0.00148), air breaches the +0.01 mean cap at B=0.25 (air_mean_delta_25=0.01213) while air_gain_cr_25=0.01567 inflates 7x over air_dev_gain_cr_25=0.00212, and correlated week/person blocks are ignored without cluster CIs.",
+    "next_test": "Test C against strongest rivals L, CR, and A (all retaining m-dependent routing) on >=2 independent public archived multi-class datasets with heterogeneous, non-nested feature queries—e.g., clinical test panels (UCI Thyroid, Arrhythmia) and multi-modality diagnosis (UCI Dermatology, Covertype)—where distinct queries k resolve different m-specific class confusions, at capacity-binding budgets B in {0.50,0.75} with cluster-bootstrap 95% CIs. Failure condition: if C fails to beat both L and CR by >=0.01 worst-class error (lower CI > 0, eval mean <= raw+0.01) in >=2 domains, conclude a negative empirical boundary."
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "plan": {
+    "study": "conditional_threshold",
+    "addresses": [
+      "real_application"
+    ],
+    "question": "Does conditioning the question on m improve over a lottery, and must conditional questions be optimized jointly with budget?",
+    "why": "Prior global-optimal thresholds coincided in all three applications; unblinded follow-up on the same data.",
+    "prediction": "At half purchases conditional C improves worst-class error over CR, L and A by >=.01 with mean error <=raw+.01 in two or more domains.",
+    "rival": "Adaptive decoder and routing over all mixtures of prediction-conditioned questions that attain the optimal full-review worst risk; independent lottery; adaptive single threshold.",
+    "protocol": "Natural frequencies. For each of B=.25,.5 optimize randomized purchase mass x[m,k] for k=1..4 thresholds using scipy LP. sum_k x[m,k]=q_m<=1, sum P(m) q_m=B. Decoder masses U[m,a] sum to 1-q_m; V[m,k,b,a] sum to x[m,k] for EACH b. Correctness = U[m,y]+sum_k V[m,k,h>=k,y]. Minimize worst empirical class error constrained by prevalence-weighted mean error <= raw(m)+.01 then minimize mean within 1e-7 worst tolerance. C uses all thresholds. A enumerates best single global k. L requires x[m,k]<=w[k] with sum w=1 (lottery before m). CR constrains x[m,k]<=w[m,k] with sum_k w[m,k]=1 for each m. A coupled second set of decoder masses W[m,k,b,a] sums over a to w[m,k] for EACH b and must achieve the full-review C1 development optimum within 1e-6 worst and same mean cap. All thresholds may randomize. Select A via worst then mean then smallest k. If CR attains both C dev objectives within 1e-6, copy CR into C, else similarly prefer L then A; save copy flags. No eval-label tuning. Freeze k probabilities, capacities (for C use per-m upper bounds 1 per k, for A only selected k, for L CR w), normalized decoder probabilities for all branches with raw m fallback for any branch with zero mass. At evaluation rebalance to matched B using ONLY batch m frequencies. If actual rate r>B multiply x by B/r. Otherwise q increases by (1-q)*(B-r)/(1-r), allocate each row's increase first to active k with x>1e-8 pro rata to unused capacity, then other k proportional to remaining capacity. Copied policies score identically via original capacities. Exact expected losses not draws. Check feasible and nested optima. No bootstrap inside guest. Return the specified metric proportions. Compact <=26000 UTF-8 source bytes. Block ignored.",
+    "falsifier": "Fewer than two successful domains. 25% is descriptive only. All evidence exploratory.",
+    "checks": "LP success, normalized probabilities, exact budgets, development nesting, held-out capacity feasibility, absent classes in pilots.",
+    "metrics": {
+      "gain_cr_25": "worst CR-C",
+      "gain_l_25": "worst L-C",
+      "gain_a_25": "worst A-C",
+      "worst_c_25": "worst C",
+      "mean_delta_25": "overall C - raw",
+      "dev_gain_cr_25": "dev worst CR-C",
+      "dev_gain_l_25": "dev worst L-C",
+      "copy_cr_25": "1 if C copied CR else 0",
+      "gain_cr_50": "worst CR-C",
+      "gain_l_50": "worst L-C",
+      "gain_a_50": "worst A-C",
+      "worst_c_50": "worst C",
+      "mean_delta_50": "overall C - raw",
+      "dev_gain_cr_50": "dev worst CR-C",
+      "dev_gain_l_50": "dev worst L-C",
+      "copy_cr_50": "1 if C copied CR else 0"
+    }
+  },
+  "schema": "Development or evaluation rows [group,y,m,h,block]. Single group 0. Truth y=0..2, free predicted class m=0..2. Optional reading h=0..4. Pay one unit for binary test h>=k for one possibly randomized prediction-dependent k in 1..4. Block is subject or week, never a predictor. Monitoring, wearable and load forecasting."
+}

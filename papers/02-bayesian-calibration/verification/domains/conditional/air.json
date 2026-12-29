@@ -1,0 +1,1883 @@
+{
+  "freeze": {
+    "design": {
+      "study": "conditional_threshold",
+      "addresses": [
+        "real_application"
+      ],
+      "question": "Does conditioning the question on m improve over a lottery, and must conditional questions be optimized jointly with budget?",
+      "why": "Prior global-optimal thresholds coincided in all three applications; unblinded follow-up on the same data.",
+      "prediction": "At half purchases conditional C improves worst-class error over CR, L and A by >=.01 with mean error <=raw+.01 in two or more domains.",
+      "rival": "Adaptive decoder and routing over all mixtures of prediction-conditioned questions that attain the optimal full-review worst risk; independent lottery; adaptive single threshold.",
+      "protocol": "Natural frequencies. For each of B=.25,.5 optimize randomized purchase mass x[m,k] for k=1..4 thresholds using scipy LP. sum_k x[m,k]=q_m<=1, sum P(m) q_m=B. Decoder masses U[m,a] sum to 1-q_m; V[m,k,b,a] sum to x[m,k] for EACH b. Correctness = U[m,y]+sum_k V[m,k,h>=k,y]. Minimize worst empirical class error constrained by prevalence-weighted mean error <= raw(m)+.01 then minimize mean within 1e-7 worst tolerance. C uses all thresholds. A enumerates best single global k. L requires x[m,k]<=w[k] with sum w=1 (lottery before m). CR constrains x[m,k]<=w[m,k] with sum_k w[m,k]=1 for each m. A coupled second set of decoder masses W[m,k,b,a] sums over a to w[m,k] for EACH b and must achieve the full-review C1 development optimum within 1e-6 worst and same mean cap. All thresholds may randomize. Select A via worst then mean then smallest k. If CR attains both C dev objectives within 1e-6, copy CR into C, else similarly prefer L then A; save copy flags. No eval-label tuning. Freeze k probabilities, capacities (for C use per-m upper bounds 1 per k, for A only selected k, for L CR w), normalized decoder probabilities for all branches with raw m fallback for any branch with zero mass. At evaluation rebalance to matched B using ONLY batch m frequencies. If actual rate r>B multiply x by B/r. Otherwise q increases by (1-q)*(B-r)/(1-r), allocate each row's increase first to active k with x>1e-8 pro rata to unused capacity, then other k proportional to remaining capacity. Copied policies score identically via original capacities. Exact expected losses not draws. Check feasible and nested optima. No bootstrap inside guest. Return the specified metric proportions. Compact <=26000 UTF-8 source bytes. Block ignored.",
+      "falsifier": "Fewer than two successful domains. 25% is descriptive only. All evidence exploratory.",
+      "checks": "LP success, normalized probabilities, exact budgets, development nesting, held-out capacity feasibility, absent classes in pilots.",
+      "metrics": {
+        "gain_cr_25": "worst CR-C",
+        "gain_l_25": "worst L-C",
+        "gain_a_25": "worst A-C",
+        "worst_c_25": "worst C",
+        "mean_delta_25": "overall C - raw",
+        "dev_gain_cr_25": "dev worst CR-C",
+        "dev_gain_l_25": "dev worst L-C",
+        "copy_cr_25": "1 if C copied CR else 0",
+        "gain_cr_50": "worst CR-C",
+        "gain_l_50": "worst L-C",
+        "gain_a_50": "worst A-C",
+        "worst_c_50": "worst C",
+        "mean_delta_50": "overall C - raw",
+        "dev_gain_cr_50": "dev worst CR-C",
+        "dev_gain_l_50": "dev worst L-C",
+        "copy_cr_50": "1 if C copied CR else 0"
+      }
+    },
+    "attempt": 2,
+    "seed": 1253605724,
+    "data_hash": "c98be715d4cbca539cac3b2952c2bf9f3bbe846592a6722aa8ae5aa393ee36b8",
+    "source_hash": "20a541fa82d9c6893a11c2d14a3a8c7a6ff59b65c65fdb16db35430b7586cdea",
+    "audit_hash": "2781a823e81e4cf132953d91540c953784c6205c645440231981d502030b16db",
+    "fit_hash": "906e9ef7d386a60649bc696ecd82c19e67db06ffcdcae29d2eac05b687becaff",
+    "runtime": {
+      "worker": "cd14d08b6c22c2642c2ec4ad54dd3bcb01b1a4869b94b24d8c924df41572559c",
+      "libraries": "ebed87d38970c8f22e530ffd570b972eb1fb67429243e92b3e2dae2b2c44f9f1",
+      "deno": "428008ea031e5de664a50d321e1f628bde45d6d40d333e861868b1af412340b2",
+      "host": "8d16290eff2066cb23736d1866730cd3104d709d537d21d87bcae26e08ec6fc2"
+    }
+  },
+  "table": {
+    "data_sha256": "f6aa0b350f06067e47d4733bc5ae8124e5787200dde3007f3747d045f1511e12",
+    "schema": "UCI Air Quality, Italy. Each post-split row [group,y,m,h,block] is one complete hour. Group 0. y=0..2 analyzer CO concentration regime (target only), m=0..2 always available PT08.S2(NMHC) regime and cheap prediction, h=0..4 PT08.S1(CO) bin seen ONLY through one paid bit h>=k for k in 1..4, block=calendar week (uncertainty only). Development empirical tertiles for y,m and quintiles for h, ties to lower bin. Through Oct 24 2004 for development, 7-day embargo, Nov 1 2004 onward for evaluation. Hours correlated. Keep observed prevalence.",
+    "brief": "Can budget-specific choice of a one-bit sensor threshold improve worst-regime error over adaptive routing with a full-budget threshold? Compare at equal query rates, include mean error and cheap prediction, and respect temporal drift. At decision time only m and the requested threshold bit are available. Block, label and unqueried sensor bins cannot guide a decision. Complete-case historical replay, a telemetry cost proxy with no measured field savings."
+  },
+  "fit": {
+    "ok": true,
+    "seed": 1253605724,
+    "state": {
+      "seed": 1253605724,
+      "budgets": [
+        0.25,
+        0.5
+      ],
+      "groups": {
+        "0": {
+          "c1_worst": 0.15661942140528962,
+          "dev_raw_err": 0.15186975324344953,
+          "dev_n": 3931,
+          "dev_present_y": [
+            0,
+            1,
+            2
+          ],
+          "by_budget": {
+            "25": {
+              "budget": 0.25,
+              "policies": {
+                "C": {
+                  "x": [
+                    [
+                      0.007877789089610822,
+                      -0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0,
+                      0.6719868429382578,
+                      0.07312202601185173
+                    ]
+                  ],
+                  "cap": [
+                    [
+                      0.2548911310498905,
+                      -0.0,
+                      0.6719868429382578,
+                      0.07312202601185173
+                    ],
+                    [
+                      0.2548911310498905,
+                      -0.0,
+                      0.6719868429382578,
+                      0.07312202601185173
+                    ],
+                    [
+                      0.2548911310498905,
+                      -0.0,
+                      0.6719868429382578,
+                      0.07312202601185173
+                    ]
+                  ],
+                  "dec_u": [
+                    [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  ],
+                  "dec_v": [
+                    [
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ]
+                      ]
+                    ],
+                    [
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ]
+                    ],
+                    [
+                      [
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ]
+                    ]
+                  ]
+                },
+                "CR": {
+                  "x": [
+                    [
+                      -0.0,
+                      0.0,
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0,
+                      -0.0,
+                      -0.0
+                    ],
+                    [
+                      -0.0,
+                      0.0,
+                      0.748009302110004,
+                      0.005055831989612731
+                    ]
+                  ],
+                  "cap": [
+                    [
+                      -0.0,
+                      0.12458417718978924,
+                      0.8754158228102108,
+                      -0.0
+                    ],
+                    [
+                      1.0,
+                      -0.0,
+                      -0.0,
+                      -0.0
+                    ],
+                    [
+                      -0.0,
+                      0.19273879771935182,
+                      0.8022053702910356,
+                      0.005055831989612732
+                    ]
+                  ],
+                  "dec_u": [
+                    [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.08565508386947478,
+                      0.9143449161305253
+                    ]
+                  ],
+                  "dec_v": [
+                    [
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ]
+                      ]
+                    ],
+                    [
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ]
+                    ],
+                    [
+                      [
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ]
+                    ]
+                  ]
+                },
+                "L": {
+                  "x": [
+                    [
+                      0.007877789089610822,
+                      -0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0,
+                      0.6719868429382578,
+                      0.07312202601185173
+                    ]
+                  ],
+                  "cap": [
+                    [
+                      0.2548911310498905,
+                      -0.0,
+                      0.6719868429382578,
+                      0.07312202601185173
+                    ],
+                    [
+                      0.2548911310498905,
+                      -0.0,
+                      0.6719868429382578,
+                      0.07312202601185173
+                    ],
+                    [
+                      0.2548911310498905,
+                      -0.0,
+                      0.6719868429382578,
+                      0.07312202601185173
+                    ]
+                  ],
+                  "dec_u": [
+                    [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  ],
+                  "dec_v": [
+                    [
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ]
+                      ]
+                    ],
+                    [
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ]
+                    ],
+                    [
+                      [
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ]
+                    ]
+                  ]
+                },
+                "A": {
+                  "x": [
+                    [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.7530651340996168,
+                      0.0
+                    ]
+                  ],
+                  "cap": [
+                    [
+                      0.0,
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      1.0,
+                      0.0
+                    ]
+                  ],
+                  "dec_u": [
+                    [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.09109900652457094,
+                      0.9089009934754291
+                    ]
+                  ],
+                  "dec_v": [
+                    [
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ]
+                      ]
+                    ],
+                    [
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ]
+                    ],
+                    [
+                      [
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ]
+                    ]
+                  ]
+                }
+              },
+              "selected_k_a": 3,
+              "copy_source": "L",
+              "copy_cr": 0,
+              "copy_l": 1,
+              "copy_a": 0,
+              "dev_worst": {
+                "C": 0.17158688114289888,
+                "CR": 0.1737026516617305,
+                "L": 0.17158688114289888,
+                "A": 0.17388263541495474
+              },
+              "dev_mean": {
+                "C": 0.1618693917905688,
+                "CR": 0.16186958407642715,
+                "L": 0.1618693917905688,
+                "A": 0.1618695840764296
+              },
+              "dev_gain_cr": 0.0021157705188316056,
+              "dev_gain_l": 0.0
+            },
+            "50": {
+              "budget": 0.5,
+              "policies": {
+                "C": {
+                  "x": [
+                    [
+                      0.0,
+                      0.18964219864448384,
+                      0.4749022953331521,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.8349657907566865,
+                      0.0
+                    ]
+                  ],
+                  "cap": [
+                    [
+                      1.0,
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    [
+                      1.0,
+                      1.0,
+                      1.0,
+                      1.0
+                    ],
+                    [
+                      1.0,
+                      1.0,
+                      1.0,
+                      1.0
+                    ]
+                  ],
+                  "dec_u": [
+                    [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  ],
+                  "dec_v": [
+                    [
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ]
+                      ]
+                    ],
+                    [
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ]
+                    ],
+                    [
+                      [
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ]
+                    ]
+                  ]
+                },
+                "CR": {
+                  "x": [
+                    [
+                      -0.0,
+                      0.12458417718978924,
+                      0.5673916430103276,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      -0.0,
+                      -0.0,
+                      -0.0
+                    ],
+                    [
+                      -0.0,
+                      0.0,
+                      0.8022053702910354,
+                      0.005055831989612731
+                    ]
+                  ],
+                  "cap": [
+                    [
+                      -0.0,
+                      0.12458417718978924,
+                      0.8754158228102108,
+                      -0.0
+                    ],
+                    [
+                      1.0,
+                      -0.0,
+                      -0.0,
+                      -0.0
+                    ],
+                    [
+                      -0.0,
+                      0.19273879771935182,
+                      0.8022053702910356,
+                      0.005055831989612732
+                    ]
+                  ],
+                  "dec_u": [
+                    [
+                      0.9791375201223127,
+                      0.02086247987768729,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.014274770604732447,
+                      0.9857252293952675
+                    ]
+                  ],
+                  "dec_v": [
+                    [
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ]
+                      ]
+                    ],
+                    [
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ]
+                    ],
+                    [
+                      [
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ]
+                    ]
+                  ]
+                },
+                "L": {
+                  "x": [
+                    [
+                      0.008102969844552447,
+                      0.1519859192165332,
+                      0.49955906255099086,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0,
+                      -0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.8399111109389144,
+                      -0.0
+                    ]
+                  ],
+                  "cap": [
+                    [
+                      0.008102969844552447,
+                      0.1519859192165332,
+                      0.8399111109389144,
+                      -0.0
+                    ],
+                    [
+                      0.008102969844552447,
+                      0.1519859192165332,
+                      0.8399111109389144,
+                      -0.0
+                    ],
+                    [
+                      0.008102969844552447,
+                      0.1519859192165332,
+                      0.8399111109389144,
+                      -0.0
+                    ]
+                  ],
+                  "dec_u": [
+                    [
+                      1.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  ],
+                  "dec_v": [
+                    [
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ]
+                      ]
+                    ],
+                    [
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ]
+                    ],
+                    [
+                      [
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ]
+                    ]
+                  ]
+                },
+                "A": {
+                  "x": [
+                    [
+                      0.0,
+                      0.0,
+                      0.6305665344145026,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      0.86928222807792,
+                      0.0
+                    ]
+                  ],
+                  "cap": [
+                    [
+                      0.0,
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      1.0,
+                      0.0
+                    ]
+                  ],
+                  "dec_u": [
+                    [
+                      0.9547766498997291,
+                      0.0452233501002709,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      1.0,
+                      0.0
+                    ],
+                    [
+                      0.0,
+                      0.0,
+                      1.0
+                    ]
+                  ],
+                  "dec_v": [
+                    [
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ],
+                        [
+                          1.0,
+                          0.0,
+                          0.0
+                        ]
+                      ]
+                    ],
+                    [
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ]
+                      ]
+                    ],
+                    [
+                      [
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          1.0,
+                          0.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ],
+                      [
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ],
+                        [
+                          0.0,
+                          0.0,
+                          1.0
+                        ]
+                      ]
+                    ]
+                  ]
+                }
+              },
+              "selected_k_a": 3,
+              "copy_source": "C",
+              "copy_cr": 0,
+              "copy_l": 0,
+              "copy_a": 0,
+              "dev_worst": {
+                "C": 0.1581964142803266,
+                "CR": 0.15996896374580938,
+                "L": 0.1585749843184504,
+                "A": 0.1608233776530238
+              },
+              "dev_mean": {
+                "C": 0.1581962547577057,
+                "CR": 0.15996846307481982,
+                "L": 0.15857453726541937,
+                "A": 0.16082271254086888
+              },
+              "dev_gain_cr": 0.0017725494654827756,
+              "dev_gain_l": 0.0003785700381238044
+            }
+          }
+        }
+      }
+    }
+  },
+  "rows": [
+    {
+      "group": 0,
+      "gain_cr_25": 0.015666446884653018,
+      "gain_l_25": 0.0,
+      "gain_a_25": 0.015672308545865543,
+      "worst_c_25": 0.3985310641715514,
+      "mean_delta_25": 0.012128238185279971,
+      "dev_gain_cr_25": 0.0021157705188316056,
+      "dev_gain_l_25": 0.0,
+      "copy_cr_25": 0.0,
+      "gain_cr_50": 0.003941703962487941,
+      "gain_l_50": 0.0025258661433548157,
+      "gain_a_50": 0.017431759980495287,
+      "worst_c_50": 0.35941199297440674,
+      "mean_delta_50": 0.002463336419821105,
+      "dev_gain_cr_50": 0.0017725494654827756,
+      "dev_gain_l_50": 0.0003785700381238044,
+      "copy_cr_50": 0.0
+    }
+  ],
+  "result": {
+    "result": {
+      "metrics": {
+        "gain_cr_25": 0.015666446884653018,
+        "gain_l_25": 0.0,
+        "gain_a_25": 0.015672308545865543,
+        "worst_c_25": 0.3985310641715514,
+        "mean_delta_25": 0.012128238185279971,
+        "dev_gain_cr_25": 0.0021157705188316056,
+        "dev_gain_l_25": 0.0,
+        "copy_cr_25": 0.0,
+        "gain_cr_50": 0.003941703962487941,
+        "gain_l_50": 0.0025258661433548157,
+        "gain_a_50": 0.017431759980495287,
+        "worst_c_50": 0.35941199297440674,
+        "mean_delta_50": 0.002463336419821105,
+        "dev_gain_cr_50": 0.0017725494654827756,
+        "dev_gain_l_50": 0.0003785700381238044,
+        "copy_cr_50": 0.0
+      },
+      "details": {
+        "groups": 1,
+        "scope": "Unweighted descriptive group means. No independence assumed.",
+        "paired": [
+          {
+            "group": 0,
+            "gain_cr_25": 0.015666446884653018,
+            "gain_l_25": 0.0,
+            "gain_a_25": 0.015672308545865543,
+            "worst_c_25": 0.3985310641715514,
+            "mean_delta_25": 0.012128238185279971,
+            "dev_gain_cr_25": 0.0021157705188316056,
+            "dev_gain_l_25": 0.0,
+            "copy_cr_25": 0.0,
+            "gain_cr_50": 0.003941703962487941,
+            "gain_l_50": 0.0025258661433548157,
+            "gain_a_50": 0.017431759980495287,
+            "worst_c_50": 0.35941199297440674,
+            "mean_delta_50": 0.002463336419821105,
+            "dev_gain_cr_50": 0.0017725494654827756,
+            "dev_gain_l_50": 0.0003785700381238044,
+            "copy_cr_50": 0.0
+          }
+        ]
+      }
+    },
+    "raw_sha256": "84b433704766dbe3853d88a4271ecd0e15af0a3775b023c264e69a26916b0b4c",
+    "freeze_sha256": "c456021f3ccc8df975257636429c29a67c78d559092096077ab3654b60be1a05"
+  }
+}

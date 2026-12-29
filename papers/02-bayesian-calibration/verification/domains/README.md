@@ -29,6 +29,27 @@ The intervals are descriptive percentile ranges from 4,000 paired bootstrap draw
 
 [Implementation](shared/experiment.py) · [Audit](shared/audit.json) · [Astra, Neon and Fable assessments](shared/reviews.json)
 
+## Can a different threshold for each prediction help?
+
+The [follow-up](conditional/design.json) let the policy choose a distribution over thresholds after seeing the free prediction. In the air archive, a low reading from the first sensor can make a different cutoff on the second sensor useful than a high reading would. The issue is whether that flexibility must be optimized specifically for the smaller budget.
+
+We compared the conditional policy **C** with three alternatives. **CR** allows every conditional question distribution tied for best full-access worst-class error and refits the remaining decisions at the smaller budget. **L** draws a threshold independently of the free prediction, then uses both the threshold and the prediction to decide whether to buy the answer. **A** is the best single threshold. Its six worst-class errors agreed with the first implementation to numerical precision. Each row reports the reduction in worst-class error from choosing C, in percentage points. The last column reports the cost in overall error against the free prediction.
+
+| Application | Purchase rate | Gain over CR | Gain over L | Gain over A | Overall error change |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| [Air monitoring](conditional/air.json) | 25% | +1.57 | 0.00 | +1.57 | +1.21 |
+| | 50% | +0.39 | +0.25 | +1.74 | +0.25 |
+| [Household demand](conditional/electricity.json) | 25% | 0.00 | 0.00 | −0.07 | −1.73 |
+| | 50% | 0.00 | 0.00 | −0.15 | −3.36 |
+| [Activity recognition](conditional/wearable.json) | 25% | <0.01 | 0.00 | <0.01 | −0.07 |
+| | 50% | +0.16 | −0.05 | +0.39 | −0.40 |
+
+Air monitoring gave the largest improvement over a single threshold. At half access the gain of 1.74 points had a paired week-block range of 0.88 to 2.32. The improvement shrank to 0.39 points against CR (0.16 to 0.60) and 0.25 points against L (0.02 to 0.35). At quarter access the overall error exceeded the one-point allowance. **No archive met the half-access prediction of a one-point gain against every rival.** The distinction between a useful question and a useful budget-specific redesign matters here.
+
+Several ties follow directly from the protocol. When a rival matched both development objectives within tolerance, C used its policy. This happened with CR at both budgets for demand and with L at quarter access for air and activity. Ties under that rule provide no independent test of population equality. Other tied solutions can have different capacities for extra purchases when the prediction frequencies shift. The same evaluation records informed the choice of follow-up, so the evidence remains exploratory. The paired ranges were computed after scoring and were unavailable to the initial reviewers.
+
+[Implementation](conditional/experiment.py) · [Audit](conditional/audit.json) · [Independent model assessments](conditional/reviews.json)
+
 ## Reproduction
 
 Use Python with NumPy and the [orchestrator](https://github.com/AI-MathPhys/paper-writer-orchestrator/tree/5f9b85790efa5b9c83266345e948a76b43fdbe5c) on the Python import path. From this directory the following commands prepare the three split tables in a fresh workspace and check the saved records.
@@ -38,4 +59,4 @@ python prepare_all.py WORKSPACE
 python verify.py WORKSPACE/applications
 ```
 
-The first command uses the shared download ledger and verifies the archive and table hashes. It also writes the [application registry](application-branches.json) for the orchestrator. The second independently recomputes shared-threshold evaluation errors, budget checks and block intervals from the fitted decoders. Without arguments it checks the saved receipts alone. The generated programs are for the offline guest only. The program, development fits and evaluation scores are stored separately so readers can inspect the calculation without running generated code.
+The first command uses the shared download ledger and verifies the archive and table hashes. It also writes the [application registry](application-branches.json) for the orchestrator. The second independently recomputes evaluation errors, budget checks and block intervals from the fitted decoders of both experiments. Without arguments it checks the saved receipts alone. To repeat the fits with the installed offline guest, append `--guest` to the second command. The program, development fits and evaluation scores are stored separately so readers can inspect the calculation without running generated code.
