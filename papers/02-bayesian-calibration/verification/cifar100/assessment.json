@@ -1,8 +1,8 @@
 {
   "inputs": {
-    "resplit.json": "de03d2922b49761eecaccf4cd2ec323d9724edfd7d95307d30f078845b080cad",
-    "stability.json": "55d1a8d0a530050d8d66c6550e40e8ef245a0a01e09cd9703db944e363fdc392",
-    "paired-2.json": "834ab2c48e1630b24f5f38a7b8f271e33055832b190b4f63eb51440aff1dc05d"
+    "resplit.json": "3ede84dc43d25d46dea5889897d9056dcbe3d04a12037d508674420f6d737c04",
+    "stability.json": "63cf69108a62b2d732b71bf66e9cad16cf46883a226e06480a6b0a99222d44f3",
+    "paired-2.json": "191987ecab9f2dade76e014dfd4680595504db0dd236b656a1dff29c75fc595b"
   },
   "metrics": {
     "all_count": 400,
@@ -211,5 +211,10 @@
         "next_test": "Run the frozen code and unchanged dev_pred_adv flag on an independent archive with per-annotator labels (CIFAR-10H or ImageNet-16H class subsets, different classifier), with a budget sweep from 0.1 to 0.6. Strongest rival: AR refit with the machine signal augmented by confidence bins. Failure: the task-clustered lower bound on flagged-minus-other AR gain is at or below zero, flagged gain under guard is below 0.01, or the gain vanishes against confidence-binned routing. Failure would establish that paid-first questions suffice."
       }
     }
+  },
+  "original_windows_inputs": {
+    "resplit.json": "de03d2922b49761eecaccf4cd2ec323d9724edfd7d95307d30f078845b080cad",
+    "stability.json": "55d1a8d0a530050d8d66c6550e40e8ef245a0a01e09cd9703db944e363fdc392",
+    "paired-2.json": "834ab2c48e1630b24f5f38a7b8f271e33055832b190b4f63eb51440aff1dc05d"
   }
 }
