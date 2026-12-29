@@ -1,0 +1,225 @@
+{
+  "orchestrator": "4c009a9db12864132cccc3df729357feb5c94d51",
+  "parent_decision": "407e5f9bd87d24778a0b47a52c5a630a45885bf213f47814189f0cb451c59263",
+  "mode": "live",
+  "models": {
+    "astra": [
+      "codex",
+      "gpt-6.3-astra",
+      "high"
+    ],
+    "neon": [
+      "agy",
+      "gemini-4-neon",
+      "high"
+    ],
+    "fable": [
+      "claude",
+      "claude-fable-5-2",
+      "high"
+    ]
+  },
+  "planning": {
+    "astra": "e4712ec74124e9d67bf2f30b399f18b01d4eb70a95587270670e2be90d6ae72a",
+    "neon": "f251bb1076f4a95222897ba898307debf49e5bad196f4aaea0cc7d235e7f5d11",
+    "fable": "d45576abe97e3084f6c742a37ae3a72a658e4548b71467b89be00de32e9b9263"
+  },
+  "planner": "neon",
+  "triage": "fable",
+  "study": "adaptive-review",
+  "campaign": "00363f73b841e2333e84a6ce7c7b0b6e39ace4213e2e1ff455712f4789bf7863",
+  "source_hashes": {
+    "studies/experiment.py": "f51a583f0f838edda2e59155196c3aa5be86330202123ca8ceb355fd7e9c0eb9",
+    "studies/channels.npz": "56d957668a9f9597cb472787b22a4bf5c03eaf561cdab112cddc697ea7927026"
+  },
+  "receipt": "f4886bb67ce2c99181016801201a049008cb864f693e5561fe201e4f41c01df3",
+  "previous_receipts": [],
+  "scheduler": "NEEDS_RUNNER",
+  "reason": "Registered tests exhausted. Use the panel's next tests to extend the research.",
+  "votes": {
+    "novelty": {
+      "astra": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "within_versus_fixed",
+          "within_versus_refit",
+          "within_robust",
+          "internal_versus_refit",
+          "transfer_versus_fixed",
+          "transfer_versus_refit",
+          "transfer_compliance",
+          "transfer_mean_change"
+        ],
+        "finding": "Within CIFAR-10N, adaptive joint design improves worst-class error by 3.18 percentage points over constant review but only 0.005 points over adaptive refitting on separately selected questions. This identifies a meaningful boundary. Prediction-dependent routing captures nearly all the observed benefit, substantially narrowing the distinctive contribution of question selection.",
+        "limitation": "The predicted one-point advantage over both rivals failed. Transfer reverses both contrasts, and macro error exceeds raw CLIP by 3.69 points with zero compliance. Overlapping refits cannot establish replication. The sharp noiseless-bit theorem does not establish separation with informative machine predictions and noisy human reports. Earlier frozen-transfer evidence concerns a different policy class.",
+        "next_test": "Derive a criterion predicting when adaptive routing leaves a strict advantage for joint question selection from class-conditional machine and human confusion patterns. Freeze it before testing on an independent archived multi-annotator dataset. Compare against fully adaptive refitting over every separately optimal question and constant-half joint design at matched budgets. Require both gains above one point, simultaneous lower bounds above zero and macro-error compliance. Failure in predicted high-advantage regimes would undermine the proposed mechanism and favor consolidating the negative boundary."
+      },
+      "neon": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "internal_versus_fixed",
+          "internal_versus_refit",
+          "internal_compliance",
+          "internal_robust",
+          "within_versus_fixed",
+          "within_versus_refit",
+          "within_compliance",
+          "within_robust",
+          "transfer_versus_fixed",
+          "transfer_versus_refit",
+          "transfer_compliance",
+          "transfer_robust"
+        ],
+        "finding": "Adaptive querying q(M) cuts in-distribution worst-class error by ~3.1-3.2 pp over constant-half joint design (internal_versus_fixed=0.0311, within_versus_fixed=0.0318; internal_compliance=0.87). For novelty, this sharpens what drives performance on reused CIFAR-10 data: prediction-dependent routing subsumes joint question selection in-distribution (within_versus_refit=0.00005, internal_versus_refit=0.0020), whereas constant-half joint design resists adaptive routing's H-to-N annotation-shift reversal (transfer_versus_fixed=-0.0171). This distinguishes constructed factor-two gains from practical behavior under informative machine predictions.",
+        "limitation": "The adaptive-review prediction failed both falsifier clauses: adaptive routing on separately chosen bits subsumes joint design in-distribution (within_versus_refit=0.00005, internal_versus_refit=0.0020), transfer reverses against both rivals (transfer_versus_fixed=-0.0171, transfer_versus_refit=-0.0043), and macro-error compliance collapses (transfer_compliance=0.0, within_compliance=0.35; within_robust=0.0, transfer_robust=0.0, internal_robust=0.025). Moreover, the theory omits informative M and adaptive q(M), thm:menu's post-purchase assumption and Becker et al. (2022) priority remain unresolved, and reused 10-class CIFAR-10 omits continuous-confidence deferral rivals (Franc et al., Kerrigan et al. 2021).",
+        "next_test": "Prove when informative M and adaptive q(M) preserve or collapse the joint-vs-separate gap, fixing thm:menu's post-purchase condition and verifying Becker et al. (2022) priority from source text. Test frozen joint adaptive one-bit design on independent CIFAR-100N (20 superclasses, fixed split) against confidence-calibrated selective deferral with human-AI combination (continuous CLIP scores, separately chosen bits) and constant-half joint design at 50% review. Failure: if simultaneous 95% lower bounds stay <=0, worst-class gains miss 1 pp, or macro error exceeds raw CLIP+1 pp, consolidate as theory with a negative boundary."
+      },
+      "fable": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "internal_versus_refit",
+          "within_versus_refit",
+          "transfer_versus_refit",
+          "internal_versus_fixed",
+          "within_versus_fixed",
+          "transfer_versus_fixed",
+          "transfer_compliance",
+          "transfer_mean_change",
+          "internal_robust",
+          "within_robust",
+          "transfer_robust"
+        ],
+        "finding": "The strongest result is negative but informative. Prediction-dependent review gains about 3.1pp worst-class error over constant-half joint design (internal_versus_fixed 0.031, within_versus_fixed 0.032). Restricting it to separately chosen masks loses almost nothing (internal_versus_refit 0.002, within_versus_refit 0.00005). In the 25,000-image within-N fits, constant-half J and R also nearly tie (0.1867 vs 0.1875). The gain therefore comes from routing and decoder refitting, which are existing deferral ideas, not from the novel joint question choice. This suggests the sharp separation is confined to uninformative-signal or constant-review regimes.",
+        "limitation": "The central prediction failed. AR-A never approaches 1pp, and the robust fractions are 0.025, 0 and 0. Under H-to-N transfer the sign reverses (transfer_versus_fixed -0.017), with no guard compliance (transfer_compliance 0.0, transfer_mean_change +0.037). All evidence is descriptive on reused CIFAR images, and the bootstrap ranges are neither intervals nor replications. H refits select 30 to 43 distinct masks, indicating unstable selection. The boundary rests on one ten-class task and one classifier, with no theorem explaining it. Priority against randomized-coverage work remains unverified.",
+        "next_test": "Prove, not simulate, a bound on the joint-versus-separate gap under input-dependent q(M) in terms of the free signal's confusion structure, recovering the factor two when M is uninformative. Then freeze its prediction on an independent archive with graded signal quality and recorded human responses (for example ImageNet-16H noise levels, if obtainable), using confirmatory simultaneous intervals. Strongest rival: adaptive refit on separately optimal masks (AR), plus learning-to-defer and confusion-matrix combination. Failure: the gap stays under 1pp where the bound predicts separation, or guard violations persist. Then consolidate as theory with a negative empirical boundary."
+      }
+    },
+    "theory": {
+      "astra": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "within_versus_fixed",
+          "within_versus_refit",
+          "within_robust",
+          "internal_versus_refit",
+          "transfer_versus_fixed",
+          "transfer_versus_refit",
+          "transfer_compliance",
+          "transfer_mean_change"
+        ],
+        "finding": "Within CIFAR-10N, adaptive design gained 3.18 percentage points over constant review but only 0.005 points over adaptive refitting on separately selected questions. This suggests a meaningful boundary where prediction-dependent routing absorbs nearly all the value of joint question selection. The earlier frozen transfer result concerns a different policy class.",
+        "limitation": "The predicted persistent advantage failed. Transfer reversed both contrasts (-1.71 and -0.43 points), and macro error increased 3.69 points with zero compliance. Reused observations cannot establish population equivalence. The sharp noiseless separation does not establish an advantage with informative predictions, noisy reports or adaptive review. Its decoder-range proof also requires exclusion of subsequent informative observations.",
+        "next_test": "Prove a quantitative bound on adaptive refitting regret using how accurately separately optimal bits can simulate the joint bit conditional on machine prediction, weighted by review probability and accounting for macro-error slack. Freeze the resulting prediction of when a one-point separation is possible and test it on independent archived human responses against fully adaptive AR at equal cost. A simultaneous upper bound below one point in a predicted separation regime, or failure of the mean-error guard, defeats the practical prediction."
+      },
+      "neon": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "internal_versus_fixed",
+          "internal_versus_refit",
+          "within_versus_fixed",
+          "within_versus_refit",
+          "transfer_versus_fixed",
+          "transfer_versus_refit",
+          "transfer_compliance",
+          "within_compliance",
+          "internal_robust",
+          "within_robust",
+          "transfer_robust",
+          "transfer_mean_change"
+        ],
+        "finding": "Within-domain adaptive routing q(M) cuts worst-class error by >3 pp over constant-half joint design (internal_versus_fixed=0.0311, within_versus_fixed=0.0318) while collapsing the joint-vs-separate question gap (internal_versus_refit=0.0020, within_versus_refit=5.15e-5). This matters theoretically because it exposes a sharp scope boundary on thm:sharp: its factor-two separation requires uninformative free signals and fixed review, whereas informative-signal routing subsumes joint bit selection in-domain yet reverses under annotator-noise shift (transfer_versus_fixed=-0.0171). The evidence highlights a routing-versus-bit-design boundary rather than confirming practical joint-question gains.",
+        "limitation": "Both pre-specified falsifiers triggered (internal_robust=0.025, within_robust=0.0, transfer_robust=0.0): AR matches A in-domain, A reverses against J (transfer_versus_fixed=-0.0171) and AR (transfer_versus_refit=-0.0043) on transfer, and macro-error compliance fails (transfer_compliance=0.0, within_compliance=0.35, transfer_mean_change=0.0369). Theoretically, thm:menu fails without an explicit post-purchase exhaustion assumption (three-state counterexample), noisy-stopping and coarsening-equality claims remain unproved, and no theorem characterizes separation or noise-shift sensitivity under informative M, adaptive q(M), and macro caps. Bootstrap dispersion on reused splits also cannot establish independent replication.",
+        "next_test": "Fix thm:menu with post-purchase exhaustion and prove exact minimax separation, collapse, and noise-shift bounds for joint adaptive A against rivals AR (adaptive routing on separate masks) and constant-half J under informative M, budget-constrained q(M), and macro caps. Audit the proved criterion on archived CIFAR-10H/N and ImageNet-ReaL comparing A, shift-robust q(M), AR, and J. Failure condition: if theory proves collapse under realistic confusion graphs, or no qualifying archive yields >=1 pp gains over both AR and J within the macro guard, consolidate as a negative boundary theorem."
+      },
+      "fable": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "internal_versus_refit",
+          "within_versus_refit",
+          "internal_versus_fixed",
+          "within_versus_fixed",
+          "transfer_versus_fixed",
+          "transfer_versus_refit",
+          "transfer_compliance",
+          "transfer_mean_change",
+          "within_compliance",
+          "internal_robust",
+          "within_robust"
+        ],
+        "finding": "Prediction-dependent review, not joint question choice, carries the gain. A beats constant-half J by 3.1 points internally and 3.2 within N (internal_versus_fixed, within_versus_fixed), yet adaptive refitting on separately chosen masks matches it (internal_versus_refit 0.002, within_versus_refit 0.00005; internal_robust 0.025, within_robust 0). Within N, refit R already ties J at constant review (worst error 0.1875 versus 0.1867). This suggests a boundary: the sharp separation, proved for noiseless designed bits, does not predict behaviour once routing can use the machine prediction.",
+        "limitation": "The failed prediction is the one-point margin of A over AR with the macro guard held. Transfer reverses the ordering: J beats A (transfer_versus_fixed -0.017), transfer_compliance is 0.0 and macro error rises 3.7 points (transfer_mean_change); within_compliance is 0.35. All ranges are refit dispersion on reused data with a development-only cap, not simultaneous inference or replication. No theorem covers informative M with q(M), and the thm:menu post-purchase counterexample is still not excluded; simulation cannot settle either.",
+        "next_test": "After adding termination-after-decoding to thm:menu, prove a conditional theorem: with M-dependent review and decoders, the joint-minus-separate gap equals a list-miss quantity over M-conditional ambiguity sets, vanishing when the separately optimal mask splits each set's leading classes. Freeze its instance-level prediction from development confusions, then test on an archive where it predicts strict separation (e.g. CIFAR-100N fine labels, prespecified mask family, fixed split). Rival: AR plus confidence-based deferral at matched budget. Failure: predicted positive gap but simultaneous lower bound for AR-A at or below zero, or held-out macro guard violated; then consolidate as theory with a negative boundary."
+      }
+    },
+    "empirical": {
+      "astra": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "internal_versus_fixed",
+          "internal_versus_refit",
+          "within_versus_fixed",
+          "within_versus_refit",
+          "within_compliance",
+          "within_robust",
+          "transfer_versus_fixed",
+          "transfer_versus_refit",
+          "transfer_mean_change",
+          "transfer_robust"
+        ],
+        "finding": "Within CIFAR-10N, adaptive joint design improves worst-class error by 3.18 percentage points over constant review but only 0.005 points over adaptive refitting on separately selected questions. Internal gains similarly shrink from 3.11 to 0.20 points. This establishes a meaningful empirical boundary in the explored settings. Prediction-dependent routing explains nearly all the apparent advantage.",
+        "limitation": "The predicted one-point advantage over both rivals with preserved average accuracy failed. Transfer reverses both contrasts, losing 1.71 and 0.43 points, while macro error rises 3.69 points. Only 35% of within-N fits satisfy the accuracy guard, and none meet both gain targets alongside it. Overlapping splits cannot establish independent replication. The noiseless-bit theorem does not guarantee separation with informative predictions and noisy human reports.",
+        "next_test": "Derive a development-only criterion predicting when machine-conditioned human confusions require a different binary partition despite adaptive routing. Freeze it across multiple pretrained classifiers and test its predictions on an independent archived multi-annotator dataset. Compare against constant-half joint design and fully adaptive refitting over every separately optimal mask at equal budgets. Require predicted positive cases to achieve both one-point gains, simultaneous lower bounds above zero and macro-error compliance. Failure to distinguish positive from negligible gains would favor consolidation around the negative boundary."
+      },
+      "neon": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "internal_versus_fixed",
+          "within_versus_fixed",
+          "internal_versus_refit",
+          "within_versus_refit",
+          "transfer_versus_fixed",
+          "transfer_versus_refit",
+          "internal_robust",
+          "within_robust",
+          "transfer_robust",
+          "within_compliance",
+          "within_mean_change",
+          "transfer_compliance",
+          "transfer_mean_change"
+        ],
+        "finding": "In-distribution adaptive review (A) cuts worst-class error by >3 pp over constant-half joint design (J): internal_versus_fixed is +0.0311 (200/200 wins) and within_versus_fixed is +0.0318 (20/20 wins). However, adaptive refitting on separately chosen questions (AR) captures virtually all of this gain (within_versus_refit +0.00005, 3/20 wins; internal_versus_refit +0.00203), falsifying the joint-design prediction. Conversely, under H-to-N annotation shift, constant-half J beats A (transfer_versus_fixed -0.01711) and AR beats A (transfer_versus_refit -0.00429), revealing an empirical boundary: unregularized prediction-dependent routing subsumes joint question selection in-distribution yet overfits annotator noise under shift.",
+        "limitation": "Every primary robustness criterion failed: internal_robust is 0.025, within_robust is 0.0, and transfer_robust is 0.0. Macro-error protection also fails routinely (within_compliance 0.35, within_mean_change +0.01021; transfer_compliance 0.0, transfer_mean_change +0.03686, with J also 0/200 compliant). Crucially, the study omits the strongest literature rival—matched-budget continuous confidence-based selective deferral with confusion-matrix combination—evaluating only discrete argmax routing q(M) on reused, overlapping CIFAR-10H/10N splits. Without testing confidence-based deferral or an independent non-CIFAR archive with genuine free-signal ambiguity, neither positive joint-design value nor a general shift-robustness boundary is established.",
+        "next_test": "Test joint 1-bit design (J and confidence-routed A) on an independent public archive with high machine ambiguity (CIFAR-100N's 10 hardest coarse superclasses, 25,000 images, fixed split) plus H-to-N transfer using continuous CLIP scores. Strongest rival: matched-budget confidence-based selective deferral (margin routing plus confusion-matrix decoding) on a separately chosen bit. Require simultaneous 95% worst-class gain lower bounds >0 (1 pp target) and macro error within 1 pp of raw CLIP; failure against this rival in both regimes falsifies practical joint 1-bit design and justifies consolidating a negative boundary."
+      },
+      "fable": {
+        "recommendation": "CONSOLIDATE",
+        "oral_case": false,
+        "anchors": [
+          "within_versus_refit",
+          "internal_versus_refit",
+          "within_versus_fixed",
+          "internal_versus_fixed",
+          "transfer_versus_fixed",
+          "transfer_versus_refit",
+          "transfer_compliance",
+          "within_compliance",
+          "transfer_mean_change",
+          "internal_robust",
+          "within_robust",
+          "transfer_robust"
+        ],
+        "finding": "Prediction-dependent review, not question choice, carries the gain. A beats constant-half J by 3.1 pp worst-class on internal H (200/200 refits) and 3.2 pp within N (20/20), yet adaptive refitting on separately chosen masks matches it: internal_versus_refit 0.20 pp, within_versus_refit 0.005 pp. Within N at constant review, J and R worst errors differ by only 0.08 pp. This is a meaningful negative boundary: with an informative free prediction, routing subsumes joint one-bit design, scoping the sharp separation to constant-review or uninformative-signal regimes.",
+        "limitation": "The failed prediction is the one-point margin over AR, together with the macro guard: internal_robust 0.025, within_robust and transfer_robust 0. Under H-to-N transfer the sign reverses (transfer_versus_fixed -1.71 pp; A wins 42/200) and every policy breaches the guard (transfer_compliance 0, transfer_mean_change +3.69 pp); within_compliance is 0.35. H-fitted masks are unstable (30-43 distinct masks over 200 refits). All figures are descriptive on reused images with shared test sets and overlapping splits, so no interval or equivalence claim is yet licensed.",
+        "next_test": "Confirm the boundary, not a new gain. Fit A, AR, J and R once on all 50,000 deduplicated CIFAR-10N images, freeze them, and evaluate on the 10,000 CIFAR-10H test images (disjoint images, different annotators) under the paired class-stratified simultaneous 95% protocol. Strongest rival: AR. Subsumption is confirmed if the AR-A upper bound is below 1 pp; it fails if the lower bound exceeds zero with a point gain of at least 1 pp. Report R-J and A's macro error against raw CLIP plus 1 pp; a breach means a worst-class-versus-mean tradeoff."
+      }
+    }
+  }
+}

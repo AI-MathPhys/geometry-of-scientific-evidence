@@ -1,0 +1,17 @@
+{
+  "input": "b7998504c35733b0cf55fa5834e0fbcdf7a4ff4564485449b95344bf0a622bc6",
+  "output": {
+    "outcome": "INCONCLUSIVE",
+    "anchors": [
+      "reverse_adaptive",
+      "reverse_adaptive_hi",
+      "reverse_fixed",
+      "reverse_mean_change",
+      "reverse_pass"
+    ],
+    "finding": "Unresolved under the protocol's own rule. Fitted once on 50,000 CIFAR-10N images, joint and separate selection chose the same question (mask 192) and the same adaptive rule, so AR minus A and R minus J are zero by identity, not by measurement. The simultaneous upper limit is 2.73 points, above the one-point threshold, so subsumption is not confirmed, and the falsifier did not fire. The mean-error guard passed pointwise (A is 0.37 points below raw CLIP). Descriptively, A's worst-class error is 14.0% against 17.3% for constant-half J. No instrument-selection reversal appeared.",
+    "limitation": "The test could not succeed: even identical policies give a 2.73-point band, so a sub-one-point bound was unreachable on 10,000 H images with this projection. One fit with no mask-selection resampling cannot show whether the mask coincidence is stable or an accident of this archive, decoding and queue normalization. The guard is pointwise, the images are reused, and the band ignores training and research selection. The 3.3-point routing gain has no interval. A confidence-based deferral baseline is still missing. The theory and provenance objections listed as addressed are untouched.",
+    "next_test": "Prove a bound on the joint-minus-separate worst-class gap under adaptive routing as a function of free-signal informativeness, giving a threshold below which the masks must differ. Then, on disjoint CIFAR-10N folds, degrade CLIP predictions through preregistered confusion channels down to uninformative. Refit A and AR in each bootstrap resample and bootstrap the max-risk difference directly so the band can fall below one point. Strongest comparator: AR plus matched-budget confidence-based deferral. The separation is falsified if masks coincide in most resamples and the gap stays under one point at every level."
+  },
+  "sha256": "79d18a8eafd33618555093c92d01bc1efc5690280dfa16ff8006b34a4c363ef5"
+}

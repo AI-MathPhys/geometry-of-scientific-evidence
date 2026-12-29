@@ -57,3 +57,7 @@ The [CIFAR-10N result](transfer/results.json) applies the fitted rules unchanged
 The [pixel check](transfer/overlap.json) found no exact repeats across or within the two archives. It does not detect near duplicates. The [development sensitivity checks](run/stability.json) repeat the complete optimization at five review rates and on 24 stratified bootstrap samples. Their width calculations are diagnostics. They do not change the analysis of the original holdout.
 
 Run `python overlap.py data run transfer` to check pixel identities and `python cap.py data run transfer` for the exploratory development mean-error constraint. [Results and interpretation](../../review/mixed.md) use the same two image cohorts. No second independent evaluation is implied.
+
+## Prediction-dependent review
+
+The [multi-split study](adaptive/README.md) refits the question and both decision rules with an expected half-review budget and a development mean-error ceiling. Targeting reviews helped within each source. A separately selected question captured most of that benefit after adaptive refitting. The mean-error constraint failed under transfer.

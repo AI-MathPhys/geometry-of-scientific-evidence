@@ -12,7 +12,7 @@
 
 Joint design can save up to one purchase in four when a freely chosen noiseless question has limited answers. A one-bit image study tests a related question with noisy responses. Its first comparison was inconclusive. A frozen transfer to 50,000 further images reduced worst-class error, with an important cost in mean accuracy.
 
-**Research remains open.** [Mixed-model findings](review/mixed.md) · [Frozen experiments](verification/cifar/README.md) · [Exact example](verification/absolute.py). The candidate has ten pages of main text, one reference page and thirteen supplementary pages. It has no release number. Human review and publication statements remain pending.
+**Research remains open.** [Adaptive review across 220 refits](verification/cifar/adaptive/README.md) · [Mixed-model findings](review/mixed.md) · [Frozen experiments](verification/cifar/README.md) · [Exact example](verification/absolute.py). The candidate has ten pages of main text, one reference page and thirteen supplementary pages. It has no release number. Human review and publication statements remain pending.
 
 | Item | Plan |
 | --- | --- |

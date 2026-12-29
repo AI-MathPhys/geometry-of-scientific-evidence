@@ -1,0 +1,10 @@
+{
+  "study": "adaptive-review",
+  "parameters": {
+    "seed": 20261231,
+    "bootstrap": 200,
+    "within": 20,
+    "slack": 0.01,
+    "workers": 6
+  }
+}

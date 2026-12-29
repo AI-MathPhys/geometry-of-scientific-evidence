@@ -1,0 +1,18 @@
+{
+  "input": "262f8fe8d32b436e41e6198e1e434fdb023db58293155dba0b2d2e8c4679b7c1",
+  "output": {
+    "outcome": "REFUTED",
+    "anchors": [
+      "internal_versus_fixed",
+      "internal_versus_refit",
+      "within_versus_refit",
+      "transfer_versus_fixed",
+      "transfer_compliance",
+      "internal_robust"
+    ],
+    "finding": "The registered falsifier fired. Prediction-dependent review beats constant-half joint design by about 3.1 points of worst-class error in-distribution (internal 0.031, within 0.032). But adaptive refitting on separately chosen masks matches full joint adaptive design to within 0.2 and 0.005 points, far under the one-point margin. Routing, not joint question choice, carries the gain. Under H-to-N transfer the adaptive policy loses to constant-half joint by 1.7 points, raises macro error 3.7 points above raw CLIP and never passes the guard. Both gains plus the guard held in 2.5%, 0% and 0% of refits.",
+    "limitation": "This is exploration on reused CIFAR observations with one free signal. The ranges are refit spreads on shared test sets, not confidence intervals. The cap binds only on development, so within-N compliance is just 35%. The transfer failure confounds annotation shift, tail overfitting and histogram rebalancing. No policy passes the guard on N, so transfer rankings compare infeasible policies. Mask selection is unstable, with 43 distinct masks for A. A confidence-based deferral baseline is still missing. The theory and provenance objections are untouched by this study.",
+    "next_test": "Freeze a phase-boundary prediction: joint question choice matters only when the free signal is weak. First prove a bound on the joint-minus-separate gap under adaptive routing in terms of free-prediction informativeness. Then, on disjoint CIFAR-10N folds, degrade the CLIP predictions through preregistered confusion channels down to uninformative, and refit A and AR under a guard calibrated on held-out data. Strongest comparator: AR plus matched-budget confidence-based deferral. The claim is falsified if AR-minus-A worst error stays under one point at every level, including the uninformative one; then scope the separation to theory."
+  },
+  "sha256": "295eddc2b3fb87d20c50f10f54e4cc714b29e0de8f98908a750d680d79f3b921"
+}

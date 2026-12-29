@@ -1,0 +1,62 @@
+{
+  "question": "Can choosing the binary question jointly with prediction-dependent review outperform both the best constant-half joint policy and a fully refitted adaptive policy on separately chosen questions without sacrificing average accuracy?",
+  "context": "The first panel requested frozen H to N transfer and stronger controls. The subsequent transfer supported a worst-class contrast but the internal endpoint was unresolved. This is the revised review's next study. Keep the old evidence distinct. Test adaptive review under the same expected resource and a development mean-error ceiling of raw CLIP plus 1 percentage point. Use repeated development refits and matched held-out comparisons. Calibration of predictions and oral readiness are separate judgments. Do not interpret resample dispersion as independent replication.",
+  "timeout": 2400,
+  "studies": {
+    "adaptive-review": {
+      "runner": "studies/experiment.py",
+      "sources": [
+        "studies/channels.npz"
+      ],
+      "addresses": [
+        "empirical",
+        "theory",
+        "oral"
+      ],
+      "parameters": {
+        "seed": 20261231,
+        "bootstrap": 200,
+        "within": 20,
+        "slack": 0.01,
+        "workers": 6
+      },
+      "metrics": {
+        "internal_versus_fixed": "internal Average worst error J minus A (positive favors A)",
+        "internal_versus_refit": "internal Average worst error AR minus A (positive favors A)",
+        "internal_compliance": "internal Fraction A within 1pp of raw mean or better at evaluation",
+        "internal_robust": "internal Fraction A passes and gains >=1pp on both J and AR",
+        "internal_mean_change": "internal Average macro error A minus raw",
+        "transfer_versus_fixed": "transfer Average worst error J minus A (positive favors A)",
+        "transfer_versus_refit": "transfer Average worst error AR minus A (positive favors A)",
+        "transfer_compliance": "transfer Fraction A within 1pp of raw mean or better at evaluation",
+        "transfer_robust": "transfer Fraction A passes and gains >=1pp on both J and AR",
+        "transfer_mean_change": "transfer Average macro error A minus raw",
+        "within_versus_fixed": "within Average worst error J minus A (positive favors A)",
+        "within_versus_refit": "within Average worst error AR minus A (positive favors A)",
+        "within_compliance": "within Fraction A within 1pp of raw mean or better at evaluation",
+        "within_robust": "within Fraction A passes and gains >=1pp on both J and AR",
+        "within_mean_change": "within Average macro error A minus raw"
+      },
+      "protocol": "Recompute all 511 noncomplementary binary masks at each fit. 200 seeded class-stratified bootstrap refits of 5000 CIFAR-10H development images, each tested on the same separate 5000 H (internal) and all 50000 N (transfer). Also 20 seeded stratified 25000/25000 CIFAR-10N splits (within). Average over recorded label histograms. Use equal class frequencies. Minimize worst-class error subject to overall development macro error <= raw CLIP + 0.01. S separately optimizes free and paid branches each with this cap then optimizes the half mixture among standalone optima. J jointly optimizes decoders and mask at independent half review. R refits both decoders on S-optimal masks at half review. A jointly optimizes mask, decoders and q(machine prediction) with expected half review. AR and AJ repeat the adaptive fit restricted respectively to S- and J-optimal masks including ties. Break mask ties by smallest index, maximize average accuracy at the selected minimax value. Rebalance q to exact expected half on each unlabeled evaluation prediction histogram, falling back to raw for unseen branches. Gains in error units positive for A. Primary contrasts J-A and AR-A in worst error. Report every mean constraint violation, and how often BOTH gains reach 0.01 and A passes the guard. Reused observations, descriptive exploration only."
+    },
+    "reverse-transfer": {
+      "runner": "studies/reverse.py",
+      "sources": ["studies/channels.npz", "studies/experiment.py"],
+      "addresses": ["empirical", "theory"],
+      "after": ["adaptive-review"],
+      "when": [["within_versus_refit", "lt", 0.01]],
+      "parameters": {"seed": 20270101, "draws": 10000, "slack": 0.01},
+      "metrics": {
+        "reverse_adaptive": "N to H worst error AR minus A",
+        "reverse_adaptive_lo": "Simultaneous lower limit AR minus A",
+        "reverse_adaptive_hi": "Simultaneous upper limit AR minus A",
+        "reverse_fixed": "N to H worst error R minus J",
+        "reverse_fixed_lo": "Simultaneous lower limit R minus J",
+        "reverse_fixed_hi": "Simultaneous upper limit R minus J",
+        "reverse_mean_change": "A mean error minus raw CLIP on H",
+        "reverse_pass": "One if A within 1pp of raw mean error or better"
+      },
+      "protocol": "Follow the empirical review's dissent on the first study. Fit once on all 50000 N with the same 511 masks, expected half review and raw + 1pp macro ceiling. Freeze A, AR, J and R and score on all 10000 H. Rebalance on unlabeled predictions as before. A paired class-stratified bootstrap (10000 draws) gives one 95% simultaneous radius across four class risks and three paired contrasts per class. Project through max-risk differences using marginal and paired bounds. Check whether the AR-A upper bound is below 1pp, or the lower bound is positive with point gain >=1pp. Otherwise unresolved. Report R-J and pointwise guard separately. This is exploratory follow-up on reused images, conditional on this single fit, fixed queue normalization and recorded votes. No independence or equivalence claim across fits."
+    }
+  }
+}

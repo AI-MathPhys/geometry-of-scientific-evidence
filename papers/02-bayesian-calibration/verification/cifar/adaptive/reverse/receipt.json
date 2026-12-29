@@ -1,0 +1,114 @@
+{
+  "input": "b4dc72cda16c5aca5b30de285b38c77894558724817740bcb853253475f5afe5",
+  "output": {
+    "result": {
+      "metrics": {
+        "reverse_adaptive": 0.0,
+        "reverse_adaptive_lo": -0.027277017351753783,
+        "reverse_adaptive_hi": 0.027277017351753783,
+        "reverse_fixed": 0.0,
+        "reverse_fixed_lo": -0.027277017351753783,
+        "reverse_fixed_hi": 0.027277017351753783,
+        "reverse_mean_change": -0.0037103068380158716,
+        "reverse_pass": 1
+      },
+      "details": {
+        "rows": {
+          "A": {
+            "mask": 192,
+            "worst": 0.13967153638194374,
+            "macro": 0.11328969316198116,
+            "budget": 0.5,
+            "pre_budget": 0.49547523632179535,
+            "class_errors": [
+              0.111,
+              0.11306244725319521,
+              0.1312056754342547,
+              0.13967153638194565,
+              0.12958412377953687,
+              0.13552035772394555,
+              0.11519174678181886,
+              0.06834870004987086,
+              0.13831234421527355,
+              0.051
+            ]
+          },
+          "AR": {
+            "mask": 192,
+            "worst": 0.13967153638194374,
+            "macro": 0.11328969316198116,
+            "budget": 0.5,
+            "pre_budget": 0.49547523632179535,
+            "class_errors": [
+              0.111,
+              0.11306244725319521,
+              0.1312056754342547,
+              0.13967153638194565,
+              0.12958412377953687,
+              0.13552035772394555,
+              0.11519174678181886,
+              0.06834870004987086,
+              0.13831234421527355,
+              0.051
+            ]
+          },
+          "J": {
+            "mask": 192,
+            "worst": 0.17261465844802326,
+            "macro": 0.11820787341384617,
+            "budget": 0.5,
+            "pre_budget": 0.5000000000000002,
+            "class_errors": [
+              0.11219437999774892,
+              0.0672437418263463,
+              0.1726146584480257,
+              0.16372610766159007,
+              0.15833061839807266,
+              0.12037424685704491,
+              0.15751428537368425,
+              0.13693440355428438,
+              0.04214629202169382,
+              0.051
+            ]
+          },
+          "R": {
+            "mask": 192,
+            "worst": 0.17261465844802326,
+            "macro": 0.11820787341384617,
+            "budget": 0.5,
+            "pre_budget": 0.5000000000000002,
+            "class_errors": [
+              0.11219437999774892,
+              0.0672437418263463,
+              0.1726146584480257,
+              0.16372610766159007,
+              0.15833061839807266,
+              0.12037424685704491,
+              0.15751428537368425,
+              0.13693440355428438,
+              0.04214629202169382,
+              0.051
+            ]
+          }
+        },
+        "raw_macro": 0.117,
+        "raw_worst": 0.284,
+        "ties": [
+          1,
+          1,
+          1
+        ],
+        "same_adaptive_rule": true,
+        "radius": 0.027277017351753783,
+        "limits": "Conditional on this fit, recorded histograms and observed unlabeled queue adjustment. Pointwise guard. Reused archives. The band does not account for training or research selection. Identical learned policies imply zero difference for these rules, not general equivalence."
+      }
+    },
+    "files": {
+      "request.json": "e79ddc5527ad02312fa960814687e7592bcf0266d689547fb742266c3ba0b8cf",
+      "result.json": "4998960d8aa3b72caa080a2a15451139a6d791ab705926aedada2f2176b7b6ab",
+      "rules.json": "809be1327b442a94162abb547b9dda52e5d8f9fb3c90c96e2c2a18f9d59ca63e"
+    },
+    "directory": "experiment"
+  },
+  "sha256": "844e2dbfe2e0d49b9447c06844d0fd7e094fd837292070926ac6d5aae35095cb"
+}
