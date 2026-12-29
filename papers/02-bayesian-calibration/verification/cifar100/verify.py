@@ -69,3 +69,12 @@ if __name__ == '__main__':
     assert folders
     for directory in folders:
         verify(directory, args.table)
+    from stability import describe
+    assessment = read(HERE/'assessment.json')
+    for name in ('paired-2.json','stability.json','resplit.json'):
+        assert sha(HERE/name) == assessment['inputs'][name]
+    assert describe(HERE/'resplit.json') == read(HERE/'stability.json')
+    assert set(assessment['assessments']) == {'novelty', 'theory', 'empirical'}
+    for lens in assessment['assessments'].values():
+        assert set(lens) == {'astra','neon','fable'}
+    print('Verified 20 refits and the inputs to the three-model assessment.')

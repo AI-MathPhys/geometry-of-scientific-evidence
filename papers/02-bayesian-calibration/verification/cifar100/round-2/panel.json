@@ -1,0 +1,170 @@
+{
+  "novelty": {
+    "astra": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "gain_ar_a_25",
+        "gain_j_a_25",
+        "gain_ar_a_50",
+        "macro_delta_a_25",
+        "dev_pred_adv",
+        "dev_rank_corr",
+        "dev_headroom_25",
+        "dev_sat_short_25"
+      ],
+      "finding": "All three development-flagged groups exceeded both one-point targets at quarter review, averaging 2.74 points over adaptive refitting and 7.18 over constant review. Each passed the macro guard and improved more over adaptive refitting than at half review. This challenges the prediction that adaptive routing absorbs question redesign and suggests a potentially useful budget-dependent selection rule.",
+      "limitation": "The overall redesign gain remains 0.57 points despite substantial development headroom. The proposed tighter bound never improves on the saturation bound. Three flagged groups from a reused archive cannot establish generalization, and the original half-review diagnostic failed. The constructed separation theorem does not establish this effect with informative predictions and noisy responses. Priority relative to randomized coverage remains unresolved.",
+      "next_test": "Freeze the quarter-review diagnostic and calibrated guard on an independent archived multiclass human-response dataset. Compare flagged and unflagged tasks against adaptive refitting over every separately paid-optimal mask, including favorable ties, and constant-budget joint optimization. Require flagged gains of at least one point against both rivals, positive simultaneous lower bounds, stronger redesign gains than at half review, and macro deterioration within one point. An upper bound below one point against either rival defeats practical separation."
+    },
+    "neon": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "gain_ar_a_25",
+        "gain_j_a_25",
+        "gain_r_j_25",
+        "gain_ar_a_50",
+        "macro_delta_a_25",
+        "dev_pred_adv",
+        "dev_rank_corr",
+        "dev_sat_short_25",
+        "dev_headroom_25"
+      ],
+      "finding": "Lowering review budget to 0.25 reverses routing subsumption on all three flagged CIFAR-100N groups (dev_pred_adv=0.15): mean gain_ar_a_25 reaches 2.74 pp (vs gain_ar_a_50 0.50 pp, 3/3 dose-response), gain_j_a_25 reaches 7.18 pp, and macro_delta_a_25 stays below 1 pp (0.71 pp overall; zero violations in flagged groups). Crucially, in groups 0, 12, and 16, gain_r_j_25 is zero yet gain_ar_a_25 is 1.81-3.31 pp, revealing a potentially novel routing-activated question-redesign effect where scarce-budget deferral creates mask separation absent under constant-budget review.",
+      "limitation": "Novelty remains unestablished against the strongest non-joint rivals. Overall gain_ar_a_25 is only 0.57 pp (dev_rank_corr=0.939), dev_headroom_25 never tightens dev_sat_short_25 (both 3.70 pp), and all evidence reuses CIFAR/CLIP. Worse, AR_25 is a weak strawman: it freezes masks from full-review U_S while routing only on coarse 5-class argmax m. Standard confidence-based selective deferral (Franc et al., 2023; Mozannar & Sontag, 2020) or a decoupled route-first-then-mask policy on the deferred slice could match or beat A_25 without joint coupling. Priority against unexamined sources (e.g., Becker et al., 2022) remains unverified.",
+      "next_test": "At B=0.25 on CIFAR-100N and an independent multi-annotator archive (e.g., ImageNet-16H/ImageNet-ReaL), compare joint (q,u) design (both argmax- and confidence-routed) against two stronger matched-budget, 1-bit, macro-guarded rivals: (1) confidence-based selective deferral with separately chosen masks (U_S), and (2) decoupled route-first-then-mask (optimize q from free-branch risk, then select u on the deferred slice). Failure condition: if either rival matches within <1 pp (or beats) joint design on held-out worst-class error across dev_pred_adv=1 groups, or gains vanish off CIFAR, reject joint-design novelty and reframe around a routing-subsumption boundary theorem."
+    },
+    "fable": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "gain_ar_a_25",
+        "gain_j_a_25",
+        "gain_ar_a_50",
+        "macro_delta_a_25",
+        "dev_pred_adv",
+        "dev_gap_ar_a_25",
+        "dev_sat_short_25",
+        "dev_headroom_25",
+        "dev_rank_corr"
+      ],
+      "finding": "At a quarter review budget, A beats constant-budget J broadly (gain_j_a_25 0.0395) within the guard (macro_delta_a_25 0.0071). Its edge over the routing refit AR averages only 0.0057 (gain_ar_a_50 0.0007). That edge concentrates in the three development-flagged groups 0, 1 and 12 (0.018, 0.031, 0.033; mean 0.027 versus 0.002 unflagged), each exceeding its half-budget anchor. This is the only evidence that question choice adds anything beyond learned deferral, and it is conditional.",
+      "limitation": "Support is three of twenty non-independent groups, descriptive, without simultaneous intervals, on an archive already explored. Group 16 gained 0.022 unflagged. Failed prediction: dev_headroom_25 equals dev_sat_short_25 (0.037), five times dev_gap_ar_a_25 (0.0074), so the bound never tightens. Shortfall reached 0.01 in 16 groups, yet only four gained 0.01 over AR. dev_rank_corr does not separate flagged groups. Routing sees only the argmax prediction, so confidence-based deferral is untested. Earlier CIFAR-10 transfer failed. Priority against randomized coverage and the corrected menu theorem remain open.",
+      "next_test": "Freeze the dev_pred_adv rule, guard calibration and budgets 0.125, 0.25 and 0.5. Evaluate once on an independent archived human-response set, for example ImageNet-16H if a recorded download exists. Strongest rival: AR with review routed on binned classifier confidence rather than argmax alone, plus J. Require a flagged-task worst-class gain of at least 0.01 with simultaneous 95% lower bounds above zero, gains rising as budget falls, flagged exceeding unflagged, and macro change within 0.01. If the upper bound falls below 0.01 or flagged matches unflagged, report routing subsumption as the boundary and consolidate."
+    }
+  },
+  "theory": {
+    "astra": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "gain_ar_a_25",
+        "gain_j_a_25",
+        "gain_ar_a_50",
+        "macro_delta_a_25",
+        "dev_pred_adv",
+        "dev_headroom_25",
+        "dev_sat_short_25",
+        "dev_gap_ar_a_25"
+      ],
+      "finding": "All three flagged groups reversed the routing-sufficiency prediction at quarter review. Mean worst-class gains reached 2.74 percentage points over fully refitted AR and 7.18 over J, with a 0.49-point macro penalty. Each gained more over AR than at half review. This suggests a consequential budget-dependent regime where question selection matters despite adaptive routing.",
+      "limitation": "The predicted tight bound failed. Development headroom equaled the saturation shortfall throughout, averaging 3.70 points against an actual 0.74-point gap. Saturation certifies zero redesign value on the fitted distribution, but its failure guarantees no separation. The overall held-out AR gain was only 0.57 points. Three flagged groups from a reused archive cannot establish external predictive validity, and the macro guard permits some accuracy loss.",
+      "next_test": "Derive a sufficient separation certificate using mask-specific LP dual lower bounds against every separately optimal mask and a feasible joint upper bound, accounting for channel estimation uncertainty. Freeze it before testing quarter and half review on an independent annotated archive. Require certified groups to achieve simultaneous positive lower bounds and gains of at least one point over fully refitted AR and J, stronger AR gains at quarter review, and preserved macro accuracy. Failure of either contrast or the accuracy condition defeats the proposed practical regime."
+    },
+    "neon": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "gain_ar_a_25",
+        "gain_j_a_25",
+        "gain_r_j_25",
+        "gain_ar_a_50",
+        "dev_gap_ar_a_25",
+        "dev_sat_short_25",
+        "dev_headroom_25",
+        "dev_b_star_ar",
+        "dev_rank_corr",
+        "dev_pred_adv",
+        "macro_delta_a_25"
+      ],
+      "finding": "Lowering budget to B=0.25 broke saturation (dev_b_star_ar=0.603; dev_sat_short_25>=0.01 in 16/20 groups) and reversed routing subsumption across all 3/3 flagged groups (dev_pred_adv=0.15): mean gain_ar_a_25=+2.74 pp, gain_j_a_25=+7.18 pp, 3/3 dose-response over gain_ar_a_50 (+0.50 pp), with overall macro_delta_a_25=0.0071<=0.01 and zero flagged violations. Crucially, groups 0 and 12 had gain_r_j_25=0 yet gain_ar_a_25=+1.81 and +3.31 pp, showing prediction-dependent routing can generate a mask-redesign gain absent under constant-budget joint design.",
+      "limitation": "No theorem covers informative M, routing q(m), or budget/macro caps (and thm:menu still lacks post-purchase non-informativeness). Both new theory diagnostics failed: uniform-weight dev_headroom_25 equals dev_sat_short_25 on all 20/20 groups (0.0370 vs dev_gap_ar_a_25=0.0074), and high dev_rank_corr failed to suppress redesign (0.972-0.980 in winning groups 0, 12, 16 versus 0.562 in group 6). Overall gain_ar_a_25=0.0057 (<0.01) on reused CIFAR-100N, and AR_25 fixes budget-blind U_S instead of testing a route-then-ask rival that optimizes the question on routed instances.",
+      "next_test": "Fix thm:menu (post-purchase non-informativeness) and prove a minimax LP-dual theorem for informative-M, budget-B joint design, replacing uniform dev_headroom_25 with AR's optimal dual-weighted headroom (active-class and macro multipliers). Then evaluate frozen dual-flagged tasks on an independent archived multi-annotator dataset at scarce B<dev_b_star_ar, comparing joint A against AR, J, and strongest rival route-then-ask (defer by M at budget B, optimize u on routed items, then refit). Failure: simultaneous coupling fails if gain over route-then-ask <0.01 (or 95% lower bound <=0), macro_delta_a_25>0.01, or the dual bound fails to tighten dev_sat_short_25."
+    },
+    "fable": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "gain_ar_a_25",
+        "gain_j_a_25",
+        "gain_ar_a_50",
+        "macro_delta_a_25",
+        "dev_pred_adv",
+        "dev_gap_ar_a_25",
+        "dev_headroom_25",
+        "dev_sat_short_25",
+        "dev_b_star_ar",
+        "dev_rank_corr"
+      ],
+      "finding": "At quarter budget the three development-flagged groups (dev_pred_adv=1) show held-out gain_ar_a_25 of 0.018, 0.031 and 0.033 (mean 0.027), gain_j_a_25 of 0.044 to 0.112, macro_delta_a_25 below 0.01 and smaller gain_ar_a_50 in each. This meets the flagged-stratum reversal condition for routing subsumption. Overall gain_ar_a_25 is 0.0057 and unflagged groups average 0.002. Joint question design therefore appears to matter only below the saturation budget dev_b_star_ar (mean 0.60), which is a budget-indexed boundary, not a uniform effect.",
+      "limitation": "The reversal rests on three non-independent groups without intervals, flagged by thresholds revised after the half-budget study, where flagged groups disagreed in sign. The failed prediction is the certificate: dev_headroom_25 equals dev_sat_short_25 in all 20 groups (0.037) against dev_gap_ar_a_25 of 0.0074, so the knapsack bound never binds. dev_rank_corr (0.94) does not single out flagged groups, and unflagged group 16 gains 0.022. No theorem covers informative free predictions with adaptive review, and selection optimism (A searches 31 masks, AR few) is not excluded.",
+      "next_test": "Prove a budget-crossing theorem: each mask's value is convex and nonincreasing in budget, A equals AR in population above the saturation budget, and an explicit informative-prediction construction separates them below it. Then freeze per-group crossing budgets and flags on development, and score a budget path (0.1 to 0.6) on an independent public multi-annotator archive with paired simultaneous intervals. Strongest rival: AR with confidence-binned review and matched mask-search multiplicity. Fails if flagged gain over that rival is under 0.01, its lower bound is non-positive, gains do not shrink toward saturation, or macro error rises above 0.01."
+    }
+  },
+  "empirical": {
+    "astra": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "gain_ar_a_25",
+        "gain_j_a_25",
+        "gain_ar_a_50",
+        "macro_delta_a_25",
+        "dev_pred_adv",
+        "dev_headroom_25",
+        "dev_rank_corr"
+      ],
+      "finding": "All three development-flagged CIFAR-100N groups showed held-out gains averaging 2.74 percentage points over fully adaptive separate-question refits and 7.18 over constant-budget joint design. Each satisfied the one-point macro guard and gained more from redesign at quarter than half review. This reverses the predicted routing-sufficiency boundary within the flagged subgroup and suggests scarcity can make question selection consequential.",
+      "limitation": "Overall redesign gained only 0.57 points despite substantial development headroom. The earlier half-review diagnostic failed, and the revised diagnostic reuses the same archive. Three flagged groups without simultaneous uncertainty bounds cannot establish external predictability. Mean macro error increased 0.71 points overall. Development optimization bounds establish neither held-out superiority nor preservation of average accuracy.",
+      "next_test": "Freeze the quarter-budget diagnostic and calibration algorithm on an independent archived multiclass dataset with recorded human responses. Test whether flagged groups outperform unflagged groups in redesign gains, comparing A against fully adaptive refits on both separately optimal and constant-budget jointly optimal masks, alongside J. Require simultaneous positive lower bounds, gains of at least one point against each rival, stronger redesign gains at quarter than half review, and macro error within the prespecified guard. Failure of subgroup enrichment or either adaptive comparison defeats the proposed mechanism."
+    },
+    "neon": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "gain_ar_a_25",
+        "gain_j_a_25",
+        "gain_ar_a_50",
+        "gain_r_j_25",
+        "macro_delta_a_25",
+        "macro_viol_a_25",
+        "dev_sat_short_25",
+        "dev_headroom_25",
+        "dev_b_star_ar",
+        "dev_pred_adv",
+        "worst_raw"
+      ],
+      "finding": "Lowering budget to B=0.25 broke paid-floor saturation (dev_b_star_ar=0.603, dev_sat_short_25=0.0370) while split calibration controlled average error (macro_delta_a_25=0.0071). Routing strongly beat constant-budget design (gain_j_a_25=0.0395), and the routing-subsumption prediction failed on the 3/20 flagged groups (dev_pred_adv=0.15): mean gain_ar_a_25=0.0274 vs gain_ar_a_50=0.0050 (3/3 positive dose-response), mean gain_j_a_25=0.0718, and zero macro_viol_a_25, including groups 0 and 12 where gain_r_j_25=0. This matters because scarce-budget adaptive routing creates, rather than erases, synergistic value from joint question redesign.",
+      "limitation": "Overall gain_ar_a_25 remains small (0.0057, <1 pp), with 90% concentrated in 4/20 groups, 6/20 still breaching the guard (macro_viol_a_25=0.0018), dev_headroom_25 identical to dev_sat_short_25 (0.0370), and dev_pred_adv missing group 16 (+0.0217). Critically, this exploratory run reused the exact same CIFAR-100N/CLIP split as the B=0.50 study (identical worst_raw=0.4520), reports descriptive point means without image-level simultaneous confidence intervals, and omits the strongest practical rival: continuous confidence-based selective deferral on separately chosen masks, which may subsume discrete-router gains.",
+      "next_test": "Freeze the split-calibrated B=0.25 vs B=0.50 protocol and dev_pred_adv screen on an independent public multi-annotator archive (e.g., ImageNet-ReaL or ImageNet-16H, fresh frozen classifier, untouched splits) with paired class-stratified simultaneous 95% CIs. Test A_25 against the strongest rival: confidence-binned adaptive deferral on separately chosen masks (AR_conf), calibrated human-AI deferral, and J_25 at matched budget and macro cap. Failure condition: scarce-budget redesign fails (restricting gains to discrete-only routing) if dev_pred_adv=1 tasks fail to beat both AR_conf and J_25 by >=0.01 with simultaneous 95% lower bounds >0 and macro_delta_a_25<=0.01."
+    },
+    "fable": {
+      "recommendation": "EXPLORE",
+      "oral_case": false,
+      "anchors": [
+        "gain_ar_a_25",
+        "gain_ar_a_50",
+        "gain_j_a_25",
+        "dev_pred_adv",
+        "dev_sat_short_25",
+        "dev_headroom_25",
+        "macro_delta_a_25",
+        "macro_viol_a_25"
+      ],
+      "finding": "At quarter budget the frozen development flag picked three groups (0, 1, 12) whose held-out gain_ar_a_25 is 0.018, 0.031 and 0.033, against about 0.002 across the 17 unflagged groups. Each exceeds its gain_ar_a_50 anchor, gain_j_a_25 is at least 0.044 and macro_delta_a_25 stays below 0.01. This trips the flagged-stratum reversal of routing subsumption. It is the first archived-data sign that question choice matters beyond adaptive routing, and that development data can predict where.",
+      "limitation": "The reversal rests on three of 20 dependent groups, one split, roughly 245 evaluation images per class and no intervals. The flag was tightened after the half-budget study on the same images, where flagged group 0 reversed. Overall mean gain_ar_a_25 is 0.0057, below target. dev_headroom_25 equals dev_sat_short_25 in every group (0.037 against a 0.0074 gap), so the predicted tight bound failed. Unflagged group 16 gains 0.022. macro_viol_a_25 is nonzero in six groups. Routing uses only the predicted label; confidence-based deferral is untested.",
+      "next_test": "Run the frozen quarter-budget code, thresholds and dev_pred_adv unchanged on an independent archive: CIFAR-10N five-class subsets with individual annotator labels, 25,000/25,000 split, budgets 0.10, 0.25 and 0.50. Strongest rival: AR with routing on predicted label and CLIP confidence tercile, refit on separately optimal masks. Use paired class-stratified simultaneous 95% intervals. Fails if flagged-stratum gain_ar_a_25 is below 0.01 or its lower bound is not positive, flagged does not beat unflagged, confidence routing erases the gain, or macro_delta_a_25 exceeds 0.01. If no group is flagged, report routing subsumption as the boundary."
+    }
+  }
+}

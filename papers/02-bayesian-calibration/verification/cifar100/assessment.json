@@ -1,0 +1,215 @@
+{
+  "inputs": {
+    "resplit.json": "de03d2922b49761eecaccf4cd2ec323d9724edfd7d95307d30f078845b080cad",
+    "stability.json": "55d1a8d0a530050d8d66c6550e40e8ef245a0a01e09cd9703db944e363fdc392",
+    "paired-2.json": "834ab2c48e1630b24f5f38a7b8f271e33055832b190b4f63eb51440aff1dc05d"
+  },
+  "metrics": {
+    "all_count": 400,
+    "all_AR": 0.0034603971828947415,
+    "all_J": 0.0400375481304413,
+    "all_AR50": 0.0012137658237659475,
+    "all_mean_error_change": 0.00635354969957579,
+    "all_guard": 291,
+    "all_both": 69,
+    "all_both_guard": 49,
+    "all_stronger_at_quarter": 156,
+    "flagged_count": 43,
+    "flagged_AR": 0.020247548739586466,
+    "flagged_J": 0.06839956833169802,
+    "flagged_AR50": 0.00906256416454478,
+    "flagged_mean_error_change": 0.007691593328291081,
+    "flagged_guard": 30,
+    "flagged_both": 33,
+    "flagged_both_guard": 24,
+    "flagged_stronger_at_quarter": 31,
+    "others_count": 357,
+    "others_AR": 0.0014384153427329932,
+    "others_J": 0.036621394436732506,
+    "others_AR50": 0.0002683923541483291,
+    "others_mean_error_change": 0.0061923847807109226,
+    "others_guard": 261,
+    "others_both": 36,
+    "others_both_guard": 25,
+    "others_stronger_at_quarter": 125,
+    "splits_with_both_strata": 19,
+    "splits_with_higher_flagged_gain": 19,
+    "splits_with_mean_both_guard": 10,
+    "splits_with_three_or_more_flags": 6,
+    "paired_flagged_AR_lower": 0.0017941107716432474,
+    "paired_interaction_AR_lower": -0.00012670744467525863
+  },
+  "assessments": {
+    "novelty": {
+      "astra": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "all_AR",
+          "all_J",
+          "flagged_AR",
+          "others_AR",
+          "flagged_both_guard",
+          "flagged_count",
+          "splits_with_higher_flagged_gain",
+          "paired_interaction_AR_lower",
+          "all_stronger_at_quarter"
+        ],
+        "finding": "The three-response construction establishes arbitrarily many disconnected advantage intervals despite unrestricted fixed Boolean questions and optimal adaptive routing. This rules out a universal single-threshold account. Empirically, development flags enrich gains over AR from 0.14 to 2.02 percentage points across 19 of 19 comparable refits. Predicting when question design matters is the strongest potential contribution.",
+        "limitation": "The broad prediction that tighter budgets increase design value failed in 244 of 400 task-splits. Only 24 of 43 flagged trials cleared both gains and the guard. The interaction sensitivity bound crosses zero, and overlapping refits concentrate successes in familiar tasks. The construction establishes possibility under a known law, while archived label compression leaves external relevance and competition from confidence-aware routing unresolved.",
+        "next_test": "Freeze the flag and thresholds before testing an independent archived multiclass noisy-label dataset with machine confidence scores. Give A and paid-first AR identical confidence-binned routing and decoder access. Compare flag enrichment against selection by development AR gap alone, using independent task-level uncertainty. Require a positive held-out interaction, flagged gains of at least one percentage point over both AR and J, and the macro guard. Failure against confidence-aware AR or simple gap selection undermines the proposed predictive insight."
+      },
+      "neon": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "all_AR",
+          "all_J",
+          "flagged_count",
+          "flagged_AR",
+          "flagged_AR50",
+          "others_AR",
+          "flagged_both_guard",
+          "splits_with_higher_flagged_gain",
+          "splits_with_mean_both_guard",
+          "paired_interaction_AR_lower"
+        ],
+        "finding": "The constructive proof establishes a genuinely non-obvious phenomenon: even with all eight Boolean functions of a three-symbol response, joint one-bit design can beat adaptively refit paid-first selection across arbitrarily many disjoint budget intervals, refuting single-threshold intuition and showing why testing at B=0.5 can miss low-budget gains. On CIFAR-100N resplits, the dev-only flag consistently orders strata (splits_with_higher_flagged_gain=19/19), yielding flagged_AR=0.0202 versus others_AR=0.0014 and flagged_AR50=0.0091. If preserved against modern routers on independent data, this would change how label-compressed human-AI triage is designed.",
+        "limitation": "Practical novelty over selective-prediction work is unestablished. Routing uses only hard CLIP argmax without a confidence-based comparator, and overall joint-question gain (all_AR=0.0035) is dwarfed by adaptive routing (all_J=0.0400). Reliable guard-compliant flagged advantage failed: only flagged_both_guard=24/43 trials and splits_with_mean_both_guard=10/20 splits pass, paired_interaction_AR_lower=-0.00013 crosses zero, two flagged tasks reverse negatively, and 32/43 flags occur in three animal groups on one reused archive with post-hoc binarized labels. Theorem scope also requires a fixed M-independent bit (excluding M-conditional queries and mixing), plus (M,H)|Y dependence in the unrestricted proof.",
+        "next_test": "Evaluate the frozen protocol on independent archived human-response datasets with model logits (e.g., CIFAR-10H, ImageNet-16H, ChaosNLI) across budgets B in {0.1,0.25,0.5,0.75} against the strongest rival: confidence-routed paid-first selection (routing on classifier margin bins using paid-first masks), alongside M-conditional binary queries as a structural reference. Failure condition: on dev-flagged tasks of independent archives, joint fixed-bit design fails to beat confidence-routed paid-first selection by >=0.01 worst-class error under the <=0.01 macro guard with a positive interaction lower bound—establishing that the empirical gain is an argmax-routing artifact rather than a durable practical advantage."
+      },
+      "fable": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "flagged_AR",
+          "others_AR",
+          "flagged_AR50",
+          "all_AR",
+          "all_J",
+          "flagged_both_guard",
+          "splits_with_higher_flagged_gain",
+          "paired_interaction_AR_lower"
+        ],
+        "finding": "The constructions give a real 'when' claim: a jointly chosen question can beat refit routing only on disjoint budget windows, which tests at zero, half and full review miss. The archive shows a compatible shape: flagged_AR 0.0202 against others_AR 0.0014, falling to flagged_AR50 0.0091, with higher flagged gain in all 19 splits having both strata. If it held, reference design would need budget sweeps, not endpoint tests. So far the advantage is constructed, not realized.",
+        "limitation": "The failed prediction is flag selectivity: paired_interaction_AR_lower is -0.00013, all_AR is 0.0035, and only 24 of 43 flagged trials meet both gains plus guard. Thirty-two flags sit in three tasks, and overlapping splits make 19 of 19 non-independent. Bits are synthesized from archived labels, M is argmax only, and all_J 0.040 shows routing carries most of the value. Only two budgets were tested, so intermittency is unobserved. Novelty against decentralized-detection quantizer design and budgeted deferral is unverified. Proofs are only partly formalized.",
+        "next_test": "Freeze the code. On independent archived multi-annotator labels (five-class subtasks of CIFAR-10H or ImageNet-16H), predict each task's A-over-AR budget windows from development data alone, then score AR minus A on a grid from B=0.05 to 0.95. Strongest rival: AR routed on argmax crossed with confidence bins, plus a per-observation question. Failure: the task-clustered lower bound on in-window minus out-of-window gain is at or below zero, or the gain drops under 0.01 with confidence. Failure would mean routing subsumes question design."
+      }
+    },
+    "theory": {
+      "astra": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "all_AR",
+          "flagged_AR",
+          "others_AR",
+          "flagged_both_guard",
+          "flagged_stronger_at_quarter",
+          "splits_with_higher_flagged_gain",
+          "paired_interaction_AR_lower"
+        ],
+        "finding": "The inverse-cost construction establishes arbitrarily many disconnected advantage intervals even with three responses and unrestricted deterministic Boolean questions. This rules out a universal single-threshold characterization under fixed-question design. The empirical flag identifies a promising conditional effect, with 2.02 percentage points of gain over adaptive paid-first refitting versus 0.14 elsewhere, consistently ordered across all 19 comparable splits.",
+        "limitation": "The theorem assumes a known law, growing class count and redundant macro ceiling. It supplies no finite-sample prediction guarantee. The stronger-quarter prediction failed in 12 of 43 flagged cases, and only 24 met both gain thresholds and the macro guard. The interaction sensitivity bound crosses zero. Overlapping archive splits and derived binary responses leave external relevance unresolved.",
+        "next_test": "Freeze a development-only inverse-cost crossing predictor and test its predicted advantage intervals across a prespecified budget grid on an independent archived machine–annotator dataset. Compare against fully refitted paid-first routing with confidence available equally to both methods. Require a positive held-out interaction between predicted inside and outside intervals, with at least one percentage point of inside gain under the macro guard. Failure of localization or disappearance against confidence-aware routing would falsify the proposed practical mechanism."
+      },
+      "neon": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "all_AR",
+          "all_J",
+          "flagged_AR",
+          "flagged_AR50",
+          "flagged_stronger_at_quarter",
+          "flagged_guard",
+          "others_AR",
+          "splits_with_higher_flagged_gain",
+          "splits_with_mean_both_guard",
+          "paired_interaction_AR_lower"
+        ],
+        "finding": "The inverse-cost constructions show that even with unrestricted binary questions over three responses, fixed joint design beats adaptively refitted full-review optima on arbitrarily many disjoint open budget intervals, refuting single-threshold and budget-monotonicity intuitions. This explains why gains can peak at intermediate budgets rather than half review, aligning directionally with non-monotone flagged patterns (flagged_AR=0.0202 vs flagged_AR50=0.0091; flagged_stronger_at_quarter=31/43) and higher gains in flagged than unflagged splits (others_AR=0.0014; splits_with_higher_flagged_gain=19/19). However, adaptive routing dominates joint question choice overall (all_J=0.0400 vs all_AR=0.0035).",
+        "limitation": "The constructions prove existence, not when joint design helps: they rely on 2n+2 classes, inactive macro caps, and conditional dependence between H and M given Y (unrestricted case), lacking a general characterization, finite-sample theory, or completed end-to-end formal proof. Crucially, routing already observes M, so allowing an M-conditioned 1-bit question collapses both constructed gaps to zero, and confidence-routed AR is untested. Empirically, guard reliability and interaction predictions fail (flagged_guard=30/43, splits_with_mean_both_guard=10/20, paired_interaction_AR_lower=-0.00013), flagged tasks show negative reversals, and overlapping CIFAR-100N splits lack independent replication.",
+        "next_test": "Prove an LP-duality characterization of when fixed-question A beats AR under binding macro caps and conditional independence of H and M given Y, and finish the formal theorem proof. Preregister that criterion on an independent public multi-annotator archive (e.g., CIFAR-10H) against the strongest rivals: confidence-routed AR (continuous scores) and M-conditioned paid-first 1-bit questions (AR_M). Falsified if A fails to beat confidence-routed AR by >=0.01 worst-class error with <=0.01 macro increase and positive selection-adjusted flagged interaction, or if AR_M eliminates the gain whenever M-conditioned queries are feasible—establishing a negative boundary instead."
+      },
+      "fable": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "all_AR",
+          "all_J",
+          "flagged_AR",
+          "others_AR",
+          "flagged_AR50",
+          "paired_flagged_AR_lower",
+          "paired_interaction_AR_lower",
+          "flagged_both_guard",
+          "all_stronger_at_quarter",
+          "splits_with_mean_both_guard"
+        ],
+        "finding": "The constructions show that a jointly chosen fixed question can beat refit routing on n disjoint budget windows below saturation, so tests at zero, half and full review can miss it (n=1 window 4/27<b<32/99; I re-derived both n=1 endpoints by hand). This means no single saturation threshold describes question value. Empirically, flagged_AR is 0.020 against others_AR 0.0014, and paired_flagged_AR_lower is positive. Only the rational gap algebra is Lean-checked; the LP checks do not prove the rest.",
+        "limitation": "The theorems are existence results under a non-binding one-half macro cap, noiseless leaves and a fixed question. They give no criterion locating windows in a given law, so 'when' rests on an empirical dev flag. That flag's prediction failed: paired_interaction_AR_lower is negative, flagged_both_guard is 24 of 43, and splits_with_mean_both_guard is 10. Flags concentrate in three tasks, splits overlap, and bits are synthesized from labels. all_AR 0.0035 against all_J 0.040 indicates routing, not question choice, carries most of the value.",
+        "next_test": "Prove in writing that under the binding matched cap each mask's value is convex piecewise-linear in budget, so windows are crossings of the paid-optimal curve with the lower envelope and vanish beyond AR saturation. Then, with frozen code, sweep B from 0.05 to 0.95, predict in-window budgets per task from dev curves, and score eval with tasks as units on CIFAR-100N and an independent archive such as CIFAR-10H. Strongest rivals: confidence-routed review and per-machine-output question choice. Failure: the in-window minus out-of-window AR-minus-A interval includes zero, or a rival erases the gain."
+      }
+    },
+    "empirical": {
+      "astra": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "all_AR",
+          "all_J",
+          "flagged_AR",
+          "others_AR",
+          "flagged_AR50",
+          "flagged_both_guard",
+          "flagged_count",
+          "splits_with_higher_flagged_gain",
+          "paired_interaction_AR_lower"
+        ],
+        "finding": "Development flags identify substantially larger quarter-budget gains over adaptive paid-first refitting, 2.02 versus 0.14 percentage points, across all 19 evaluable splits. The flagged half-budget gain falls to 0.91 points. This suggests predictable budget-dependent value beyond routing, consistent with the finite construction allowing disconnected advantage intervals.",
+        "limitation": "The prediction of reliable guarded improvement failed in 19 of 43 flagged cases. Natural outdoor scenes reverse the gain, and reptiles favor half review. Fish and aquatic mammals account for 23 flags. Overlapping refits cannot establish transfer, and the descriptive interaction lower bound crosses zero. The construction establishes possibility under a known law, without establishing prevalence or validity for directly elicited binary answers.",
+        "next_test": "Freeze the flag and evaluate it on an independent archived human-label dataset with prespecified disjoint tasks. Give both A and paid-first AR identical machine-confidence bins, adaptive routing, decoder refitting and macro constraints. Test the flagged-minus-unflagged quarter-budget gain with task-level uncertainty and matched half-budget contrasts. Reject the predictive account if the interaction fails to exclude zero or flagged gains fail to reach one percentage point under the macro guard."
+      },
+      "neon": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "all_AR",
+          "all_J",
+          "flagged_count",
+          "flagged_AR",
+          "others_AR",
+          "flagged_guard",
+          "flagged_both_guard",
+          "flagged_stronger_at_quarter",
+          "splits_with_higher_flagged_gain",
+          "splits_with_mean_both_guard",
+          "paired_interaction_AR_lower"
+        ],
+        "finding": "Dev-only flagging consistently isolates a small subset (flagged_count=43/400) where joint one-bit design beats refit paid-first routing at B=0.25 (flagged_AR=0.0202 vs others_AR=0.00144 and all_AR=0.00346), with splits_with_higher_flagged_gain=19/19 and flagged_stronger_at_quarter=31/43 aligning with the theory's intermediate-budget regime. This matters because it reframes joint question design from a general gain into a rare, predictable budget-window effect while adaptive routing remains the main driver (all_J=0.0400).",
+        "limitation": "Evidence comes solely from 20 overlapping, non-independent resplits of one post-hoc-reused CIFAR-100N archive using discrete CLIP argmax and simulated binary answers from multiclass labels. Three groups (fish, aquatic_mammals, small_mammals) supply 32/43 flags, reversals occur in two groups, macro guards fail in 13/43 flagged runs (flagged_guard=30/43, flagged_both_guard=24/43, splits_with_mean_both_guard=10/20), and paired_interaction_AR_lower=-0.000127 crosses zero even before accounting for training or selection. Crucially, no confidence-routed AR comparator was tested, so the modest gain may stem from starving routing of classifier uncertainty.",
+        "next_test": "Run the frozen dev-flagging protocol out-of-sample on independent public archived human-response benchmarks (e.g., CIFAR-10H, ImageNet-16H, or disjoint multi-class groups from ImageNet-ReaL) with a fresh model, adding the strongest rival: confidence-binned AR (paid-first question routed on argmax plus quantized classifier confidence/margin). Failure condition: if flagged_AR over confidence-binned AR falls below 0.01, flagged_both_guard stays below half of flagged tasks, or the independent cross-task flagged-minus-other interaction CI includes zero, then joint one-bit design fails under standard uncertainty routing—establishing a clean negative boundary instead of a positive oral claim."
+      },
+      "fable": {
+        "recommendation": "EXPLORE",
+        "oral_case": false,
+        "anchors": [
+          "flagged_AR",
+          "others_AR",
+          "splits_with_higher_flagged_gain",
+          "flagged_both_guard",
+          "paired_interaction_AR_lower",
+          "paired_flagged_AR_lower",
+          "all_AR",
+          "all_J",
+          "flagged_AR50",
+          "all_stronger_at_quarter"
+        ],
+        "finding": "The development-only flag stratifies held-out gain: flagged_AR 0.020 versus others_AR 0.0014, higher in all 19 splits containing both strata, with flagged_both_guard 24 of 43. This suggests a diagnostic, computable before evaluation, for when joint question design beats refit routing. It is a constructed advantage on synthesized bits, not yet a realized one: 32 of 43 flags come from three tasks and the splits overlap.",
+        "limitation": "The selective claim is unconfirmed: paired_interaction_AR_lower is -0.00013 and paired_flagged_AR_lower 0.0018 sits far below the 0.01 threshold. Unconditionally, all_AR 0.0035 against all_J 0.040 shows routing does nearly all the work. The failed prediction is the budget window: flagged_AR50 stays at 0.009, reptiles and large_carnivores gain more at half, and all_stronger_at_quarter is 156 of 400. No human answered a binary question, and no confidence comparator exists.",
+        "next_test": "Run the frozen code and unchanged dev_pred_adv flag on an independent archive with per-annotator labels (CIFAR-10H or ImageNet-16H class subsets, different classifier), with a budget sweep from 0.1 to 0.6. Strongest rival: AR refit with the machine signal augmented by confidence bins. Failure: the task-clustered lower bound on flagged-minus-other AR gain is at or below zero, flagged gain under guard is below 0.01, or the gain vanishes against confidence-binned routing. Failure would establish that paid-first questions suffice."
+      }
+    }
+  }
+}

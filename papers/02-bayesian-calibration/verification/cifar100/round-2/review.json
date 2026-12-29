@@ -1,0 +1,19 @@
+{
+  "outcome": "INCONCLUSIVE",
+  "anchors": [
+    "gain_ar_a_25",
+    "gain_j_a_25",
+    "gain_ar_a_50",
+    "macro_delta_a_25",
+    "macro_viol_a_25",
+    "dev_pred_adv",
+    "dev_sat_short_25",
+    "dev_headroom_25",
+    "dev_rank_corr",
+    "worst_a_25",
+    "worst_raw"
+  ],
+  "finding": "Lowering the budget to 0.25 broke saturation (dev_sat_short_25 >= 0.01 in 16 of 20 groups), and joint design beat constant-budget J by 0.040 on average. Against refitted adaptive routing (AR) the mean gain was 0.0057, below the 0.01 target, with four groups supplying 90% of it. The three development-flagged groups (0, 1, 12) held gains of 0.018, 0.031 and 0.033 over AR, exceeded their B=0.50 gains and stayed within the macro guard. The registered falsifier of universal routing subsumption therefore fires, at its minimum count. Question redesign looks conditional, not general.",
+  "limitation": "There are no intervals, and three flagged groups on a reused archive is the bare threshold. worst_raw values appear to imply about 245 held-out images per class, so flagged gains amount to a handful of images. Flagged development gaps shrank about 30% held out. Held-out macro harm exceeded 0.01 in 6 of 20 groups, two with delta_cal of 0, and A was worse than raw CLIP on worst-class error in groups 2 and 4. dev_headroom_25 equalled dev_sat_short_25 in every group, so the knapsack bound never tightened anything. dev_rank_corr did not separate flagged groups. No confidence-based deferral comparator exists.",
+  "next_test": "Freeze the flag rule and predict each group's crossing budget from development V_u(B) curves. Recompute CLIP logits on CIFAR-100 offline, then run 50 seeded class-stratified cross-fit splits over B from 0.10 to 0.60, refitting and reflagging within each split. The claim fails unless the flagged-stratum simultaneous 95% paired-bootstrap lower bound on worst-class gain exceeds zero against both AR and the strongest comparator, a confidence-margin deferral policy refitted on separately optimal masks. Gains must also vanish above the predicted crossing, and held-out macro harm must stay within 0.01 in every flagged group."
+}

@@ -1,0 +1,1366 @@
+{
+  "scope": "Repeated splits on the same 20 tasks. Pooling counts each task-split once. The same images recur. The counts and ranges are descriptive.",
+  "pooled": {
+    "all": {
+      "count": 400,
+      "AR": 0.0034603971828947415,
+      "J": 0.0400375481304413,
+      "AR50": 0.0012137658237659475,
+      "mean_error_change": 0.00635354969957579,
+      "guard": 291,
+      "both": 69,
+      "both_guard": 49,
+      "stronger_at_quarter": 156
+    },
+    "flagged": {
+      "count": 43,
+      "AR": 0.020247548739586466,
+      "J": 0.06839956833169802,
+      "AR50": 0.00906256416454478,
+      "mean_error_change": 0.007691593328291081,
+      "guard": 30,
+      "both": 33,
+      "both_guard": 24,
+      "stronger_at_quarter": 31
+    },
+    "others": {
+      "count": 357,
+      "AR": 0.0014384153427329932,
+      "J": 0.036621394436732506,
+      "AR50": 0.0002683923541483291,
+      "mean_error_change": 0.0061923847807109226,
+      "guard": 261,
+      "both": 36,
+      "both_guard": 25,
+      "stronger_at_quarter": 125
+    }
+  },
+  "splits_with_both_strata": 19,
+  "splits_with_higher_flagged_gain": 19,
+  "splits_with_mean_both_guard": 10,
+  "splits_with_three_or_more_flags": 6,
+  "contrast_range": [
+    0.007038597575365749,
+    0.04114268250384699
+  ],
+  "by_task": {
+    "aquatic_mammals": {
+      "all": {
+        "count": 20,
+        "AR": 0.01486148362972145,
+        "J": 0.0466460813212609,
+        "AR50": -0.0020052605526366674,
+        "mean_error_change": 0.010665533483128866,
+        "guard": 11,
+        "both": 14,
+        "both_guard": 8,
+        "stronger_at_quarter": 18
+      },
+      "flagged": {
+        "count": 9,
+        "AR": 0.01999895103992307,
+        "J": 0.051434172761717495,
+        "AR50": -0.004081523764757036,
+        "mean_error_change": 0.01068383179541988,
+        "guard": 5,
+        "both": 9,
+        "both_guard": 5,
+        "stronger_at_quarter": 9
+      },
+      "others": {
+        "count": 11,
+        "AR": 0.010658101203192853,
+        "J": 0.04272855196088732,
+        "AR50": -0.00030649974272000215,
+        "mean_error_change": 0.010650562136708947,
+        "guard": 6,
+        "both": 5,
+        "both_guard": 3,
+        "stronger_at_quarter": 9
+      }
+    },
+    "fish": {
+      "all": {
+        "count": 20,
+        "AR": 0.027475405899905388,
+        "J": 0.06844850208500967,
+        "AR50": 0.011027944980789028,
+        "mean_error_change": 0.005498070789208343,
+        "guard": 15,
+        "both": 18,
+        "both_guard": 14,
+        "stronger_at_quarter": 16
+      },
+      "flagged": {
+        "count": 14,
+        "AR": 0.031292142429423166,
+        "J": 0.06368765645440251,
+        "AR50": 0.015754207115412897,
+        "mean_error_change": 0.006392956394655647,
+        "guard": 10,
+        "both": 14,
+        "both_guard": 10,
+        "stronger_at_quarter": 11
+      },
+      "others": {
+        "count": 6,
+        "AR": 0.018569687331030576,
+        "J": 0.07955714188975975,
+        "AR50": 0.0,
+        "mean_error_change": 0.003410004376497966,
+        "guard": 5,
+        "both": 4,
+        "both_guard": 4,
+        "stronger_at_quarter": 5
+      }
+    },
+    "flowers": {
+      "all": {
+        "count": 20,
+        "AR": -0.0021998919626727343,
+        "J": 0.004188067430997819,
+        "AR50": 0.0004702119935751814,
+        "mean_error_change": 0.0072524603221702415,
+        "guard": 13,
+        "both": 0,
+        "both_guard": 0,
+        "stronger_at_quarter": 1
+      },
+      "flagged": {
+        "count": 0
+      },
+      "others": {
+        "count": 20,
+        "AR": -0.0021998919626727343,
+        "J": 0.004188067430997819,
+        "AR50": 0.0004702119935751814,
+        "mean_error_change": 0.0072524603221702415,
+        "guard": 13,
+        "both": 0,
+        "both_guard": 0,
+        "stronger_at_quarter": 1
+      }
+    },
+    "food_containers": {
+      "all": {
+        "count": 20,
+        "AR": 0.0017121356919839875,
+        "J": 0.04356790406927008,
+        "AR50": -0.004329596140371664,
+        "mean_error_change": 0.006299883330972143,
+        "guard": 15,
+        "both": 2,
+        "both_guard": 2,
+        "stronger_at_quarter": 10
+      },
+      "flagged": {
+        "count": 0
+      },
+      "others": {
+        "count": 20,
+        "AR": 0.0017121356919839875,
+        "J": 0.04356790406927008,
+        "AR50": -0.004329596140371664,
+        "mean_error_change": 0.006299883330972143,
+        "guard": 15,
+        "both": 2,
+        "both_guard": 2,
+        "stronger_at_quarter": 10
+      }
+    },
+    "fruit_and_vegetables": {
+      "all": {
+        "count": 20,
+        "AR": 0.005257795443131752,
+        "J": 0.023438896333611764,
+        "AR50": -0.0003711428325859828,
+        "mean_error_change": 0.004636445962760712,
+        "guard": 16,
+        "both": 5,
+        "both_guard": 5,
+        "stronger_at_quarter": 11
+      },
+      "flagged": {
+        "count": 2,
+        "AR": 0.008812754203353604,
+        "J": 0.023429965157845414,
+        "AR50": 0.0022467576768396835,
+        "mean_error_change": -0.001795887628383716,
+        "guard": 2,
+        "both": 1,
+        "both_guard": 1,
+        "stronger_at_quarter": 2
+      },
+      "others": {
+        "count": 18,
+        "AR": 0.004862800025329324,
+        "J": 0.023439888686474692,
+        "AR50": -0.0006620206669666124,
+        "mean_error_change": 0.005351149695110092,
+        "guard": 14,
+        "both": 4,
+        "both_guard": 4,
+        "stronger_at_quarter": 9
+      }
+    },
+    "household_electrical_devices": {
+      "all": {
+        "count": 20,
+        "AR": -0.0011514971188246036,
+        "J": 0.006006293343763275,
+        "AR50": -0.0006589506999615718,
+        "mean_error_change": 0.006915049854322704,
+        "guard": 15,
+        "both": 0,
+        "both_guard": 0,
+        "stronger_at_quarter": 4
+      },
+      "flagged": {
+        "count": 0
+      },
+      "others": {
+        "count": 20,
+        "AR": -0.0011514971188246036,
+        "J": 0.006006293343763275,
+        "AR50": -0.0006589506999615718,
+        "mean_error_change": 0.006915049854322704,
+        "guard": 15,
+        "both": 0,
+        "both_guard": 0,
+        "stronger_at_quarter": 4
+      }
+    },
+    "household_furniture": {
+      "all": {
+        "count": 20,
+        "AR": 0.0022338288092929384,
+        "J": 0.023301329219085565,
+        "AR50": 0.001637158013866284,
+        "mean_error_change": 0.004406423752288442,
+        "guard": 17,
+        "both": 2,
+        "both_guard": 1,
+        "stronger_at_quarter": 8
+      },
+      "flagged": {
+        "count": 0
+      },
+      "others": {
+        "count": 20,
+        "AR": 0.0022338288092929384,
+        "J": 0.023301329219085565,
+        "AR50": 0.001637158013866284,
+        "mean_error_change": 0.004406423752288442,
+        "guard": 17,
+        "both": 2,
+        "both_guard": 1,
+        "stronger_at_quarter": 8
+      }
+    },
+    "insects": {
+      "all": {
+        "count": 20,
+        "AR": 0.0006760795563897192,
+        "J": 0.01204678562031484,
+        "AR50": 0.0007431514365285913,
+        "mean_error_change": 0.007566175188249691,
+        "guard": 15,
+        "both": 1,
+        "both_guard": 0,
+        "stronger_at_quarter": 3
+      },
+      "flagged": {
+        "count": 0
+      },
+      "others": {
+        "count": 20,
+        "AR": 0.0006760795563897192,
+        "J": 0.01204678562031484,
+        "AR50": 0.0007431514365285913,
+        "mean_error_change": 0.007566175188249691,
+        "guard": 15,
+        "both": 1,
+        "both_guard": 0,
+        "stronger_at_quarter": 3
+      }
+    },
+    "large_carnivores": {
+      "all": {
+        "count": 20,
+        "AR": 0.0024274446820108293,
+        "J": 0.15771488232510045,
+        "AR50": 0.005162835172544483,
+        "mean_error_change": 0.005195570074869195,
+        "guard": 15,
+        "both": 1,
+        "both_guard": 1,
+        "stronger_at_quarter": 13
+      },
+      "flagged": {
+        "count": 1,
+        "AR": -0.0016446946625661152,
+        "J": 0.14916132628691559,
+        "AR50": 0.06899803024106549,
+        "mean_error_change": -0.004603136072989067,
+        "guard": 1,
+        "both": 0,
+        "both_guard": 0,
+        "stronger_at_quarter": 0
+      },
+      "others": {
+        "count": 19,
+        "AR": 0.002641767805409616,
+        "J": 0.15816506948500492,
+        "AR50": 0.0018030880636749566,
+        "mean_error_change": 0.005711291451072261,
+        "guard": 14,
+        "both": 1,
+        "both_guard": 1,
+        "stronger_at_quarter": 13
+      }
+    },
+    "large_man-made_outdoor_things": {
+      "all": {
+        "count": 20,
+        "AR": 3.524993872641991e-05,
+        "J": 0.004766281341023531,
+        "AR50": 0.0,
+        "mean_error_change": 0.006918011964605215,
+        "guard": 13,
+        "both": 0,
+        "both_guard": 0,
+        "stronger_at_quarter": 1
+      },
+      "flagged": {
+        "count": 0
+      },
+      "others": {
+        "count": 20,
+        "AR": 3.524993872641991e-05,
+        "J": 0.004766281341023531,
+        "AR50": 0.0,
+        "mean_error_change": 0.006918011964605215,
+        "guard": 13,
+        "both": 0,
+        "both_guard": 0,
+        "stronger_at_quarter": 1
+      }
+    },
+    "large_natural_outdoor_scenes": {
+      "all": {
+        "count": 20,
+        "AR": -0.00047984888445494754,
+        "J": 0.07776753292088577,
+        "AR50": 0.0,
+        "mean_error_change": 0.003721035802508499,
+        "guard": 14,
+        "both": 4,
+        "both_guard": 2,
+        "stronger_at_quarter": 6
+      },
+      "flagged": {
+        "count": 3,
+        "AR": -0.0063793966467746155,
+        "J": 0.09075607594845692,
+        "AR50": 0.0,
+        "mean_error_change": 0.0009670281459716323,
+        "guard": 3,
+        "both": 0,
+        "both_guard": 0,
+        "stronger_at_quarter": 0
+      },
+      "others": {
+        "count": 17,
+        "AR": 0.0005612477794838174,
+        "J": 0.07547543709249085,
+        "AR50": 0.0,
+        "mean_error_change": 0.004207037153662063,
+        "guard": 11,
+        "both": 4,
+        "both_guard": 2,
+        "stronger_at_quarter": 6
+      }
+    },
+    "large_omnivores_and_herbivores": {
+      "all": {
+        "count": 20,
+        "AR": -0.0016667653013491158,
+        "J": 0.009834123491980085,
+        "AR50": -0.00036467037639839053,
+        "mean_error_change": 0.005563063897834674,
+        "guard": 15,
+        "both": 0,
+        "both_guard": 0,
+        "stronger_at_quarter": 8
+      },
+      "flagged": {
+        "count": 0
+      },
+      "others": {
+        "count": 20,
+        "AR": -0.0016667653013491158,
+        "J": 0.009834123491980085,
+        "AR50": -0.00036467037639839053,
+        "mean_error_change": 0.005563063897834674,
+        "guard": 15,
+        "both": 0,
+        "both_guard": 0,
+        "stronger_at_quarter": 8
+      }
+    },
+    "medium_mammals": {
+      "all": {
+        "count": 20,
+        "AR": 0.004983348037639962,
+        "J": 0.033578412051428294,
+        "AR50": 0.0016591580504703412,
+        "mean_error_change": 0.007796252915281077,
+        "guard": 13,
+        "both": 4,
+        "both_guard": 2,
+        "stronger_at_quarter": 9
+      },
+      "flagged": {
+        "count": 2,
+        "AR": 0.016020605802570365,
+        "J": 0.04591114157881973,
+        "AR50": 0.008610909087892193,
+        "mean_error_change": 0.008426125355533803,
+        "guard": 2,
+        "both": 2,
+        "both_guard": 2,
+        "stronger_at_quarter": 2
+      },
+      "others": {
+        "count": 18,
+        "AR": 0.003756986063758806,
+        "J": 0.03220810877060702,
+        "AR50": 0.0008867412685345799,
+        "mean_error_change": 0.0077262670885863294,
+        "guard": 11,
+        "both": 2,
+        "both_guard": 0,
+        "stronger_at_quarter": 7
+      }
+    },
+    "non-insect_invertebrates": {
+      "all": {
+        "count": 20,
+        "AR": 0.003014990810509849,
+        "J": 0.10752578434645832,
+        "AR50": 0.0025716109386371587,
+        "mean_error_change": 0.005948306127180593,
+        "guard": 14,
+        "both": 3,
+        "both_guard": 2,
+        "stronger_at_quarter": 7
+      },
+      "flagged": {
+        "count": 0
+      },
+      "others": {
+        "count": 20,
+        "AR": 0.003014990810509849,
+        "J": 0.10752578434645832,
+        "AR50": 0.0025716109386371587,
+        "mean_error_change": 0.005948306127180593,
+        "guard": 14,
+        "both": 3,
+        "both_guard": 2,
+        "stronger_at_quarter": 7
+      }
+    },
+    "people": {
+      "all": {
+        "count": 20,
+        "AR": -0.001494224338461894,
+        "J": 0.009467849264086498,
+        "AR50": 0.0006373289553974898,
+        "mean_error_change": 0.0055982017118264005,
+        "guard": 16,
+        "both": 2,
+        "both_guard": 2,
+        "stronger_at_quarter": 7
+      },
+      "flagged": {
+        "count": 0
+      },
+      "others": {
+        "count": 20,
+        "AR": -0.001494224338461894,
+        "J": 0.009467849264086498,
+        "AR50": 0.0006373289553974898,
+        "mean_error_change": 0.0055982017118264005,
+        "guard": 16,
+        "both": 2,
+        "both_guard": 2,
+        "stronger_at_quarter": 7
+      }
+    },
+    "reptiles": {
+      "all": {
+        "count": 20,
+        "AR": 0.008045519855284455,
+        "J": 0.02517841499516987,
+        "AR50": 0.01384275571621187,
+        "mean_error_change": 0.008448767327007136,
+        "guard": 14,
+        "both": 4,
+        "both_guard": 4,
+        "stronger_at_quarter": 7
+      },
+      "flagged": {
+        "count": 3,
+        "AR": 0.04937583986964322,
+        "J": 0.021599148941326196,
+        "AR50": 0.062366281119357825,
+        "mean_error_change": 0.006097561516061482,
+        "guard": 3,
+        "both": 3,
+        "both_guard": 3,
+        "stronger_at_quarter": 1
+      },
+      "others": {
+        "count": 17,
+        "AR": 0.0007519339703976139,
+        "J": 0.025810050181142283,
+        "AR50": 0.005279780645068464,
+        "mean_error_change": 0.008863685999526957,
+        "guard": 11,
+        "both": 1,
+        "both_guard": 1,
+        "stronger_at_quarter": 6
+      }
+    },
+    "small_mammals": {
+      "all": {
+        "count": 20,
+        "AR": 0.007272514040533079,
+        "J": 0.0876738340436803,
+        "AR50": -0.003414059283229834,
+        "mean_error_change": 0.006636563711277191,
+        "guard": 15,
+        "both": 6,
+        "both_guard": 5,
+        "stronger_at_quarter": 10
+      },
+      "flagged": {
+        "count": 9,
+        "AR": 0.008394743045899834,
+        "J": 0.10685971984625861,
+        "AR50": -0.007994125976238275,
+        "mean_error_change": 0.012803503229460896,
+        "guard": 4,
+        "both": 4,
+        "both_guard": 3,
+        "stronger_at_quarter": 6
+      },
+      "others": {
+        "count": 11,
+        "AR": 0.006354326672505734,
+        "J": 0.07197629111429805,
+        "AR50": 0.0003332680110498002,
+        "mean_error_change": 0.0015908859236723422,
+        "guard": 11,
+        "both": 2,
+        "both_guard": 2,
+        "stronger_at_quarter": 4
+      }
+    },
+    "trees": {
+      "all": {
+        "count": 20,
+        "AR": 0.0,
+        "J": 0.005505825231639611,
+        "AR50": 0.0,
+        "mean_error_change": 0.005066643094872122,
+        "guard": 18,
+        "both": 0,
+        "both_guard": 0,
+        "stronger_at_quarter": 0
+      },
+      "flagged": {
+        "count": 0
+      },
+      "others": {
+        "count": 20,
+        "AR": 0.0,
+        "J": 0.005505825231639611,
+        "AR50": 0.0,
+        "mean_error_change": 0.005066643094872122,
+        "guard": 18,
+        "both": 0,
+        "both_guard": 0,
+        "stronger_at_quarter": 0
+      }
+    },
+    "vehicles_1": {
+      "all": {
+        "count": 20,
+        "AR": -0.0038589328494350083,
+        "J": 0.01912597046748757,
+        "AR50": 8.014353808983438e-06,
+        "mean_error_change": 0.005927338798346369,
+        "guard": 14,
+        "both": 0,
+        "both_guard": 0,
+        "stronger_at_quarter": 2
+      },
+      "flagged": {
+        "count": 0
+      },
+      "others": {
+        "count": 20,
+        "AR": -0.0038589328494350083,
+        "J": 0.01912597046748757,
+        "AR50": 8.014353808983438e-06,
+        "mean_error_change": 0.005927338798346369,
+        "guard": 14,
+        "both": 0,
+        "both_guard": 0,
+        "stronger_at_quarter": 2
+      }
+    },
+    "vehicles_2": {
+      "all": {
+        "count": 20,
+        "AR": 0.002063307717963306,
+        "J": 0.03496819270657179,
+        "AR50": -0.002341173251326352,
+        "mean_error_change": 0.007011195882806175,
+        "guard": 13,
+        "both": 3,
+        "both_guard": 1,
+        "stronger_at_quarter": 15
+      },
+      "flagged": {
+        "count": 0
+      },
+      "others": {
+        "count": 20,
+        "AR": 0.002063307717963306,
+        "J": 0.03496819270657179,
+        "AR50": -0.002341173251326352,
+        "mean_error_change": 0.007011195882806175,
+        "guard": 13,
+        "both": 3,
+        "both_guard": 1,
+        "stronger_at_quarter": 15
+      }
+    }
+  },
+  "by_seed": [
+    {
+      "seed": 20270104,
+      "all": {
+        "count": 20,
+        "AR": 0.002831854742116319,
+        "J": 0.04559602041706316,
+        "AR50": 0.0006673232647803091,
+        "mean_error_change": 0.003776951336984055,
+        "guard": 18,
+        "both": 3,
+        "both_guard": 3,
+        "stronger_at_quarter": 9
+      },
+      "flagged": {
+        "count": 2,
+        "AR": 0.019495074446313182,
+        "J": 0.06389517152689003,
+        "AR50": 0.01147867587044335,
+        "mean_error_change": 0.0076378927496474625,
+        "guard": 2,
+        "both": 2,
+        "both_guard": 2,
+        "stronger_at_quarter": 2
+      },
+      "others": {
+        "count": 18,
+        "AR": 0.000980385886094445,
+        "J": 0.04356278140486018,
+        "AR50": -0.0005339381358489178,
+        "mean_error_change": 0.003347957846688121,
+        "guard": 16,
+        "both": 1,
+        "both_guard": 1,
+        "stronger_at_quarter": 7
+      }
+    },
+    {
+      "seed": 20270105,
+      "all": {
+        "count": 20,
+        "AR": 0.0018661264410004222,
+        "J": 0.03670571896626762,
+        "AR50": 0.00022303449743994245,
+        "mean_error_change": 0.007068276764689385,
+        "guard": 12,
+        "both": 5,
+        "both_guard": 2,
+        "stronger_at_quarter": 6
+      },
+      "flagged": {
+        "count": 2,
+        "AR": 0.02274719112970508,
+        "J": 0.0717014789264025,
+        "AR50": -0.003497353405103182,
+        "mean_error_change": 0.015145741005746366,
+        "guard": 0,
+        "both": 2,
+        "both_guard": 0,
+        "stronger_at_quarter": 2
+      },
+      "others": {
+        "count": 18,
+        "AR": -0.0004539918577445398,
+        "J": 0.0328173011929193,
+        "AR50": 0.0006364109310558452,
+        "mean_error_change": 0.006170780737905276,
+        "guard": 12,
+        "both": 3,
+        "both_guard": 2,
+        "stronger_at_quarter": 4
+      }
+    },
+    {
+      "seed": 20270106,
+      "all": {
+        "count": 20,
+        "AR": 0.002787208054990653,
+        "J": 0.04375900503441545,
+        "AR50": 8.58671724532023e-05,
+        "mean_error_change": 0.005170693479887233,
+        "guard": 15,
+        "both": 1,
+        "both_guard": 1,
+        "stronger_at_quarter": 7
+      },
+      "flagged": {
+        "count": 1,
+        "AR": 0.0418727564336453,
+        "J": 0.09462831545028894,
+        "AR50": 0.0,
+        "mean_error_change": -0.003125654157734803,
+        "guard": 1,
+        "both": 1,
+        "both_guard": 1,
+        "stronger_at_quarter": 1
+      },
+      "others": {
+        "count": 19,
+        "AR": 0.0007300739297983034,
+        "J": 0.04108167290726422,
+        "AR50": 9.038649731916031e-05,
+        "mean_error_change": 0.005607343355551551,
+        "guard": 14,
+        "both": 0,
+        "both_guard": 0,
+        "stronger_at_quarter": 6
+      }
+    },
+    {
+      "seed": 20270107,
+      "all": {
+        "count": 20,
+        "AR": 0.0021628154288664235,
+        "J": 0.04050735956622584,
+        "AR50": 0.0005272728813978417,
+        "mean_error_change": 0.008611086645565128,
+        "guard": 13,
+        "both": 5,
+        "both_guard": 5,
+        "stronger_at_quarter": 8
+      },
+      "flagged": {
+        "count": 3,
+        "AR": 0.016017114132262755,
+        "J": 0.07652259345711793,
+        "AR50": 0.002872141776924112,
+        "mean_error_change": 0.008517245041543109,
+        "guard": 3,
+        "both": 3,
+        "both_guard": 3,
+        "stronger_at_quarter": 3
+      },
+      "others": {
+        "count": 17,
+        "AR": -0.0002820608129093997,
+        "J": 0.03415173005606841,
+        "AR50": 0.00011347248806967625,
+        "mean_error_change": 0.008627646928627837,
+        "guard": 10,
+        "both": 2,
+        "both_guard": 2,
+        "stronger_at_quarter": 5
+      }
+    },
+    {
+      "seed": 20270108,
+      "all": {
+        "count": 20,
+        "AR": 0.0036605208534107093,
+        "J": 0.04153602844388802,
+        "AR50": -0.0002508240134558415,
+        "mean_error_change": 0.006283685837373659,
+        "guard": 18,
+        "both": 3,
+        "both_guard": 3,
+        "stronger_at_quarter": 10
+      },
+      "flagged": {
+        "count": 2,
+        "AR": 0.02822148221574458,
+        "J": 0.06514860347027607,
+        "AR50": 0.005039253159520224,
+        "mean_error_change": 0.007710070280742082,
+        "guard": 2,
+        "both": 2,
+        "both_guard": 2,
+        "stronger_at_quarter": 2
+      },
+      "others": {
+        "count": 18,
+        "AR": 0.0009315251464847234,
+        "J": 0.03891240899651157,
+        "AR50": -0.0008386103660087377,
+        "mean_error_change": 0.00612519867699939,
+        "guard": 16,
+        "both": 1,
+        "both_guard": 1,
+        "stronger_at_quarter": 8
+      }
+    },
+    {
+      "seed": 20270109,
+      "all": {
+        "count": 20,
+        "AR": 0.003762465846113926,
+        "J": 0.044126814544818406,
+        "AR50": 0.00021265847654469705,
+        "mean_error_change": 0.00717773527320057,
+        "guard": 14,
+        "both": 3,
+        "both_guard": 2,
+        "stronger_at_quarter": 7
+      },
+      "flagged": {
+        "count": 1,
+        "AR": 0.023761590091794016,
+        "J": 0.03801186321678396,
+        "AR50": 0.004425399486376103,
+        "mean_error_change": 0.010321272828396733,
+        "guard": 0,
+        "both": 1,
+        "both_guard": 0,
+        "stronger_at_quarter": 1
+      },
+      "others": {
+        "count": 19,
+        "AR": 0.002709880359499184,
+        "J": 0.04444865408839916,
+        "AR50": -9.064734499061136e-06,
+        "mean_error_change": 0.007012285928190245,
+        "guard": 14,
+        "both": 2,
+        "both_guard": 2,
+        "stronger_at_quarter": 6
+      }
+    },
+    {
+      "seed": 20270110,
+      "all": {
+        "count": 20,
+        "AR": 0.0017145934814218528,
+        "J": 0.036572172750720645,
+        "AR50": 0.0006873541193195346,
+        "mean_error_change": 0.005756291763543369,
+        "guard": 15,
+        "both": 3,
+        "both_guard": 3,
+        "stronger_at_quarter": 5
+      },
+      "flagged": {
+        "count": 1,
+        "AR": 0.0095836382826342,
+        "J": 0.11189223158637485,
+        "AR50": -0.014114668334491653,
+        "mean_error_change": 0.005368944896707362,
+        "guard": 1,
+        "both": 0,
+        "both_guard": 0,
+        "stronger_at_quarter": 1
+      },
+      "others": {
+        "count": 19,
+        "AR": 0.001300433228726466,
+        "J": 0.03260795912779147,
+        "AR50": 0.0014664079326780182,
+        "mean_error_change": 0.0057766784407452644,
+        "guard": 14,
+        "both": 3,
+        "both_guard": 3,
+        "stronger_at_quarter": 4
+      }
+    },
+    {
+      "seed": 20270111,
+      "all": {
+        "count": 20,
+        "AR": 0.0034199393715068334,
+        "J": 0.04777430755968868,
+        "AR50": 8.288005914016406e-05,
+        "mean_error_change": 0.0032435609907494134,
+        "guard": 16,
+        "both": 4,
+        "both_guard": 2,
+        "stronger_at_quarter": 9
+      },
+      "flagged": {
+        "count": 2,
+        "AR": 0.02643618184601826,
+        "J": 0.06810636565578859,
+        "AR50": 0.002429810594525128,
+        "mean_error_change": 0.007473269113736303,
+        "guard": 2,
+        "both": 2,
+        "both_guard": 2,
+        "stronger_at_quarter": 2
+      },
+      "others": {
+        "count": 18,
+        "AR": 0.0008625790965611194,
+        "J": 0.04551518999345536,
+        "AR50": -0.00017789000034705417,
+        "mean_error_change": 0.0027735934215286483,
+        "guard": 14,
+        "both": 2,
+        "both_guard": 0,
+        "stronger_at_quarter": 7
+      }
+    },
+    {
+      "seed": 20270112,
+      "all": {
+        "count": 20,
+        "AR": 0.002224309325336806,
+        "J": 0.048239577630482,
+        "AR50": -0.0002082341632128004,
+        "mean_error_change": 0.005944980372614938,
+        "guard": 14,
+        "both": 1,
+        "both_guard": 1,
+        "stronger_at_quarter": 6
+      },
+      "flagged": {
+        "count": 2,
+        "AR": 0.015000504721310981,
+        "J": 0.10662768889160923,
+        "AR50": -0.002082341632128004,
+        "mean_error_change": 0.003740349454249947,
+        "guard": 1,
+        "both": 1,
+        "both_guard": 1,
+        "stronger_at_quarter": 1
+      },
+      "others": {
+        "count": 18,
+        "AR": 0.0008047320591174534,
+        "J": 0.041752009712578975,
+        "AR50": 0.0,
+        "mean_error_change": 0.0061899393635443814,
+        "guard": 13,
+        "both": 0,
+        "both_guard": 0,
+        "stronger_at_quarter": 5
+      }
+    },
+    {
+      "seed": 20270113,
+      "all": {
+        "count": 20,
+        "AR": 2.858863894151173e-05,
+        "J": 0.042475332083581896,
+        "AR50": 0.0009454793567267181,
+        "mean_error_change": 0.006939181514445066,
+        "guard": 11,
+        "both": 2,
+        "both_guard": 1,
+        "stronger_at_quarter": 5
+      },
+      "flagged": {
+        "count": 3,
+        "AR": 0.006011396578002398,
+        "J": 0.05898976209502516,
+        "AR50": 0.0015954728051875051,
+        "mean_error_change": 0.0015258241339426808,
+        "guard": 2,
+        "both": 2,
+        "both_guard": 1,
+        "stronger_at_quarter": 2
+      },
+      "others": {
+        "count": 17,
+        "AR": -0.0010272009973633506,
+        "J": 0.03956102090509191,
+        "AR50": 0.0008307746305277556,
+        "mean_error_change": 0.007894479875710193,
+        "guard": 9,
+        "both": 0,
+        "both_guard": 0,
+        "stronger_at_quarter": 3
+      }
+    },
+    {
+      "seed": 20270114,
+      "all": {
+        "count": 20,
+        "AR": 0.00461285080270845,
+        "J": 0.03851857408697646,
+        "AR50": 0.004628787642513689,
+        "mean_error_change": 0.006143603759527971,
+        "guard": 16,
+        "both": 4,
+        "both_guard": 2,
+        "stronger_at_quarter": 7
+      },
+      "flagged": {
+        "count": 2,
+        "AR": 0.03325146832206316,
+        "J": 0.040818610989807935,
+        "AR50": 0.029696316721242788,
+        "mean_error_change": 0.010223321881984881,
+        "guard": 1,
+        "both": 2,
+        "both_guard": 1,
+        "stronger_at_quarter": 1
+      },
+      "others": {
+        "count": 18,
+        "AR": 0.0014307821894468155,
+        "J": 0.038263014431106294,
+        "AR50": 0.0018435066337660112,
+        "mean_error_change": 0.005690301745921647,
+        "guard": 15,
+        "both": 2,
+        "both_guard": 1,
+        "stronger_at_quarter": 6
+      }
+    },
+    {
+      "seed": 20270115,
+      "all": {
+        "count": 20,
+        "AR": 0.0035355772852093416,
+        "J": 0.038119251600769954,
+        "AR50": 0.002159497305484713,
+        "mean_error_change": 0.00599107219442128,
+        "guard": 17,
+        "both": 2,
+        "both_guard": 2,
+        "stronger_at_quarter": 8
+      },
+      "flagged": {
+        "count": 1,
+        "AR": 0.02083304489138793,
+        "J": 0.06099284618746703,
+        "AR50": 0.021990778552617996,
+        "mean_error_change": 0.008139189829856897,
+        "guard": 1,
+        "both": 1,
+        "both_guard": 1,
+        "stronger_at_quarter": 0
+      },
+      "others": {
+        "count": 19,
+        "AR": 0.0026251842533052054,
+        "J": 0.03691537820147011,
+        "AR50": 0.001115745660898751,
+        "mean_error_change": 0.005878013371503617,
+        "guard": 16,
+        "both": 1,
+        "both_guard": 1,
+        "stronger_at_quarter": 8
+      }
+    },
+    {
+      "seed": 20270116,
+      "all": {
+        "count": 20,
+        "AR": 0.003826766224088043,
+        "J": 0.030510370252406025,
+        "AR50": 0.0030762077555087294,
+        "mean_error_change": 0.005831646230754994,
+        "guard": 16,
+        "both": 5,
+        "both_guard": 3,
+        "stronger_at_quarter": 9
+      },
+      "flagged": {
+        "count": 2,
+        "AR": 0.014549453696421188,
+        "J": 0.036460640613711015,
+        "AR50": -0.005973446053844145,
+        "mean_error_change": 0.01312314685699123,
+        "guard": 1,
+        "both": 2,
+        "both_guard": 1,
+        "stronger_at_quarter": 2
+      },
+      "others": {
+        "count": 18,
+        "AR": 0.0026353565049399156,
+        "J": 0.029849229101149913,
+        "AR50": 0.0040817248454368266,
+        "mean_error_change": 0.005021479494506524,
+        "guard": 15,
+        "both": 3,
+        "both_guard": 2,
+        "stronger_at_quarter": 7
+      }
+    },
+    {
+      "seed": 20270117,
+      "all": {
+        "count": 20,
+        "AR": 0.0022286263084953907,
+        "J": 0.034304542019346185,
+        "AR50": 0.001111210809545643,
+        "mean_error_change": 0.005249729548768848,
+        "guard": 15,
+        "both": 1,
+        "both_guard": 1,
+        "stronger_at_quarter": 9
+      },
+      "flagged": {
+        "count": 4,
+        "AR": 0.012325226775004763,
+        "J": 0.09485563504432462,
+        "AR50": 0.02219389440362391,
+        "mean_error_change": -0.002634359127205589,
+        "guard": 4,
+        "both": 1,
+        "both_guard": 1,
+        "stronger_at_quarter": 2
+      },
+      "others": {
+        "count": 16,
+        "AR": -0.00029552380813195264,
+        "J": 0.019166768763101576,
+        "AR50": -0.004159460088973924,
+        "mean_error_change": 0.007220751717762458,
+        "guard": 11,
+        "both": 0,
+        "both_guard": 0,
+        "stronger_at_quarter": 7
+      }
+    },
+    {
+      "seed": 20270118,
+      "all": {
+        "count": 20,
+        "AR": 0.0010247247411180696,
+        "J": 0.0346276578217269,
+        "AR50": -0.00010743979196874559,
+        "mean_error_change": 0.006890625837709769,
+        "guard": 14,
+        "both": 3,
+        "both_guard": 2,
+        "stronger_at_quarter": 7
+      },
+      "flagged": {
+        "count": 3,
+        "AR": 0.015689528452010475,
+        "J": 0.04729594383746142,
+        "AR50": 0.0028768997109469194,
+        "mean_error_change": 0.016064728039796212,
+        "guard": 1,
+        "both": 2,
+        "both_guard": 1,
+        "stronger_at_quarter": 2
+      },
+      "others": {
+        "count": 17,
+        "AR": -0.0015631817960982373,
+        "J": 0.03239207793659728,
+        "AR50": -0.0006340879395420982,
+        "mean_error_change": 0.005271666625576867,
+        "guard": 13,
+        "both": 1,
+        "both_guard": 1,
+        "stronger_at_quarter": 5
+      }
+    },
+    {
+      "seed": 20270119,
+      "all": {
+        "count": 20,
+        "AR": 0.00528843478488353,
+        "J": 0.040807686259993634,
+        "AR50": 8.686229379843008e-05,
+        "mean_error_change": 0.009320806925151446,
+        "guard": 11,
+        "both": 4,
+        "both_guard": 1,
+        "stronger_at_quarter": 11
+      },
+      "flagged": {
+        "count": 2,
+        "AR": 0.013445854251050104,
+        "J": 0.08548407441283101,
+        "AR50": -0.002649688660361277,
+        "mean_error_change": 0.011538624324957975,
+        "guard": 1,
+        "both": 1,
+        "both_guard": 1,
+        "stronger_at_quarter": 1
+      },
+      "others": {
+        "count": 18,
+        "AR": 0.004382054844198356,
+        "J": 0.03584364313190059,
+        "AR50": 0.0003909235109272864,
+        "mean_error_change": 0.009074382769617388,
+        "guard": 10,
+        "both": 3,
+        "both_guard": 0,
+        "stronger_at_quarter": 10
+      }
+    },
+    {
+      "seed": 20270120,
+      "all": {
+        "count": 20,
+        "AR": 0.005239035529744844,
+        "J": 0.037501832726063736,
+        "AR50": 0.0018024499402176971,
+        "mean_error_change": 0.005206828353872115,
+        "guard": 14,
+        "both": 6,
+        "both_guard": 5,
+        "stronger_at_quarter": 8
+      },
+      "flagged": {
+        "count": 0
+      },
+      "others": {
+        "count": 20,
+        "AR": 0.005239035529744844,
+        "J": 0.037501832726063736,
+        "AR50": 0.0018024499402176971,
+        "mean_error_change": 0.005206828353872115,
+        "guard": 14,
+        "both": 6,
+        "both_guard": 5,
+        "stronger_at_quarter": 8
+      }
+    },
+    {
+      "seed": 20270121,
+      "all": {
+        "count": 20,
+        "AR": 0.006486904636550091,
+        "J": 0.037591570101475416,
+        "AR50": 0.000919781643093312,
+        "mean_error_change": 0.005690567606879189,
+        "guard": 16,
+        "both": 4,
+        "both_guard": 3,
+        "stronger_at_quarter": 9
+      },
+      "flagged": {
+        "count": 4,
+        "AR": 0.030268217519411042,
+        "J": 0.0580555701593498,
+        "AR50": 0.00459890821546656,
+        "mean_error_change": 0.008220925222837808,
+        "guard": 3,
+        "both": 4,
+        "both_guard": 3,
+        "stronger_at_quarter": 4
+      },
+      "others": {
+        "count": 16,
+        "AR": 0.0005415764158348537,
+        "J": 0.03247557008700682,
+        "AR50": 0.0,
+        "mean_error_change": 0.0050579782028895345,
+        "guard": 13,
+        "both": 0,
+        "both_guard": 0,
+        "stronger_at_quarter": 5
+      }
+    },
+    {
+      "seed": 20270122,
+      "all": {
+        "count": 20,
+        "AR": 0.008454328526241615,
+        "J": 0.036999862578448256,
+        "AR50": 0.0042920157304266624,
+        "mean_error_change": 0.007817723784687569,
+        "guard": 15,
+        "both": 6,
+        "both_guard": 5,
+        "stronger_at_quarter": 7
+      },
+      "flagged": {
+        "count": 2,
+        "AR": 0.04209262512340933,
+        "J": 0.05946696932608311,
+        "AR50": 0.04592655578095739,
+        "mean_error_change": 0.006274067251911208,
+        "guard": 2,
+        "both": 2,
+        "both_guard": 2,
+        "stronger_at_quarter": 1
+      },
+      "others": {
+        "count": 18,
+        "AR": 0.004716740015445202,
+        "J": 0.03450351738426661,
+        "AR50": -0.00033404427518786265,
+        "mean_error_change": 0.007989241177218274,
+        "guard": 13,
+        "both": 4,
+        "both_guard": 3,
+        "stronger_at_quarter": 6
+      }
+    },
+    {
+      "seed": 20270123,
+      "all": {
+        "count": 20,
+        "AR": 0.0040522726351499986,
+        "J": 0.04447727816446772,
+        "AR50": 0.0033331314955650504,
+        "mean_error_change": 0.00895594577068979,
+        "guard": 11,
+        "both": 4,
+        "both_guard": 2,
+        "stronger_at_quarter": 9
+      },
+      "flagged": {
+        "count": 4,
+        "AR": 0.015146499983548695,
+        "J": 0.07004181380294756,
+        "AR50": 0.02186210781622025,
+        "mean_error_change": 0.010908034462745124,
+        "guard": 2,
+        "both": 2,
+        "both_guard": 1,
+        "stronger_at_quarter": 1
+      },
+      "others": {
+        "count": 16,
+        "AR": 0.0012787157980503243,
+        "J": 0.038086144254847756,
+        "AR50": -0.0012991125845987495,
+        "mean_error_change": 0.008467923597675956,
+        "guard": 9,
+        "both": 2,
+        "both_guard": 1,
+        "stronger_at_quarter": 8
+      }
+    }
+  ]
+}
