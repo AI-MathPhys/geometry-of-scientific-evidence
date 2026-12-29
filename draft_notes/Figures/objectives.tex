@@ -1,0 +1,24 @@
+\begin{tikzpicture}[panel]
+  \path[use as bounding box] (0,0) rectangle (390,95);
+  \node[key,anchor=west] at (0,85) {Formulate};
+  \node[key,anchor=west] at (157,85) {Test};
+  \node[key,anchor=west] at (289,85) {Evaluate};
+  \draw[track] (2,73) -- (107,73);
+  \draw[track] (159,73) -- (247,73);
+  \draw[track] (290,73) -- (387,73);
+  \node[anchor=west] at (0,56) {Candidate question};
+  \node[note,anchor=west] at (0,41) {Recovery time after};
+  \node[note,anchor=west] at (0,30) {a sensor outage};
+  \draw[flow] (97,48) -- (150,48);
+  \draw[dashed,rust] (122,89) -- (122,19);
+  \node[note,text=rust] at (122,8) {Lock the proposal};
+  \node[anchor=west] at (157,56) {Shared protocol};
+  \node[note,anchor=west] at (157,41) {Matched scenarios};
+  \node[note,anchor=west] at (157,30) {and equal cost limits};
+  \draw[flow,sea] (246,48) -- (258,48) -- (274,62) -- (285,62);
+  \draw[flow,sea] (258,48) -- (274,26) -- (285,26);
+  \node[anchor=west] at (289,62) {Held-out decisions};
+  \node[note,anchor=west] at (289,49) {Value after cost};
+  \node[anchor=west] at (289,26) {Independent review};
+  \node[note,anchor=west] at (289,13) {Merit and replication};
+\end{tikzpicture}

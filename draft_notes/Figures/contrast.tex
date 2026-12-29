@@ -1,0 +1,21 @@
+% Gaussian posterior gap with mean .10 and sigma .10 sqrt(2(1-r)).
+% The horizontal scale is 360 pt per unit, centered at a gap of zero.
+\begin{tikzpicture}[panel]
+  \path[use as bounding box] (0,0) rectangle (390,97);
+  \node[key,anchor=west] at (0,89) {Correlation};
+  \node[key] at (216,89) {Utility gap $V(A)-V(B)$};
+  \node[key,anchor=east] at (389,89) {Chance $B$ wins};
+  \foreach \x/\v in {107/{-0.2},179/0,251/0.2,323/0.4}{
+    \draw[track] (\x,15) -- (\x,76);
+    \node[note] at (\x,6) {$\v$};}
+  \draw[slate,dashed] (179,15) -- (179,76);
+  \foreach \y/\r/\col/\prob in {63/0.95/sea/0.08,32/0/rust/23.98}{
+    \pgfmathsetmacro{\halfwidth}{360*1.96*0.1*sqrt(2*(1-\r))}
+    \node[anchor=west] at (0,\y) {$r=\r$};
+    \draw[\col,line width=1.6pt] (215-\halfwidth,\y) -- (215+\halfwidth,\y);
+    \foreach \side in {-1,1}
+      \draw[\col,line width=1pt] (215+\side*\halfwidth,\y-4) -- ++(0,8);
+    \fill[\col] (215,\y) circle (3pt);
+    \node[key,anchor=east,text=\col] at (387,\y) {\prob\%};}
+  \draw[track] (107,15) -- (323,15);
+\end{tikzpicture}

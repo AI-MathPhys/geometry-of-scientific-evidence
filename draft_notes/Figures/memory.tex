@@ -1,0 +1,20 @@
+\begin{tikzpicture}[panel]
+  \path[use as bounding box] (0,0) rectangle (390,85);
+  \node[key,anchor=west] at (0,77) {Evidence for controller A};
+  \node[key,anchor=west] at (164,77) {Bound on B's advantage};
+  \node[key,anchor=west] at (310,77) {Decision};
+  \draw[track] (2,66) -- (388,66);
+  \node[anchor=west] at (0,54) {Ranking alone};
+  \node[anchor=west] at (0,35) {Old bound, drift $\leq 0.01$};
+  \node[anchor=west] at (0,16) {Old bound, drift $\leq 0.04$};
+  \node[note,anchor=west] at (164,54) {Unknown};
+  \foreach \y/\x/\txt/\shade in {35/214/0.03/sea,16/262/0.06/rust}{
+    \fill[slate] (166,\y-3.5) rectangle (198,\y+3.5);
+    \fill[\shade] (198,\y-3.5) rectangle (\x,\y+3.5);
+    \node[anchor=west,text=\shade] at (\x+1,\y) {$\txt$};}
+  \draw[dashed,ink] (246,6) -- (246,44);
+  \node[note,anchor=south] at (246,44) {$\varepsilon=0.05$};
+  \node[anchor=west,text=rust] at (310,54) {Test again};
+  \node[anchor=west,text=sea] at (310,35) {Reuse};
+  \node[anchor=west,text=rust] at (310,16) {Test again};
+\end{tikzpicture}

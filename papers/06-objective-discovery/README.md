@@ -1,0 +1,51 @@
+# Objective Discovery
+
+*Predicting the Value of a Scientific Question* · proposed subtitle
+
+[Paper index](../README.md) · **BED-006** · [Programme, p. 10](../../draft_notes/Research_Programme.pdf#page=10) · [LaTeX passage](../../draft_notes/Research_Programme.tex#L359-L378) · [Closest comparison](../../draft_notes/Research_Programme.tex#L175-L177)
+
+**Can a system predict which scientific questions will repay their cost?**
+
+| Item | Plan |
+| --- | --- |
+| First task | Design a held-out evaluation |
+| Candidate venue | **ICLR**. The study evaluates scientific agents, objective selection and generalization across executors and unseen environments. |
+| Human manuscript review | [Pending for the next version](review/human.md) |
+| Writing and records | [Generation guide](../../PUBLICATION_GUIDE.md) · [Provenance](provenance.json) · [Templates](../../templates/) |
+
+## Proposed abstract
+
+A laboratory optimizing energy consumption may overlook how long a controller takes to recover from an outage. We ask whether an agent can identify such questions before seeing the downstream tasks on which their answers will be useful. Each proposal links a measurable quantity and rival explanations to a decision that could change. We will compare predicted and realized reductions in loss after charging for search and execution, using independent executors, unseen task families and scenarios in which no new experiment is worthwhile.
+
+## Scope
+
+A human sets the domain, admissible experiments, resource limits and standard of value. Score a question by the mean reduction in hidden-task loss minus $\lambda C(g)$, with $\lambda$ fixed before proposal. No search scores zero. Declining after search still incurs proposal cost. The study measures value under this external criterion.
+
+## Starting evidence
+
+Write the hidden-task protocol and appoint independent evaluators before ranking questions. Use the frozen archive from Paper 5 and a version of DiscoveryWorld in which the initial question is withheld. Keep the task generator, ground truth and judging materials separate from the proposers.
+
+- [Objective selection protocol](../../draft_notes/Research_Programme.tex#L364-L378) · [Archive design](../05-cert-memory/)
+- [Shared simulator and scenarios](https://github.com/AI-MathPhys/thermal-chamber-bench/blob/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7/docs/PROPOSAL.md)
+- [Joint evaluation](../../draft_notes/Joint_Evaluation.md) · [Campaign record schema](https://github.com/AI-MathPhys/thermal-chamber-bench/blob/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7/src/thermal_chamber/archive.py)
+
+## Research plan
+
+- [ ] Require a measurable objective, falsifiable prediction, competing explanation, feasible test, value forecast and decision consequence for every proposal.
+- [ ] Freeze downstream tasks, null worlds, cost conversion and budgets. Compare expert agendas, random feasible questions, novelty ranking, preference exploration where compatible and recursive goal branching.
+- [ ] Have two independent executors test the same questions in matched worlds. Report paired net gains, ranking reversals, false discoveries on nulls and replication on unseen families.
+- [ ] Audit a random subset of rejected questions with a separately accounted budget. Collect blinded ratings before and after execution and compare scientific judgments with realized decision value.
+
+## Limits on the claim
+
+A ranking that depends on one executor or fails to transfer to unseen tasks supports a narrower claim. Keep subjective ratings, calibration of forecasts and realized gains separate. A gain in one hidden task family does not establish universal scientific value.
+
+## Relation to other papers
+
+- [BED-003 · Discover What Matters](../03-discovery-cert/) selects explanations once an objective is supplied.
+- [BED-004 · Certify the Policy, Not the Trajectory](../04-policy-cert/) provides rules for executing and evaluating policies.
+- [BED-005 · Remember What Matters](../05-cert-memory/) provides a frozen archive built before future questions are revealed.
+
+## Version history
+
+This folder begins with a proposal. Record each new reviewed version using the [version table](../../templates/version.md).

@@ -1,0 +1,21 @@
+\begin{tikzpicture}[panel]
+  \path[use as bounding box] (0,0) rectangle (390,94);
+  \node[key,anchor=west] at (0,87) {Observed history};
+  \node[key] at (221,87) {Return gap};
+  \node[key] at (342,87) {Weighted gap};
+  \node[anchor=west] (x) at (0,49) {Read sensor};
+  \node[anchor=west] (m) at (107,65) {Signal};
+  \node[anchor=west] (n) at (107,33) {Dropout};
+  \draw[flow] (x.east) -- (m.west) node[midway,above=2pt,note] {90\%};
+  \draw[flow] (x.east) -- (n.west) node[midway,below=2pt,note] {10\%};
+  \node[text=sea] at (221,65) {$+0.02$};
+  \node[text=rust] at (221,33) {$-0.60$};
+  \draw[track] (166,17) -- (389,17);
+  \draw[slate] (321,22) -- (321,73);
+  \fill[sea] (321,60) rectangle (339,70);
+  \fill[rust] (261,28) rectangle (321,38);
+  \node[text=sea,anchor=west] at (344,65) {$+0.018$};
+  \node[text=rust,anchor=west] at (344,33) {$-0.060$};
+  \node[key,anchor=east] at (324,6) {Expected difference};
+  \node[anchor=west] at (344,6) {$-0.042$};
+\end{tikzpicture}

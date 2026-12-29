@@ -1,0 +1,4 @@
+*.pdf binary
+*.png binary
+# Keep the proposal hash stable across checkouts.
+draft_notes/Research_Programme.tex text eol=lf

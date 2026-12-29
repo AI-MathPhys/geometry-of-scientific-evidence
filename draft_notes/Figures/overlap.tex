@@ -1,0 +1,24 @@
+\begin{tikzpicture}[panel]
+  \path[use as bounding box] (0,0) rectangle (390,104);
+  \node[note,anchor=west] at (1,98) {First installation};
+  \node[note,anchor=west] at (166,98) {Final design};
+  \node[note] at (336,98) {Possible score};
+  \node[key,anchor=west,text=sea] (a) at (1,70) {Insulation};
+  \node[key,anchor=west] (b) at (1,22) {Fan};
+  \node[anchor=west] (i) at (166,80) {Insulation only};
+  \node[anchor=west] (s) at (166,46) {Both upgrades};
+  \node[anchor=west,text=rust] (f) at (166,12) {Fan only};
+  \foreach \x/\name in {70/a,22/b}{
+    \fill[ink] (72,\x) circle (2.3pt);}
+  \draw[flow,sea] (72,70) -- (i.west);
+  \draw[flow,sea] (72,70) -- (s.west);
+  \draw[flow] (72,22) -- (s.west);
+  \draw[flow,rust] (72,22) -- (f.west);
+  \foreach \h in {80,46,12}\draw[track] (287,\h) -- (383,\h);
+  \draw[slate,densely dashed] (335,6) -- (335,87);
+  \fill[sea] (335,80) circle (2.8pt) node[right=3pt,key,text=sea] {7};
+  \draw[ink,line width=2pt] (287,46) -- (383,46);
+  \foreach \x/\v in {287/4,383/10}{
+    \draw[ink,line width=1pt] (\x,42) -- (\x,50) node[above,key] {\v};}
+  \fill[rust] (319,12) circle (2.8pt) node[above=2pt,key,text=rust] {6};
+\end{tikzpicture}

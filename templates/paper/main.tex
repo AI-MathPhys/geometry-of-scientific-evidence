@@ -1,0 +1,32 @@
+% A standalone layout example for an anonymous draft.
+% Use the selected venue class for a real paper.
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,booktabs,tabularx,xcolor}
+\definecolor{ink}{HTML}{193850}
+\definecolor{sea}{HTML}{006D6C}
+\usepackage[hidelinks,unicode]{hyperref}
+\input{record.tex}
+\hypersetup{pdftitle={\BEDTitle},pdfauthor={},pdfcreator={Publication template}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\begin{document}
+\begin{center}
+{\small\sffamily\bfseries\color{sea} BAYESIAN EXPERIMENTAL DESIGN FOR SCIENTIFIC DECISIONS\par}
+\medskip
+{\Large\bfseries\color{ink}\BEDTitle\par}
+\smallskip
+{\normalsize Anonymous authors\par}
+{\small\itshape Illustrative draft $\cdot$ Human review pending\par}
+\end{center}
+\medskip
+\textbf{Abstract.} A laboratory can afford one more test before choosing
+a cooling system. A second reading might reduce the uncertainty about one
+design, while a calibration check might change which design the laboratory
+prefers. We ask when a biased reading can settle the choice and when
+an independent reference is indispensable. The proposed comparison fixes
+the allowable error and varies the price of each measurement.
+% Place the article, references and supplement here.
+\input{disclosure.tex}
+\end{document}

@@ -1,0 +1,428 @@
+\documentclass{article}
+\usepackage{iclr2025_conference,times}
+\input{math_commands.tex}
+\usepackage[T1]{fontenc}
+\usepackage{microtype,graphicx,booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[margin=0cm,font=small,labelfont=bf]{caption}
+\usepackage{url}
+\definecolor{ink}{HTML}{193850}
+\definecolor{sea}{HTML}{006D6C}
+\definecolor{rust}{HTML}{AB471F}
+\definecolor{slate}{HTML}{476071}
+\definecolor{mist}{HTML}{D7E3E7}
+\usepackage[colorlinks=true,citecolor=sea,linkcolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{pdftitle={Bayesian Experimental Design for Scientific Decisions},
+  pdfauthor={Aurelien Pelissier},pdfsubject={A research proposal in six papers}}
+\iclrfinalcopy
+\title{Bayesian Experimental Design\\for Scientific Decisions}
+\author{Aur\'elien P\'elissier}
+\setlength{\headheight}{13pt}
+\setlength{\bibsep}{4.5pt}
+\setcitestyle{authoryear,round,aysep={,},citesep={,}}
+\raggedbottom
+\newcommand{\paper}[3]{%
+  \clearpage
+  \rhead{\small\scshape\color{slate}#1}%
+  \section{#2}\label{#3}}
+\newcommand{\lead}[1]{\par\textbf{#1}\enspace\ignorespaces}
+\newcommand{\plate}[2]{%
+  \par\medskip\noindent\begin{minipage}{\linewidth}
+  \centering\input{Figures/#1.tex}\par
+  \captionsetup{skip=5pt,hypcap=false,justification=raggedright,singlelinecheck=false}
+  \captionof{figure}{#2}\label{fig:#1}
+  \end{minipage}\par\medskip}
+\newcommand{\question}[1]{{\large\itshape\color{sea}#1\par}}
+\tikzset{
+  panel/.style={x=1pt,y=1pt,font=\small\sffamily,text=ink,
+    every node/.style={inner sep=1.8pt},line cap=round,line join=round},
+  flow/.style={-{Stealth[length=4.5pt,width=4.5pt]},line width=.85pt,draw=slate},
+  track/.style={draw=mist,line width=.7pt},
+  key/.style={font=\small\sffamily\bfseries,text=ink},
+  note/.style={font=\footnotesize\sffamily,text=slate},
+  paperdot/.style={circle,minimum size=15pt,fill=ink,text=white,
+               font=\sffamily\small\bfseries,inner sep=0pt}}
+\newcommand{\study}[1]{\hyperref[#1]{\textbf{Paper~\ref*{#1}}}}
+\newcommand{\project}[2]{\hyperref[#1]{\textbf{\ref*{#1}.\ #2}}}
+\newcommand{\grouphead}[1]{%
+  \multicolumn{3}{@{}l}{\color{sea}\sffamily\bfseries #1}\tabularnewline
+  \addlinespace[4pt]}
+\newcommand{\roadmapcaption}[2]{%
+  \captionsetup{position=top,skip=6pt,justification=raggedright,singlelinecheck=false}%
+  \caption{#2}\label{tab:#1}}
+\begin{document}
+\maketitle
+\lhead{\small\scshape\color{slate}Bayesian experimental design}
+\rhead{\small\scshape\color{slate}Research proposal}
+\vspace{-1.3em}
+
+\section*{Which experiment could change the decision?}
+
+A laboratory can afford one more test before committing to a cooling system. It could repeat a noisy reading, check a sensor against a reference or run the fan under an unfamiliar load. Months later, after the sensor has been replaced, the lab may face the same choice. Which result from the first campaign would save a test in the second?
+
+Bayesian experimental design values an observation by the improvement it is expected to bring to a subsequent decision, accounting for cost \citep{chaloner}. A measurement on a design the lab would never install can still be valuable. If two systems share a sensor, the cheaper test may reveal an error in the predicted performance of both. The knowledge gradient formalizes this reasoning for correlated beliefs \citep{kg09}.
+
+Decision-directed active learning can focus on distinctions that change the preferred action \citep{javdani}. Bayesian algorithm execution (BAX) targets information about the output of a computation \citep{bax21}. An amortized design network can learn both which experiment to run next and which decision to make at the end \citep{tndp24}. These methods raise a practical question. What evidence will justify stopping, especially if the model that suggested the experiment is wrong?
+
+\subsection*{Three starting points for experimental design}
+
+\lead{A trainable probability model.} Probabilistic Output-Space Multimodal Alignment (POMA) trains a neural network to assign probability or density to masked discrete and continuous observations in their native units \citep{poma}. A joint likelihood $p_\theta(y_1,y_2\mid x)$ lets a cheap reading $y_1$ update the distribution of an expensive measurement $y_2$. POMA-Laplace places an approximate Bayesian posterior over shared output weights, so a reading for one candidate can inform predictions for another. The value of another test depends on how much uncertainty it can resolve.
+
+\lead{A directly observed reward.} A workflow may return a success indicator and a compute bill on every run. When each use contributes to the objective, a stochastic bandit balances earning reward with learning about alternatives. For bounded, independent rewards from stationary alternatives, an upper confidence bound (UCB) gives less frequently tried options a larger exploration bonus \citep{auer}. If the trials precede a single deployment, best-arm identification allocates them to rule out better rivals at a specified error level \citep{garivier}.
+
+\lead{Exploring a latent space.} A biological experiment can return thousands of measurements from just a few contexts. Predicted uncertainty may be unreliable in a new context \citep{ovadia}. A neural network can still map each example to a vector of features. Distances in this latent space can reveal neglected regions and near duplicates \citep{holz}. IterPert combines learned similarities with kernels from several sources of prior knowledge to select batches for response prediction in retrospective perturbation screens \citep{iterpert}.
+
+\lead{What counts as progress?} On perturbation prediction tasks, the deep models tested by \citet{linear25} failed to beat simple linear predictors. Using positive controls to check which metrics could detect useful signal, \citet{metric26} found gains over uninformative baselines. The comparators differ. Neither comparison establishes which experiments lead to a better decision. We will report prediction error, the cost of selecting an action and the loss from choosing poorly as separate outcomes.
+
+\lead{The six papers.} We ask how a system can acquire, validate and reuse the evidence needed for a decision as it discovers which mechanisms matter, which contingencies to test and which scientific questions deserve a budget.
+
+\clearpage
+\rhead{\small\scshape\color{slate}Related work}
+\section*{Where the six papers extend existing work}
+
+A lab can use a model, a reward signal or a map of earlier trials to choose its next experiment. It must also decide what would justify acting on the result. Table~\ref{tab:approaches} connects these two decisions. The methods can work together. For instance, a neural model can propose a cheap test and a separate statistical procedure can check the resulting choice.
+
+\begin{table}[!ht]
+\centering
+\roadmapcaption{approaches}{How the program builds on nine approaches to experimental design. Papers 1 and 2 include existing results. Papers 3--6 describe proposed research.}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}p{.203\linewidth}p{.342\linewidth}p{.398\linewidth}@{}}
+\toprule
+\textbf{Approach} & \textbf{What it already solves} & \textbf{How the program extends it} \\
+\midrule
+\grouphead{Experimental design in practice}
+\textbf{POMA} &
+\raggedright Learns a joint distribution over outputs so that a cheap reading can inform an expensive one. &
+\raggedright \study{ddc} asks which measurements can settle a close decision under model error or sensor bias. \tabularnewline
+\addlinespace[6pt]
+\textbf{IterPert} &
+\raggedright Combines learned similarities and multimodal priors to select batches for response prediction. &
+\raggedright \study{discovery} looks for missing mechanisms that change the preferred intervention. \study{memory} asks which records save future tests. \tabularnewline
+\addlinespace[6pt]
+\textbf{PropertyDAG} &
+\raggedright Orders objectives so that a property becomes relevant once its prerequisites are met. &
+\raggedright \study{dag} asks which first step keeps a good design within reach. \study{objectives} asks which objective to investigate. \tabularnewline
+\addlinespace[6pt]
+\textbf{Lab-in-the-Loop} \mbox{(LitL)} &
+\raggedright Uses measurements from one round to guide the next round of design and selection. &
+\raggedright \study{policy} compares rules for responding to feedback. \study{memory} asks when a later campaign must repeat a check. \tabularnewline
+\addlinespace[6pt]
+\textbf{Bandits} &
+\raggedright UCB balances exploration and reward. Best-arm identification seeks a final choice under an error limit. &
+\raggedright \study{dag} exploits outcomes shared by first actions. \study{policy} tests what histories add to a comparison of total rewards. \tabularnewline
+\midrule
+\grouphead{Decision-making and certification}
+\raggedright\textbf{BAX and amortized design for decisions} &
+\raggedright BAX targets information about a computation's output. A network can learn test selection and a final action \citep{bax21,tndp24}. &
+\raggedright \study{dag} asks when enough evidence exists to commit. \study{ddc} asks whether the evidence still suffices under model error. \tabularnewline
+\addlinespace[6pt]
+\raggedright\textbf{Action Robust Experimental Design (ARED)} &
+\raggedright Trains acquisition and decision policies to perform well across adversarial model choices \citep{ared26}. &
+\raggedright \study{ddc} asks whether two worlds that agree on every available measurement can still require different actions. \tabularnewline
+\addlinespace[6pt]
+\raggedright\textbf{Causal Entropy Optimization and Model Discovery Agent} &
+\raggedright One learns graph structure while optimizing interventions. The other proposes new laws and tests them \citep{ceo23,mda26}. &
+\raggedright \study{discovery} asks when an omitted mechanism threatens the decision and what can still be verified if the true law lies outside the search space. \tabularnewline
+\addlinespace[6pt]
+\raggedright\textbf{Bayesian stopping rules} &
+\raggedright Use a model to assess the chance that a candidate lies within a chosen tolerance of the optimum \citep{stop24}. &
+\raggedright \study{dag}, \study{ddc} and \study{policy} study error control with shared outcomes, biased observations or adaptive policies. \tabularnewline
+\bottomrule
+\end{tabular}
+\end{table}
+
+\lead{Two kinds of graph.} In the cooling example, efficiency might matter only once the device holds the target temperature. PropertyDAG encodes that priority \citep{propertydag}. DAG-Cert asks whether installing the fan first keeps an efficient, feasible design within reach. One graph orders properties. The other tracks reachable designs.
+
+\lead{A campaign and a policy.} Like PropertyDAG, LitL comes from Prescient Design at Genentech. In their preprint, \citet{litl} report four rounds of antibody design. A successful sequence leaves a counterfactual question open. Would another rule for responding to earlier results have done better on average at the same cost?
+
+\clearpage
+\rhead{\small\scshape\color{slate}Closest comparisons}
+\section*{What would each paper have to demonstrate?}
+
+A comparison with uniform sampling can show that an informed strategy helps. To explain why, each paper must also compete with methods that already exploit the relevant structure. Table~\ref{tab:comparators} pairs each proposed contribution with a test that could rule out its practical advantage.
+
+\begin{table}[!ht]
+\centering
+\roadmapcaption{comparators}{Closest related methods and the experiment that distinguishes each contribution. A star marks a preprint. Methods receive the same access to observations at the same prices when their assumptions permit.}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}p{.178\linewidth}p{.363\linewidth}p{.402\linewidth}@{}}
+\toprule
+\textbf{Paper} & \textbf{Closest comparisons} & \textbf{Decisive test}\\
+\midrule
+\project{dag}{DAG-Cert} &
+\raggedright Structured best-arm identification and best-leaf search in growing graphs \citep{struct17,growing19}. &
+\raggedright Keep terminal values fixed. Do savings depend on how many outcomes are shared or on whether a shared outcome could win? \tabularnewline
+\addlinespace[7pt]
+\project{ddc}{DDC} &
+\raggedright Multi-fidelity identification \citep{mf24} and ARED$^{*}$ \citep{ared26}. &
+\raggedright Give two worlds identical cheap readings and opposite winners. Does the method recognize when a reference is indispensable? \tabularnewline
+\addlinespace[7pt]
+\project{discovery}{Discovery} &
+\raggedright Causal Entropy Optimization \citep{ceo23} and Model Discovery Agent$^{*}$ \citep{mda26}. &
+\raggedright Exclude the true mechanism. Can the method still justify a choice by testing its consequences directly, or recognize when it must abstain? \tabularnewline
+\addlinespace[7pt]
+\project{policy}{Policy} &
+\raggedright Covariance-adaptive identification \citep{cov23} and sequential tests of policies \citep{robot26}. &
+\raggedright Give both methods paired runs and equal reset access. Does locating the first disagreement save additional simulation? \tabularnewline
+\addlinespace[7pt]
+\project{memory}{Memory} &
+\raggedright DeMem$^{*}$ \citep{demem26} and best-arm identification with biased historical data \citep{bias25}. &
+\raggedright Match storage and initial choices. Which archive saves new tests after a change at the same error and completion rates? \tabularnewline
+\addlinespace[7pt]
+\project{objectives}{Objectives} &
+\raggedright Preference exploration \citep{bope22} and Recursive Goal Branching$^{*}$ \citep{rgb26}. &
+\raggedright Execute the same questions with two independent teams or agents. Do the selected questions improve later decisions after costs? \tabularnewline
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{Why the remaining uncertainty matters}
+Suppose the expected utilities of designs $A$ and $B$ have a joint Gaussian posterior. The estimated gap favors $A$ by $0.10$, and each utility has posterior standard deviation $0.10$. If the correlation is $r$, the variance of the gap is $2(0.10)^2(1-r)$.
+
+\plate{contrast}{Illustrative 95\% posterior intervals. The two models agree on each design in isolation. Their estimates of how often the ranking is wrong differ sharply.}
+
+If the lab accepts at most a $5\%$ posterior chance of choosing the worse design, only the first model supports committing to $A$. When the correlation is doubtful, paired trials at matched loads can estimate the gap directly. A latent map can suggest unfamiliar loads to test.
+
+\lead{Implication for the comparisons.} A method can predict both marginal distributions accurately and still recommend stopping too early. We will measure how often the claimed advantage survives an independent check and how much the check costs.
+
+\clearpage
+\rhead{\small\scshape\color{slate}Research program}
+\section*{One research program in six papers}
+\question{How can a system acquire, validate and reuse just enough evidence for a reliable decision while discovering what to model, test and ultimately optimize?}
+
+Each paper relaxes one simplifying assumption. The first two establish how a comparison can justify a choice. The next three ask whether it survives a missing mechanism, a sequence of actions or a new campaign. The last asks which comparisons are worth making in the first place.
+
+\begin{table}[!ht]
+\centering
+\roadmapcaption{progression}{The six questions in research order. Each paper can be tested independently.}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}p{.188\linewidth}p{.348\linewidth}p{.407\linewidth}@{}}
+\toprule
+\textbf{Paper} & \textbf{Assumption relaxed} & \textbf{Central research question}\\
+\midrule
+\project{dag}{DAG-Cert} & \raggedright First actions lead to disjoint sets of outcomes. & \raggedright Which outcomes could rule out a first step? \tabularnewline
+\addlinespace[4pt]
+\project{ddc}{DDC} & \raggedright The predictive model and measurement process are correct. & \raggedright Which uncertainties must we calibrate to justify the choice? \tabularnewline
+\addlinespace[4pt]
+\project{discovery}{Discovery} & \raggedright The model family contains an adequate explanation. & \raggedright Which missing mechanisms could change the intervention? \tabularnewline
+\addlinespace[4pt]
+\project{policy}{Policy} & \raggedright A single action settles the decision. & \raggedright Which future contingencies must we verify to trust a policy? \tabularnewline
+\addlinespace[4pt]
+\project{memory}{Memory} & \raggedright Historical evidence remains available and valid. & \raggedright Which records should we retain, and when do they need fresh checks? \tabularnewline
+\addlinespace[4pt]
+\project{objectives}{Objectives} & \raggedright A scientist supplies the objective. & \raggedright Which questions are worth the cost of investigating? \tabularnewline
+\bottomrule
+\end{tabular}
+\end{table}
+
+\plate{program}{How the papers interact during a campaign. Discovery and calibration refine the comparisons needed for a choice. A stored failure can suggest a new mechanism or a new objective.}
+
+\subsection*{A common target with different ways to learn}
+For objective $U$, let $V_U(d,w)$ be the value of decision $d$ in world $w$. Regret $R_U$ measures what the best alternative would gain. A posterior given data $D$ defines a minimum expected regret $\rho_U$,
+\[
+ R_U(d,w)=\max_{d'\in\mathcal D}\big[V_U(d',w)-V_U(d,w)\big],
+ \qquad \rho_U(D)=\min_{d\in\mathcal D}\mathbb E_{w\mid D}R_U(d,w).
+\]
+A joint model can rank tests by expected reduction in $\rho_U$ per unit cost. With direct rewards, use UCB for ongoing performance or sample close rivals for deployment. With embeddings, explore neglected regions. We expect broad exploration to win when early screening would discard the best option and targeted checks to win once the decisive comparisons are visible.
+
+\lead{What stopping means.} A posterior describes risk under a model. A statistical certificate bounds the probability of ever endorsing a choice with $R_U>\varepsilon$ by $\delta$ over repeated experiments. Specific Bayesian rules achieve this in Gaussian bandits \citep{ttts20}. Misspecification can reinforce a wrong inference \citep{misinfo26}. We will state each guarantee's scope and seek fresh evidence or abstain when it fails.
+
+\paper{Search graphs}{Certify the Decision, Not the Outcome}{dag}
+\question{Can we commit to a first step while the best final design is still unknown?}
+
+Suppose a laboratory can install insulation or a fan first. Either order can lead to the same combined design. If the fan alone is already worse than insulation alone, installing insulation first keeps an optimal design within reach, whatever the combined system turns out to be worth. Paying to measure that system can resolve the final ranking without changing today's choice.
+
+\plate{overlap}{A first decision with zero regret. The combined design can score anywhere from 4 to 10. Insulation first retains a winner whether the combined design beats 7 or falls short. Scores are illustrative.}
+
+\lead{Decision geometry.} In DAG-Cert, a directed acyclic graph records how choices lead to terminal outcomes. Write $S(a)$ for terminals reachable after action $a$, $Z$ for all terminals and $\mu_z(w)$ for their utilities in the same world $w$. Joint Root Certification uses the identity
+\[
+ R(a,w)=\max_{z\in Z}\mu_z(w)-\max_{y\in S(a)}\mu_y(w)
+       =\max_{z\notin S(a)}\left[\mu_z(w)-\max_{y\in S(a)}\mu_y(w)\right]_+ ,
+\]
+where an empty maximum on the right is zero. Only an excluded outcome can defeat the commitment. Joint uncertainty matters because both terms depend on the same unknown quantities. A measurement informative about their difference can settle the comparison cheaply.
+
+\lead{A stopping rule.} Suppose a confidence set $C_t$ contains the true world simultaneously at every round with probability at least $1-\delta$. Once $\sup_{w\in C_t}R(a,w)\leq\varepsilon$, the laboratory can commit to $a$. On the coverage event this argument holds even when the data determine both the action and the stopping time. In a growing graph the bound must also cover every unexpanded rival.
+
+\lead{Where DAG-Cert fits.} Structured best-arm identification allows several actions to depend on shared observations, including game graphs with transpositions \citep{struct17}. Growing graph search can seek the best leaf \citep{growing19}. DAG-Cert evaluates the regret of the \emph{first action} in a common world. Growing CD-Joint can bound unexplored rivals or eliminate a shared branch. Joint-Cost CD-Joint weighs expansion against measurement per unit cost. The manuscript separates model-based stopping from validation on fresh bounded observations \citep{dagcert}.
+
+\lead{Existing evidence.} In the depth-10 commuting benchmark with 52.2 million terminals, Growing CD-Joint and Growing Best-Leaf both certified all 30 runs, averaging 181.2 and 292.4 evaluations respectively. The manuscript also studies measured fitness landscapes and agent workflows with shared terminal configurations.
+
+\lead{When does overlap save work?} Hold terminal utilities and noise fixed. First vary how many outcomes the actions share. Then hold that count fixed and move the highest-valued uncertain outcome into or out of the shared set. Joint regret predicts the largest savings when a shared outcome is a plausible winner. Sharing many clearly inferior outcomes should change little.
+
+\lead{Proposed comparison.} On fixed graphs, compare best-leaf search, LUCB-micro where applicable, DAG-Cert and a version that ignores shared reachability. Then allow expansion with equal access to continuation bounds. Vary its price and charge separately for opening branches and measuring leaves. Compare the cost of a first commitment at matched error and completion rates.
+
+Repeat with a joint predictor, reward estimates and exploration by embedding distance. Hold the fresh validation rule fixed. Distance can suggest a branch to open but cannot exclude a rival. Biased measurements of decisive gaps motivate Paper~\ref{ddc}.
+
+\paper{Model misspecification}{Learn What Matters}{ddc}
+\question{Can the available measurements settle the choice, and at what cost?}
+
+A simulator overestimates cooling under both designs. A large common offset can leave their ranking intact, while a smaller error in the fan response can reverse it. A fast sensor brings a second difficulty. Its readings may converge very precisely to a biased value. Repeating the test cannot by itself distinguish a poor sensor from a poor design.
+
+\lead{Decision-Directed Calibration under Model Misspecification.} DDC writes the physical response as $f^\star=f_\theta+\Delta$. For affine utilities the gap between two designs and the response to a calibration probe take the form
+\[
+     G_{ab}(f^\star)=G_{ab}(f_\theta)+g_{ab}^{\mathsf T}\Delta,
+     \qquad Y_e=\phi_e^{\mathsf T}\Delta+b_e+\eta_e,\quad |b_e|\leq\zeta_e .
+\]
+Here $g_{ab}$ gives the sensitivity of the gap, $\phi_e$ describes a probe, $b_e$ is its systematic bias and $\eta_e$ is centered noise. For nonlinear utilities a local approximation also needs a bound on its remainder. Can the probes resolve the gaps that still threaten the choice?
+
+\plate{calibration}{Reported results from DDC Experiment 1a, with 60 paired seeds and 30 probes in a 60-dimensional model \citep{ddc}. Shorter bars are better within each panel. Only three dimensions affect the decision.}
+
+\lead{What the existing work establishes.} In the affine model, linear programming tests whether a given action is acceptable in every world compatible with the same probe means. The design can stop using a biased probe once reference data suffice. Under Gaussian noise with known variances and valid bias bounds, Robust Track-and-Stop extends the allocation principle of \citet{garivier} to sequential tests of observable means. Its asymptotic cost guarantee requires a certifiable instance with a unique $\varepsilon$-optimal action.
+
+\lead{Which uncertainty matters?} Figure~\ref{fig:calibration} shows why global prediction error can mislead. DDC-Joint reduces regret by measuring the directions that change the ranking. Multi-fidelity identification trades accuracy against cost \citep{mf24}. ARED trains policies to perform well across candidate models \citep{ared26}. We will separate robust expected performance from the ability to justify a particular choice.
+
+\lead{Is the decision identifiable?} A probe reads a gap with bias bounded by $0.3$. True gaps $-0.2$ and $0.4$ with respective biases $+0.3$ and $-0.3$ give identical readings in distribution under the same noise law. At tolerance $0.05$ the winners differ. Any rule that always chooses from these readings alone has error at least $1/2$ in one world. The appropriate response is to abstain or obtain a different measurement.
+
+\lead{Which probe resolves the ambiguity?} Withhold the unbiased reference, then offer it alongside a cheaper probe with adjustable bias. Vary both prices and the bias limit. On compatible instances give DDC, ARED, global designs and multi-fidelity methods the same bias information. Measure loss at fixed cost, then use a common stopping test to compare false endorsements and completion. On certifiable Gaussian instances compare cost with DDC's asymptotic lower bound as $\delta$ decreases.
+
+\lead{External checks.} Lock bias limits on separate Raman calibration wells before replay. Vary sensor locations in Darcy flow and charge agent trials in tokens. Check POMA-style gap coverage after instrument changes, compare residuals across embedding regions and include unbiased rewards. Suspend guarantees when bias limits fail. Paper~\ref{discovery} addresses missing mechanisms.
+
+\paper{Causal mechanisms}{Discover What Matters}{discovery}
+\question{Can we justify an intervention when the true mechanism might be missing?}
+
+A laboratory has only tested the chamber with its fan off. A passive cooling model fits every reading. The team now needs to decide whether a fan justifies its energy cost. Even an infinite number of repeats at the original setting would leave this question open.
+
+\lead{A controlled counterexample.} Let $x_t$ be temperature above ambient, $u_t$ the heater input and $v_t\in\{0,1\}$ the fan setting. Compare two candidate laws for the conditional mean increment,
+\[
+  M_0:\quad a u_t-b x_t,\qquad
+  M_1:\quad a u_t-b x_t-c\,v_t x_t .
+\]
+At $v_t=0$ the laws agree for every $c$. No choice of $a,b$ in $M_0$ can reproduce an effect of switching $v_t$ at fixed $x_t,u_t$. If one unit of cooling is worth one unit of utility and the fan costs $k$, the incremental value in $M_1$ is $cx_t-k$. The sign of this quantity is the target of discovery.
+
+\plate{effect}{Two observationally equivalent models imply different actions. In this illustration $c=0.4$ and $k=0.2$. At $x_t=1$ the fan is worth $+0.2$ under $M_1$ and $-0.2$ under $M_0$. An intervention near ambient is a weak test.}
+
+\lead{From calibration to discovery.} Paper~\ref{ddc} tests a choice within a discrepancy family. Here that family may omit a term that reverses the choice. Causal Entropy Optimization balances graph learning with intervention choice \citep{ceo23}. Additive causal bandits can bypass graph recovery \citep{causal23}. The Model Discovery Agent generates laws and selects tests by value of information \citep{mda26}. We ask which omissions warrant that search.
+
+\lead{A rule for expanding the model.} Let residuals, reward reversals or gaps in a latent map suggest omitted terms. First bound their possible effect on the choice. If $c\leq\bar c$ is justified and $\bar c x_t\leq k$ at a positive target load, learning $c$ more precisely cannot make the fan worthwhile there. If a reversal remains possible, choose a test that separates the rival recommendations \citep{agrawal}. Admit new laws only after checks on fresh randomized runs. If the bound itself is doubtful, compare the actions directly on fresh trials.
+
+\lead{A failure worth detecting.} At $x_t=1$, changing $k$ from $0.2$ to $0.6$ in Figure~\ref{fig:effect} makes the fan uneconomical under both laws. Search should now spend less on the interaction, even though its predictive effect is unchanged.
+
+\lead{Decisive experiment.} Include the interaction from the start, hide it in a searchable grammar or exclude it entirely. Vary the fan price and the cost of changing loads independently. Compare fixed-family DDC, random tests, causal optimization and model generation on compatible tasks. Does screening for reversals save tests without raising held-out regret, false endorsements or abstentions? Evaluate symbolic recovery separately on suitable LLM-SRBench equations \citep{shojaee}.
+
+\lead{A conditional guarantee.} Suppose one surviving law approximates every action's utility within $\eta$. An action within $\varepsilon$ of optimal under every survivor then has true regret at most $\varepsilon+2\eta$, allowing one error for each side of the comparison. We must justify $\eta$ under intervention after adaptive selection. If that fails, use fresh direct evidence, qualify the claim or abstain. Paper~\ref{policy} extends the test to repeated control.
+
+\paper{Adaptive policies}{Certify the Policy, Not the Trajectory}{policy}
+\question{When does the cost of verifying a policy depend on where policies disagree?}
+
+Two controllers use the same temperature threshold. One relies on the primary sensor and holds its last setting during an outage. The other pays for a reference reading at every step. The controllers can reach the same final states. Their responses to a rare outage can still determine which rule has higher expected return.
+
+\lead{The comparison.} A stochastic policy $\pi(a_t\mid h_t)$ maps an observation and action history $h_t$ to a distribution over actions. For horizon $H$, rewards $r_t$, discount $\gamma$ and evaluation law $P$, define
+\[
+ V_P^\pi=\mathbb E_{P,\pi}\!\left[\sum_{t=0}^{H-1}\gamma^t r_t\right],
+ \qquad R_\Pi(\pi)=\max_{\pi'\in\Pi}V_P^{\pi'}-V_P^\pi .
+\]
+We begin with bounded returns and a finite set $\Pi$ of frozen controllers. The expectation includes the environment and policy randomness. A certificate covers only this set and evaluation law.
+
+\plate{policies}{Illustrative advantage of holding the last setting over requesting a reference. With fixed gaps in each regime, holding wins on 90\% of runs but loses $0.042$ in expectation. Both policies face the same exogenous sensor fault.}
+
+\lead{First disagreement.} In Paper~\ref{dag}, a shared outcome can cancel from a comparison. Here two policies can share a history. Couple their actions and the environment with common randomness, preserving each policy's marginal law. For rival $\pi'$ let $T$ be the first time actions differ and $G$ the rival's excess discounted return. Identical runs have $G=0$, so
+\[
+ V_P^{\pi'}-V_P^\pi=\sum_{t=0}^{H-1}p_t d_t,\qquad
+ p_t=\Pr(T=t),\quad d_t=\mathbb E[G\mid T=t],
+\]
+omitting zero-probability terms. If $|G|\le M_t$ on $T=t$, this term contributes at most $p_tM_t$ in magnitude. We will seek verification costs that depend on these contributions and the cost of reaching each branch.
+
+\lead{Proposed test.} Estimate frequencies from complete episodes. Use simultaneous confidence sequences for frequencies and conditional gaps \citep{howard}. Stop when the largest plausible weighted sum is at most $\varepsilon$ for every rival. Average repeated continuations within each independently sampled history so a single rare prefix never counts as many independent visits. If a reset distorts the distribution of histories, validate on fresh episodes. Charge for reaching and replaying each branch.
+
+\lead{Decisive experiment.} In MiniGrid \citep{minigrid}, compute exact short-horizon values. Vary the frequency and consequences of disagreements separately. Contrast external faults with faults caused by prior actions. Compare with policy identification \citep{marjani}, paired trials, adaptive sampling across known regimes and sequential comparisons \citep{strata21,cov23,robot26}. Match reset access. Measure savings at equal error and completion. If policies diverge immediately, a baseline treating each policy as an arm may suffice.
+
+\lead{Transfer.} Freeze the agents and simulator in $\tau$-bench \citep{taubench}. Compare retry policies by tokens and tool calls. Retain failure histories for Paper~\ref{memory}.
+
+\paper{Continual learning}{Remember What Matters}{memory}
+\question{How much memory saves a future experiment without weakening its guarantee?}
+
+Two archives recommend controller $A$. One stores only the ranking. The other keeps paired trial counts, the sensor version and an upper bound on $B$'s advantage. After a sensor change, only the latter lets us check whether a known drift limit preserves the conclusion.
+
+\lead{What must memory preserve?} DeMem studies decision loss when the encoder sees the query \citep{demem26}. A writer can also choose records before learning the task \citep{utility26}. Historical data can reduce fresh sampling under bounded bias \citep{bias25}. We will compress evidence before the next question arrives and measure how much revalidation it saves.
+
+\lead{A trade-off between storage and measurement.} Store archive $D$ as $M(D)$ using at most $L$ bytes including metadata. After task $q$ arrives, rule $\pi$ can reuse evidence, buy observations or abstain. Let $C_q$ charge for new checks, assigning the full budget $K$ to unfinished runs. Over plausible future task distributions $\mathcal Q$, define
+\[
+ F(L)=\inf_{M,\pi:\,\mathrm{bytes}(M(D))\le L}\ \sup_{Q\in\mathcal Q}
+ \mathbb E_{q\sim Q}\!\left[\mathbb E[C_q(M(D),\pi)\mid q]\right].
+\]
+Require false endorsement probability at most $\delta$ in each admissible world at regret tolerance $\varepsilon$ and completion probability at least $1-\alpha$ for each task in each world. Set $F(L)=\infty$ if infeasible. For a target fresh cost $c$, we seek bounds on the minimum storage $L^\star(c)=\inf\{L:F(L)\le c\}$.
+
+\plate{memory}{Illustrative reuse test. The stored upper bound of $0.02$ on the rival's advantage (gray) leaves room for drift of $0.03$ at tolerance $0.05$. The colored segments show two possible drift limits.}
+
+\lead{When can a record replace a test?} If $U$ bounds the old advantage and $b$ bounds its increase, reuse the comparison when $U+b\le\varepsilon$. Require simultaneous coverage across selectable comparisons and round upper bounds upward. Without a defensible drift limit, use memory to propose tests and validate afresh.
+
+\lead{A lower bound.} Suppose stored evidence has the same distribution in two worlds with opposite unique acceptable controllers for a fixed task. Immediate endorsement of either controller is wrong in one world. Its probability is at most $\delta$ in both. Thus at least $1-\alpha-2\delta$ of runs must buy evidence.
+
+\lead{A minimum storage example.} Consider $m$ known tasks with two possible winners each. Suppose the archive reveals the unique acceptable choice on each task and all $2^m$ patterns are possible. A deterministic fixed-length summary using fewer than $m$ bits must merge two patterns. On a task where they differ the bound above applies. If $\alpha+2\delta<1$, avoiding fresh tests on every task therefore requires at least $m$ bits. Storing the winners suffices in this stationary case. We will study how drift and new tasks change that requirement.
+
+\lead{Decisive experiment.} Estimate fresh cost saved per byte by deleting records on training tasks. Vary capacity, sensor drift and the share of unforeseen tasks. Shift the objective from energy use to outage recovery. Vary the space reserved for a random sample alongside records chosen for familiar tasks. Match storage and retrieval budgets against DeMem-style summaries, reward statistics, Bayesian coresets \citep{campbell} and reservoir sampling. Include a fresh start and the full archive. Track cost, false reuse, completion and regret. Test updates separately on LongMemEval \citep{longmem}.
+
+\paper{Scientific objectives}{Objective Discovery}{objectives}
+\question{Can a system predict which scientific questions will repay their cost?}
+
+The laboratory has optimized energy use for months. Its archive shows that the largest temperature excursions occur after a sensor reconnects. The system proposes to measure how long each controller takes to restore the target temperature after an outage. A large difference might justify replacing the cheaper controller. A negligible difference would let the lab keep it.
+
+\lead{What the system may choose.} A human investigator specifies the scientific domain, resource limits, admissible experiments and a standard of value. The system proposes a measurable quantity, a falsifiable prediction, a competing explanation, an experiment and the downstream decision each outcome could change. It may decline to spend. Scientific priorities remain external to the model. Paper~\ref{discovery} searches for an explanation under a supplied objective. Here the objective itself is the proposed output.
+
+\plate{objectives}{Separate proposing a question from judging its value. Proposals and scoring rules are frozen before access to held-out scenarios. A common execution budget allows the study to isolate the contribution of question selection.}
+
+\lead{Predicting value before execution.} Preference exploration learns a decision maker's utility \citep{bope22}. Recursive Goal Branching proposes goals from observations under a starting objective \citep{rgb26}. Here a joint model, a reward reversal or a neglected region of a latent map may suggest a question. For each question $g$, forecast the decisions that would change under alternative answers. Average their predicted loss reduction over training scenarios and subtract the expected cost of proposing and testing $g$. Select the highest positive estimate or decline to spend.
+
+\lead{Realized value.} Adapt DiscoveryWorld \citep{discoveryworld} by supplying an archive, instruments and prices while withholding the assigned question. Before proposals, freeze a cost conversion $\lambda$, hidden downstream tasks and null scenarios where no investigation helps. For initial archive $D$, new evidence $D_g$ and loss $L_j$ on hidden task $j$, measure
+\[
+ S(g)=\frac{1}{m}\sum_{j=1}^{m}\bigl[L_j(d_j(D))-L_j(d_j(D\cup D_g))\bigr]-\lambda C(g).
+\]
+Charge $C(g)$ for question generation and execution. The baseline that launches no search scores zero. Declining after generating proposals still incurs the search cost. Compare predicted and realized scores, including on a random sample of rejected questions under a separate audit budget. This tests whether the system systematically overlooks valuable work.
+
+\lead{Decisive experiment.} Compare expert agendas, random feasible questions, novelty ranking, goal branching and selection by predicted value. Fix proposal limits and total budgets. Have two independent executors test the same questions in matched worlds. Report net gains over the strongest baseline and how often the ranking of methods changes across executors. Require replication on unseen families with no rise in false discoveries on null worlds.
+
+\lead{Independent judgment.} Assessments can change after execution \citep{execute26}. Collect blinded ratings of novelty, falsifiability and scientific relevance before and after testing. Report disagreements with realized value. Papers~\ref{policy} and~\ref{memory} supply the execution rules and the archived evidence.
+
+\clearpage
+\rhead{\small\scshape\color{slate}Joint evaluation}
+\section*{A common experiment across the six papers}
+\question{When does the evidence saved outweigh the cost of finding it?}
+
+We will release a thermal chamber simulator with known dynamics, instrument costs, design alternatives and controller logs. Use matched worlds to compare a joint neural model, direct reward feedback and exploration in a learned representation. Within each comparison, fix the objective, feasible tests, observation access and independent evaluation.
+
+\subsection*{A sequence of controlled comparisons}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l p{.265\linewidth} p{.30\linewidth} p{.27\linewidth}@{}}
+\toprule
+\textbf{Paper} & \textbf{What changes} & \textbf{Key comparison} & \textbf{Primary outcome}\\
+\midrule
+1 & Shared contenders & Structured search & Cost to commit\\
+2 & Probe bias and price & Robust acquisition & Cost to certify\\
+3 & Omitted mechanisms & Fixed model family & Intervention regret\\
+4 & Policy disagreement & Paired trials by regime & Verification cost\\
+5 & Storage, tasks, drift & Preserve choices alone & Revalidation cost\\
+6 & Choice of question & Fixed research agenda & Net realized value\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{Separate search from stopping.} Hold the final check fixed and vary how tests are selected. Then replay the same observation sequences under different stopping rules where their assumptions allow. Charge for resets, validation and unfinished runs. Report cumulative reward during learning separately from deployment regret.
+
+\lead{When to switch.} Compare continuous exploration, targeted checks and a halfway switch from exploration to checking the two leaders. A fourth rule switches when the estimated reduction in regret per unit cost favors checking the leaders. Estimate this trade-off on training worlds and freeze the rule. Vary correlation error, reward noise and embedding quality. Shuffle embeddings as a control. Include cases where early screening loses the winner. Evaluate against all designs and require bounds on discarded rivals for a global certificate.
+
+\lead{When to calibrate and when to discover.} Switch sensor bias and the hidden fan interaction on or off independently. Reference readings should help with bias, while changing airflow can reveal the interaction. Charge for both when both are needed. Compare with always buying a reference.
+
+\lead{Comparable evidence.} Normalize simulated returns to $[0,1]$. Start at $\varepsilon=\delta=0.05$, then vary both. Predeclare the cap. Report false endorsements as a fraction of all runs, completion, abstentions and capped cost. Use binomial intervals for rates and paired intervals across worlds for cost and regret. Use exact values on small problems and quantify reference uncertainty elsewhere. Count savings only at comparable error and completion rates.
+
+\lead{Repeated claims.} Allocate each test $j$ a risk limit $\delta_j$ before its data arrive. If each test is conditionally valid given the past and $\sum_j\delta_j\leq\delta$ on every run, the chance of any false endorsement is at most $\delta$. Reusing observations requires simultaneous coverage or a fresh test. This guarantee excludes unmodeled effects and judgments of scientific merit.
+
+\subsection*{Order of work and external checks}
+Reproduce DAG-Cert and DDC first. From the first run, log what was known at selection, trial counts, instrument versions, stopping evidence and costs. Develop storage and replay for Paper~\ref{memory} alongside Papers~\ref{discovery} and~\ref{policy}. Record rejected mechanisms, shared histories and sampling probabilities. Freeze the archives before revealing future tasks. Reserve unseen scenarios and independent reviewers for Paper~\ref{objectives}.
+
+In an archived multimodal dataset, select among frozen predictors, including a simple linear model. Compare POMA-style joint prediction of errors, IterPert-inspired similarity, mean past loss and random selection. Check metric sensitivity with a known signal. Report excess loss on held-out contexts as retrospective evidence.
+
+\clearpage
+\rhead{\small\scshape\color{slate}References}
+\begingroup
+\small
+\bibliographystyle{iclr2025_conference}
+\bibliography{proposal}
+\endgroup
+\end{document}

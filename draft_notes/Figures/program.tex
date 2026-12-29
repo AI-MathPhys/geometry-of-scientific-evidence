@@ -1,0 +1,23 @@
+\begin{tikzpicture}[panel]
+  \path[use as bounding box] (0,0) rectangle (390,137);
+  \foreach \n/\x/\y/\titletext/\detail in {
+    6/10/106/{Objective discovery}/{Specify a question},
+    3/10/52/{Discovery}/{Propose a mechanism},
+    2/143/52/{Calibration}/{Measure its effect},
+    1/143/106/{DAG-Cert}/{Choose a first step},
+    4/277/106/{Policy}/{Plan how to respond},
+    5/277/52/{Memory}/{Retain the evidence}}{
+    \node[paperdot] (p\n) at (\x,\y) {\n};
+    \node[key,anchor=west] at (\x+11,\y) {\titletext};
+    \node[note,anchor=west] at (\x+11,\y-13) {\detail};
+  }
+  \draw[flow] (111,106) -- (p1);
+  \draw[flow] (209,106) -- (p4);
+  \draw[flow] (112,52) -- (p2);
+  \draw[flow,sea] (143,61) -- (p1);
+  \draw[flow] (277,97) -- (p5);
+  \draw[flow,sea] (p5.south) |- (10,13) -- (p3.south);
+  \node[note,fill=white,text=sea] at (146,13) {Reuse in a later campaign};
+  \draw[flow,sea] (p5.south east) -- (287,42) -- (287,30) -- (388,30) |- (10,133) -- (p6.north);
+  \node[note,fill=white,text=sea] at (195,133) {Reconsider the objective};
+\end{tikzpicture}

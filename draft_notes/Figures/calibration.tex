@@ -1,0 +1,18 @@
+\begin{tikzpicture}[panel]
+  \path[use as bounding box] (0,0) rectangle (390,83);
+  \node[key,anchor=west] at (72,77) {Global prediction RMSE};
+  \node[key,anchor=west] at (247,77) {Decision regret};
+  \node[anchor=west] at (0,55) {Global-A};
+  \node[anchor=west,text=sea] at (0,30) {DDC-Joint};
+  \foreach \x/\scale/\v/\d in {74/4/2.375/3.403,249/0.8/0.7071/0.0036}{
+    \draw[track] (\x,18) -- (\x+110,18);
+    \foreach \f in {0,0.5,1}{
+      \draw[track] (\x+110*\f,15) -- ++(0,45);
+      \pgfmathsetmacro{\tickvalue}{\f*\scale}
+      \node[note] at (\x+110*\f,7) {\pgfmathprintnumber{\tickvalue}};}
+    \fill[slate] (\x,50) rectangle (\x+110*\v/\scale,60);
+    \fill[sea] (\x,25) rectangle (\x+110*\d/\scale,35);
+    \node[key,fill=white,anchor=west,text=slate] at (\x+110*\v/\scale+2,55) {\v};
+    \node[key,fill=white,anchor=west,text=sea] at (\x+110*\d/\scale+2,30) {\d};
+  }
+\end{tikzpicture}

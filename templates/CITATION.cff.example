@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Replace the placeholders with the approved authors and version of the corresponding research paper before use."
+title: "REPLACE with the released title"
+authors:
+  - family-names: "REPLACE"
+    given-names: "REPLACE"
+version: "REPLACE"
+url: "https://example.org/REPLACE-with-paper-identifier"
