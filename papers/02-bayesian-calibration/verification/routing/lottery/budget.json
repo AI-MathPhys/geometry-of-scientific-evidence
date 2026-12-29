@@ -1,0 +1,122 @@
+[
+  {
+    "task": "aquatic_mammals",
+    "minimum": "6/175",
+    "guaranteed_at_eighth": false,
+    "guaranteed_at_three_eighths": false
+  },
+  {
+    "task": "fish",
+    "minimum": "2/49",
+    "guaranteed_at_eighth": false,
+    "guaranteed_at_three_eighths": false
+  },
+  {
+    "task": "flowers",
+    "minimum": "174/1225",
+    "guaranteed_at_eighth": true,
+    "guaranteed_at_three_eighths": false
+  },
+  {
+    "task": "food_containers",
+    "minimum": "172/1225",
+    "guaranteed_at_eighth": true,
+    "guaranteed_at_three_eighths": false
+  },
+  {
+    "task": "fruit_and_vegetables",
+    "minimum": "197/1225",
+    "guaranteed_at_eighth": true,
+    "guaranteed_at_three_eighths": false
+  },
+  {
+    "task": "household_electrical_devices",
+    "minimum": "33/175",
+    "guaranteed_at_eighth": true,
+    "guaranteed_at_three_eighths": false
+  },
+  {
+    "task": "household_furniture",
+    "minimum": "191/1225",
+    "guaranteed_at_eighth": true,
+    "guaranteed_at_three_eighths": false
+  },
+  {
+    "task": "insects",
+    "minimum": "211/1225",
+    "guaranteed_at_eighth": true,
+    "guaranteed_at_three_eighths": false
+  },
+  {
+    "task": "large_carnivores",
+    "minimum": "73/1225",
+    "guaranteed_at_eighth": false,
+    "guaranteed_at_three_eighths": false
+  },
+  {
+    "task": "large_man-made_outdoor_things",
+    "minimum": "227/1225",
+    "guaranteed_at_eighth": true,
+    "guaranteed_at_three_eighths": false
+  },
+  {
+    "task": "large_natural_outdoor_scenes",
+    "minimum": "22/175",
+    "guaranteed_at_eighth": true,
+    "guaranteed_at_three_eighths": false
+  },
+  {
+    "task": "large_omnivores_and_herbivores",
+    "minimum": "39/245",
+    "guaranteed_at_eighth": true,
+    "guaranteed_at_three_eighths": false
+  },
+  {
+    "task": "medium_mammals",
+    "minimum": "143/1225",
+    "guaranteed_at_eighth": false,
+    "guaranteed_at_three_eighths": false
+  },
+  {
+    "task": "non-insect_invertebrates",
+    "minimum": "88/1225",
+    "guaranteed_at_eighth": false,
+    "guaranteed_at_three_eighths": false
+  },
+  {
+    "task": "people",
+    "minimum": "26/175",
+    "guaranteed_at_eighth": true,
+    "guaranteed_at_three_eighths": false
+  },
+  {
+    "task": "reptiles",
+    "minimum": "153/1225",
+    "guaranteed_at_eighth": false,
+    "guaranteed_at_three_eighths": false
+  },
+  {
+    "task": "small_mammals",
+    "minimum": "131/1225",
+    "guaranteed_at_eighth": false,
+    "guaranteed_at_three_eighths": false
+  },
+  {
+    "task": "trees",
+    "minimum": "26/245",
+    "guaranteed_at_eighth": false,
+    "guaranteed_at_three_eighths": false
+  },
+  {
+    "task": "vehicles_1",
+    "minimum": "201/1225",
+    "guaranteed_at_eighth": true,
+    "guaranteed_at_three_eighths": false
+  },
+  {
+    "task": "vehicles_2",
+    "minimum": "199/1225",
+    "guaranteed_at_eighth": true,
+    "guaranteed_at_three_eighths": false
+  }
+]

@@ -55,6 +55,8 @@ The example has a single interval of improvement. In general there can be **arbi
 
 ## Scope and verification
 
+A [separate analysis of conditional questions](lottery/README.md) considers what happens when a policy may choose a different question after seeing the machine prediction. An independent lottery can already implement every such policy at sufficiently small budgets. The analysis gives the exact feasibility criterion, an example with a sharp threshold and direct numerical checks.
+
 The example is stylized. It assumes a fixed binary partition, a type observed before review, known response laws and a terminal decision. Allowing the partition to depend on the observed type changes the problem. Saturation of a development objective cannot certify saturation on held-out images. A priority claim would require a separate literature comparison.
 
 The [exact arithmetic check](check.py) enumerates all 16 Boolean functions and 121 rational budgets at the stated parameter values. The argument above covers the continuous parameter family. The [Lean module](../../lean/RoutingWitness.lean) proves the rational gap formula's sign, sharp upper bound, attainment, example values and a comparison lemma for singleton bits. The reduction from response probabilities, the inverse-cost argument and the interval constructions are outside this formalization.
