@@ -1,0 +1,622 @@
+{
+  "name": "sharp_refit_frontier",
+  "stage": "PARTIAL",
+  "round": 19,
+  "source_sha256": "aee30f80d2195cd69b0fbf3fdea639c86ba75e6932c57f2ac198fdf611ae8d66",
+  "review": {
+    "verdict": "PARTIAL",
+    "theorems": [
+      "SharpRefitFrontier.joint_plan_representation",
+      "SharpRefitFrontier.committed_plan_representation",
+      "SharpRefitFrontier.refit_plan_representation",
+      "SharpRefitFrontier.exists_singleton_value",
+      "SharpRefitFrontier.exists_full_value",
+      "SharpRefitFrontier.exists_least_joint_rate",
+      "SharpRefitFrontier.exists_least_committed_rate",
+      "SharpRefitFrontier.exists_least_refit_rate",
+      "SharpRefitFrontier.exists_least_standalone_rate",
+      "SharpRefitFrontier.finite_instance_optima",
+      "SharpRefitFrontier.joint_rate_pos_iff",
+      "SharpRefitFrontier.admissible_instance_optima",
+      "SharpRefitFrontier.append_full_value",
+      "SharpRefitFrontier.singleton_extraction",
+      "SharpRefitFrontier.duplicate_surplus",
+      "SharpRefitFrontier.full_purchase_saturation",
+      "SharpRefitFrontier.forced_disclosure",
+      "SharpRefitFrontier.refit_cap_of_disclosure",
+      "SharpRefitFrontier.supported_refit_cap",
+      "SharpRefitFrontier.certified_refit_value",
+      "SharpRefitFrontier.factored_classify",
+      "SharpRefitFrontier.factored_Z_value",
+      "SharpRefitFrontier.factored_Y_bound",
+      "SharpRefitFrontier.factored_dichotomy",
+      "SharpRefitFrontier.factored_joint_value",
+      "SharpRefitFrontier.factored_refit_value",
+      "SharpRefitFrontier.balanced_design",
+      "SharpRefitFrontier.frontier_scalars",
+      "SharpRefitFrontier.standalone_to_refit",
+      "SharpRefitFrontier.refit_to_committed",
+      "SharpRefitFrontier.standalone_value",
+      "SharpRefitFrontier.common_witness",
+      "SharpRefitFrontier.common_approached",
+      "SharpRefitFrontier.sandwiched_frontier",
+      "SharpRefitFrontier.single_lottery_frontier",
+      "SharpRefitFrontier.standalone_frontier",
+      "SharpRefitFrontier.sharp_refit_frontier_unattained",
+      "SharpRefitFrontier.frontier_attained_iff",
+      "SharpRefitFrontier.endpoint_common_instance",
+      "SharpRefitFrontier.endpoint_comparators",
+      "SharpRefitFrontier.example_half_twenty",
+      "SharpRefitFrontier.half_rate_saving_ratio"
+    ],
+    "coverage": "The newly checked representation equivalences establish both directions between arbitrary finite-atom policies and finite plan weights for joint, committed and single-lottery refitted feasibility. The existence theorems discharge the previous optimality premises. admissible_instance_optima proves existence of both optimal guarantees and all four minimum rates for every nonempty finite state and action space at x<t≤y, with 0<j≤qc≤qr≤qs≤j(2−j), qs(y−x)=t−x and strict inequality below the frontier when j<1. joint_rate_pos_iff proves both directions of the admissibility criterion. The primal upper bound and duplicate-surplus argument avoid assumed dual priors. Independent product draws are used for thinning and the initial duplicate calculation, while general refits allow shared randomness. The checked factored construction establishes the disclosure obstruction and simultaneous comparator optima j(2−j)/(1+2(1−j)/n) for rational 1/3≤j<1 and even n≥4. common_approached supplies arbitrary-precision approximation at fixed target. The frontier theorems establish least upper bounds and nonattainment, including j=1/3. endpoint_comparators closes j=1 through the proved comparator inclusions. half_rate_saving_ratio proves the unattained saving and ratio suprema 1/4 and 3/2 directly for the committed comparator. The common witnesses transfer sharpness to single-lottery refitting. example_half_twenty establishes a realized committed optimum of 5/7.",
+    "advanced": true,
+    "remaining": "The representation equivalences start with finite random atom sets. The reduction from identical free observation laws and arbitrary state-independent private randomness to these finite plans remains unproved, including preservation of the original question law. StandaloneRate is a scalar guarantee certificate. The operational comparator mixing individually optimal policies using their actual statewise successes remains undefined and its required inclusions unproved. A general two-way operational correspondence between binary questions and two-action coverage is also missing. The checked factored family shares orientation bits across groups and accepts only the false-labelled endpoint of successful Y groups on A states. factored_Z_value explicitly permits opposite-labelled endpoints from different Z groups to attain y. Consequently the written independent-orientation construction, exclusivity of designated Z ranges and specified G=2, M=20 example remain unchecked. These differences do not contradict the sharp supremum established in the finite-plan encoding.",
+    "next_step": "Prove the operational reduction by pushing the common law of free observations and private randomness forward onto the finite type of deterministic plans. Establish measurable plan fibers, preservation of purchase mass, both statewise success functions and every question marginal, then realize each finite plan lottery operationally for the converse. Define the operational standalone mixture and prove its inclusions using attained singleton and full-purchase optima and the existing mixing lemmas. Separately replace the shared orientation bits by uniform Boolean functions indexed by groups, accept both successful Y endpoints on A states, and use individual coordinate flips to prove strict cross-group separation and instantiate the specified example. None of the indexed prior theorems supplies these missing links."
+  },
+  "kernel": {
+    "passed": true,
+    "theorems": [
+      "CalibrationDecision.law_apply",
+      "CalibrationDecision.thinning",
+      "CalibrationDecision.question_mass",
+      "CalibrationDecision.split_success",
+      "CalibrationDecision.dual_bound",
+      "CalibrationDecision.refit_witness_threshold",
+      "CalibrationDecision.prod_weight_sum",
+      "CalibrationDecision.marg1",
+      "CalibrationDecision.iid_purchase",
+      "SharpRefitFrontier.singleton_cap_lt",
+      "SharpRefitFrontier.example_half_twenty",
+      "SharpRefitFrontier.flip_half",
+      "SharpRefitFrontier.saturation_core",
+      "SharpRefitFrontier.full_purchase_success",
+      "SharpRefitFrontier.full_purchase_saturation",
+      "SharpRefitFrontier.forced_disclosure",
+      "SharpRefitFrontier.refit_flip_cap",
+      "SharpRefitFrontier.refit_flip_cap_lt",
+      "SharpRefitFrontier.refit_cap_of_disclosure",
+      "SharpRefitFrontier.prior_cap_purchase_bound",
+      "SharpRefitFrontier.prior_cap_purchase_rate",
+      "SharpRefitFrontier.append_singleton_cap",
+      "SharpRefitFrontier.joint_singleton_prior_bounds",
+      "SharpRefitFrontier.real_frontier_core",
+      "SharpRefitFrontier.model_universal_bound",
+      "SharpRefitFrontier.mixWeight_nonneg",
+      "SharpRefitFrontier.mixWeight_total",
+      "SharpRefitFrontier.mix_purchase_rate",
+      "SharpRefitFrontier.mix_question_support",
+      "SharpRefitFrontier.mix_success",
+      "SharpRefitFrontier.committed_refit_below_frontier",
+      "SharpRefitFrontier.supported_refit_cap",
+      "SharpRefitFrontier.certified_refit_value",
+      "SharpRefitFrontier.typePrior_sum",
+      "SharpRefitFrontier.tripleWeight_marginals",
+      "SharpRefitFrontier.factored_classify",
+      "SharpRefitFrontier.factored_Z_value",
+      "SharpRefitFrontier.factored_Y_bound",
+      "SharpRefitFrontier.factored_dichotomy",
+      "SharpRefitFrontier.factored_joint_value",
+      "SharpRefitFrontier.factored_refit_value",
+      "SharpRefitFrontier.factored_frontier_instance",
+      "SharpRefitFrontier.real_frontier_eq",
+      "SharpRefitFrontier.value_cap",
+      "SharpRefitFrontier.balanced_design",
+      "SharpRefitFrontier.frontier_scalars",
+      "SharpRefitFrontier.frontier_witness",
+      "SharpRefitFrontier.frontier_approached",
+      "SharpRefitFrontier.full_value_unnormalized",
+      "SharpRefitFrontier.append_full_value",
+      "SharpRefitFrontier.feasible_frontier_bound",
+      "SharpRefitFrontier.joint_rate_unit",
+      "SharpRefitFrontier.full_value_le_one",
+      "SharpRefitFrontier.singleton_extraction",
+      "SharpRefitFrontier.committed_rate_upper_bound",
+      "SharpRefitFrontier.committed_to_joint",
+      "SharpRefitFrontier.frontier_instance_le",
+      "SharpRefitFrontier.endpoint_frontier_instance",
+      "SharpRefitFrontier.sharp_refit_frontier",
+      "SharpRefitFrontier.sharp_half_rate",
+      "SharpRefitFrontier.duplicate_surplus",
+      "SharpRefitFrontier.committed_rate_strict",
+      "SharpRefitFrontier.frontier_instance_lt",
+      "SharpRefitFrontier.sharp_refit_frontier_unattained",
+      "SharpRefitFrontier.frontier_attained_iff",
+      "SharpRefitFrontier.mixture_rate_strict",
+      "SharpRefitFrontier.refit_to_committed",
+      "SharpRefitFrontier.standalone_to_refit",
+      "SharpRefitFrontier.standalone_rate_strict",
+      "SharpRefitFrontier.refit_rate_strict",
+      "SharpRefitFrontier.standalone_value",
+      "SharpRefitFrontier.comparator_instance_lt",
+      "SharpRefitFrontier.common_to_comparator",
+      "SharpRefitFrontier.common_witness",
+      "SharpRefitFrontier.common_approached",
+      "SharpRefitFrontier.sandwiched_frontier",
+      "SharpRefitFrontier.single_lottery_frontier",
+      "SharpRefitFrontier.standalone_frontier",
+      "SharpRefitFrontier.joint_plan_representation",
+      "SharpRefitFrontier.committed_plan_representation",
+      "SharpRefitFrontier.refit_plan_representation",
+      "SharpRefitFrontier.exists_least_joint_rate",
+      "SharpRefitFrontier.exists_least_committed_rate",
+      "SharpRefitFrontier.exists_least_refit_rate",
+      "SharpRefitFrontier.exists_singleton_value",
+      "SharpRefitFrontier.exists_full_value",
+      "SharpRefitFrontier.exists_least_standalone_rate",
+      "SharpRefitFrontier.finite_instance_optima",
+      "SharpRefitFrontier.endpoint_common_instance",
+      "SharpRefitFrontier.endpoint_comparators",
+      "SharpRefitFrontier.joint_rate_pos_iff",
+      "SharpRefitFrontier.admissible_instance_optima",
+      "SharpRefitFrontier.half_rate_saving_ratio"
+    ],
+    "axioms": {
+      "CalibrationDecision.law_apply": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.thinning": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.question_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.split_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.dual_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.refit_witness_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.prod_weight_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.marg1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.iid_purchase": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.singleton_cap_lt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.example_half_twenty": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.flip_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.saturation_core": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.full_purchase_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.full_purchase_saturation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.forced_disclosure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.refit_flip_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.refit_flip_cap_lt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.refit_cap_of_disclosure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.prior_cap_purchase_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.prior_cap_purchase_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.append_singleton_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.joint_singleton_prior_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.real_frontier_core": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.model_universal_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.mixWeight_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.mixWeight_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.mix_purchase_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.mix_question_support": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.mix_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.committed_refit_below_frontier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.supported_refit_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.certified_refit_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.typePrior_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.tripleWeight_marginals": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.factored_classify": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.factored_Z_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.factored_Y_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.factored_dichotomy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.factored_joint_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.factored_refit_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.factored_frontier_instance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.real_frontier_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.value_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.balanced_design": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.frontier_scalars": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.frontier_witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.frontier_approached": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.full_value_unnormalized": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.append_full_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.feasible_frontier_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.joint_rate_unit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.full_value_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.singleton_extraction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.committed_rate_upper_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.committed_to_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.frontier_instance_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.endpoint_frontier_instance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.sharp_refit_frontier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.sharp_half_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.duplicate_surplus": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.committed_rate_strict": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.frontier_instance_lt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.sharp_refit_frontier_unattained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.frontier_attained_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.mixture_rate_strict": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.refit_to_committed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.standalone_to_refit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.standalone_rate_strict": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.refit_rate_strict": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.standalone_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.comparator_instance_lt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.common_to_comparator": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.common_witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.common_approached": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.sandwiched_frontier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.single_lottery_frontier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.standalone_frontier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.joint_plan_representation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.committed_plan_representation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.refit_plan_representation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.exists_least_joint_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.exists_least_committed_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.exists_least_refit_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.exists_singleton_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.exists_full_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.exists_least_standalone_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.finite_instance_optima": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.endpoint_common_instance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.endpoint_comparators": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.joint_rate_pos_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.admissible_instance_optima": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SharpRefitFrontier.half_rate_saving_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "name": "adaptive_commit_split",
+  "stage": "PARTIAL",
+  "round": 3,
+  "source_sha256": "12e77a04a8aebdc0ae89cf54c2438b76c1b723facf7f68dd406c025eef122658",
+  "review": {
+    "verdict": "PARTIAL",
+    "theorems": [
+      "CalibrationDecision.question_mass",
+      "AdaptiveCommit.two_coloring",
+      "AdaptiveCommit.value_mix_lower",
+      "AdaptiveCommit.reuse_core",
+      "AdaptiveCommit.question_reuse",
+      "AdaptiveCommit.perfect_reply_rates",
+      "AdaptiveCommit.perfect_reply_infimum",
+      "AdaptiveCommit.free_mass_half",
+      "AdaptiveCommit.free_floor_scalar",
+      "AdaptiveCommit.four_label_scalar"
+    ],
+    "coverage": "The finite policy encoding supports arbitrary joint prediction-reply laws, unique correct labels, prediction-dependent Boolean questions and classwise cost constraints. two_coloring and reuse_core establish simultaneous decoder separation and the stronger compulsory slack (1−r)u. question_reuse constructs a valid policy satisfying every question-event mass cap, compulsory success at least y−e, target success t and the claimed cost bound for supplied feasible policies A and B. The independent product coupling of their private coins suffices. The zero-denominator convention includes u=0 and y=t. perfect_reply_rates proves both directions of finite-coin rate equivalence for nonnegative costs given a compulsory witness, and perfect_reply_infimum proves equality of the corresponding infima. free_mass_half proves L≤1/2 algebraically. free_floor_scalar derives the proposed lower bounds from assumed coverage inequalities. four_label_scalar derives 13/50≤C from specialized scalar hypotheses. Neither scalar implication establishes policy-level optimality. With no previous checked version supplied, the constructive reuse and rate-equivalence theorems constitute substantive progress.",
+    "advanced": true,
+    "remaining": "The optimal values and their attainment are unproved. The compulsory witness at y and feasible joint policy at j are supplied hypotheses. The converse representation of general mass-capped rules by retained atoms is missing. There is no standalone free-decoder floor or conditional routing-independence definition, cyclic family law, derivation of s≤L or policy-level coverage inequalities. The exact x, J and F_eta formulas, attaining policies, uniform Theta(min(n,1/eta)) growth including eta=0, universal perfect and noisy upper bounds, and latent-routing robustness remain unproved. The six-label rational instance lacks its law, primal witnesses and optimality certificates for x=5/12, y=2/3, R_0=J=1/4, F_eta=13/50 and ratio 26/25.",
+    "next_step": "Define the cyclic family on Fin 2 ⊕ Fin n with separate prediction symbols c, d and b_i, and prove normalization and perfect replies for every n≥4 and 0≤eta≤1/32. Represent the standalone decoder by a prediction-indexed probability vector U and enforce unpaid action mass (1−q_m)U_m. Prove the free minimax value by group averaging and an explicit symmetric witness. Then derive s≤L, av≤C, 1≤v+b, q_c+b≤2C and v≤L+(2−L)q_c from arbitrary feasible policies using deterministic decoder-range capacities, cyclic reindexing and the checked weighted-sum foundation. Instantiate free_floor_scalar and construct the matching policies to establish the exact frontier."
+  },
+  "kernel": {
+    "passed": true,
+    "theorems": [
+      "CalibrationDecision.law_apply",
+      "CalibrationDecision.thinning",
+      "CalibrationDecision.question_mass",
+      "CalibrationDecision.split_success",
+      "CalibrationDecision.dual_bound",
+      "CalibrationDecision.refit_witness_threshold",
+      "CalibrationDecision.prod_weight_sum",
+      "CalibrationDecision.marg1",
+      "CalibrationDecision.iid_purchase",
+      "AdaptiveCommit.two_coloring",
+      "AdaptiveCommit.value_mix_lower",
+      "AdaptiveCommit.reuse_core",
+      "AdaptiveCommit.question_reuse",
+      "AdaptiveCommit.perfect_reply_rates",
+      "AdaptiveCommit.perfect_reply_infimum",
+      "AdaptiveCommit.free_floor_scalar",
+      "AdaptiveCommit.four_label_scalar",
+      "AdaptiveCommit.free_mass_half"
+    ],
+    "axioms": {
+      "CalibrationDecision.law_apply": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.thinning": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.question_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.split_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.dual_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.refit_witness_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.prod_weight_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.marg1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.iid_purchase": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "AdaptiveCommit.two_coloring": [],
+      "AdaptiveCommit.value_mix_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "AdaptiveCommit.reuse_core": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "AdaptiveCommit.question_reuse": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "AdaptiveCommit.perfect_reply_rates": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "AdaptiveCommit.perfect_reply_infimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "AdaptiveCommit.free_floor_scalar": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "AdaptiveCommit.four_label_scalar": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "AdaptiveCommit.free_mass_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

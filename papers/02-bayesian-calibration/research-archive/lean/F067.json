@@ -1,0 +1,2185 @@
+{
+  "name": "revision_4735cfc5d1447c27_3",
+  "stage": "PARTIAL",
+  "round": 25,
+  "source_sha256": "682157b0ffdea46eb8c0cf1d4300035b15f347ae81d9dea82bbfc22c3a3ec69f",
+  "review": {
+    "verdict": "PARTIAL",
+    "theorems": [
+      "BinaryAdvice.represents_exists",
+      "BinaryAdvice.plan_pairs",
+      "BinaryAdvice.plan_realize",
+      "BinaryAdvice.paid_dual",
+      "BinaryAdvice.valid_realize",
+      "BinaryAdvice.exists_design",
+      "BinaryAdvice.exists_reuse",
+      "BinaryAdvice.stability_algebra",
+      "BinaryAdvice.frontier_exists_lt",
+      "BinaryAdvice.frontier_upper_bound",
+      "BinaryAdvice.frontier_expansion",
+      "BinaryAdvice.refit_compare",
+      "BinaryAdvice.thinned_dual",
+      "BinaryAdvice.thinned_refit",
+      "BinaryAdvice.rate_certificate",
+      "BinaryAdvice.i_instance",
+      "BinaryAdvice.mean_cross",
+      "BinaryAdvice.pair_cases",
+      "BinaryAdvice.prR_gap",
+      "BinaryAdvice.prR_cap",
+      "BinaryAdvice.last_gap",
+      "BinaryAdvice.last_exc",
+      "BinaryAdvice.i_flips",
+      "BinaryAdvice.i_pairs",
+      "BinaryAdvice.i_core",
+      "BinaryAdvice.i_lower",
+      "BinaryAdvice.thin_mem",
+      "BinaryAdvice.i_zero",
+      "BinaryAdvice.family_sub",
+      "BinaryAdvice.family_zero",
+      "BinaryAdvice.zero_slack",
+      "BinaryAdvice.half_target",
+      "BinaryAdvice.j_exact",
+      "BinaryAdvice.j_complete",
+      "BinaryAdvice.j_three"
+    ],
+    "coverage": "The definitions faithfully encode complementary question representatives, state-independent purchase masses, separate eligibility and refitted decoders, and questionwise thinning. The randomized comparison preserves the same question without requiring independence of arbitrary couplings. Both family encodings allow all prescribed subset and endpoint choices. Integrality of m=y_n M forces the real parameter r to be rational. (1) Substantive new progress completes the exhaustive pair certificates, including repeated endpoints and different designated pairs. i_lower establishes attained x=1/2, y=y_n, q_J=1/2, admissibility and the claimed lower bound for every feasible refitted rate. i_zero establishes the attained exact minimum at zero slack. (2) frontier_upper_bound gives the strict finite upper bound T(η) throughout the stated interval, given an attained minimum and the nonnegative root equation. Newly checked family_zero and zero_slack establish all three unattained suprema of 3/4 at zero slack over the encoded attained-rate domains. (3) zero_slack establishes the common zero value. frontier_expansion bounds the analytic remainder for T between zero and 7η√(7η/2)/3. (4) half_target proves the universal strict inequality and the unattained infimum over instances with x=1/3. (5) j_complete proves every requested conclusion for n=3k with k positive, including the stronger attained value (3k−1)/(5k−2). j_three establishes y(J(3))=2/3.",
+    "advanced": true,
+    "remaining": "General attainment of x, y, q_J and q_R on their prescribed feasible domains remains unproved. Admissible assumes the relevant extrema, and RateValues and FamilyValues quantify only over attained thinning minima. (1) The matching positive-slack policy establishing membership of rateI in ThinnedSet for every η≥0, including saturation at L/2, is missing. (2) For 0<η≤10⁻⁴ the matching supremum lower bounds remain open, including integral parameter choices, convergence of L and s_n, and approximation of the optimizing real parameter by permitted rationals. Strict exclusion of T alone does not identify the actual positive-slack suprema or establish their nonattainment. (3) The analytic remainder has yet to be transferred to the three common suprema. The reported build concern is resolved by the supplied checked list, which includes zero_slack.",
+    "next_step": "Prove the matching finite policy for (1). Use pair_weights, pair_total and plan_pairs to obtain statewise uniform distinct-X coverage. Construct the Y-endpoint hybrid with uniform X fallback and a refit to the opposite Y endpoint using Duo. Combine it with distinct-X and designated-Y coverage in proportions (2(n−1),4n,3n−2)/(9n−4), proving guarantee G_n=5/6+1/[3(9n−4)] and reusable fraction ρ_n=(7n−2)/(9n−4). Establish (y_n−G_n)/ρ_n=L. For b=min(1/2,η/L), mix the design with weight b/ρ_n and the designated-Z optimum otherwise. Buy reusable mass b and Z mass (1−2b)s_n, normalize using valid_realize, and verify eligibility, questionwise domination and every statewise target. Combine the resulting membership with i_lower to obtain IsLeast. None of the six indexed prior statements supplies this construction."
+  },
+  "kernel": {
+    "passed": true,
+    "theorems": [
+      "CalibrationDecision.law_apply",
+      "CalibrationDecision.thinning",
+      "CalibrationDecision.question_mass",
+      "CalibrationDecision.split_success",
+      "CalibrationDecision.dual_bound",
+      "CalibrationDecision.refit_witness_threshold",
+      "CalibrationDecision.prod_weight_sum",
+      "CalibrationDecision.marg1",
+      "CalibrationDecision.iid_purchase",
+      "BinaryAdvice.plan_realize",
+      "BinaryAdvice.free_bounds",
+      "BinaryAdvice.exists_paid_guarantee",
+      "BinaryAdvice.paid_value_gt",
+      "BinaryAdvice.half_target_value_gt",
+      "BinaryAdvice.rate_gap",
+      "BinaryAdvice.thinned_ge_half",
+      "BinaryAdvice.thinned_exists_lt",
+      "BinaryAdvice.thinned_rate_bounds",
+      "BinaryAdvice.valid_nonneg",
+      "BinaryAdvice.valid_add",
+      "BinaryAdvice.valid_smul",
+      "BinaryAdvice.valid_mix",
+      "BinaryAdvice.valid_const",
+      "BinaryAdvice.valid_paid",
+      "BinaryAdvice.tally_add",
+      "BinaryAdvice.tally_smul",
+      "BinaryAdvice.tally_mix",
+      "BinaryAdvice.tally_const",
+      "BinaryAdvice.tally_paid",
+      "BinaryAdvice.valid_realize",
+      "BinaryAdvice.duo_mono",
+      "BinaryAdvice.duo_of_plan",
+      "BinaryAdvice.duo_add",
+      "BinaryAdvice.duo_smul",
+      "BinaryAdvice.duo_sum",
+      "BinaryAdvice.duo_single",
+      "BinaryAdvice.duo_follow",
+      "BinaryAdvice.refit_component",
+      "BinaryAdvice.exists_design",
+      "BinaryAdvice.mix_unpaid",
+      "BinaryAdvice.exists_reuse",
+      "BinaryAdvice.le_of_scaled",
+      "BinaryAdvice.stability_algebra",
+      "BinaryAdvice.pos_mul_cancel",
+      "BinaryAdvice.three_term",
+      "BinaryAdvice.frontier_algebra",
+      "BinaryAdvice.root_lt",
+      "BinaryAdvice.rate_exists",
+      "BinaryAdvice.frontier_exists_lt",
+      "BinaryAdvice.frontier_upper_bound",
+      "BinaryAdvice.root_compare",
+      "BinaryAdvice.frontier_expansion",
+      "BinaryAdvice.cover_left",
+      "BinaryAdvice.cover_right",
+      "BinaryAdvice.cover_nonneg",
+      "BinaryAdvice.cover_le_add",
+      "BinaryAdvice.hit_ind",
+      "BinaryAdvice.cover_sum",
+      "BinaryAdvice.avg_le",
+      "BinaryAdvice.const_avg",
+      "BinaryAdvice.hit_avg_le",
+      "BinaryAdvice.paid_avg_le",
+      "BinaryAdvice.free_dual",
+      "BinaryAdvice.paid_dual",
+      "BinaryAdvice.joint_dual",
+      "BinaryAdvice.union_cap",
+      "BinaryAdvice.plan_cover",
+      "BinaryAdvice.plan_pairs",
+      "BinaryAdvice.lottery_law",
+      "BinaryAdvice.represents_exists",
+      "BinaryAdvice.jx_mem",
+      "BinaryAdvice.jy_mem",
+      "BinaryAdvice.j_card",
+      "BinaryAdvice.j_finite",
+      "BinaryAdvice.block_mem",
+      "BinaryAdvice.block_card",
+      "BinaryAdvice.picked_two",
+      "BinaryAdvice.last_good",
+      "BinaryAdvice.sum_three",
+      "BinaryAdvice.third_law",
+      "BinaryAdvice.six_law",
+      "BinaryAdvice.six_x",
+      "BinaryAdvice.six_y",
+      "BinaryAdvice.last_cap",
+      "BinaryAdvice.x_count",
+      "BinaryAdvice.x_law",
+      "BinaryAdvice.y_count",
+      "BinaryAdvice.y_plan",
+      "BinaryAdvice.j_free",
+      "BinaryAdvice.j_rate",
+      "BinaryAdvice.j_paid_le",
+      "BinaryAdvice.j_half",
+      "BinaryAdvice.j_acceptable",
+      "BinaryAdvice.j_admissible",
+      "BinaryAdvice.j_family",
+      "BinaryAdvice.x_pairs",
+      "BinaryAdvice.j_three",
+      "BinaryAdvice.j_three_admissible",
+      "BinaryAdvice.if_pos",
+      "BinaryAdvice.if_neg",
+      "BinaryAdvice.picked_le",
+      "BinaryAdvice.miss_card",
+      "BinaryAdvice.third_cover",
+      "BinaryAdvice.third_single",
+      "BinaryAdvice.cover_le_one",
+      "BinaryAdvice.cover_comm",
+      "BinaryAdvice.layer_sum",
+      "BinaryAdvice.layer_dual",
+      "BinaryAdvice.x_card",
+      "BinaryAdvice.top_good",
+      "BinaryAdvice.set_good",
+      "BinaryAdvice.six_sum",
+      "BinaryAdvice.set_count",
+      "BinaryAdvice.six_hit",
+      "BinaryAdvice.cover_xx",
+      "BinaryAdvice.y_ind",
+      "BinaryAdvice.off_cover",
+      "BinaryAdvice.yy_le",
+      "BinaryAdvice.xx_layer",
+      "BinaryAdvice.mixed_cap",
+      "BinaryAdvice.yy_cap",
+      "BinaryAdvice.last_comm",
+      "BinaryAdvice.same_algebra",
+      "BinaryAdvice.mixed_algebra",
+      "BinaryAdvice.xx_total",
+      "BinaryAdvice.mixed_total",
+      "BinaryAdvice.yy_total",
+      "BinaryAdvice.top_y",
+      "BinaryAdvice.scale_exists",
+      "BinaryAdvice.layer_total",
+      "BinaryAdvice.layer_algebra",
+      "BinaryAdvice.layer_algebra_y",
+      "BinaryAdvice.j_paid_cap",
+      "BinaryAdvice.j_bound_algebra",
+      "BinaryAdvice.j_upper",
+      "BinaryAdvice.ind_sq",
+      "BinaryAdvice.cover_split",
+      "BinaryAdvice.pair_row",
+      "BinaryAdvice.pair_total",
+      "BinaryAdvice.pair_weights",
+      "BinaryAdvice.x_real",
+      "BinaryAdvice.x_spread",
+      "BinaryAdvice.x_plan",
+      "BinaryAdvice.spread_algebra",
+      "BinaryAdvice.j_value_mem",
+      "BinaryAdvice.j_exact",
+      "BinaryAdvice.j_complete",
+      "BinaryAdvice.half_values_gt",
+      "BinaryAdvice.j_value_half",
+      "BinaryAdvice.half_infimum",
+      "BinaryAdvice.half_target",
+      "BinaryAdvice.bit_cover",
+      "BinaryAdvice.pick_action",
+      "BinaryAdvice.pick_decoder",
+      "BinaryAdvice.question_cap",
+      "BinaryAdvice.refit_compare",
+      "BinaryAdvice.paid_avg",
+      "BinaryAdvice.lottery_sum",
+      "BinaryAdvice.thinned_dual",
+      "BinaryAdvice.ind_ge",
+      "BinaryAdvice.ind_le",
+      "BinaryAdvice.flip_state",
+      "BinaryAdvice.flip_compare",
+      "BinaryAdvice.refit_gap",
+      "BinaryAdvice.avg_bit",
+      "BinaryAdvice.gap_refit",
+      "BinaryAdvice.cover_refit",
+      "BinaryAdvice.flip_refit",
+      "BinaryAdvice.thinned_refit",
+      "BinaryAdvice.quot_mul",
+      "BinaryAdvice.scaled_eq",
+      "BinaryAdvice.rate_rearrange",
+      "BinaryAdvice.rate_certificate",
+      "BinaryAdvice.sw_left",
+      "BinaryAdvice.sw_right",
+      "BinaryAdvice.sw_ne",
+      "BinaryAdvice.sw_inv",
+      "BinaryAdvice.pos_ne",
+      "BinaryAdvice.sum_relabel",
+      "BinaryAdvice.sum_same",
+      "BinaryAdvice.ind_iff",
+      "BinaryAdvice.cnt_nat",
+      "BinaryAdvice.cnt_real",
+      "BinaryAdvice.cnt_le",
+      "BinaryAdvice.cnt_sw",
+      "BinaryAdvice.cnt_full",
+      "BinaryAdvice.cnt_exists",
+      "BinaryAdvice.cond_some",
+      "BinaryAdvice.pat_exists",
+      "BinaryAdvice.tog_same",
+      "BinaryAdvice.tog_ne",
+      "BinaryAdvice.tog_some",
+      "BinaryAdvice.tog_inv",
+      "BinaryAdvice.cnt_tog",
+      "BinaryAdvice.tog_sum",
+      "BinaryAdvice.ix_mem",
+      "BinaryAdvice.iy_mem",
+      "BinaryAdvice.iz_mem",
+      "BinaryAdvice.i_finite",
+      "BinaryAdvice.nY_le",
+      "BinaryAdvice.nY_real",
+      "BinaryAdvice.good_real",
+      "BinaryAdvice.layer_exists",
+      "BinaryAdvice.keep_swapX",
+      "BinaryAdvice.keep_flipY",
+      "BinaryAdvice.keep_flipZ",
+      "BinaryAdvice.keep_good",
+      "BinaryAdvice.lift_inv",
+      "BinaryAdvice.unif_nonneg",
+      "BinaryAdvice.unif_off",
+      "BinaryAdvice.unif_eq",
+      "BinaryAdvice.unif_law",
+      "BinaryAdvice.lift_unif",
+      "BinaryAdvice.lay_law",
+      "BinaryAdvice.mean_mono",
+      "BinaryAdvice.mean_const",
+      "BinaryAdvice.mean_on",
+      "BinaryAdvice.mean_le_one",
+      "BinaryAdvice.mean_add",
+      "BinaryAdvice.mean_sum",
+      "BinaryAdvice.mean_keep",
+      "BinaryAdvice.mean_move",
+      "BinaryAdvice.ind_x",
+      "BinaryAdvice.ind_y",
+      "BinaryAdvice.ind_z",
+      "BinaryAdvice.onX_sum",
+      "BinaryAdvice.selY_sum",
+      "BinaryAdvice.selZ_sum",
+      "BinaryAdvice.onX_swap",
+      "BinaryAdvice.flipY_sum",
+      "BinaryAdvice.flipZ_sum",
+      "BinaryAdvice.mean_x",
+      "BinaryAdvice.mean_onY",
+      "BinaryAdvice.mean_onZ",
+      "BinaryAdvice.mean_ind",
+      "BinaryAdvice.cap_one",
+      "BinaryAdvice.cover_total",
+      "BinaryAdvice.flat_law",
+      "BinaryAdvice.ix_law",
+      "BinaryAdvice.iy_cover",
+      "BinaryAdvice.iz_cover",
+      "BinaryAdvice.iy_plan",
+      "BinaryAdvice.iz_plan",
+      "BinaryAdvice.i_value_mem",
+      "BinaryAdvice.half_mem",
+      "BinaryAdvice.i_free",
+      "BinaryAdvice.i_rate",
+      "BinaryAdvice.i_acceptable",
+      "BinaryAdvice.i_admissible",
+      "BinaryAdvice.flipY_other",
+      "BinaryAdvice.flipY_same",
+      "BinaryAdvice.all_sel",
+      "BinaryAdvice.i_flips",
+      "BinaryAdvice.y_bounds",
+      "BinaryAdvice.i_instance",
+      "BinaryAdvice.iacc_mem",
+      "BinaryAdvice.cast_three",
+      "BinaryAdvice.keep_swapY",
+      "BinaryAdvice.keep_swapZ",
+      "BinaryAdvice.selY_swap",
+      "BinaryAdvice.selZ_swap",
+      "BinaryAdvice.mean_selY",
+      "BinaryAdvice.mean_selZ",
+      "BinaryAdvice.mean_cover",
+      "BinaryAdvice.mix_law",
+      "BinaryAdvice.mix_avg",
+      "BinaryAdvice.prR_law",
+      "BinaryAdvice.prR_dom",
+      "BinaryAdvice.prR_avg",
+      "BinaryAdvice.prR_pair",
+      "BinaryAdvice.prR_yy",
+      "BinaryAdvice.prR_zz",
+      "BinaryAdvice.prior_params",
+      "BinaryAdvice.i_prior",
+      "BinaryAdvice.mean_smul",
+      "BinaryAdvice.mean_congr",
+      "BinaryAdvice.mean_weight_y",
+      "BinaryAdvice.ixy_cover",
+      "BinaryAdvice.xy_flip",
+      "BinaryAdvice.mixed_scalar",
+      "BinaryAdvice.mean_xy",
+      "BinaryAdvice.prR_xy",
+      "BinaryAdvice.mean_weight_z",
+      "BinaryAdvice.ixz_cover",
+      "BinaryAdvice.xz_flip",
+      "BinaryAdvice.xz_scalar",
+      "BinaryAdvice.mean_xz",
+      "BinaryAdvice.xz_prior",
+      "BinaryAdvice.prR_xz",
+      "BinaryAdvice.sum_off",
+      "BinaryAdvice.onX_sq",
+      "BinaryAdvice.onX_fix",
+      "BinaryAdvice.mean_two",
+      "BinaryAdvice.ixx_cover",
+      "BinaryAdvice.xx_scalar",
+      "BinaryAdvice.mean_xx",
+      "BinaryAdvice.weight_pull",
+      "BinaryAdvice.xx_prior",
+      "BinaryAdvice.prR_xx",
+      "BinaryAdvice.cover_sub",
+      "BinaryAdvice.bool_mem",
+      "BinaryAdvice.cover_bits",
+      "BinaryAdvice.bool_flip",
+      "BinaryAdvice.cross_scalar",
+      "BinaryAdvice.mean_cross",
+      "BinaryAdvice.selY_ge",
+      "BinaryAdvice.selY_le",
+      "BinaryAdvice.selZ_ge",
+      "BinaryAdvice.selZ_le",
+      "BinaryAdvice.onY_fix",
+      "BinaryAdvice.onZ_fix",
+      "BinaryAdvice.selY_fix",
+      "BinaryAdvice.selZ_fix",
+      "BinaryAdvice.iyy_cover",
+      "BinaryAdvice.iyz_cover",
+      "BinaryAdvice.izz_cover",
+      "BinaryAdvice.mean_yy",
+      "BinaryAdvice.mean_yz",
+      "BinaryAdvice.mean_zz",
+      "BinaryAdvice.cross_prior",
+      "BinaryAdvice.prR_cross",
+      "BinaryAdvice.pcov_mono",
+      "BinaryAdvice.pcov_comm",
+      "BinaryAdvice.pair_cases",
+      "BinaryAdvice.ypair_le",
+      "BinaryAdvice.zpair_le",
+      "BinaryAdvice.prR_gap",
+      "BinaryAdvice.prR_cap",
+      "BinaryAdvice.last_cover",
+      "BinaryAdvice.last_xx",
+      "BinaryAdvice.last_x",
+      "BinaryAdvice.iz_both",
+      "BinaryAdvice.last_zz",
+      "BinaryAdvice.last_pairs",
+      "BinaryAdvice.last_gap",
+      "BinaryAdvice.last_exc",
+      "BinaryAdvice.exc_side",
+      "BinaryAdvice.i_pairs",
+      "BinaryAdvice.hundred_cast",
+      "BinaryAdvice.i_core",
+      "BinaryAdvice.seven_pos",
+      "BinaryAdvice.gap_scalar",
+      "BinaryAdvice.recip_mul",
+      "BinaryAdvice.i_lower",
+      "BinaryAdvice.thin_mem",
+      "BinaryAdvice.yn_ge",
+      "BinaryAdvice.shift_pos",
+      "BinaryAdvice.zero_scalar",
+      "BinaryAdvice.zero_rate",
+      "BinaryAdvice.i_zero",
+      "BinaryAdvice.rate_lt",
+      "BinaryAdvice.family_sub",
+      "BinaryAdvice.family_mem",
+      "BinaryAdvice.large_nat",
+      "BinaryAdvice.recip_bounds",
+      "BinaryAdvice.size_scalar",
+      "BinaryAdvice.family_scalar",
+      "BinaryAdvice.family_zero",
+      "BinaryAdvice.lub_unattained",
+      "BinaryAdvice.zero_slack"
+    ],
+    "axioms": {
+      "CalibrationDecision.law_apply": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.thinning": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.question_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.split_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.dual_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.refit_witness_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.prod_weight_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.marg1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.iid_purchase": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.plan_realize": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.free_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.exists_paid_guarantee": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.paid_value_gt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.half_target_value_gt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.rate_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.thinned_ge_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.thinned_exists_lt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.thinned_rate_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.valid_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.valid_add": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.valid_smul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.valid_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.valid_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.valid_paid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.tally_add": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.tally_smul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.tally_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.tally_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.tally_paid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.valid_realize": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.duo_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.duo_of_plan": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.duo_add": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.duo_smul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.duo_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.duo_single": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.duo_follow": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.refit_component": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.exists_design": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mix_unpaid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.exists_reuse": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.le_of_scaled": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.stability_algebra": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.pos_mul_cancel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.three_term": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.frontier_algebra": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.root_lt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.rate_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.frontier_exists_lt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.frontier_upper_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.root_compare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.frontier_expansion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.cover_left": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.cover_right": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.cover_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.cover_le_add": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.hit_ind": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.cover_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.avg_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.const_avg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.hit_avg_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.paid_avg_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.free_dual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.paid_dual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.joint_dual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.union_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.plan_cover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.plan_pairs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.lottery_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.represents_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.jx_mem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.jy_mem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.j_card": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.j_finite": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.block_mem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.block_card": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.picked_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.last_good": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.sum_three": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.third_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.six_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.six_x": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.six_y": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.last_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.x_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.x_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.y_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.y_plan": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.j_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.j_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.j_paid_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.j_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.j_acceptable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.j_admissible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.j_family": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.x_pairs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.j_three": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.j_three_admissible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.if_pos": [
+        "propext"
+      ],
+      "BinaryAdvice.if_neg": [
+        "propext"
+      ],
+      "BinaryAdvice.picked_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.miss_card": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.third_cover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.third_single": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.cover_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.cover_comm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.layer_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.layer_dual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.x_card": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.top_good": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.set_good": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.six_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.set_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.six_hit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.cover_xx": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.y_ind": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.off_cover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.yy_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.xx_layer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mixed_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.yy_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.last_comm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.same_algebra": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mixed_algebra": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.xx_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mixed_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.yy_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.top_y": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.scale_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.layer_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.layer_algebra": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.layer_algebra_y": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.j_paid_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.j_bound_algebra": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.j_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.ind_sq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.cover_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.pair_row": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.pair_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.pair_weights": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.x_real": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.x_spread": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.x_plan": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.spread_algebra": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.j_value_mem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.j_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.j_complete": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.half_values_gt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.j_value_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.half_infimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.half_target": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.bit_cover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.pick_action": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.pick_decoder": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.question_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.refit_compare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.paid_avg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.lottery_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.thinned_dual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.ind_ge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.ind_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.flip_state": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.flip_compare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.refit_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.avg_bit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.gap_refit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.cover_refit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.flip_refit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.thinned_refit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.quot_mul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.scaled_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.rate_rearrange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.rate_certificate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.sw_left": [
+        "propext"
+      ],
+      "BinaryAdvice.sw_right": [
+        "propext"
+      ],
+      "BinaryAdvice.sw_ne": [
+        "propext"
+      ],
+      "BinaryAdvice.sw_inv": [
+        "propext"
+      ],
+      "BinaryAdvice.pos_ne": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.sum_relabel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.sum_same": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.ind_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.cnt_nat": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.cnt_real": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.cnt_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.cnt_sw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.cnt_full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.cnt_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.cond_some": [],
+      "BinaryAdvice.pat_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.tog_same": [
+        "propext"
+      ],
+      "BinaryAdvice.tog_ne": [
+        "propext"
+      ],
+      "BinaryAdvice.tog_some": [
+        "propext"
+      ],
+      "BinaryAdvice.tog_inv": [
+        "propext"
+      ],
+      "BinaryAdvice.cnt_tog": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.tog_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.ix_mem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.iy_mem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.iz_mem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.i_finite": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.nY_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.nY_real": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.good_real": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.layer_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.keep_swapX": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.keep_flipY": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.keep_flipZ": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.keep_good": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.lift_inv": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.unif_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.unif_off": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.unif_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.unif_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.lift_unif": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.lay_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_on": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_add": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_keep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_move": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.ind_x": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.ind_y": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.ind_z": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.onX_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.selY_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.selZ_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.onX_swap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.flipY_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.flipZ_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_x": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_onY": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_onZ": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_ind": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.cap_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.cover_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.flat_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.ix_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.iy_cover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.iz_cover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.iy_plan": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.iz_plan": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.i_value_mem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.half_mem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.i_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.i_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.i_acceptable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.i_admissible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.flipY_other": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.flipY_same": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.all_sel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.i_flips": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.y_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.i_instance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.iacc_mem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.cast_three": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.keep_swapY": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.keep_swapZ": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.selY_swap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.selZ_swap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_selY": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_selZ": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_cover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mix_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mix_avg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.prR_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.prR_dom": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.prR_avg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.prR_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.prR_yy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.prR_zz": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.prior_params": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.i_prior": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_smul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_congr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_weight_y": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.ixy_cover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.xy_flip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mixed_scalar": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_xy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.prR_xy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_weight_z": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.ixz_cover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.xz_flip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.xz_scalar": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_xz": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.xz_prior": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.prR_xz": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.sum_off": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.onX_sq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.onX_fix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.ixx_cover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.xx_scalar": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_xx": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.weight_pull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.xx_prior": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.prR_xx": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.cover_sub": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.bool_mem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.cover_bits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.bool_flip": [],
+      "BinaryAdvice.cross_scalar": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_cross": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.selY_ge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.selY_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.selZ_ge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.selZ_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.onY_fix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.onZ_fix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.selY_fix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.selZ_fix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.iyy_cover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.iyz_cover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.izz_cover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_yy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_yz": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.mean_zz": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.cross_prior": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.prR_cross": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.pcov_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.pcov_comm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.pair_cases": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.ypair_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.zpair_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.prR_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.prR_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.last_cover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.last_xx": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.last_x": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.iz_both": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.last_zz": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.last_pairs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.last_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.last_exc": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.exc_side": [],
+      "BinaryAdvice.i_pairs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.hundred_cast": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.i_core": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.seven_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.gap_scalar": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.recip_mul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.i_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.thin_mem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.yn_ge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.shift_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.zero_scalar": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.zero_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.i_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.rate_lt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.family_sub": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.family_mem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.large_nat": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.recip_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.size_scalar": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.family_scalar": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.family_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.lub_unattained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryAdvice.zero_slack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

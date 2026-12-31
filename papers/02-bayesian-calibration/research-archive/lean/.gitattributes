@@ -1,0 +1,3 @@
+*.lean -text
+# Preserve the recorded bytes of the kernel input, including one trailing space.
+F071.lean whitespace=-blank-at-eol

@@ -1,0 +1,1396 @@
+{
+  "inventory": "014b1bf0285d21dfaa8bb4ac6487afc000c86812f5a4c7ddb181a0a0754492b5",
+  "panel": {
+    "astra": [
+      "codex",
+      "gpt-6.3-astra",
+      "high"
+    ],
+    "neon": [
+      "agy",
+      "gemini-4-neon",
+      "high"
+    ],
+    "opus": [
+      "claude",
+      "claude-opus-5-6",
+      "xhigh"
+    ]
+  },
+  "votes": {
+    "astra": {
+      "thesis": "The strongest paper is a sharp theory of the cost of independent decision design and compulsory-optimal question commitment. For finite states and actions, overlapping acceptable sets, identical free-observation laws, compulsory completion and one freely designed noiseless k-answer question, the evidence supports the same sharp purchase-ratio supremum for both commitments, 1/[1−(1−1/k)^(k−1)]. For one bit, the complete fixed-purchase frontier separates the limiting factor of two from the maximum absolute saving of one quarter. Small optimization tolerances then distinguish the commitments. The worst separate-design ratio decreases linearly with branch tolerance, while the worst refitted ratio decreases on the square-root scale under questionwise purchase caps. These are provisional mathematical conclusions requiring connected proof review. The empirical portfolio establishes no dependable practical saving at matched deployment quality.",
+      "alternative": "The current manuscript studies a different and coherent classification problem. Unique correct labels, informative free predictions and prediction-dependent binary questions permit compatible compulsory-optimal lotteries under perfect replies, while branch constraints and inheritance of a particular optimum can be expensive. Its strongest development is a companion paper on informative observations, covering the sharp label-count frontier, variation bounds, adaptive purchasing and the corrected overlapping-acceptability counterexample. A second companion should study restricted and noisy instruments, exact versus approximate refitting, statistical estimability, and the extensive negative application evidence. A third, conditional companion could address sequential endorsement and transfer of historical error radii if the missing experimental and sampling records can be recovered. Combining all these regimes into one manuscript would obscure which assumptions produce each conclusion. The most ambitious defensible single article is the identical-free-law theory with the complete binary frontier and its tolerance analysis, accompanied by a compact, explicitly unsuccessful empirical assessment.",
+      "connections": "The common mathematical foundation is a finite randomized decision problem with statewise success constraints. Freeze private randomness before observing the answer. An unrestricted noiseless question can attain the coverage of its decoder's action list, while an arbitrary decoder's success is only bounded above by that coverage. This distinction becomes essential when the question is inherited. Define J as the least joint purchase probability, S_eta as the least probability subject to separate branch floors, and R_eta as the least probability after choosing a compulsory lottery with success at least y−eta, retaining purchase masses p_f≤lambda_f and freely refitting both decoders. At zero tolerance J≤R_0≤S_0≤(t−x)/(y−x). The final interpolation is an upper bound and need not equal S_0. A common least-favorable distribution characterizes equality with the standalone risk interpolation at interior budgets, which is a different question from whether favorable standalone ties can realize the joint optimum. For identical free laws, the singleton prior and independent-list construction supply the k-answer upper bound. Forced disclosure of independent acceptable endpoints supplies its refitted lower bound. The binary secant inequality controls rare purchases, and the complementary prior inequality controls larger purchases. Their common frontier is 2j(1−j−j²)/(1−3j²) below j=1/3 and j(2−j) thereafter. Its value at j=1/2 is 3/4, with a limiting ratio of 3/2 there. The factor of two occurs as j tends to zero. At positive tolerance, branch floors and compulsory-lottery eligibility are different restrictions with no automatic ordering. The supplied small-slack results give sup S_eta/J=2/(1+4eta/3) and sup R_eta/J=2−Theta(sqrt(eta)) for 0≤eta≤1/256, with a sharper half-purchase formula for 0≤eta≤10^−4. Fixed positive tolerance can remove the penalty along a particular extremizing sequence while leaving a large supremum over other instances. Proportional reuse p_f=q lambda_f, capped thinning, and unrestricted redistribution over support must remain separate. Exact worst-case lower bounds that survive support redistribution also cover proportional reuse by inclusion, but positive-slack conclusions do not transfer automatically. With identical free laws and unique correct labels alone, uniform singleton and list rules attain the prior bounds simultaneously, so the separate penalty disappears. Overlapping acceptability is essential to the main extremizers. With informative free laws and unique labels, two decoder ranges can share a local binary coloring. This explains the manuscript's compatibility result and why it does not contradict forced partitions in the main paper. A global partition, a noisy fixed channel, an additional mean safeguard, adaptive routing, expected expenditure and maximum statewise expenditure each change the optimization problem. Across the experiments, selection changes the admissible question set, routing changes which cases are purchased, and refitting changes decision probabilities conditional on the available information. A comparison releasing several of these choices cannot identify their individual effects. A fixed-budget error difference also cannot establish a minimum-cost saving without a common feasible target.",
+      "recommendation": "Replace the current organizing claim with the sharp common supremum and the binary purchase frontier. Make the tolerance distinction the principal robustness result, with the exact half-purchase refinement in the supplement. Retain one concise classification contrast and the two failed empirical confirmations in the main article. Treat the recorded-law purchase study as a conditional supplementary illustration of optimization on known empirical tables. Preserve all contrary outcomes in the allocation and retain complete records for every empirical result ultimately reported. The main paper can stand as a theory contribution without a positive application claim. Its strongest scientific attraction is that even favorable question selection and unrestricted decoder refitting can retain the entire worst-case penalty, yet the penalty responds differently to approximation and disappears in important classification regimes. The current manuscript should supply the foundation of the informative-observation companion. The noisy-channel and estimation companion merits its own development because its target is a statistical functional at fixed expenditure. Keep the sequential transfer work separate unless its provenance and experimental design can be reconstructed. Organize future proof writing by dependency, with separate calls for foundational reductions, universal bounds, extremal constructions, refitting obstructions, tolerance certificates and convergence arguments. Each retained theorem needs its entire proof chain and every retained experiment needs its full protocol and checks. Reassess the split if supplementary theory approaches 100 pages. No result should be retained merely to increase breadth.",
+      "sections": [
+        "Define finite acceptable sets, success, full completion, question timing, private randomness, x, y and the admissible target.",
+        "Define joint design, branch floors, proportional reuse, capped thinning, support redistribution and favorable ties.",
+        "Establish attainment, decoder-range domination, coverage realization, finite minimax duality and interpolation.",
+        "Derive the k-answer universal purchase-ratio bound and strict finite nonattainment.",
+        "Construct the k-answer extremizers and prove compulsory-optimal partition rigidity and refitting obstruction.",
+        "Derive the complete binary fixed-rate frontier, including the rare-purchase secant inequality.",
+        "Prove matching binary constructions, endpoint behavior, nonattainment and the separate relative and absolute extrema.",
+        "Establish the binary small-slack bounds for branch optimization and capped question reuse.",
+        "Give the corrected half-purchase tolerance frontier, finite certificates and order-of-limits analysis in the supplement.",
+        "Contrast unique-label classification, informative free laws, restricted questions and fixed noisy channels.",
+        "Define the empirical estimands and explain which comparisons release selection, routing and decoder constraints.",
+        "Report failed image and wearable confirmations, safeguard failures and the absence of matched-success savings.",
+        "Supply the conditional recorded-law analysis, protocol details, numerical checks and complete negative evidence.",
+        "State unresolved mathematical regimes, empirical limitations and the boundaries of the companion papers."
+      ],
+      "blockers": [
+        "The supplied manuscript does not contain the proposed main theorem in its intended generality. Its principal theorems concern informative unique-label classification. Reconstruct the complete identical-free-law model and its proof dependencies from F005, F008, F058 and F061 before drafting.",
+        "The historical results F005–F009 are largely summaries. Recover full statements, definitions and proofs for any historical claim retained beyond what can be independently derived from the supplied arguments. In particular, verify the exact separate-policy definition and the admissible targets.",
+        "Check the k-answer extremizer's integer choices, conditional independence of endpoint orientations, strict exclusion of all competing ranges, partial redirection bound, finite ternary arithmetic and nonattainment. The comparison reports provide provisional corroboration only.",
+        "For F058, independently check the positive-part secant, both target-optimization branches, equality conditions, the full-support prior, all mixed range cases and the transition at one third. Prove the real-rate extension explicitly or restrict the statement to rational joint rates. Keep F072's double-occupancy construction distinct from F058's single-occupancy construction.",
+        "For F056, verify every mixture weight and both branch floors, the all-rate square-root lower construction, the n=16 orientation and rational certificate, and the unused-branch convention. Preserve the stated slack interval. The exact all-rate square-root coefficient remains unresolved.",
+        "Use F067 as the corrective record for F070. Check the finite prior parameter z, the exceptional X-pair calculation, the reusable-mass coupling, strictness at positive unsaturated slack, the saturation floor of one half and both limiting operations. Do not revive the withdrawn finite-attainment and universal reuse-ceiling claims.",
+        "The current manuscript's open question about error probabilities bounded away from zero needs qualification. Its two-group construction appears to allow fixed positive statewise reply error concentrated on harmless observations. For large n, flip A replies only at the common A symbol to labels with the same bit under the chosen partition, and flip B replies only at their revealing symbols where the question can be ignored. Check that each state receives the prescribed fixed error probability, that the original paid witness remains feasible, and that perfect-information domination preserves the lower bounds. This would address mere marginal positive error. A claim about persistent harmful noise requires a stronger noise assumption.",
+        "For the informative-law companion, reconcile F055, F057, F060, F062 and F071 under explicit policy classes. Verify finite prior attainment or use direct singleton conversion, distinguish range domination from equality of success polytopes, state the restriction 0≤eta≤1 where needed, and distinguish fixed channels from freely designed questions.",
+        "Use F068 in place of F064's divergent-family calculations. Independently check the corrected naming probability, the original family's different compulsory optimum and support price, the fixed-target extension, and absolute versus relative tolerance. The comparison's stronger relative-slack threshold of 6/49 lacks a supplied derivation and must remain outside the claim.",
+        "Use F069 in place of F059's lottery claim under marginal independence. Require the disclosed partition to be independent of the joint label-observation experiment for the exogenous result. Verify the deterministic and lottery optima separately, including the binding prevalence-weighted safeguard.",
+        "For F063 and F065, verify feasibility repair under the unchanged mean ceiling, the discontinuity examples, the exact policy classes, the positive-probability lower family and the two-point statistical argument. The informative extension of F065 requires the stated conditional independence of the response from the label given group and observation. Distinguish estimation of population optimal values from generalization of fitted policies.",
+        "F049 needs the group-level tables, exact comparator definitions, target construction, denominator checks, full optimization protocol, tolerances and pooled refit sensitivity before use. Its mean and median summaries must remain distinct. Each empirical law was optimized on itself, so it cannot supply a transfer estimate.",
+        "The empirical record is incomplete for several studies. Recover split assignments, fitted policy masses, solver and tie conventions, raw paired outcomes, uncertainty calculations, safeguard denominators and evaluation adjustments wherever a result is retained. Aggregate diagnostic records cannot establish flagged-group effects or practical equivalence.",
+        "The historical Raman, workflow and simulated Darcy tables lack sufficient definitions of the decision, radius construction, acquisition design, transfer splits, dependency units and checks. They support a cautionary descriptive observation only until those records are recovered.",
+        "No model comparison, audit status, numerical replay or supplied verification label constitutes formal proof or independent experimental replication. This review assesses coherence and completeness from the supplied records alone."
+      ],
+      "placements": {
+        "F001": [
+          "SUPPLEMENT",
+          "Audit of the CIFAR-100N refit tie. Verify all 16 job summaries and distinguish equality of aggregate scores from equality of policies."
+        ],
+        "F002": [
+          "COMPANION",
+          "The weighted feasibility criterion belongs with inherited lotteries in informative noiseless classification. Retain the separation proof and fixed-lottery LP."
+        ],
+        "F003": [
+          "EXCLUDE",
+          "The imperfect-reference LP is available only as a historical summary. Its signal, feasibility and decision constraints are insufficiently specified."
+        ],
+        "F004": [
+          "COMPANION",
+          "The inherited-optimum construction separates favorable selection from compulsory inheritance. It exploits dominated slack and makes no Pareto-efficient lower-bound claim."
+        ],
+        "F005": [
+          "MAIN",
+          "Foundational coverage reduction for the identical-free-law acceptable-set model. State domination and achievable coverage precisely."
+        ],
+        "F006": [
+          "SUPPLEMENT",
+          "Clarifies when standalone risk interpolation is exact. Supply the finite minimax proof and distinguish it from favorable separate-policy optimality."
+        ],
+        "F007": [
+          "EXCLUDE",
+          "Partial-completion purchase floor uses a different target and perfect-reference assumption. The summary lacks its complete derivation."
+        ],
+        "F008": [
+          "MAIN",
+          "Historical sharp separate-design ratio and binary absolute-saving result. Preserve their origin and distinguish the two operating points from subsequent refitting extensions."
+        ],
+        "F009": [
+          "COMPANION",
+          "Potential foundation for a separate sequential endorsement study. Recover the Gaussian sampling model, confidence construction, bias assumptions and full time-uniform proof."
+        ],
+        "F010": [
+          "SUPPLEMENT",
+          "The common wearable mask strengthens interpretation of the failed deployment comparison. Verify mask 9 across the stated folds and rates without treating it as new data."
+        ],
+        "F011": [
+          "COMPANION",
+          "Blog experiment misses the redesign margin, has negative gain against the strongest comparator, large spend mismatch and inadequate effective block support. Preserve the inconclusive boundary."
+        ],
+        "F012": [
+          "SUPPLEMENT",
+          "Air threshold study shows an exact refit tie, a quarter-budget routing reversal and an overall-error breach. Include the half-budget reversal as sensitivity."
+        ],
+        "F013": [
+          "SUPPLEMENT",
+          "Load threshold study shows zero selection gain and positive routing differences. Retain the temporal split, single-household limitation and both budgets."
+        ],
+        "F014": [
+          "SUPPLEMENT",
+          "Phone threshold study shows zero selection gain and modest routing differences. Preserve participant-level uncertainty and distinguish the separate wearable archive."
+        ],
+        "F015": [
+          "COMPANION",
+          "Heterogeneous air channels show failed development gating, severe adverse transfer and budget drift. Recover the channel-specific comparator definitions before reporting."
+        ],
+        "F016": [
+          "COMPANION",
+          "Industrial channel selection ties the resource-matched adaptive rival and breaches the mean safeguard. Preserve the contrast with the weaker global comparator."
+        ],
+        "F017": [
+          "COMPANION",
+          "Bike demand exhibits a positive lottery contrast and essentially zero adaptive-refit contrast. It challenges attribution to channel redesign."
+        ],
+        "F018": [
+          "EXCLUDE",
+          "Overlapping registered diagnostic summary with F019. Near-zero redesign gain and positive guard excess remain adverse evidence. Missing flagged records prevent a composition test."
+        ],
+        "F019": [
+          "COMPANION",
+          "Representative repeated-image composition analysis with slightly negative redesign gain and positive routing contrast. Recover individual flags, controls and guard breaches before interpreting enrichment."
+        ],
+        "F020": [
+          "COMPANION",
+          "Near-mask diagnostic gives negative redesign and selection contrasts. Recover strata, practical-success ranks and uncertainty before any predictive-value claim."
+        ],
+        "F021": [
+          "EXCLUDE",
+          "Overlapping zero-gain diagnostic account superseded for allocation by F022 and F024. Its positive guard excess and failed primary margin remain part of the negative history."
+        ],
+        "F022": [
+          "COMPANION",
+          "Zero pooled redesign gain, adverse locked-router contrast and small free-decoder release contrast challenge the proposed mechanism. Verify subgroup support and intervention definitions."
+        ],
+        "F023": [
+          "COMPANION",
+          "Single-room occupancy result is a selection tie with unresolved safety certification and failing auxiliary safeguards. Recover the safety calculation and provenance before use."
+        ],
+        "F024": [
+          "COMPANION",
+          "Displacement diagnostic has zero half-budget redesign and locked gains, positive guard excess and a weak quarter-budget sensitivity. Do not substitute the secondary endpoint."
+        ],
+        "F025": [
+          "EXCLUDE",
+          "Campaign-level repetition of F012–F014. The common quarter-budget prediction failed in all three applications. Reviewer assessments add no independent observations."
+        ],
+        "F026": [
+          "COMPANION",
+          "Frozen CIFAR-10H evaluation has encouraging point differences but both simultaneous intervals cross zero and macro error exceeds raw. Retain with F028, F034 and F036."
+        ],
+        "F027": [
+          "EXCLUDE",
+          "Unidentified inherited control comparison with reproduction discrepancies and insufficient definitions of objectives, samples and policies."
+        ],
+        "F028": [
+          "COMPANION",
+          "Development counterpart of F026 identifies different selected masks and the refit control. Keep training and evaluation results explicitly separated."
+        ],
+        "F029": [
+          "EXCLUDE",
+          "Forecast count table lacks the generating process, prediction rule, truth definition and sampling dependencies needed to interpret its error counts."
+        ],
+        "F030": [
+          "EXCLUDE",
+          "Historical partial-completion and imperfect-reference frontier lacks the state and channel definitions needed to reproduce the numerical thresholds."
+        ],
+        "F031": [
+          "SUPPLEMENT",
+          "Useful counterexamples distinguishing interpolation, separate-policy and joint risks. Recover the acceptable sets and recompute the ten, special and workflow cases before retaining numerical claims."
+        ],
+        "F032": [
+          "EXCLUDE",
+          "Sequential policy table uses completion and cost endpoints outside the main model. Missing experimental definitions prevent a reliable comparison."
+        ],
+        "F033": [
+          "EXCLUDE",
+          "Price and bias sweeps lack the sampling law, stopping rules, error denominators and cost convention. Several apparent savings coincide with noncompletion."
+        ],
+        "F034": [
+          "COMPANION",
+          "Frozen CIFAR-10H protocol defines the fair-coin comparator and simultaneous inference needed for F026. Its separate-mask rule differs from the main theoretical comparator."
+        ],
+        "F035": [
+          "EXCLUDE",
+          "Restricted workflow question table overlaps F030 and lacks the question menu, completion threshold and full response law. Infeasibility cannot be interpreted independently."
+        ],
+        "F036": [
+          "COMPANION",
+          "Numerical replay checks F026 and F028, including mask selection and grid agreement. Treat neighboring-mask analysis as exploratory and replay as verification only."
+        ],
+        "F037": [
+          "COMPANION",
+          "Historical-radius transfer deserves separate treatment. Raman misses rise from 341 to 2148 of 7140 and Darcy from 6 to 20 of 120 at the reported 0.9 setting despite few incorrect endorsements. Recover the complete acquisition and simulation records, including adverse workflow cases."
+        ],
+        "F038": [
+          "EXCLUDE",
+          "Earlier blog screen overlaps F011. It found zero adaptive-refit gain and wide routing sensitivity. Preserve that history without counting another evaluation."
+        ],
+        "F039": [
+          "EXCLUDE",
+          "Earlier air screen overlaps F015 and the threshold archive. Zero refit gain and a small routing reversal do not establish lottery sufficiency."
+        ],
+        "F040": [
+          "EXCLUDE",
+          "Earlier industrial screen overlaps F016. Its apparent routing advantage has a wide range and a failed safeguard."
+        ],
+        "F041": [
+          "EXCLUDE",
+          "Earlier rental screen overlaps F017 and has zero refit gain, negative routing contrast and excessive mean error. Protocol differences preclude pooling."
+        ],
+        "F042": [
+          "EXCLUDE",
+          "Traffic screen reports zero refit gain despite a positive routing contrast. One exploratory holdout with an incomplete channel protocol cannot sustain a separate result."
+        ],
+        "F043": [
+          "MAIN",
+          "Preserve the failed CIFAR-100N confirmation. Half-budget redesign gained 0.124 percentage points against full refit versus the one-point requirement, with two wins, two losses and 47 of 80 joint safeguard breaches."
+        ],
+        "F044": [
+          "MAIN",
+          "Preserve the failed wearable confirmation. Joint requests fell from 75% to 56.25%, yet joint passed zero folds and separate passed one. Loss difference was −0.025 and the paired-success cost ratio is undefined."
+        ],
+        "F045": [
+          "COMPANION",
+          "Asymmetric load loss fails to produce a five-point review saving. Verify the entire plug-in frontier and distinguish its 0.21-point maximum development saving from uncertain held-out transfer."
+        ],
+        "F046": [
+          "COMPANION",
+          "Conditional-lottery implementation boundary is an informative structural test. Eighteen groups crossed, but the practical conjunction failed with small gains and guard breaches. Verify common evaluation rebalancing."
+        ],
+        "F047": [
+          "COMPANION",
+          "Earlier CIFAR-100N diagnostic produced near-zero adaptive-refit gain, opposing flagged outcomes and widespread macro harm. Keep its failed prediction separate from the later confirmation."
+        ],
+        "F048": [
+          "COMPANION",
+          "Conditional refitting shows only 0.14 percentage points at three-quarter review and six guard breaches. The proposed saturation explanation also failed in most groups."
+        ],
+        "F049": [
+          "SUPPLEMENT",
+          "Closest recorded-law purchase comparison. Separate medians exceeded the threshold, exact refit failed the predicted sufficiency clause, and one-point slack nearly removed the observed premium. Require raw group tables and emphasize optimization on each law itself."
+        ],
+        "F050": [
+          "COMPANION",
+          "Shared wearable threshold study failed its sensitivity gate. Wide simultaneous bounds and unverified mean compliance leave practical equivalence unresolved."
+        ],
+        "F051": [
+          "COMPANION",
+          "Air cross-budget tie incompatibility failed despite a wide optimal face and curved frontier. Preserve mean harm, rate drift and the unresolved witness-budget discrepancy."
+        ],
+        "F052": [
+          "COMPANION",
+          "Scarce-budget analysis contains the strongest conditional positive signal in three flagged groups. Overall redesign remained below one point, six guards failed and the archive was reused. Retain both findings."
+        ],
+        "F053": [
+          "COMPANION",
+          "Reverse CIFAR transfer selected identical policies, but the simultaneous upper bound exceeded the equivalence threshold. Preserve the unsuccessful equivalence test."
+        ],
+        "F054": [
+          "COMPANION",
+          "Adaptive CIFAR confirmation failed against refitting. In-distribution routing gains reversed under H-to-N transfer, where the mean safeguard failed throughout."
+        ],
+        "F055": [
+          "COMPANION",
+          "Adaptive worst-state pricing permits compatible thinning while a free-decoder floor can remain costly. Verify the exact frontier under conditional decoder independence, noise-alphabet qualification and bounded tolerance."
+        ],
+        "F056": [
+          "MAIN",
+          "Central robustness distinction between approximately minimax branches and approximately eligible question lotteries. Retain the small-slack envelopes with complete mixture, lower-family and orientation checks."
+        ],
+        "F057": [
+          "COMPANION",
+          "Principal theory already developed in the current manuscript. Local coloring, inherited question weights, noisy strictness and growing branch penalties belong together. Use coordinatewise domination and formal thinning definitions."
+        ],
+        "F058": [
+          "MAIN",
+          "Complete binary fixed-rate frontier for both commitments. The rare-purchase correction below one third, matching constructions and finite nonattainment materially strengthen the historical result."
+        ],
+        "F059": [
+          "EXCLUDE",
+          "Original fixed-partition derivation superseded by F069. Its lottery formula requires joint exogeneity, and its ten-class lower bounds have been sharpened."
+        ],
+        "F060": [
+          "COMPANION",
+          "Informative-law counterexample and variation threshold explain failure of the constant and absolute ceilings. Retain the exact N=20 witness and distinguish derangement distance from diameter."
+        ],
+        "F061": [
+          "MAIN",
+          "Strongest general result. The sharp k-answer supremum survives favorable compulsory-lottery selection and unrestricted decoder refitting. Preserve exact eligibility, nonattainment and the rare-purchase qualification."
+        ],
+        "F062": [
+          "COMPANION",
+          "Sharp informative label-count and fixed-target frontier strengthens the classification story. Verify the two attainment regimes, direct prior argument, endpoint cases and qualified list reduction."
+        ],
+        "F063": [
+          "COMPANION",
+          "Noiseless compatibility, positive-noise discontinuity and safeguard-preserving continuity form a separate fixed-budget theory. Its population error gaps do not establish practical purchase savings."
+        ],
+        "F064": [
+          "EXCLUDE",
+          "Original divergent block construction has an incorrect compulsory-value equality and incorrect support conclusions. F068 preserves the valid finite witness and provides corrected families."
+        ],
+        "F065": [
+          "COMPANION",
+          "Matching statistical estimation rates provide a substantive noisy-channel paper. Verify the interior lower family, conditional coupling, common safeguard and distinction between estimation and transfer."
+        ],
+        "F066": [
+          "EXCLUDE",
+          "Earlier valid half-purchase refitting obstruction is superseded by the sharper F058 frontier. Preserve its historical role without treating the limiting 7/5 ratio as sharp."
+        ],
+        "F067": [
+          "SUPPLEMENT",
+          "Corrected exact half-purchase slack frontier supplies the strongest local robustness refinement. Retain the finite mass certificate, saturation branch and nonattainment proof. Separate ancillary half-target results if they disrupt the proof chain."
+        ],
+        "F068": [
+          "COMPANION",
+          "Corrected informative overlapping-acceptability divergence, original-versus-repaired block laws and capped-versus-support sensitivity. Keep the finite ratio-three example and the exact fixed-target transformation."
+        ],
+        "F069": [
+          "COMPANION",
+          "Corrected global-partition counterexamples isolate selection from routing and refitting. Retain the exogeneity failure, deterministic 4/3 purchase ratio and genuinely binding ten-class safeguard."
+        ],
+        "F070": [
+          "EXCLUDE",
+          "Historical square-root frontier argument superseded by F067's corrected proof. Preserve the original contribution while withdrawing the invalid intermediate identities and unsupported finite claims."
+        ],
+        "F071": [
+          "COMPANION",
+          "General finite-channel branch-slack frontier gives the universal 1/eta ratio and fixed-target refinements. Verify channel-specific sharpness and avoid attributing the reconstructed numerical example to an unavailable original table."
+        ],
+        "F072": [
+          "EXCLUDE",
+          "Higher-rate binary frontier is subsumed by F058. Preserve its original forced-partition insight and distinguish its alternative construction, but avoid duplicating the theorem or its proof."
+        ]
+      }
+    },
+    "neon": {
+      "thesis": "In finite unique-label classification with informative free predictions and scarce one-bit review, the paper should establish a sharp mechanistic split between reusing a question, routing queries adaptively, refitting decoders, and committing to standalone branch performance: (1) with noiseless observation-dependent binary questions, some full-review-optimal question lottery supports the unrestricted joint optimum after decoder refitting under constant-rate purchasing (F057), adaptive worst-state purchasing (F055), and fixed-budget mean-guarded routing (F063), whereas enforcing approximate standalone branch optimality—even on the unassisted decoder alone—can inflate purchasing by order min(K, 1/eta) (F057, F055; exact constants (K-1)/(k-1), derangement-TV t/(t-d), and fixed-channel 1/eta in F062, F060, F071); (2) question reuse breaks through three distinct mechanisms—inheriting an arbitrary tied full-review optimum (costing up to (n+6)/8 and at most K-1, audited by an exact weighted LP test, F004, F002), committing to one globally fixed deterministic partition across observations (inducing a 5pp worst-class gap and 4/3 purchase ratio via odd-cycle conflicts even at zero noise and 1pp slack, F069), or introducing arbitrarily small reply noise under exact full-review optimality (inducing a nonvanishing 1.071pp jump that decays linearly with slack delta, F063); (3) statistically, estimating the population refit gap G_delta(P) from n samples per class suffers a sharp minimax rate min(1, 1/(delta*sqrt(n))) and no uniform consistency at delta=0 (F065); and (4) across nine real-world domains (deduplicated across CIFAR-100N, CIFAR-10H/N, Air, Electricity, HAR, DSA wearables, Occupancy, Bike, Hydraulic, and BlogFeedback), question redesign within practical menus consistently adds negligible or zero gain beyond decoder refitting—including under prediction-conditioned questions (F048), asymmetric loss (F045), and wide full-review-optimal faces (F051)—while observed gains over constant review come from adaptive routing, and both accuracy targets and macro-error safeguards frequently fail under shift or transfer to unseen participants (F043, F044, F054).",
+      "alternative": "Compare three strategic alternatives. (A) Retain the current narrow manuscript (paper/main.tex: F057, F004, F002, F043, F012-F014, F044): coherent but leaves out the portfolio's strongest bridges to its own experiments—specifically adaptive purchasing (F055), fixed-budget mean-guarded noise discontinuity (F063, the portfolio's only retained kernel-verified theorem), globally fixed shared-partition obstruction (F069), minimax estimation limits (F065), prediction-conditioned CIFAR-100N refit testing (F048), asymmetric electricity and Air tie-incompatibility frontier certificates (F045, F051), and CIFAR-10H-to-N transfer reversal (F054). (B) Single monolithic paper combining Regime A (unique-label informative-prediction classification + 9 empirical domains) with Regime B (identical-free-law overlapping acceptable-set games giving the charter's 1/[1-(1-1/k)^(k-1)] sharp supremum, F005-F008, F056, F058, F061, F067, F068): scientifically incoherent and bloated well beyond 100 supplementary pages because Regime A and Regime B give opposite answers to noiseless question reuse (zero cost R=J under unique labels via 2-coloring of two edges vs full factor 1/[1-(1-1/k)^(k-1)] under overlapping acceptable sets via forced orientation disclosure), use incompatible optimization models, and none of the real-world ML benchmarks instantiates Regime B's identical-free-law overlapping acceptable sets. (C) Make Regime B the primary paper and relegate Regime A plus all empirical studies to a companion paper: maximizes alignment with the historical charter's innovation statement, but produces a pure extremal-theory article disconnected from the current manuscript and lacking real-data empirical support (its closest empirical control, WorFBench F031, shows zero joint-vs-separate gap on all workflow rows). Therefore, splitting cleanly into Paper 1 (Main + Supplement: Regime A unified classification theory, statistical identifiability, and multi-domain empirical boundary) and Paper 2 (Companion: Regime B sharp acceptable-set information-acquisition frontiers) while excluding the disconnected sequential multi-fidelity/Raman/Darcy calibration-transfer lineage (F009, F027, F029, F032, F033, F037) is the most ambitious defensible architecture.",
+      "connections": "The portfolio partitions into three mathematically distinct regimes with clear internal dependency graphs and sharp boundaries. (1) Regime A (Unique-label classification with informative free predictions M; Paper 1): Core constant-rate split F057 (Thm 1-2) connects directly to adaptive worst-state purchasing F055 (proving R_0=J survives routing and isolating the free decoder as the sole driver of min(K,1/eta) growth), to exact sharp constants F062 ((K-1)/(k-1) and exact (t,j) frontier), F060 (derangement-TV interpolation t/(t-d) showing d=0 gives s=j for unique labels while D>=t allows unbounded ratios), and F071 (arbitrary fixed/noisy channels, sharp 1/eta and fixed-target envelope). Breaking F057's noiseless compatibility connects along three explicit axes: tied full-review optima F004 paired with LP audit F002; globally fixed shared deterministic partitions F069 (reconciled correction of F059); and fixed-budget mean-guarded reply noise F063 (kernel-verified 1.071pp discontinuity at delta=0 plus continuity bound). F065 bridges F063 to finite-sample empirical evaluation via the min(1, 1/(delta*sqrt(n))) estimation rate. Empirically, F043 (CIFAR-100N shared-mask failed confirmation) and F048 (prediction-conditioned CIFAR-100N refit boundary) directly test F069 and F057/F063; F012-F014, F045 (asymmetric electricity frontier), and F051 (Air wide-face tie test) separate routing from question selection and stress-test F004; F044 (wearable transfer) and F054 (CIFAR-10H/N shift) expose target and macro-guard failure under transfer; supplementary multi-domain checks (F011, F015-F017, F023, F046, F047, F049, F050, F052, F053, F022, F026/F028/F034) map boundary conditions while excluding duplicate rollups (F025), internal replays (F036), redundant CIFAR-100N diagnostic loops (F018-F021, F024), and superseded/unfinished screens (F038-F042). (2) Regime B (Overlapping acceptable sets with identical free laws; Companion Paper 2): Foundational list-game reduction F005, prior criterion F006, purchase floor F007, imperfect-reference LP F003, and separate-design sharp ratio F008 anchor four deep extensions: F061 generalizes F008's 1/[1-(1-1/k)^(k-1)] ratio to refit-only question commitment for all k>=2; F058 completes the sharp binary fixed-rate frontier F(j) across (0,1] with a phase transition at j=1/3 (strictly superseding F066 and F072); F067 (reconciled correction of F070) proves the exact local square-root slack frontier 3/4 - sqrt(7*eta/2) + O(eta) at j=1/2; F056 establishes the global linear (2/(1+4*eta/3)) vs square-root (2-Theta(sqrt(eta))) slack split between S_eta and R_eta; and F068 (reconciled correction of F064) bridges Regime B to informative free laws and adaptive purchasing, proving unbounded capped refit divergence (1+N/3 at fixed target 3/5, persisting for relative slack <2/35) versus instant collapse under support slack (delta_S=0). WorFBench/finite tables F030, F031, F035 serve as finite controls (with F031 showing zero joint gap on workflow rows). (3) Regime C (Excluded legacy sequential multi-fidelity and calibration-transfer lineage): F009, F027, F029, F032, F033, F037 study sequential Gaussian confidence sequences, multi-fidelity active sampling, and Raman/Workflow/Darcy error-radius transfer—mathematically disjoint from one-bit commitment and lacking self-contained proofs or protocols in this portfolio.",
+      "recommendation": "Execute a clean two-paper split anchored by upgrading paper/main.tex into an oral-caliber Regime A classification paper (Main + Supplement, targeting NeurIPS/ICML/ICLR) and spinning off Regime B into a dedicated pure-theory Companion article on sharp acceptable-set information-acquisition frontiers (updating the charter to match each paper's exact scope). Do not merge Regimes A and B, do not pad with duplicated CIFAR-100N diagnostic assays or superseded proofs, and do not include the disconnected sequential Raman/Darcy calibration lineage. Before drafting Paper 1, resolve the four localized mathematical cleanup items in F055, F057, F062, and F065, complete rigorous human or formal proof verification of all unverified theorems (since model comparisons are provisional and only F063 is kernel-verified), and frame all empirical claims strictly as exploratory/failed-confirmation negative boundaries distinguishing routing from question selection and highlighting transfer/safeguard breakdown rather than inferring practical gains from analytic extremizers.",
+      "sections": [
+        "Introduction and commitment taxonomy (selection, routing, refitting, branch floors)",
+        "Problem formulation and exact noiseless reuse under constant and adaptive purchasing (F057, F055)",
+        "Cost of approximate branch and free-decoder optimality with exact sharp bounds (F057, F055; supplement F060, F062, F071)",
+        "Structural obstructions to reuse: tied optima and LP audit (F004, F002), shared fixed partitions (F069), and noisy fixed-budget discontinuity (F063)",
+        "Statistical identifiability: minimax estimation barrier for refit gaps (F065)",
+        "Synthetic mechanism checks and fixed-budget CIFAR-100N shared vs prediction-conditioned studies (F043, F048)",
+        "Multi-domain threshold menus, asymmetric frontiers, and wide-face tie tests (F012-F014, F045, F051)",
+        "Transfer and safeguard breakdown under annotation shift and unseen participants (F054, F044)",
+        "Discussion, scope limits vs acceptable-set companion theory, and prospective study design",
+        "Supplementary theory: complete connected proofs and sharp constant/TV/fixed-channel extensions (F060, F062, F071)",
+        "Supplementary empirical audit: additional domains, diagnostics, frozen CIFAR-10H, and negative/inconclusive boundaries (F001, F010, F011, F015-F017, F022, F023, F026, F028, F034, F046, F047, F049, F050, F052, F053)"
+      ],
+      "blockers": [
+        "Formal proof verification gap: only F063 (and superseded F059, F066) has kernel=VERIFIED; all other retained MAIN/SUPPLEMENT theory records (F055, F057, F004, F002, F069, F065, F060, F062, F071) and all COMPANION theory records (F056, F058 with kernel=STALLED, F061, F067, F068) rely on provisional model comparisons and hand derivations requiring independent human/formal verification.",
+        "F055 unresolved dispute (RECONSTRUCTING): must restrict the unconditional universal minimum bound to eta<=1 (or add outer max(1, .)), replace the noisy success equality with the corrected expression or assume label-valued replies, and explicitly state finite-alphabet assumptions.",
+        "F057 unresolved dispute (STALLED): must formally specify questionwise thinning (conditional mass caps and normalization) and write a clean connected proof avoiding the reconstruction's erroneous nondominance list.",
+        "F065 unresolved dispute (STALLED): must either omit auxiliary Proposition 3 (informative-M extension) or add H independent of Y given (group, M) and qualify the high-question deficit as an optimized value; explicitly note the universal delta extinction threshold remains open.",
+        "F062 unresolved dispute (STALLED) and F071 partial scope: in F062, qualify question/list equivalence for attainable success vectors, replace the unsupported least-favorable-prior assertion with singleton conversion, require K>=3 for binary fixed-target specialization, and drop unverified identification with the missing legacy 2N matrix; in F071, drop the unverified legacy-matrix claim and either prove or omit the auxiliary freely-designed-bit remark.",
+        "Companion-paper obligations: in F056 (PARTIAL), fix Type 1 bit orientation, state unused-branch convention, and restrict Prop 7 to finite prediction domains with an explicit domination rule; for F003, F005, F006, F007, F008 and F030, F031, F035, extract complete self-contained proofs from legacy commit 8d8dba57 and full WorFBench matrix/question definitions absent from this bundle.",
+        "Charter-manuscript mismatch and missing availability statements: charter still states the Regime B acceptable-set ratio and Raman/Darcy calibration transfer, whereas paper/main.tex targets Regime A classification and has placeholder code/data/AI availability blocks ([XXX - will tell you later]).",
+        "Empirical limitations precluding confirmatory practical claims: both formal confirmations (F043, F044) failed prespecified margins; CIFAR-100N follow-ups reuse the same archive; no confidence-based deferral comparator is evaluated; evaluation routing relies on offline batch prediction frequencies (with up to 5.6pp causal rate drift in F051); and development macro safeguards fail out-of-sample across F043, F044, and F054.",
+        "Literature priority unaudited: novelty relative to Blackwell comparison, Witsenhausen zero-error side information, randomized coverage, decentralized detection, and active testing is not certified by this portfolio."
+      ],
+      "placements": {
+        "F001": [
+          "SUPPLEMENT",
+          "Post-fit audit clarifying that full and separate refits tie across all 16 CIFAR-100N jobs in F043 because separate refit drops branch floors rather than proving policy equivalence."
+        ],
+        "F002": [
+          "MAIN",
+          "Exact weighted feasibility criterion and LP audit for a fixed inherited question lottery under perfect replies; directly operationalizes F004."
+        ],
+        "F003": [
+          "COMPANION",
+          "Imperfect-reference LP characterization from the earlier acceptable-set lineage (8d8dba57); conditional on extracting the complete self-contained statement and proof from source."
+        ],
+        "F004": [
+          "MAIN",
+          "Core Theorem 3 showing two compulsory-optimal lotteries can require 4/(n+6) vs 1/2 purchases (upper bound K-1); must explicitly qualify that the bad optimum exploits dominated slack rather than Pareto-efficient choices."
+        ],
+        "F005": [
+          "COMPANION",
+          "Foundational k-answer list-game reduction for overlapping acceptable sets under identical free laws; conditional on full proof transfer from legacy commit 8d8dba57."
+        ],
+        "F006": [
+          "COMPANION",
+          "Common-prior criterion characterizing when joint value equals standalone mixture risk in the identical-free-law list game; pairs with F005 and F031; conditional on full proof transfer."
+        ],
+        "F007": [
+          "COMPANION",
+          "Purchase-rate floor [gamma-delta/rho]_+ under indistinguishable states with completion and error ceiling; belongs in companion lineage conditional on full proof transfer and unified notation."
+        ],
+        "F008": [
+          "COMPANION",
+          "Charter's sharp separate-design ratio 1/[1-(1-1/k)^(k-1)] and 1/4 absolute saving for overlapping acceptable sets with identical free laws; anchors companion paper alongside F061 and F058; conditional on full proof transfer."
+        ],
+        "F009": [
+          "EXCLUDE",
+          "Out of scope: sequential Gaussian confidence-sequence rule from a distinct multi-fidelity active-sampling project unrelated to one-bit decision-rule commitment and lacking a full proof here."
+        ],
+        "F010": [
+          "SUPPLEMENT",
+          "Concise post-fit audit of F044 showing both joint and separate wearable policies pick mask 9 on every fold, isolating budget/decoder effects from question selection."
+        ],
+        "F011": [
+          "SUPPLEMENT",
+          "Independent multi-domain boundary test on UCI BlogFeedback (superseding screen F038); preserve as negative/inconclusive evidence (gain_ars=0.53pp < 1pp, gain_min=-1.89pp, 15.6pp spend gap, g_eff_min=9.47)."
+        ],
+        "F012": [
+          "MAIN",
+          "UCI Air Quality threshold study in main Table 3; exact threshold tie (gain_ar=0) isolates adaptive routing, including a -1.31pp reversal and +1.21pp overall harm at 25% budget."
+        ],
+        "F013": [
+          "MAIN",
+          "UCI Household Electricity threshold study in main Table 3; exact threshold tie (gain_ar=0) with positive adaptive routing gains (+0.79pp at 25%, +1.26pp at 50%) and improved overall error."
+        ],
+        "F014": [
+          "MAIN",
+          "UCI HAR Phone threshold study in main Table 3; exact threshold tie (gain_ar=0) with modest adaptive routing gains (+0.54pp at 25%, +0.45pp at 50%)."
+        ],
+        "F015": [
+          "SUPPLEMENT",
+          "UCI Air Quality heterogeneous PT08 sensor-menu study (superseding screen F039); preserve as strong negative-transfer boundary (-9.0pp vs CR, -15.8pp vs L, +6.2pp mean harm under seasonal shift)."
+        ],
+        "F016": [
+          "SUPPLEMENT",
+          "UCI Hydraulic Systems 8-bit study (superseding screen F040); independent industrial domain showing exact structural tie with per-state AR (1e-16), +7.8pp routing gain, and +1.64pp mean-guard breach."
+        ],
+        "F017": [
+          "SUPPLEMENT",
+          "UCI Bike Sharing 2011-to-2012 growth-shift study (superseding screen F041); independent domain showing exact tie with AR (-1e-16) alongside a clean +6.13pp routing gain over constant J."
+        ],
+        "F018": [
+          "EXCLUDE",
+          "Redundant diagnostic-assay iteration on the same reused CIFAR-100N archive (overlapping F019-F022, F024, F043, F047); fails all conditional predictions and must not be counted as an independent replication."
+        ],
+        "F019": [
+          "EXCLUDE",
+          "Near-duplicate diagnostic-assay iteration on the same reused CIFAR-100N archive as F018 (identical pooled gain -0.015pp and guard excess +0.44pp); repeated accounts never count as replication."
+        ],
+        "F020": [
+          "EXCLUDE",
+          "Redundant exploratory incompatibility/selection assay on the same reused CIFAR-100N archive with wide 9.2pp paired radius and negative redesign gain; summarized via F043/F047/F022 without double-counting."
+        ],
+        "F021": [
+          "EXCLUDE",
+          "Redundant exploratory assay on the same reused CIFAR-100N archive yielding degenerate zero dev/eval redesign gaps and +0.44pp guard breach; repeated accounts never count as replication."
+        ],
+        "F022": [
+          "SUPPLEMENT",
+          "Single representative failed diagnostic/mechanism assay retained from the CIFAR-100N loop (F018-F022, F024) because it tests both locked-queue displacement (reversing at -3.53pp) and free-decoder release (+0.28pp); explicitly flag archive reuse."
+        ],
+        "F023": [
+          "SUPPLEMENT",
+          "Fresh prospective single-room test on UCI Occupancy Detection confirming practical redesign null (gain=-3e-16, zero radius, compliant guard); note single-room scope and safety_upper=2.0."
+        ],
+        "F024": [
+          "EXCLUDE",
+          "Redundant exploratory assay on the same reused CIFAR-100N archive duplicating F021/F022 metrics; replaced in reporting by F043, F047, F048, F052, and F022."
+        ],
+        "F025": [
+          "EXCLUDE",
+          "Duplicate campaign rollup repeating F012, F013, and F014 metrics verbatim alongside editorial assessments; retain primary domain records F012-F014 to avoid double-counting."
+        ],
+        "F026": [
+          "SUPPLEMENT",
+          "Historical frozen CIFAR-10H held-out test (constant 50% review, no macro guard) showing unresolved simultaneous bands (S-J +2.24pp [-1.74,+6.76], R-J +1.27pp [-3.03,+5.90]) and large macro-accuracy loss vs raw CLIP."
+        ],
+        "F027": [
+          "EXCLUDE",
+          "Out-of-scope legacy active-acquisition/sensor-control benchmark (DDC, KG, global_a) from the sequential multi-fidelity lineage lacking protocol and model definitions in this portfolio."
+        ],
+        "F028": [
+          "SUPPLEMENT",
+          "Development-split counterpart to frozen CIFAR-10H held-out record F026 (masks J=448, S/R=481), required for full development-to-evaluation audit."
+        ],
+        "F029": [
+          "EXCLUDE",
+          "Out-of-scope legacy sequential bound-vs-ignore count table from the F009 calibration lineage lacking model definition and unrelated to one-bit commitment."
+        ],
+        "F030": [
+          "COMPANION",
+          "Finite-model purchase frontier on opposite, triangle, and WorFBench across epsilon and noise matching F003/F007; conditional on restoring full WorFBench matrix and protocol definitions."
+        ],
+        "F031": [
+          "COMPANION",
+          "Crucial contrary finite-model check for F006/F008 showing exact equality of separate bound, separate policy, and joint policy across all 27 WorFBench workflow rows (strict gap only on synthetic special/ten); conditional on restoring matrix definitions."
+        ],
+        "F032": [
+          "EXCLUDE",
+          "Out-of-scope legacy sequential multi-fidelity policy comparison (ARED, MFBAI, DDC) from the F009 lineage lacking experimental specification."
+        ],
+        "F033": [
+          "EXCLUDE",
+          "Out-of-scope legacy sequential pilot-vs-cheap-vs-reference price/bias sweep from the F009 lineage unrelated to one-bit commitment."
+        ],
+        "F034": [
+          "SUPPLEMENT",
+          "Frozen protocol defining the CIFAR-10H constant-rate unguarded test (F026, F028) and simultaneous bootstrap bands; required to document protocol differences from CIFAR-100N."
+        ],
+        "F035": [
+          "COMPANION",
+          "WorFBench fixed-question feasibility table across epsilon and flip noise pairing with F030/F031; conditional on restoring exact question-menu definitions."
+        ],
+        "F036": [
+          "EXCLUDE",
+          "Pure internal numerical replay audit duplicating F026/F028 values to 1e-12; archive in reproducibility code rather than reporting as a separate scientific finding."
+        ],
+        "F037": [
+          "EXCLUDE",
+          "Out-of-scope legacy Raman/Workflow/Darcy error-radius transfer table from the separate sequential calibration-transfer project (F009 lineage) lacking full experimental methodology here."
+        ],
+        "F038": [
+          "EXCLUDE",
+          "Early single-holdout descriptive screen on UCI BlogFeedback (uci_304), superseded by full study F011."
+        ],
+        "F039": [
+          "EXCLUDE",
+          "Early single-holdout descriptive screen on UCI Air Quality (uci_360), superseded by full study F015."
+        ],
+        "F040": [
+          "EXCLUDE",
+          "Early single-holdout descriptive screen on UCI Hydraulic Systems (uci_447), superseded by full study F016."
+        ],
+        "F041": [
+          "EXCLUDE",
+          "Early single-holdout descriptive screen on UCI Bike Sharing (uci_275), superseded by full study F017."
+        ],
+        "F042": [
+          "EXCLUDE",
+          "Unfinished early descriptive screen on UCI Traffic (uci_492) without a full registered follow-up study or development-to-evaluation verification."
+        ],
+        "F043": [
+          "MAIN",
+          "Primary failed CIFAR-100N confirmation already in main Table 1: shared-mask redesign misses 1pp target (+0.124pp vs full refit at 50%, 2 wins/2 losses) with 58.75% held-out macro-guard breaches."
+        ],
+        "F044": [
+          "MAIN",
+          "Primary failed DSA wearable transfer confirmation already in main Fig 2 and Tables 2, 4: joint design requests less (56.25% vs 75%) but passes 0/8 unseen participants (full access fails 8/8), leaving matched savings undefined."
+        ],
+        "F045": [
+          "MAIN",
+          "Exact continuum frontier certificate on Household Electricity under 2x asymmetric under-forecasting loss: refutes 5pp handicap saving at every budget (max equal-loss saving 0.21pp, eval equal-budget gain 0.02pp), strengthening F013."
+        ],
+        "F046": [
+          "SUPPLEMENT",
+          "Reused CIFAR-100N conditional-vs-lottery boundary test (D>1 at B=0.125 vs 0.375): confirms structural crossing (18/20) but fails 1pp practical bar (0.42pp over L, SE 0.43pp, 5/18 guard breaches); note archive reuse and distinct rebalancing."
+        ],
+        "F047": [
+          "SUPPLEMENT",
+          "Reused CIFAR-100N single-split decomposition of F043 quantifying exact zero mask gain in 15/20 groups (-0.009pp mean), +1.50pp routing gain, 15/20 macro breaches, and 3.2pp 1-bit compression loss vs Full_A."
+        ],
+        "F048": [
+          "MAIN",
+          "Decisive CIFAR-100N test of prediction-conditioned randomized questions (directly matching F057/F063's observation-dependent regime): refitted CR matches joint C within 0.14pp at 75% (SE 0.29pp) and 0.002pp at 37.5%, while prediction verification loses 9.45pp; explicitly flag archive reuse."
+        ],
+        "F049": [
+          "SUPPLEMENT",
+          "In-sample CIFAR-100N count-table study under constant-rate review illustrating large separate-minimax premium (median S/J=1.37), nontrivial exact-refit premium (1.12/1.20), and near-collapse under 1pp slack (~1.00); must warn no transfer, S pinned at 0.5, and +1pp macro loss everywhere."
+        ],
+        "F050": [
+          "SUPPLEMENT",
+          "Inconclusive UCI HAR continuum shared-commitment follow-up to F014: assay gate failed (flat frontier 0.71pp < 1pp) and 9 evaluation participants yield 9.3pp upper CI bound despite 0.26pp point regret."
+        ],
+        "F051": [
+          "MAIN",
+          "Direct real-data stress test of F004 (tie incompatibility) on UCI Air Quality: despite wide full-review-optimal face (width=1.0) and curved frontier (2.9pp), one shared menu matches budget-specific CR (eval 1e-7, upper bound 2e-5), while routing carries 2.5-4.6pp value and temporal shift causes 5.6pp rate drift and guard breach."
+        ],
+        "F052": [
+          "SUPPLEMENT",
+          "Inconclusive reused CIFAR-100N scarce-budget test (B=0.25 vs 0.50): breaks saturation (16/20) with small 0.57pp overall gain over AR but +1.8 to +3.3pp in 3 flagged groups (bare count, no CIs, 6/20 macro breaches); preserve as exploratory caveat against universal routing subsumption."
+        ],
+        "F053": [
+          "SUPPLEMENT",
+          "Inconclusive CIFAR-10N-to-10H reverse-transfer test: identical mask 192 selected (AR-A=0 by identity) but simultaneous 95% band is +/-2.73pp, illustrating structural power limits of worst-class equivalence testing."
+        ],
+        "F054": [
+          "MAIN",
+          "Flagship CIFAR-10H/10N adaptive-review and shift study: adaptive routing beats constant J by +3.1pp in-distribution while AR matches A within 0.20/0.005pp, whereas H-to-N transfer catastrophically reverses (-1.71pp vs J, +3.69pp macro harm, 0% guard compliance)."
+        ],
+        "F055": [
+          "MAIN",
+          "Extends core commitment split to adaptive worst-state purchasing: noiseless reuse stays free (R_0=J) while committing only the free decoder costs Theta(min(K,1/eta)). Conditional: resolve RECONSTRUCTING dispute (restrict unconditional min bound to eta<=1 or outer max(1,.), fix noisy success equality or assume label-valued replies, specify finite alphabets) and verify proof formally (kernel unverified)."
+        ],
+        "F056": [
+          "COMPANION",
+          "Global binary slack split for identical-free-law acceptable sets: exact linear sup S_eta/j = 2/(1+4*eta/3) vs square-root sup R_eta/j = 2-Theta(sqrt(eta)), plus informative-law control. Conditional: fix Type 1 bit orientation, state unused-branch convention, restrict Prop 7 to finite prediction domains with explicit domination rule, and verify formally (kernel unverified)."
+        ],
+        "F057": [
+          "MAIN",
+          "Core constant-rate commitment split (current main Thms 1-2: noisy reuse bound, R=J at e=0, 3-label noisy gap 900/899, Theta(min(K,1/eta)) branch-floor separation, matched positive-noise separation). Conditional: formally specify questionwise thinning caps/normalization and complete independent/formal proof check (dispute STALLED on reconstruction errors, kernel unverified)."
+        ],
+        "F058": [
+          "COMPANION",
+          "Complete sharp binary fixed-rate frontier F(j) on (0,1] with phase transition at j=1/3 for both q_R and q_S in identical-free-law acceptable-set games (comparison MATCH, remaining none); strictly supersedes F066 and F072. Conditional: complete formal verification (kernel STALLED)."
+        ],
+        "F059": [
+          "EXCLUDE",
+          "Superseded by reconciled revision F069 (revision_c6d57be0d4063137_2), which withdraws the invalid lottery lower bound under marginal independence from M alone and sharpens 10-class exact rival optima."
+        ],
+        "F060": [
+          "SUPPLEMENT",
+          "Sharp derangement-TV bound s/j <= t/(t-d) and s-j <= d/t (sharp at t=1/2) plus unbounded ratio/unit-saving counterexamples for informative free laws in unique-label classification, bridging identical-law equality (d=0) to F057/F062; conditional on formal proof check (kernel unverified)."
+        ],
+        "F061": [
+          "COMPANION",
+          "Flagship generalization of F008 proving the sharp ratio 1/[1-(1-1/k)^(k-1)] survives unrestricted decoder refitting for every k>=2 in identical-free-law acceptable-set games, with nonattainment and k=3 witness (comparison MATCH, remaining none); conditional on formal check (kernel unverified)."
+        ],
+        "F062": [
+          "SUPPLEMENT",
+          "Exact sharp constant (K-1)/(k-1) and conditional (t,j) frontier sharpening F057 Thm 2 at eta=0. Conditional: resolve STALLED dispute (qualify question/list vector equivalence, replace least-favorable-prior assertion with singleton conversion, require K>=3 for binary fixed-t, drop unverified historical-matrix identification) and verify formally (kernel unverified)."
+        ],
+        "F063": [
+          "MAIN",
+          "Kernel-verified (MATCH, VERIFIED) fixed-budget mean-guarded theory: exact noiseless compatibility R_0(b)=C(b) under adaptive routing, exact 1.071pp discontinuity under arbitrarily small reply noise (linearly resolved at delta=eps/320), and mean-guarded continuity bound eps(1+1/mu); directly matches F048's empirical regime."
+        ],
+        "F064": [
+          "EXCLUDE",
+          "Superseded by reconciled revision F068 (revision_565ec22db85a783d_2); original block parameter h_0 gave a false compulsory optimum and false support-refit divergence (kernel CONFLICT)."
+        ],
+        "F065": [
+          "MAIN",
+          "Sharp minimax estimation rate min(1, 1/(delta*sqrt(n))) for the population refit gap G_delta(P) and non-uniform consistency at delta=0 on interior positive laws, explaining finite-sample unidentifiability in empirical studies. Conditional: retain fully proved Propositions 1, 2, 4 (drop or fix auxiliary Prop 3 by adding H independent of Y given (group,M) and qualifying optimized high-question deficit) and verify formally (kernel unverified)."
+        ],
+        "F066": [
+          "EXCLUDE",
+          "Mathematically superseded by F058 (and F072), which closes the j=1/2 ratio from 7/5 to the sharp 3/2 across the complete binary frontier; F066's kernel-verified 24-action witness remains only an internal sanity check."
+        ],
+        "F067": [
+          "COMPANION",
+          "Reconciled revision of F070 proving the exact local square-root refit frontier 3/4 + 14*eta/3 - sqrt((7*eta/2)(1+14*eta/3)) at q_J=1/2 and half-target infimum y>3/5 (ACCEPT/ACCEPT, comparison MATCH, remaining none); conditional on formal check (kernel unverified)."
+        ],
+        "F068": [
+          "COMPANION",
+          "Reconciled revision of F064 for overlapping acceptable sets with informative free laws and adaptive purchasing: 480A/12B witness (ratio 3), repaired block family (h*) giving unbounded capped divergence 1+N/3 at fixed target 3/5 (persisting for relative slack <2/35) vs instant support-slack collapse delta_S=0 (ACCEPT/ACCEPT, MATCH, remaining none); conditional on formal check (kernel unverified)."
+        ],
+        "F069": [
+          "MAIN",
+          "Reconciled revision of F059 proving globally fixed shared deterministic partitions break noiseless compatibility (5pp gain over AR, 4/3 purchase ratio, 10-class binding safeguard) while showing exogenous lotteries narrow the 10-class gap to 0.58pp and marginal independence from M alone collapses it to 0 (ACCEPT/ACCEPT, MATCH, remaining none); conditional on formal check (kernel unverified)."
+        ],
+        "F070": [
+          "EXCLUDE",
+          "Superseded by reconciled revision F067 (revision_4735cfc5d1447c27_3), which repairs intermediate proof errors, saturation branch, and finite-attainment claims."
+        ],
+        "F071": [
+          "SUPPLEMENT",
+          "Sharp universal 1/eta ratio, 1-eta saving, and exact fixed-target envelope for arbitrary fixed/noisy channels under approximate branch floors, sharpening F057 Thm 2's 1/eta ceiling. Conditional: drop unverified legacy-matrix identification, omit or formally prove the auxiliary freely-designed-bit remark, and verify formally (kernel unverified)."
+        ],
+        "F072": [
+          "EXCLUDE",
+          "Strictly superseded by F058 (complete_binary_frontier), which extends the sharp binary refit frontier from [1/3,1] to all (0,1] and resolves F072's partial q_S policy-class omission."
+        ]
+      }
+    },
+    "opus": {
+      "thesis": "In classification with one correct label per state, perfect replies and questions that may depend on the free prediction, some full-review-optimal question lottery loses nothing when answers become scarce, provided both decoders are refitted. The proof is a two-coloring of the two candidate pairs. The same argument covers constant-rate purchase and, with question-wise thinning, any routing rule, any budget and an unchanged mean-error safeguard. Two other commitments are expensive. Inheriting an arbitrary full-review optimum can cost a factor linear in the label count K. Forcing each branch to stay near its own minimax optimum costs, at target one half, at most min{K-1, 1+1/(2 eta)}, where eta is the branch tolerance. The first factor is sharp at zero tolerance for each K of at least 3, and the second is sharp as K grows. The reuse guarantee needs its assumptions: overlapping acceptable actions, one mask fixed across predictions, or noisy replies combined with exact optimality can each break it. Recorded data show small or unresolved gains from redesign beyond refitting. They also show an in-sample premium for exact reuse that one point of slack nearly removes, and budgets that fail on unseen people.",
+      "alternative": "The most ambitious alternative is one unified theory of commitment prices. It would add the overlapping-action list game with identical free laws, where question commitment alone reaches the sharp factor 1/[1-(1-1/k)^(k-1)]. It would also add the complete binary fixed-rate frontier, the square-root slack law and the unbounded price under informative adaptive purchase. The mathematics is attractive, but the merged paper would mix incompatible regimes. Unique labels make optimal reuse free, whereas overlapping acceptable sets make it cost up to a factor of two for one bit. Unique labels with identical free laws give no separate-design penalty at all, so the charter's factor of two is not a special case of the current theorems. The merged paper would also need three cost conventions and three definitions of reuse, and would probably exceed 100 supplementary pages. The better plan is a split. The present article covers unique-label classification. Companion A covers the sharp list-game frontier and is the natural home of the chartered headline. A statistical note on estimating the redesign gap and an article on reference purchase and certification remain possible later, but neither is ready.",
+      "connections": "Shared object: at each observation a paid binary decoder is a list of at most two actions. With unique labels, coloring the reply label serves two lists at once. With overlapping acceptable sets, the acceptable endpoints of two lists can be independent bits that one answer cannot carry. This explains why F057 and F063 give free reuse while F066, F058 and F061 give a price. Regimes: F002, F004, F057, F060, F062 and F071 use constant-rate purchase, with F071 also allowing general actions and channels. F055 and F068 charge the worst state under adaptive purchase. F063, F065, F069 and most experiments fix an average budget and measure error. These quantities must not be interchanged. Reuse conventions: the exact conditional lottery, question-wise thinning and redistribution over the support are different restrictions, and F068 shows that the choice can change the answer. Dependencies: F062 and F071 sharpen the two upper factors in current Theorem 2, F060 explains when that penalty vanishes, and F055 tests whether both conclusions survive adaptive purchase. Within Companion A, F005 supports F006, F008, F056, F058, F061 and F067. Corrections, not new results: F069 repairs F059, F068 repairs F064 and F067 repairs the audit of F070. F072 is contained in F058. Three effects must stay separate in the data. Selection changes the question, routing changes who is reviewed, and refitting changes the decoders. Most gains over uniform review come from routing with refitting. F049 is the only record that directly measures the paper's purchase ratios. It finds median exact-reuse premiums of about 1.12 and 1.20, nearly removed by one point of slack, and this partly contrary result is missing from the manuscript. F048 is the closest empirical analogue of the reuse theorem because its questions depend on the prediction. Duplicated evidence: F018, F019 and F047 share one development gap, F021, F022 and F024 share essentially one zero contrast, F025 repeats F012 to F014, and F026, F028, F034 and F036 describe one CIFAR-10H test. None of these is replication.",
+      "recommendation": "Keep the current unique-label story and strengthen it, without merging the list-game theory. First, extend the reuse theorem to arbitrary routing, budgets and mean safeguards under perfect replies, defining thinning explicitly. Second, replace the upper bound min{K-1, 1/eta} at target one half by min{K-1, 1+1/(2 eta)}, prove sharpness in the two separate limits, and keep the existing order-matching lower bound for joint dependence on K and eta. My hand check of the two sharpness constructions at target one half found no error, but it is not certification. Third, keep the inherited-lottery theorem and weighted test, stating that the bad optimum exploits dominated slack and that Pareto-efficient optima remain open. Fourth, add one compact boundary paragraph with three witnesses: overlapping actions (17/26 versus 1/2), a fixed mask (five points of error), and arbitrarily small noise under exact optimality (3/280). Fifth, refocus the main experiments on the plug-in purchase premiums, prediction-conditioned refitting, the failed image confirmation and the failed transfer to new people. Move the three threshold studies to the supplement with one summary sentence in the main text. Give every distinct completed registered test one row in a supplementary ledger, including reversals, guard breaches and inconclusive assays, and disclose repeated use of the CIFAR archives. Claim no practical saving, equivalence or prevalence. State that the noisy reuse guarantee needs a margin that has not been checked on the recorded data. Merge the repeated model statements and theorem restatements in the supplement. Develop Companion A next from F058, F061, F067 and F068.",
+      "sections": [
+        "Main 1. Introduction: one question, two decision rules",
+        "Main 2. Model: question selection, routing, refitting and three commitments",
+        "Main 3. Reuse by two-coloring: noisy constant-rate bound and noiseless extension to any routing and budget",
+        "Main 4. Sharp price of branch floors in label count and tolerance",
+        "Main 5. Inherited optima and the weighted budget test",
+        "Main 6. Where reuse fails: overlapping actions, fixed masks and noise under exact optimality",
+        "Main 7. Recorded data: purchase premiums, conditional refits and the failed image confirmation",
+        "Main 8. Budgets that fail on unseen participants",
+        "Main 9. Discussion, limits and prospective test",
+        "Supplement A. Related work and notation",
+        "Supplement B. Policy classes, attainment, thinning and cost conventions",
+        "Supplement C. Coloring lemma, reuse proofs, safeguard repair and continuity in noise",
+        "Supplement D. Branch-floor upper bounds, order-matching family and sharp constructions",
+        "Supplement E. Total-variation control of the branch-floor price",
+        "Supplement F. Adaptive purchase with worst-class cost, if its check is completed",
+        "Supplement G. Inherited-lottery construction and weighted-test proof",
+        "Supplement H. Noise examples and exact slack curve",
+        "Supplement I. Overlapping-action and fixed-mask witnesses",
+        "Supplement J. Data, fitting, solver settings and numerical checks",
+        "Supplement K. Image confirmation, CIFAR-10H frozen test and purchase-premium protocol",
+        "Supplement L. Participant transfer and threshold studies",
+        "Supplement M. Ledger of exploratory, failed and inconclusive tests",
+        "Supplement N. Limitations and availability statements"
+      ],
+      "blockers": [
+        "The charter headline (identical free laws, factor two for one bit) and its Raman and Darcy boundary tests describe Companion A and a separate transfer topic, not this manuscript. The charter must be revised, or the paper switched, before drafting.",
+        "Sharp branch-floor theorem: complete proofs from F062 and F071 must be written under the manuscript's own model. The F071 lower bound must be proved explicitly for one freely designed noiseless bit, because the comparison left that version without an independent proof.",
+        "Extended reuse theorem: exact-lottery reuse and thinned reuse must be defined separately. The routing, budget and safeguard extension holds under thinning and must not be attributed to the exact-lottery price R.",
+        "F055 is still in dispute. Include it only after restricting the universal bound to tolerance at most one, correcting the noisy success identity for replies outside the label set, and stating conditional decoder independence.",
+        "F048 and F049 lack full protocols in the supplied manuscript. Recover the question and lottery classes, targets, safeguards, calibration, paired records and medians before using them in the main text. If this fails, report them only in the ledger with that gap stated.",
+        "The code availability, data availability and AI use statements are placeholders and block release."
+      ],
+      "placements": {
+        "F001": [
+          "SUPPLEMENT",
+          "Explains the identical full and separate refit rows. The separate refit drops branch constraints, so the tie is not policy equivalence."
+        ],
+        "F002": [
+          "MAIN",
+          "Exact feasibility test and linear program for an inherited lottery. Limited to perfect replies, a fixed rate and classwise floors."
+        ],
+        "F003": [
+          "COMPANION",
+          "Imperfect-reference program belongs to the reference-purchase topic. Its signal model and proof must be recovered first."
+        ],
+        "F004": [
+          "MAIN",
+          "Theorem 3: equally good full-review optima cost 4/(n+6) versus 1/2. State that the bad optimum uses dominated slack."
+        ],
+        "F005": [
+          "COMPANION",
+          "Companion A foundation: k-answer questions as k-action lists with overlapping acceptable sets."
+        ],
+        "F006": [
+          "COMPANION",
+          "Companion A criterion for equality of joint and mixed standalone values. It belongs to the list game."
+        ],
+        "F007": [
+          "COMPANION",
+          "Purchase floor with a completion requirement and error ceiling is a different objective, suited to the reference-purchase article."
+        ],
+        "F008": [
+          "COMPANION",
+          "Companion A headline for separate design. It needs overlapping actions, since unique labels with identical laws give no penalty."
+        ],
+        "F009": [
+          "COMPANION",
+          "Sequential Gaussian certification with known noise and valid bias bounds is unrelated to one-bit reuse. Reference-purchase topic."
+        ],
+        "F010": [
+          "SUPPLEMENT",
+          "Both strategies use mask 9 in every fold, so the wearable contrast reflects decoders and budgets, not question redesign."
+        ],
+        "F011": [
+          "SUPPLEMENT",
+          "Ledger: blog gain over refit is 0.005, one rival wins, and the spending gap is 0.156. No matched advantage."
+        ],
+        "F012": [
+          "SUPPLEMENT",
+          "Air threshold study: no gain from question choice. Routing reverses at quarter budget with harm to overall error."
+        ],
+        "F013": [
+          "SUPPLEMENT",
+          "Household threshold study: same threshold throughout. The gain comes from routing with refitting only."
+        ],
+        "F014": [
+          "SUPPLEMENT",
+          "Phone threshold study: same threshold throughout. The half-budget routing range crosses zero."
+        ],
+        "F015": [
+          "SUPPLEMENT",
+          "Ledger: multi-channel air test reversed strongly on held-out data despite positive development gains. Keep visible."
+        ],
+        "F016": [
+          "SUPPLEMENT",
+          "Ledger: hydraulic test ties the matched refit and breaches the mean-error allowance."
+        ],
+        "F017": [
+          "SUPPLEMENT",
+          "Ledger: bike-demand test shows zero gain over refit. The gain over the lottery baseline is not a redesign gain."
+        ],
+        "F018": [
+          "SUPPLEMENT",
+          "Ledger: failed structural diagnostic with pooled gain near zero. Same development fit as F047, not replication."
+        ],
+        "F019": [
+          "EXCLUDE",
+          "Duplicate of F018 with the same gain and development gap. Cite its failed diagnostic in the F018 row."
+        ],
+        "F020": [
+          "SUPPLEMENT",
+          "Ledger: negative mean gain against the near-optimal refit, with wide uncertainty and few groups."
+        ],
+        "F021": [
+          "EXCLUDE",
+          "Duplicate of the F024 zero contrast and quarter-budget value on the same archive. Replaced by F024."
+        ],
+        "F022": [
+          "SUPPLEMENT",
+          "Ledger: the locked-routing mechanism check reversed by 3.5 points. This is direct contrary evidence for the proposed diagnostic."
+        ],
+        "F023": [
+          "SUPPLEMENT",
+          "Ledger: occupancy test gives zero gain over refit in one room. Its safety bound is uninformative."
+        ],
+        "F024": [
+          "SUPPLEMENT",
+          "Ledger representative for the zero half-budget contrast and small quarter-budget gain. Reused archive."
+        ],
+        "F025": [
+          "EXCLUDE",
+          "Aggregate duplicate of F012 to F014. Fold its fitting protocol into the threshold-study methods."
+        ],
+        "F026": [
+          "SUPPLEMENT",
+          "Frozen CIFAR-10H test at constant rate: positive point gains, but both intervals cross zero. Unresolved, not confirmation."
+        ],
+        "F027": [
+          "EXCLUDE",
+          "Replay log for an earlier acquisition algorithm, with undefined policies and small mismatches. Not evidence for this question."
+        ],
+        "F028": [
+          "SUPPLEMENT",
+          "Development fits for the F026 test. Report beside held-out results as selection data only."
+        ],
+        "F029": [
+          "EXCLUDE",
+          "Forecast counts lack definitions of rules, truth and design. Recover the protocol before any use."
+        ],
+        "F030": [
+          "COMPANION",
+          "Numerical values of the purchase floor and imperfect-reference price. Depends on F003 and F007."
+        ],
+        "F031": [
+          "COMPANION",
+          "Companion A examples: one strict joint gain, one case where the bound is not attained, and ties in all workflow cases."
+        ],
+        "F032": [
+          "COMPANION",
+          "Reference-purchase topic: elaborate policies tie or lose to simple reference purchase. Keep as negative evidence."
+        ],
+        "F033": [
+          "COMPANION",
+          "Reference-price crossover simulation. It studies certification cost, not question reuse."
+        ],
+        "F034": [
+          "SUPPLEMENT",
+          "Frozen protocol for the CIFAR-10H test. Required to interpret F026."
+        ],
+        "F035": [
+          "COMPANION",
+          "Feasibility of noisy binary questions under a completion requirement. Depends on the reference-purchase model."
+        ],
+        "F036": [
+          "SUPPLEMENT",
+          "Numerical replay of F026 and F028 plus near-tied masks. A computation check, not replication."
+        ],
+        "F037": [
+          "COMPANION",
+          "Raman, workflow and Darcy error-radius failures test certification transfer. No one-bit policy is evaluated."
+        ],
+        "F038": [
+          "EXCLUDE",
+          "Early blog screen superseded by the fuller F011 analysis of the same archive."
+        ],
+        "F039": [
+          "EXCLUDE",
+          "Early air screen superseded by F015 and F012. Mention its near-zero result in the F015 row."
+        ],
+        "F040": [
+          "EXCLUDE",
+          "Early hydraulic screen superseded by F016. It also failed the mean-error guard."
+        ],
+        "F041": [
+          "EXCLUDE",
+          "Early bike screen superseded by F017. It also failed the mean-error guard."
+        ],
+        "F042": [
+          "SUPPLEMENT",
+          "Ledger: only traffic record. Zero gain over refit and a small routing gain. Exploratory."
+        ],
+        "F043": [
+          "MAIN",
+          "Failed image confirmation: 0.124 points against a one-point margin, two wins and two losses, frequent guard breaches."
+        ],
+        "F044": [
+          "MAIN",
+          "Failed transfer confirmation: fewer requests, but no joint pass, one separate pass and no paired successes."
+        ],
+        "F045": [
+          "SUPPLEMENT",
+          "Ledger: asymmetric-loss household test refuted a five-point review saving at every development budget."
+        ],
+        "F046": [
+          "SUPPLEMENT",
+          "Measures the value of prediction-dependent questions over static masks. Gains fall below one point and guards fail."
+        ],
+        "F047": [
+          "SUPPLEMENT",
+          "Richest record of the static-mask null, including the cost of one-bit compression. Shares the F018 fit."
+        ],
+        "F048": [
+          "MAIN",
+          "Closest empirical analogue of the reuse theorem: conditional refit trails joint design by 0.14 points. Protocol must be recovered."
+        ],
+        "F049": [
+          "MAIN",
+          "Only recorded-data purchase ratios: exact reuse costs more, and one point of slack nearly removes it. In-sample; protocol needed."
+        ],
+        "F050": [
+          "SUPPLEMENT",
+          "Ledger: shared-lottery wearable test inconclusive. The assay gate failed and nine people cannot resolve one point."
+        ],
+        "F051": [
+          "SUPPLEMENT",
+          "One favorable shared lottery served all air budgets. It bounds the tie effect there but does not test a bad inherited tie."
+        ],
+        "F052": [
+          "SUPPLEMENT",
+          "Favorable exploratory signal in three flagged groups at quarter budget. Pair it with the later weaker confirmation."
+        ],
+        "F053": [
+          "SUPPLEMENT",
+          "Ledger: zero gap by identical policies, with a 2.7-point band. It cannot support equivalence."
+        ],
+        "F054": [
+          "SUPPLEMENT",
+          "Refuted joint-routing claim: routing carries the in-distribution gain, and transfer reverses it with guard failure."
+        ],
+        "F055": [
+          "SUPPLEMENT",
+          "Extends reuse and the free-floor penalty to adaptive worst-class cost. Conditional on the three repairs listed in blockers."
+        ],
+        "F056": [
+          "COMPANION",
+          "Companion A tolerance laws, linear for branch floors and square-root for reuse. Fix unused-branch and domain conventions."
+        ],
+        "F057": [
+          "MAIN",
+          "Source of Theorems 1 and 2. Use the manuscript's corrected domination argument and complete proofs."
+        ],
+        "F058": [
+          "COMPANION",
+          "Companion A core result: complete binary fixed-rate frontier. The informal comparison matched, but the kernel check stalled."
+        ],
+        "F059": [
+          "EXCLUDE",
+          "Superseded by F069. The lottery claim fails when the partition is independent only of the observation."
+        ],
+        "F060": [
+          "SUPPLEMENT",
+          "Keep the total-variation bound and its sharpness, which show when branch floors are cheap. Omit the repeated growth example."
+        ],
+        "F061": [
+          "COMPANION",
+          "Companion A core result: reuse alone attains the sharp k-answer ratio when acceptable sets overlap."
+        ],
+        "F062": [
+          "MAIN",
+          "Sharp K-1 branch-floor factor at target one half. Put the full proof in the supplement and qualify list equivalence."
+        ],
+        "F063": [
+          "MAIN",
+          "Extends noiseless reuse to any routing and safeguard, and shows small noise can break exact reuse. Uses thinned lotteries."
+        ],
+        "F064": [
+          "EXCLUDE",
+          "The printed divergent family has a wrong compulsory optimum. Replaced by the corrected F068."
+        ],
+        "F065": [
+          "COMPANION",
+          "Minimax estimation of the redesign gap is a separate statistical question. Its informative example needs a conditional coupling."
+        ],
+        "F066": [
+          "SUPPLEMENT",
+          "Finite witness that unique correctness matters: overlapping actions raise purchase from 1/2 to 17/26 despite refitting."
+        ],
+        "F067": [
+          "COMPANION",
+          "Companion A square-root slack law with corrected finite certificates. Replaces F070."
+        ],
+        "F068": [
+          "COMPANION",
+          "Companion A boundary: informative adaptive purchase makes the capped reuse ratio unbounded. Replaces F064."
+        ],
+        "F069": [
+          "SUPPLEMENT",
+          "Eight-class fixed-mask witness matching the experimental restriction. Omit lottery and ten-class variants unless fully proved."
+        ],
+        "F070": [
+          "EXCLUDE",
+          "Same theorem as F067, whose revision repairs the disputed reconstruction and supplies exact finite rates."
+        ],
+        "F071": [
+          "MAIN",
+          "Sharp tolerance factor 1+1/(2 eta) at target one half. Use only the freely designed one-bit part, with a complete proof."
+        ],
+        "F072": [
+          "EXCLUDE",
+          "Contained in F058, which covers all positive joint rates including those from 1/3 to 1."
+        ]
+      }
+    }
+  },
+  "differences": [
+    "F002",
+    "F003",
+    "F004",
+    "F005",
+    "F006",
+    "F007",
+    "F008",
+    "F009",
+    "F011",
+    "F012",
+    "F013",
+    "F014",
+    "F015",
+    "F016",
+    "F017",
+    "F018",
+    "F019",
+    "F020",
+    "F022",
+    "F023",
+    "F024",
+    "F026",
+    "F028",
+    "F030",
+    "F031",
+    "F032",
+    "F033",
+    "F034",
+    "F035",
+    "F036",
+    "F037",
+    "F042",
+    "F045",
+    "F046",
+    "F047",
+    "F048",
+    "F049",
+    "F050",
+    "F051",
+    "F052",
+    "F053",
+    "F054",
+    "F055",
+    "F056",
+    "F057",
+    "F058",
+    "F060",
+    "F061",
+    "F062",
+    "F063",
+    "F065",
+    "F066",
+    "F067",
+    "F069",
+    "F071"
+  ],
+  "decision": {
+    "thesis": "The strongest self-contained scientific contribution is a sharp theory of the purchase cost of two different commitments. In finite decision problems with nonempty, potentially overlapping acceptable-action sets, identical free-observation laws, compulsory completion and one freely designed noiseless k-answer question, requiring separately minimax branches and retaining a favorably chosen compulsory-optimal question lottery with unrestricted decoder refitting have the same sharp worst-case purchase-ratio supremum, 1/[1−(1−1/k)^(k−1)]. For one bit, the complete fixed-rate frontier distinguishes the limiting factor of two from the maximum absolute saving of one quarter. Approximate optimality then separates the commitments through linear and square-root changes in their respective worst-case ratios. The supplied derivations support developing this as the primary theory article, subject to the proof checks below. The recorded experiments establish no reliable practical saving at matched deployment quality.",
+    "alternative": "The strongest competing allocation retains the current manuscript's unique-label classification story. Its central result is that two candidate pairs can share a locally chosen noiseless bit, making favorable question reuse free after refitting even though independently optimizing the decision rules can be expensive. The sharp label-count frontier, variation bounds, inherited-lottery diagnostic and corrected fixed-partition examples substantially strengthen that article. Two reviews favor classification as the primary paper, while one favors the acceptable-set frontier. I favor the latter because it answers the purchase-ratio question directly, contains matching extremal constructions across several operating regimes and distinguishes exact from approximate commitment. Classification deserves a substantial companion article. A further companion should address noisy conditional questions and statistical estimation of the redesign gap. The sequential certification and historical-radius work remains a separate, conditional research project. A single combined article would obscure the different cost conventions, policy classes and mechanisms, while exceeding a reasonable supplementary theory burden.",
+    "connections": "All retained theory begins with randomized finite decision rules, statewise success constraints and compulsory action. Freezing private randomness before observing an answer bounds a decoder's success by coverage of its output list. An unrestricted noiseless question can realize that coverage when the question itself is freely chosen. This reduction does not imply equality of arbitrary attainable success vectors or preserve coverage after a particular partition has been fixed. In the identical-free-law model, let J be the joint minimum purchase probability, S_eta the minimum under deployed branch floors x−eta and y−eta, and R_eta the minimum under a compulsory lottery admitting success y−eta with purchased question masses p_f≤lambda_f and unrestricted decoder refitting. For matched tolerances in this model, J≤R_eta≤S_eta because the deployed paid rule witnessing the separate floor can itself certify eligibility. At zero tolerance S_0≤(t−x)/(y−x), with possible strict inequality under favorable standalone ties. The common least-favorable-prior criterion concerns equality with this interpolation and must remain distinct from separate-policy optimality. Proportional reuse, questionwise thinning and redistribution over support have different feasible sets. The exact lower constructions can survive stronger redistribution, whereas positive-slack results require explicit mass constraints. F005 and the historical F008 lead to F061's forced-partition argument for all k and F058's complete binary frontier. F056 establishes the distinct small-tolerance behavior, and F067 supplies the corrected exact half-purchase refinement. In unique-label classification, identical free laws allow uniform guesses and lists to attain both standalone and joint bounds, eliminating the separate-design penalty. With informative free observations, two decoder pairs can share a local coloring, yet branch floors can be costly. Overlapping acceptable sets instead permit independent endpoint orientations that a single inherited answer cannot generally disclose. F068 shows how informative adaptive purchase can magnify this obstruction. F069 isolates the additional restriction of one partition shared across observations. F063 and F065 connect noise-sensitive eligibility to estimation of population optima. Constant purchase probability, maximum statewise purchase probability and expected expenditure are distinct objectives. Fixed-budget error gaps cannot be read as minimum-purchase ratios. Empirically, selection changes the available question, routing changes who receives it, and refitting changes the decisions conditional on available information. A comparison releasing multiple choices identifies their combined effect. The current image separate-refit comparator releases branch floors, and its aggregate tie with full refit establishes neither policy identity nor the absence of a separate-design cost.",
+    "recommendation": "Develop the acceptable-set frontier as the primary paper, with the general k-answer result, complete binary frontier and tolerance split carrying the main argument. Retain a short classification contrast to explain the boundary and a compact account of both unsuccessful confirmations. Place the corrected half-rate refinement and conditional recorded-law purchase analysis in the supplement. Use the current manuscript as the foundation of an informative-classification companion, including the inherited-lottery result, sharp branch prices, adaptive purchasing and fixed-partition obstruction. Develop noisy refitting and statistical estimation as a distinct companion with the most relevant conditional-question and transfer experiments. Preserve all negative and inconclusive outcomes through a deduplicated evidence ledger, even where the underlying record is excluded from substantive reporting. I disagree with treating the empirical archive as uniformly establishing routing sufficiency, with calling occupancy a confirmed safeguarded null, and with treating supplied verification labels as formal proof. The positive three-group scarce-budget result and the exact recorded-law refit premium prevent a blanket empirical null. The failed confirmations prevent a practical superiority claim. Drafting of the primary mathematical argument becomes appropriate once its policy definitions are frozen and the connected proofs of F005, F008, F061, F058 and F056 have passed the specified checks. F067 and any incomplete empirical extension may be deferred without delaying that core. Drafting the complete proposed article additionally requires reproducible records for every reported experiment and an explicit accounting of the two failed confirmations. No new positive experiment is required for a theory article. Reassess the allocation if supplementary theory approaches 100 pages, moving self-contained extensions into companions before compressing any proof. Use separate writing calls for the dependency blocks below, completing each proof before proceeding. No literature priority, formal correctness certification or empirical prevalence judgment is implied.",
+    "sections": [
+      "Define finite states, actions, acceptable sets, success, completion, private randomness and question timing.",
+      "Define J, S_eta, R_eta, favorable ties, unused branches, proportional reuse, capped thinning and support redistribution.",
+      "Establish feasibility, compactness, attainment, decoder-range domination and attainable list coverage.",
+      "Prove finite minimax duality, standalone interpolation, the common-prior criterion and the policy-class inclusions.",
+      "Derive the universal k-answer ratio ceiling and strict finite nonattainment.",
+      "Construct the general k-answer extremizers and certify singleton, joint and compulsory values.",
+      "Prove forced endpoint disclosure, exclude competing decoder ranges and bound every possible refit.",
+      "Complete the general k-answer limiting argument and the finite ternary certificate.",
+      "Derive the binary rare-purchase secant inequality and optimize over singleton success and target.",
+      "Derive the complementary binary prior inequality and reconcile the two bounds at one third.",
+      "Construct matching binary families and prove rigidity, attainable rates, nonattainment and endpoint behavior.",
+      "Deduce the distinct relative and absolute extrema and give a finite rational illustration.",
+      "Establish the branch-tolerance upper bound, both branch-floor checks and its matching lower family.",
+      "Establish the capped-refit tolerance upper bound, independent-orientation lower family and rational certificate.",
+      "Develop the corrected half-rate tolerance refinement through its universal mixture, finite dual certificate and matching limits.",
+      "Explain the unique-label boundary and identify the assumptions changed by informative predictions, fixed questions and noisy replies.",
+      "Define empirical estimands and distinguish selection, routing, decoder refitting and standalone commitment.",
+      "Report the failed image and participant-transfer confirmations with all safeguard and feasibility outcomes.",
+      "Document conditional recorded-law analyses, reproducibility checks, archive overlap and the negative evidence ledger.",
+      "State remaining mathematical and empirical questions without extending the proved regimes."
+    ],
+    "blockers": [
+      "The current manuscript proves a different model from the proposed primary article. Freeze the acceptable-set model explicitly, including noiseless state questions, identical free laws, full completion, finite alphabets, independent private randomness, favorable ties and the treatment of unused branches. Do not transfer the charter's factor of two to ordinary unique-label classification.",
+      "Reconstruct F005 and F008 as complete arguments using the supplied F061 and F058 derivations. Historical summaries alone are insufficient. Define separate design by simultaneous standalone floors and favorable optimization over all qualifying policies. Establish the policy inclusions directly. F006's common-prior criterion requires its own minimax equality proof if retained.",
+      "For F061, check the integer family parameters, all mixed-list coverage inequalities, strict exclusion of alternative ranges, independence conditional on block occupancy, partial redirection of answer positions, finite ternary arithmetic and finite nonattainment. Preserve the distinction between a question's partition and its original decoder.",
+      "For F058, verify the positive-part secant, positivity of the denominators, both target-optimization branches, the full-support prior, matching family and equality conditions. The intended binary supremum is 2j(1−j−j²)/(1−3j²) below one third and j(2−j) thereafter. Prove extension to real j by rational approximation preserving the exact target and joint rate, or restrict the statement to rational j. Keep the single-occupancy construction distinct from F072's double-occupancy variant.",
+      "For F056, check both floors in the upper mixture, all normalization and thinning inequalities, the independent-orientation lower bound and the n=16 witness's answer orientation. State the range 0≤eta≤1/256. The proposed results are sup S_eta/J=2/(1+4eta/3) and sup R_eta/J=2−Theta(sqrt(eta)). The sharp global square-root coefficient is unresolved. Exact recovery when eta≥Jy is sufficient and has not been shown necessary.",
+      "Use F067 for the half-rate refinement. Verify its adjusted prior parameter, exceptional X-pair calculation, coupled compulsory and refitted decoder inequality, feasible reusable masses, saturation at one half, strictness and order of limits. The exact formula is restricted to 0≤eta≤10^−4. The withdrawn finite attainment of y=3/5 and finite universal reuse ceiling of 7/9 must remain withdrawn.",
+      "For the classification companion, qualify F057's coverage claims by domination, specify conditional mass caps and normalization, and keep the noisy constant-rate argument separate from adaptive thinning. F055 requires finite alphabets, explicit independence of routing from the free decoder's coin conditional on the observation, the appropriate noisy success identity and a tolerance bound restricted to eta≤1.",
+      "For F062 and F071, establish the common policy model before combining bounds. Check both conditional-frontier constructions, singleton conversion, prior attainment and the K≥3 binary fixed-target restriction. At target one half the stronger tolerance bound 1+1/(2eta) has the proposed sharp large-K interpretation for 0<eta<1/2. Its freely designed-bit lower construction needs an explicit two-output null-symbol argument. Do not claim joint sharpness of the minimum of two separately sharp bounds without a matching result.",
+      "Qualify the current manuscript's fixed-positive-noise open question. Marginal statewise error bounded away from zero may be placed on observations where it does not change the useful bit or decision. Check such a construction before claiming an unresolved marginal-noise regime. Persistent decision-relevant noise requires an additional assumption.",
+      "For F068, use the repaired naming probability and recompute both the printed and corrected block experiments separately. Verify the early and adaptive sampling implementations, fixed-target transformation, capped-versus-support prices and tolerance thresholds. The stronger relative-slack threshold mentioned only in a comparison lacks a supplied derivation and must be withheld.",
+      "For F069, require exogenous lottery independence from the joint label-observation experiment. Check the parity and triangle bounds, the exceptional coloring, exact ten-class feasible policies and prevalence-weighted safeguard. The deterministic one-point separation does not extend to the ten-class exogenous lottery at the same tolerance.",
+      "For the statistical companion, check F063's noise discontinuity and unchanged-safeguard repairs. In F065 verify the full-review dual calculation, interior-law construction, plug-in repair, two-point lower bound and endpoint extension. The optional informative example requires response independence from the label conditional on group and observation. Estimating an optimum difference does not establish deployment generalization.",
+      "F043 and F044 require their complete existing protocols, fitted policy outputs, solver tolerances, split and participant assignments, paired outcomes, safeguard denominators and evaluation adjustments to accompany any retained reporting. Preserve their original primary endpoints and failures. Numerical repetition and overlapping splits do not establish independent replication.",
+      "F049 needs group-level tables, target definitions, exact lottery and decoder restrictions, optimization tolerances, median calculations, denominator checks and pooled refit sensitivity. F048 needs its conditional question classes, eligibility tolerances, calibration and common evaluation-budget rules. Without these, retain only clearly identified preliminary findings in the evidence ledger.",
+      "Several exploratory studies supply aggregate metrics without individual flags, intervention definitions, uncertainty calculations or complete experimental records. Recover those items before making subgroup, equivalence, continuum-frontier or safeguard claims. Keep affected records conditional or excluded. In particular, F023's safety_upper of 2.0 cannot certify safety.",
+      "Raman, workflow and simulated Darcy require complete definitions of the acquisition procedure, error radius, endorsement rule, data or simulation generation, transfer splits, dependence units and checks. The inherited tables currently support only a descriptive warning. They cannot substantiate the one-bit purchase theory.",
+      "All mathematical comparison reports, dispute dispositions, verification labels and numerical replays are provisional evidence. No model agreement replaces a connected proof. The scope choice is disputed, and the supplied records establish neither literature priority nor independent experimental confirmation."
+    ],
+    "placements": {
+      "F001": [
+        "SUPPLEMENT",
+        "Audit alongside F043. Verify the 16 aggregate ties and explain that separate refitting releases branch floors. Aggregate equality does not establish policy identity."
+      ],
+      "F002": [
+        "COMPANION",
+        "The informative-classification article should retain the weighted feasibility criterion, convex separation argument and fixed-lottery LP under perfect replies."
+      ],
+      "F003": [
+        "EXCLUDE",
+        "The historical imperfect-reference LP lacks the full signal model, policy constraints and derivation. Recover these before any separate reference-purchase study."
+      ],
+      "F004": [
+        "COMPANION",
+        "Core inherited-lottery result for classification. Preserve rates 4/(n+6) and 1/2, the K−1 ceiling and the dominated-slack limitation."
+      ],
+      "F005": [
+        "MAIN",
+        "Foundational reduction to lists of at most k actions. Prove coordinatewise domination and achievable coverage separately, including randomization and compulsory completion."
+      ],
+      "F006": [
+        "SUPPLEMENT",
+        "Prove the common least-favorable-prior criterion for interior budgets and distinguish interpolation equality from optimality of separate policies with favorable ties."
+      ],
+      "F007": [
+        "EXCLUDE",
+        "The partial-completion purchase floor has a different feasibility objective and is available only as a summary. It cannot anchor the compulsory-completion theorem."
+      ],
+      "F008": [
+        "MAIN",
+        "Historical separate-design contribution. Reconstruct the sharp k-answer ratio and binary quarter-saving result, distinguishing their operating points and later refitting extensions."
+      ],
+      "F009": [
+        "COMPANION",
+        "Potential sequential-certification article only after recovering the Gaussian sampling assumptions, bias bounds, confidence sequence and complete time-uniform proof."
+      ],
+      "F010": [
+        "SUPPLEMENT",
+        "Verify mask 9 at the selected rates and full access in F044. This post-fit audit helps distinguish decoder and budget changes from question selection."
+      ],
+      "F011": [
+        "COMPANION",
+        "BlogFeedback exploratory boundary. Preserve the 0.53-point refit gain, negative strongest-rival contrast, 15.6-point spending mismatch and inadequate effective block support."
+      ],
+      "F012": [
+        "COMPANION",
+        "Classification threshold study. Exact refit tie, quarter-budget routing reversal of −1.31 points and overall harm of 1.21 points defeat the primary prediction."
+      ],
+      "F013": [
+        "COMPANION",
+        "Household threshold study. Zero selection gain and positive routing-with-refitting contrasts at both budgets, limited to one household and temporal split."
+      ],
+      "F014": [
+        "COMPANION",
+        "Phone threshold study. Zero selection gain and modest routing effects, with the half-budget range crossing zero. Keep distinct from F044's activity archive."
+      ],
+      "F015": [
+        "COMPANION",
+        "Heterogeneous air channels show severe adverse transfer despite favorable development contrasts. Recover channel definitions and spending adjustments before interpreting the reversal."
+      ],
+      "F016": [
+        "COMPANION",
+        "Hydraulic monitoring ties the matched adaptive rival and breaches the mean safeguard. The apparent gain against a weaker global comparator cannot identify selection."
+      ],
+      "F017": [
+        "COMPANION",
+        "Bike demand ties adaptive refitting despite a 6.13-point lottery contrast. Verify comparator resources, channel switching and temporal drift before attribution."
+      ],
+      "F018": [
+        "EXCLUDE",
+        "Overlaps F019 and F047. Preserve the near-zero pooled redesign contrast and positive guard excess in their archive history. Missing flagged records prevent the conditional test."
+      ],
+      "F019": [
+        "COMPANION",
+        "Representative composition diagnostic with slightly negative pooled redesign and positive routing gain. Recover group flags, matched selectors, controls and all breaches before interpreting enrichment."
+      ],
+      "F020": [
+        "COMPANION",
+        "Distinct near-mask diagnostic produced adverse redesign and selection estimates with wide uncertainty. Require individual strata and ranking outcomes before claiming predictive value."
+      ],
+      "F021": [
+        "EXCLUDE",
+        "Overlapping zero-gain account covered by F022 and F024. Preserve its failed half-budget margin and positive guard excess without counting another replication."
+      ],
+      "F022": [
+        "COMPANION",
+        "Retain the failed mechanism intervention. Pooled redesign is zero, the locked-router contrast reverses by 3.53 points and free-decoder release gains only 0.28 points."
+      ],
+      "F023": [
+        "COMPANION",
+        "Single-room occupancy ties the refitted rival. Verify provenance, temporal support and the safety calculation. The reported safety upper bound prevents a safeguarded-null conclusion."
+      ],
+      "F024": [
+        "COMPANION",
+        "Displacement diagnostic gives zero primary redesign and locked gains with safeguard failures. Recover group-level flags and retain the weak quarter-budget sensitivity separately."
+      ],
+      "F025": [
+        "EXCLUDE",
+        "Campaign rollup duplicates F012–F014. Incorporate its common protocol there and preserve the zero-of-three quarter-budget outcome."
+      ],
+      "F026": [
+        "COMPANION",
+        "Frozen CIFAR-10H evaluation. Gains of 2.24 and 1.27 points have simultaneous intervals crossing zero, alongside macro-error harm. Report jointly with F028, F034 and F036."
+      ],
+      "F027": [
+        "EXCLUDE",
+        "Unspecified inherited acquisition comparison with several replay discrepancies and insufficient definitions of objectives, sampling and policies."
+      ],
+      "F028": [
+        "COMPANION",
+        "Development component of F026. Preserve masks 448 and 481 and distinguish selection on development observations from held-out performance."
+      ],
+      "F029": [
+        "EXCLUDE",
+        "Forecast-count table lacks the generating law, truth definition, decision rules and dependency structure necessary to interpret the counts."
+      ],
+      "F030": [
+        "EXCLUDE",
+        "Historical reference frontier requires the missing completion model, state matrix and imperfect-channel definitions from F003 and F007."
+      ],
+      "F031": [
+        "SUPPLEMENT",
+        "Conditional illustration of F006. Recover the acceptable sets and recompute the ten and special cases. Preserve equality across all workflow rows and the difference between the standalone bound and actual separate policy."
+      ],
+      "F032": [
+        "EXCLUDE",
+        "Sequential acquisition table lacks stopping and sampling specifications. Several elaborate policies tie or lose to reference purchase, and completion varies substantially."
+      ],
+      "F033": [
+        "EXCLUDE",
+        "Price and bias sweeps lack error denominators, stopping rules and the cost convention. Apparent savings with poor completion cannot support a purchase-ratio claim."
+      ],
+      "F034": [
+        "COMPANION",
+        "Frozen protocol needed for F026. It defines constant review, mask enumeration, mask-specific standalone comparisons and simultaneous bootstrap inference without the later macro safeguard."
+      ],
+      "F035": [
+        "EXCLUDE",
+        "Workflow question feasibility table overlaps F030 and lacks the exact restricted menu, response law and completion constraints."
+      ],
+      "F036": [
+        "COMPANION",
+        "Numerical audit accompanying F026 and F028. Retain the replay tolerances and exploratory neighboring-mask checks as computational checks only."
+      ],
+      "F037": [
+        "COMPANION",
+        "Conditional historical-radius transfer study. Raman misses rise from 341 to 2148 of 7140 and simulated Darcy misses from 6 to 20 of 120 at the 0.9 setting despite few wrong endorsements. Recover full protocols and retain adverse workflow outcomes."
+      ],
+      "F038": [
+        "EXCLUDE",
+        "Earlier BlogFeedback screen overlaps F011. Preserve its zero refit gain and wide routing sensitivity in the study history."
+      ],
+      "F039": [
+        "EXCLUDE",
+        "Earlier air screen overlaps F012 and F015. Its zero refit contrast and small routing reversal do not independently establish a boundary."
+      ],
+      "F040": [
+        "EXCLUDE",
+        "Earlier industrial screen superseded by F016. Preserve its failed mean safeguard and broad routing uncertainty."
+      ],
+      "F041": [
+        "EXCLUDE",
+        "Earlier rental-demand screen overlaps F017. Preserve its adverse routing contrast and excessive mean harm, with protocol differences documented."
+      ],
+      "F042": [
+        "EXCLUDE",
+        "Traffic has only an incomplete exploratory screen. Record the zero refit gain and positive routing contrast in the search history without elevating them to a completed study."
+      ],
+      "F043": [
+        "MAIN",
+        "Failed CIFAR-100N confirmation. Half-budget redesign gained 0.124 points against a one-point requirement, with two split wins, two losses and 47 of 80 joint safeguard breaches. This is a restricted-menu boundary test."
+      ],
+      "F044": [
+        "MAIN",
+        "Failed participant-transfer confirmation. Requests fell from 75% to 56.25%, yet joint passed zero folds and separate passed one. Loss difference was −0.025, full purchase failed throughout and matched-success cost is undefined."
+      ],
+      "F045": [
+        "COMPANION",
+        "Asymmetric household loss failed the five-point saving test. Verify the plug-in frontier and its 0.21-point maximum development saving. The held-out interval leaves reversal unresolved."
+      ],
+      "F046": [
+        "COMPANION",
+        "Conditional-lottery implementation study. Eighteen groups crossed the structural boundary, but the practical conjunction failed. Reconcile rebalancing differences and preserve all crossing-group guard violations."
+      ],
+      "F047": [
+        "COMPANION",
+        "Earlier CIFAR-100N decomposition. Near-zero adaptive-refit gain, opposing outcomes in the two flagged groups and 15 of 20 guard breaches challenge the proposed mechanism."
+      ],
+      "F048": [
+        "COMPANION",
+        "Closest recorded conditional-question comparison. At three-quarter review the refit gap was 0.14 points with six guard breaches. Only two groups saturated. Recover policy definitions, calibration and paired records."
+      ],
+      "F049": [
+        "SUPPLEMENT",
+        "Closest recorded-law purchase comparison. The smaller separate median was 1.37, exact refit medians were approximately 1.12 and 1.20, and one-point slack nearly removed the premium. Recover group tables and targets. Both laws were optimized on themselves."
+      ],
+      "F050": [
+        "COMPANION",
+        "Shared phone threshold test failed its sensitivity gate. The held-out regret upper bound of 9.27 points and uncertain mean compliance preclude practical equivalence."
+      ],
+      "F051": [
+        "COMPANION",
+        "Air cross-budget tie test failed despite a wide optimal face and curved frontier. Verify witness budgets, retain mean harm and rate drift, and distinguish favorable sharing from inheriting an arbitrary optimum."
+      ],
+      "F052": [
+        "COMPANION",
+        "Strongest exploratory positive qualification. Three flagged groups gained 1.8–3.3 points at quarter review, while the overall gain was 0.57 points and six guards failed. Reused observations and missing intervals limit inference."
+      ],
+      "F053": [
+        "COMPANION",
+        "Reverse CIFAR transfer selected identical policies. The simultaneous upper limit of 2.73 points failed the one-point equivalence criterion despite a pointwise mean safeguard pass."
+      ],
+      "F054": [
+        "COMPANION",
+        "Preserve the failed adaptive-review claim. In-distribution gains over uniform review largely disappear against refitting. H-to-N transfer reversed by 1.71 points against uniform review and breached the mean guard throughout."
+      ],
+      "F055": [
+        "COMPANION",
+        "Adaptive worst-state purchase extends noiseless thinned reuse while the free floor alone can cost order min(K,1/eta). Check finite alphabets, conditional decoder independence, noisy success accounting and tolerance range."
+      ],
+      "F056": [
+        "MAIN",
+        "Central robustness result. Establish the exact small-slack branch ratio and square-root refit envelope through both mixtures and lower families. Check the rational witness's bit orientation and unused-branch convention."
+      ],
+      "F057": [
+        "COMPANION",
+        "Foundation of the current classification article. Preserve local coloring, noisy margin bound, 900/899 proportional-reuse example and branch-floor growth. Use domination and explicit thinning constraints."
+      ],
+      "F058": [
+        "MAIN",
+        "Complete binary fixed-rate frontier for separate and refitted commitments. Retain the rare-purchase improvement, matching constructions, transition at one third and strict finite nonattainment."
+      ],
+      "F059": [
+        "EXCLUDE",
+        "Superseded by F069. The original lottery formula fails under independence from the observation alone, and the corrected ten-class comparison is sharper."
+      ],
+      "F060": [
+        "COMPANION",
+        "Informative-law counterexample and variation control. Retain the exact 40-label ratio three and saving 2/7. Distinguish derangement distance from ordinary diameter and qualify sharpness by target."
+      ],
+      "F061": [
+        "MAIN",
+        "Flagship extension of F008. Favorable compulsory-lottery selection and unrestricted decoder refitting retain the sharp k-answer supremum. Prove forced orientations, partial redirection bounds and nonattainment."
+      ],
+      "F062": [
+        "COMPANION",
+        "Sharp informative label-count factor (K−1)/(k−1) and conditional frontier. Check both attainment regimes, prior arguments, endpoint cases and qualified list reduction. Do not assert historical matrix identity."
+      ],
+      "F063": [
+        "COMPANION",
+        "Core noisy-instrument theory. Establish favorable thinned noiseless reuse under adaptive expected budgets, the exact 3/280 discontinuity and continuity repairs preserving the mean safeguard."
+      ],
+      "F064": [
+        "EXCLUDE",
+        "Original block-family compulsory optimum and support-refit conclusion are incorrect. F068 preserves the finite experiment and repairs the divergent construction."
+      ],
+      "F065": [
+        "COMPANION",
+        "Statistical article on estimation of the population redesign gap. Check the interior lower family and matching min(1,1/(delta sqrt(n))) rate. Repair or omit the informative conditional-coupling extension."
+      ],
+      "F066": [
+        "EXCLUDE",
+        "Valid earlier existence witness superseded by F058's sharp half-rate frontier. Preserve the 17/26 example as a historical check and avoid presenting its limiting 7/5 ratio as sharp."
+      ],
+      "F067": [
+        "SUPPLEMENT",
+        "Corrected F070 refinement. At J=1/2 and 0≤eta≤10^−4, verify the exact supremum 3/4+14eta/3−sqrt((7eta/2)(1+14eta/3)), its finite certificate, saturation and nonattainment."
+      ],
+      "F068": [
+        "COMPANION",
+        "Corrected informative overlapping-action boundary. Use h*=p(14−11p)/(6−p), distinguish the printed law's actual prices, and verify the fixed-target ratio 1+N/3, capped sensitivity and immediate support-slack collapse."
+      ],
+      "F069": [
+        "COMPANION",
+        "Corrected fixed-partition obstruction. Retain the eight-class five-point error gap and 4/3 purchase ratio, joint exogeneity requirement and binding ten-class safeguard. The ten-class lottery gap falls below one point."
+      ],
+      "F070": [
+        "EXCLUDE",
+        "Original half-rate square-root result retained through F067. Supersede invalid intermediate identities, unsupported finite claims and incomplete saturation and endpoint arguments."
+      ],
+      "F071": [
+        "COMPANION",
+        "General finite-channel branch-tolerance theory. Retain the universal 1/eta ratio, 1−eta saving and qualified fixed-target envelope. Establish binary-specific sharpness separately and distinguish reconstructed examples from original records."
+      ],
+      "F072": [
+        "EXCLUDE",
+        "Higher-rate binary frontier subsumed by F058. Preserve its historical forced-partition construction and distinguish its double-occupancy family without duplicating the sharp theorem."
+      ]
+    }
+  },
+  "instructions": "Keep the main article focused. Give every retained result a complete connected proof or experimental record, including assumptions, definitions, caveats and checks. Split long proofs by dependency across writing calls. No word quota. Reconsider organization above 100 pages of supplementary theory. Never truncate a proof or pad to a target.",
+  "status": "NEEDS_RECONCILIATION"
+}

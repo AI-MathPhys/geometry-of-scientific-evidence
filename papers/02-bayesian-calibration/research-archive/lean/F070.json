@@ -1,0 +1,2114 @@
+{
+  "name": "robust_refit_price",
+  "stage": "PARTIAL",
+  "round": 26,
+  "source_sha256": "3f1d5679fca6a9d8c1396463908f1b77649b3a75b97e100b78604bf7b9b57c76",
+  "review": {
+    "verdict": "PARTIAL",
+    "theorems": [
+      "RobustRefitPrice.product_average",
+      "RobustRefitPrice.double_block",
+      "RobustRefitPrice.endpoint_block",
+      "RobustRefitPrice.universal_block",
+      "RobustRefitPrice.full_policy_le_value",
+      "RobustRefitPrice.joint_half_lotteries",
+      "RobustRefitPrice.unassisted_lower_bounds",
+      "RobustRefitPrice.purchase_stability",
+      "RobustRefitPrice.scalar_tuning",
+      "RobustRefitPrice.refit_policy_exists",
+      "RobustRefitPrice.refit_rate_upper_bound",
+      "RobustRefitPrice.shared_question_bound",
+      "RobustRefitPrice.split_obstruction",
+      "RobustRefitPrice.thinned_lottery_bound",
+      "RobustRefitPrice.admissible_refit_lower_bound",
+      "RobustRefitPrice.three_type_table",
+      "RobustRefitPrice.three_type_range",
+      "RobustRefitPrice.three_type_refit_lower_bound",
+      "RobustRefitPrice.three_type_instance_exists",
+      "RobustRefitPrice.three_type_finite_instance",
+      "RobustRefitPrice.tuned_integers",
+      "RobustRefitPrice.rate_transfer",
+      "RobustRefitPrice.tuned_parameters_all",
+      "RobustRefitPrice.half_rate_instance_near_formula",
+      "RobustRefitPrice.fixed_target_price_isLUB",
+      "RobustRefitPrice.worst_price_isLUB",
+      "RobustRefitPrice.robust_refit_price",
+      "RobustRefitPrice.robust_refit_price_expansion",
+      "RobustRefitPrice.robust_refit_price_theta",
+      "RobustRefitPrice.partition_catalogue_exists",
+      "RobustRefitPrice.merge_policy",
+      "RobustRefitPrice.refit_iff_catalogue",
+      "RobustRefitPrice.refit_partition_representation",
+      "RobustRefitPrice.mass_minimum",
+      "RobustRefitPrice.refit_rate_minimum",
+      "RobustRefitPrice.refit_infimum_attained",
+      "RobustRefitPrice.half_rate_minimum_exists",
+      "RobustRefitPrice.refit_price_iff_minimum",
+      "RobustRefitPrice.worst_minimum_eq",
+      "RobustRefitPrice.robust_refit_price_attained",
+      "RobustRefitPrice.robust_refit_price_attained_theta",
+      "RobustRefitPrice.unassisted_value_exists",
+      "RobustRefitPrice.full_value_exists",
+      "RobustRefitPrice.refit_to_joint",
+      "RobustRefitPrice.joint_to_refit",
+      "RobustRefitPrice.joint_rate_minimum",
+      "RobustRefitPrice.full_purchase_feasible",
+      "RobustRefitPrice.optimal_joint_rate_exists",
+      "RobustRefitPrice.plans_to_refit",
+      "RobustRefitPrice.product_lottery",
+      "RobustRefitPrice.observation_average",
+      "RobustRefitPrice.identical_average",
+      "RobustRefitPrice.observation_to_plans",
+      "RobustRefitPrice.plans_to_observation",
+      "RobustRefitPrice.observation_refit_iff_plans",
+      "RobustRefitPrice.observation_to_refit",
+      "RobustRefitPrice.observation_rate_lower_instance",
+      "RobustRefitPrice.section7_numerics"
+    ],
+    "coverage": "The checked statements establish the exact local formula in the finite acceptance-relation model. Sections 1–3 construct independent unpaid-action draws and independent unpaid-action/paid-pair draws, establish reusable coverage and the stability inequality, and construct an eligible refitted policy satisfying the available mass constraint for every question. Sections 4–5 establish the finite three-type construction, range classification, orientation-flip obstruction and quantitative lower bound with Δ=9r/7. Section 6 establishes integer approximation with error at most 5/n, matching instances for every positive approximation tolerance, the zero-slack case and the fixed-target supremum. The compactness and representation results establish attainment of each eligible refitted minimum and equivalence with the labelled policy formulation. The standalone and valid joint optima exist. Although JointAttains does not internally require q≤1, the relevant optimality statements impose this restriction. robust_refit_price_attained establishes W(η)=3/4+14η/3−S with S≥0 and S²=(7η/2)(1+14η/3) throughout 0≤η≤10⁻⁴, including the same supremum at target 3/4. The expansion and attained-theta results establish the leading constant and √η≤3/4−W(η)≤2√η. The supremum need not be attained by an individual instance. Substantive new progress establishes both directions between finite observation policies and coupled deterministic-plan lotteries under identical observation laws. The independent observation/coin product induces a general coupling of the plan components. plans_to_refit and observation_to_refit establish the forward inclusion into AdmissibleRefit with unchanged parameters. observation_rate_lower_instance establishes the quantitative lower bound for every finite identical-law observation model on one common approximating instance, although its standalone and joint optimality premises remain in the acceptance-relation model. The indexed averaging and indistinguishability results provide no missing model equivalence or instance-specific certificate.",
+    "advanced": true,
+    "remaining": "1. No checked theorem establishes AdmissibleRefit → PlanRefit. Consequently the observation-model upper bound, equality of feasible refitted rate sets, and attainment transfer remain unproved. observation_refit_iff_plans alone does not close this gap. 2. The observation-based unassisted value, full-purchase value and optimal joint rate have not been identified with their acceptance-relation counterparts. There is no checked observation-model supremum theorem establishing the complete exact formula and square-root law. 3. ObservationRefit requires finite observation spaces and finite private coins. The original assumptions do not explicitly impose these restrictions. An extension to arbitrary measurable state-independent randomization and identical observation laws, or a justified finite reduction covering them, remains necessary for that generality. 4. IsCatalogue permits arbitrary Bool → Bool postprocessing, including constant maps. A catalogue containing only the identity question on Bool satisfies its completeness condition while omitting the trivial partition. The representation establishes feasibility equivalence and uniqueness up to complementation among listed questions, but does not establish that every partition occurs exactly once. 5. Section 7 remains arithmetic only. section7_numerics does not establish the provisional n=20 instance, the original lottery's 9/28 available Y-question mass, or the corrected eligible half-purchase policy at η=3/280. The general construction requires n≥100 and its surplus equation would give r=−1/30 at n=20 and y=17/20. The headline small-slack theorem also excludes 3/280. No mathematical contradiction with the proposed square-root law was identified.",
+    "next_step": "Prove a reusable finite conditional-lottery averaging lemma, then construct PlanRefit from AdmissibleRefit on atoms (f,b,F,G,a) with weight (if b then p f else lam f−p f)·phi f F·gam f G·mu a. Establish nonnegativity, total mass one, witness success, refitted success and purchase mass through separate marginal identities using the checked finite-sum and lottery foundation. Conditional independence in this construction supplies an implementation of each admissible policy while the forward reduction continues to allow general couplings. Compose with observation_refit_iff_plans to obtain the missing equivalence. Recover the observation-model standalone optima at rates zero and one and the joint feasible rates using a vacuous witness requirement, then transfer the attained-minimum formula and square-root bounds. For unrestricted randomization, push the common law onto the finite set of deterministic plans and prove the corresponding expectation identities. Separately strengthen catalogue completeness using identity or complement at a reference state. Formalize the provisional n=20 family and its original lottery directly, prove the 9/28 capacity obstruction, and instantiate refit_policy_exists with x=1/2, y=17/20, c=1/2, s=5/7, kap=1/7 and η=3/280 to certify the corrected policy."
+  },
+  "kernel": {
+    "passed": true,
+    "theorems": [
+      "CalibrationDecision.law_apply",
+      "CalibrationDecision.thinning",
+      "CalibrationDecision.question_mass",
+      "CalibrationDecision.split_success",
+      "CalibrationDecision.dual_bound",
+      "CalibrationDecision.refit_witness_threshold",
+      "CalibrationDecision.prod_weight_sum",
+      "CalibrationDecision.marg1",
+      "CalibrationDecision.iid_purchase",
+      "RobustRefitPrice.second_component_success",
+      "RobustRefitPrice.universal_lottery_mixture",
+      "RobustRefitPrice.universal_lottery_guarantee",
+      "RobustRefitPrice.reusable_fraction_gt_half",
+      "RobustRefitPrice.deficit_numerator_low",
+      "RobustRefitPrice.deficit_numerator_high",
+      "RobustRefitPrice.stability_low",
+      "RobustRefitPrice.stability_high",
+      "RobustRefitPrice.thinned_masses_total",
+      "RobustRefitPrice.thinned_purchase_probability",
+      "RobustRefitPrice.thinned_policy_meets_target",
+      "RobustRefitPrice.thinning_feasible",
+      "RobustRefitPrice.purchase_mass_lower_bound",
+      "RobustRefitPrice.purchase_bound_expansion",
+      "RobustRefitPrice.four_mul_le_add_sq",
+      "RobustRefitPrice.add_sq_eq_four_mul_of_eq",
+      "RobustRefitPrice.penalty_product_identity",
+      "RobustRefitPrice.penalty_sq_lower_bound",
+      "RobustRefitPrice.penalty_sq_equality",
+      "RobustRefitPrice.radicand_lt_sixteenth",
+      "RobustRefitPrice.tuned_surplus_admissible",
+      "RobustRefitPrice.least_favourable_prior",
+      "RobustRefitPrice.refit_gap_side_conditions",
+      "RobustRefitPrice.refit_obstruction_arith",
+      "RobustRefitPrice.delta_matches_stability",
+      "RobustRefitPrice.section7_numerics",
+      "RobustRefitPrice.thinning_step",
+      "RobustRefitPrice.thinned_deficit_le",
+      "RobustRefitPrice.refit_step",
+      "RobustRefitPrice.refit_aggregate",
+      "RobustRefitPrice.refit_entry_bound",
+      "RobustRefitPrice.refit_rate_arith",
+      "RobustRefitPrice.refit_rate_lower_bound",
+      "RobustRefitPrice.proportional_thinning_capacity",
+      "RobustRefitPrice.proportional_step",
+      "RobustRefitPrice.proportional_thinning_total",
+      "RobustRefitPrice.prior_average_ge",
+      "RobustRefitPrice.sum_interchange",
+      "RobustRefitPrice.weighted_deficit",
+      "RobustRefitPrice.plan_sum_bound",
+      "RobustRefitPrice.refit_plan_rate_bound",
+      "RobustRefitPrice.refit_case_obstruction",
+      "RobustRefitPrice.refit_plan_rate_bound_cases",
+      "RobustRefitPrice.refit_rate_rearranged_core",
+      "RobustRefitPrice.refit_rate_rearranged",
+      "RobustRefitPrice.refit_plan_purchase_lower_bound",
+      "RobustRefitPrice.indicator_sum",
+      "RobustRefitPrice.question_purchase_capacity",
+      "RobustRefitPrice.question_lottery_total",
+      "RobustRefitPrice.question_purchase_total",
+      "RobustRefitPrice.hit_of_true",
+      "RobustRefitPrice.hit_of_false",
+      "RobustRefitPrice.hit_nonneg",
+      "RobustRefitPrice.hit_le_one",
+      "RobustRefitPrice.pairCover_of_true",
+      "RobustRefitPrice.pairCover_nonneg",
+      "RobustRefitPrice.hit_le_pairCover",
+      "RobustRefitPrice.bool_split_cover",
+      "RobustRefitPrice.bool_split_false",
+      "RobustRefitPrice.bool_split_true",
+      "RobustRefitPrice.split_covers",
+      "RobustRefitPrice.split_required",
+      "RobustRefitPrice.hit_sum_le_cover_sum",
+      "RobustRefitPrice.flip_half_bound",
+      "RobustRefitPrice.outside_mass",
+      "RobustRefitPrice.shared_question_bound",
+      "RobustRefitPrice.witness_deficit_bound",
+      "RobustRefitPrice.kappa_ge_two",
+      "RobustRefitPrice.scaled_deficit_ge",
+      "RobustRefitPrice.split_obstruction",
+      "RobustRefitPrice.lottery_average_const",
+      "RobustRefitPrice.binary_problem_refit_lower_bound",
+      "RobustRefitPrice.lottery_average_le",
+      "RobustRefitPrice.decoder_average_bound",
+      "RobustRefitPrice.thinned_lottery_bound",
+      "RobustRefitPrice.affine_average",
+      "RobustRefitPrice.decoder_sum_interchange",
+      "RobustRefitPrice.policy_prior_split",
+      "RobustRefitPrice.joint_purchase_at_least_half",
+      "RobustRefitPrice.policy_rate_bound",
+      "RobustRefitPrice.quotient_mul_cancel",
+      "RobustRefitPrice.sum_over_sum",
+      "RobustRefitPrice.sum_over_prod",
+      "RobustRefitPrice.point_mass_average",
+      "RobustRefitPrice.push_average",
+      "RobustRefitPrice.push_lottery",
+      "RobustRefitPrice.exists_point_lottery",
+      "RobustRefitPrice.mix_lotteries",
+      "RobustRefitPrice.lottery_affine",
+      "RobustRefitPrice.product_average",
+      "RobustRefitPrice.product_marginal",
+      "RobustRefitPrice.product_total",
+      "RobustRefitPrice.coverage_answer",
+      "RobustRefitPrice.fallback_answer",
+      "RobustRefitPrice.pairCover_le_one",
+      "RobustRefitPrice.cover_le_endpoints",
+      "RobustRefitPrice.cover_average_le",
+      "RobustRefitPrice.block_mono",
+      "RobustRefitPrice.block_add",
+      "RobustRefitPrice.pair_block",
+      "RobustRefitPrice.double_block",
+      "RobustRefitPrice.endpoint_block",
+      "RobustRefitPrice.universal_scalar",
+      "RobustRefitPrice.reuse_scalar",
+      "RobustRefitPrice.universal_block",
+      "RobustRefitPrice.block_value_le",
+      "RobustRefitPrice.universal_value_gap",
+      "RobustRefitPrice.induced_cover",
+      "RobustRefitPrice.induced_total",
+      "RobustRefitPrice.full_policy_le_value",
+      "RobustRefitPrice.joint_half_lotteries",
+      "RobustRefitPrice.unassisted_lower_bounds",
+      "RobustRefitPrice.purchase_stability",
+      "RobustRefitPrice.small_root",
+      "RobustRefitPrice.optimized_rate",
+      "RobustRefitPrice.scalar_tuning",
+      "RobustRefitPrice.block_to_policy",
+      "RobustRefitPrice.target_scalar",
+      "RobustRefitPrice.refit_policy_exists",
+      "RobustRefitPrice.refit_rate_core",
+      "RobustRefitPrice.refit_rate_upper_bound",
+      "RobustRefitPrice.admissible_refit_lower_bound",
+      "RobustRefitPrice.if_pos",
+      "RobustRefitPrice.if_neg",
+      "RobustRefitPrice.eq_false_of_ne_true",
+      "RobustRefitPrice.mul_neg_of_neg_of_pos",
+      "RobustRefitPrice.mul_neg_of_pos_of_neg",
+      "RobustRefitPrice.purchase_stability_low",
+      "RobustRefitPrice.purchase_stability_high",
+      "RobustRefitPrice.scaled_root",
+      "RobustRefitPrice.small_root_scaled",
+      "RobustRefitPrice.optimized_core",
+      "RobustRefitPrice.scalar_tuning_core",
+      "RobustRefitPrice.push_lottery_dec",
+      "RobustRefitPrice.exists_point_lottery_dec",
+      "RobustRefitPrice.boolVal_true",
+      "RobustRefitPrice.boolVal_false",
+      "RobustRefitPrice.boolVal_add_not",
+      "RobustRefitPrice.boolVal_and",
+      "RobustRefitPrice.boolVal_or",
+      "RobustRefitPrice.boolVal_collapse",
+      "RobustRefitPrice.orbit_average",
+      "RobustRefitPrice.occupancy_perm",
+      "RobustRefitPrice.occupancy_equiv",
+      "RobustRefitPrice.design_exists",
+      "RobustRefitPrice.design_single",
+      "RobustRefitPrice.design_pair",
+      "RobustRefitPrice.total_pos",
+      "RobustRefitPrice.avg_congr",
+      "RobustRefitPrice.avg_const",
+      "RobustRefitPrice.avg_sub",
+      "RobustRefitPrice.avg_mono",
+      "RobustRefitPrice.sum_prod_mul",
+      "RobustRefitPrice.avg_prod",
+      "RobustRefitPrice.avg_fst",
+      "RobustRefitPrice.avg_snd",
+      "RobustRefitPrice.avg_mixed",
+      "RobustRefitPrice.design_single_avg",
+      "RobustRefitPrice.design_pair_avg",
+      "RobustRefitPrice.match_not",
+      "RobustRefitPrice.flip_match",
+      "RobustRefitPrice.flip_reject",
+      "RobustRefitPrice.mask_twice",
+      "RobustRefitPrice.orient_equiv",
+      "RobustRefitPrice.orient_half",
+      "RobustRefitPrice.orient_single_sum",
+      "RobustRefitPrice.orient_single_avg",
+      "RobustRefitPrice.orient_pair_avg",
+      "RobustRefitPrice.miss_x",
+      "RobustRefitPrice.miss_j",
+      "RobustRefitPrice.pairCover_complement",
+      "RobustRefitPrice.missAvg_comm",
+      "RobustRefitPrice.missAvg_xx",
+      "RobustRefitPrice.missAvg_distinct_x",
+      "RobustRefitPrice.missAvg_xj",
+      "RobustRefitPrice.opposite_miss",
+      "RobustRefitPrice.repeated_miss",
+      "RobustRefitPrice.distinct_miss",
+      "RobustRefitPrice.missAvg_pair",
+      "RobustRefitPrice.missAvg_repeat",
+      "RobustRefitPrice.missAvg_distinct_pairs",
+      "RobustRefitPrice.prior_type_average",
+      "RobustRefitPrice.family_cover_average",
+      "RobustRefitPrice.state_flip_equiv",
+      "RobustRefitPrice.family_orientation_flip",
+      "RobustRefitPrice.occupancy_family_exists",
+      "RobustRefitPrice.split_indicator",
+      "RobustRefitPrice.split_mass_eq",
+      "RobustRefitPrice.split_mass_ge_half",
+      "RobustRefitPrice.level_low",
+      "RobustRefitPrice.level_mid",
+      "RobustRefitPrice.level_high",
+      "RobustRefitPrice.level_le_half",
+      "RobustRefitPrice.priorR_low",
+      "RobustRefitPrice.priorR_mid",
+      "RobustRefitPrice.priorR_high",
+      "RobustRefitPrice.priorB_low",
+      "RobustRefitPrice.priorB_mid",
+      "RobustRefitPrice.priorB_high",
+      "RobustRefitPrice.type_sum",
+      "RobustRefitPrice.priorR_avg",
+      "RobustRefitPrice.priorR_quadratic",
+      "RobustRefitPrice.priorB_avg",
+      "RobustRefitPrice.priorR_total",
+      "RobustRefitPrice.priorB_total",
+      "RobustRefitPrice.priorR_nonneg",
+      "RobustRefitPrice.priorB_nonneg",
+      "RobustRefitPrice.prior_dom",
+      "RobustRefitPrice.cancel_pos_left",
+      "RobustRefitPrice.cancel_eq_left",
+      "RobustRefitPrice.surplus_bounds",
+      "RobustRefitPrice.numeric_distinct_x",
+      "RobustRefitPrice.numeric_z_pair",
+      "RobustRefitPrice.numeric_y_pair",
+      "RobustRefitPrice.numeric_other",
+      "RobustRefitPrice.boolVal_sq",
+      "RobustRefitPrice.bool_ne_not",
+      "RobustRefitPrice.miss_same_x",
+      "RobustRefitPrice.three_type_table",
+      "RobustRefitPrice.three_type_range",
+      "RobustRefitPrice.three_type_single",
+      "RobustRefitPrice.typePrior_nonneg",
+      "RobustRefitPrice.typePrior_total",
+      "RobustRefitPrice.scaled_weight_le",
+      "RobustRefitPrice.typePrior_dom",
+      "RobustRefitPrice.three_type_cover_R",
+      "RobustRefitPrice.three_type_cover_B",
+      "RobustRefitPrice.pairCover_const",
+      "RobustRefitPrice.three_type_single_success",
+      "RobustRefitPrice.three_type_cover_le",
+      "RobustRefitPrice.flip_fixes",
+      "RobustRefitPrice.three_type_refit_lower_bound",
+      "RobustRefitPrice.count_ones",
+      "RobustRefitPrice.bool_sum",
+      "RobustRefitPrice.quad_sum",
+      "RobustRefitPrice.block_count",
+      "RobustRefitPrice.rej_quad",
+      "RobustRefitPrice.act_quad",
+      "RobustRefitPrice.rej_count",
+      "RobustRefitPrice.act_count",
+      "RobustRefitPrice.total_x",
+      "RobustRefitPrice.total_y",
+      "RobustRefitPrice.total_z",
+      "RobustRefitPrice.mask_count",
+      "RobustRefitPrice.three_type_instance_exists",
+      "RobustRefitPrice.inv_scale",
+      "RobustRefitPrice.uniform_average",
+      "RobustRefitPrice.uniform_lottery",
+      "RobustRefitPrice.uniform_action_lottery",
+      "RobustRefitPrice.pair_success",
+      "RobustRefitPrice.uniform_pair_lottery",
+      "RobustRefitPrice.unassisted_value_of_prior",
+      "RobustRefitPrice.full_value_of_prior",
+      "RobustRefitPrice.joint_half_attained",
+      "RobustRefitPrice.joint_rate_ge_half",
+      "RobustRefitPrice.exists_accept",
+      "RobustRefitPrice.three_type_finite_instance",
+      "RobustRefitPrice.root_mono",
+      "RobustRefitPrice.nat_ceiling",
+      "RobustRefitPrice.large_nat",
+      "RobustRefitPrice.tuned_integers",
+      "RobustRefitPrice.rate_transfer_core",
+      "RobustRefitPrice.rate_transfer",
+      "RobustRefitPrice.refit_instance_near",
+      "RobustRefitPrice.tuned_parameters",
+      "RobustRefitPrice.tuned_parameters_all",
+      "RobustRefitPrice.half_rate_instance_near_formula",
+      "RobustRefitPrice.exists_lub",
+      "RobustRefitPrice.exists_glb",
+      "RobustRefitPrice.lub_value",
+      "RobustRefitPrice.lub_of_approx",
+      "RobustRefitPrice.exists_nonneg_root",
+      "RobustRefitPrice.refit_price_le",
+      "RobustRefitPrice.refit_price_lower_instance",
+      "RobustRefitPrice.fixed_target_price_isLUB",
+      "RobustRefitPrice.worst_price_isLUB",
+      "RobustRefitPrice.worst_price_formula",
+      "RobustRefitPrice.robust_refit_price",
+      "RobustRefitPrice.robust_refit_price_expansion",
+      "RobustRefitPrice.robust_refit_price_theta",
+      "RobustRefitPrice.quarter_scale",
+      "RobustRefitPrice.tuned_square",
+      "RobustRefitPrice.tuned_slack",
+      "RobustRefitPrice.tuned_value",
+      "RobustRefitPrice.ite_unit_nonneg",
+      "RobustRefitPrice.not_twice",
+      "RobustRefitPrice.bool_ne_self",
+      "RobustRefitPrice.sum_one_nonempty",
+      "RobustRefitPrice.coordinate_le_total",
+      "RobustRefitPrice.normalize_weights",
+      "RobustRefitPrice.merge_weights_dec",
+      "RobustRefitPrice.merge_weights",
+      "RobustRefitPrice.fiber_sum",
+      "RobustRefitPrice.unpaid_masses",
+      "RobustRefitPrice.partition_catalogue_dec",
+      "RobustRefitPrice.partition_catalogue_exists",
+      "RobustRefitPrice.merge_policy",
+      "RobustRefitPrice.refit_to_masses",
+      "RobustRefitPrice.fiber_lotteries",
+      "RobustRefitPrice.fiber_success",
+      "RobustRefitPrice.masses_to_catalogue",
+      "RobustRefitPrice.refit_iff_catalogue",
+      "RobustRefitPrice.refit_partition_representation",
+      "RobustRefitPrice.continuous_sum_dec",
+      "RobustRefitPrice.continuous_fintype_sum",
+      "RobustRefitPrice.closed_conj",
+      "RobustRefitPrice.closed_all",
+      "RobustRefitPrice.box_minimum",
+      "RobustRefitPrice.mass_closed",
+      "RobustRefitPrice.mass_bounds",
+      "RobustRefitPrice.mass_minimum",
+      "RobustRefitPrice.refit_rate_minimum",
+      "RobustRefitPrice.refit_infimum_attained",
+      "RobustRefitPrice.half_rate_minimum_exists",
+      "RobustRefitPrice.refit_price_iff_minimum",
+      "RobustRefitPrice.worst_minimum_eq",
+      "RobustRefitPrice.robust_refit_price_attained",
+      "RobustRefitPrice.robust_refit_price_attained_theta",
+      "RobustRefitPrice.lottery_value_exists",
+      "RobustRefitPrice.unassisted_value_exists",
+      "RobustRefitPrice.full_value_exists",
+      "RobustRefitPrice.refit_to_joint",
+      "RobustRefitPrice.joint_to_refit",
+      "RobustRefitPrice.joint_rate_minimum",
+      "RobustRefitPrice.full_purchase_feasible",
+      "RobustRefitPrice.optimal_joint_rate_exists",
+      "RobustRefitPrice.ite_weight_bounds",
+      "RobustRefitPrice.ite_unpaid_nonneg",
+      "RobustRefitPrice.ite_weight_mul",
+      "RobustRefitPrice.plan_refit_of",
+      "RobustRefitPrice.plan_point_decoders",
+      "RobustRefitPrice.plans_to_refit",
+      "RobustRefitPrice.product_lottery",
+      "RobustRefitPrice.observation_average",
+      "RobustRefitPrice.identical_average",
+      "RobustRefitPrice.observation_to_plans",
+      "RobustRefitPrice.plans_to_observation",
+      "RobustRefitPrice.observation_refit_iff_plans",
+      "RobustRefitPrice.observation_to_refit",
+      "RobustRefitPrice.observation_rate_lower_instance"
+    ],
+    "axioms": {
+      "CalibrationDecision.law_apply": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.thinning": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.question_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.split_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.dual_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.refit_witness_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.prod_weight_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.marg1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.iid_purchase": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.second_component_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.universal_lottery_mixture": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.universal_lottery_guarantee": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.reusable_fraction_gt_half": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.deficit_numerator_low": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.deficit_numerator_high": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.stability_low": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.stability_high": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.thinned_masses_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.thinned_purchase_probability": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.thinned_policy_meets_target": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.thinning_feasible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.purchase_mass_lower_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.purchase_bound_expansion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.four_mul_le_add_sq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.add_sq_eq_four_mul_of_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.penalty_product_identity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.penalty_sq_lower_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.penalty_sq_equality": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.radicand_lt_sixteenth": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.tuned_surplus_admissible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.least_favourable_prior": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_gap_side_conditions": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_obstruction_arith": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.delta_matches_stability": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.section7_numerics": [],
+      "RobustRefitPrice.thinning_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.thinned_deficit_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_aggregate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_entry_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_rate_arith": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_rate_lower_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.proportional_thinning_capacity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.proportional_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.proportional_thinning_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.prior_average_ge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.sum_interchange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.weighted_deficit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.plan_sum_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_plan_rate_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_case_obstruction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_plan_rate_bound_cases": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_rate_rearranged_core": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_rate_rearranged": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_plan_purchase_lower_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.indicator_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.question_purchase_capacity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.question_lottery_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.question_purchase_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.hit_of_true": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.hit_of_false": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.hit_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.hit_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.pairCover_of_true": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.pairCover_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.hit_le_pairCover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.bool_split_cover": [],
+      "RobustRefitPrice.bool_split_false": [],
+      "RobustRefitPrice.bool_split_true": [],
+      "RobustRefitPrice.split_covers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.split_required": [],
+      "RobustRefitPrice.hit_sum_le_cover_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.flip_half_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.outside_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.shared_question_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.witness_deficit_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.kappa_ge_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.scaled_deficit_ge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.split_obstruction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.lottery_average_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.binary_problem_refit_lower_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.lottery_average_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.decoder_average_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.thinned_lottery_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.affine_average": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.decoder_sum_interchange": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.policy_prior_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.joint_purchase_at_least_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.policy_rate_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.quotient_mul_cancel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.sum_over_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.sum_over_prod": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.point_mass_average": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.push_average": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.push_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.exists_point_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.mix_lotteries": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.lottery_affine": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.product_average": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.product_marginal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.product_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.coverage_answer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.fallback_answer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.pairCover_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.cover_le_endpoints": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.cover_average_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.block_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.block_add": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.pair_block": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.double_block": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.endpoint_block": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.universal_scalar": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.reuse_scalar": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.universal_block": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.block_value_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.universal_value_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.induced_cover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.induced_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.full_policy_le_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.joint_half_lotteries": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.unassisted_lower_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.purchase_stability": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.small_root": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.optimized_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.scalar_tuning": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.block_to_policy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.target_scalar": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_policy_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_rate_core": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_rate_upper_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.admissible_refit_lower_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.if_pos": [
+        "propext"
+      ],
+      "RobustRefitPrice.if_neg": [
+        "propext"
+      ],
+      "RobustRefitPrice.eq_false_of_ne_true": [],
+      "RobustRefitPrice.mul_neg_of_neg_of_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.mul_neg_of_pos_of_neg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.purchase_stability_low": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.purchase_stability_high": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.scaled_root": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.small_root_scaled": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.optimized_core": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.scalar_tuning_core": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.push_lottery_dec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.exists_point_lottery_dec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.boolVal_true": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.boolVal_false": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.boolVal_add_not": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.boolVal_and": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.boolVal_or": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.boolVal_collapse": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.orbit_average": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.occupancy_perm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.occupancy_equiv": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.design_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.design_single": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.design_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.total_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.avg_congr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.avg_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.avg_sub": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.avg_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.sum_prod_mul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.avg_prod": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.avg_fst": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.avg_snd": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.avg_mixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.design_single_avg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.design_pair_avg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.match_not": [],
+      "RobustRefitPrice.flip_match": [],
+      "RobustRefitPrice.flip_reject": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.mask_twice": [
+        "Quot.sound"
+      ],
+      "RobustRefitPrice.orient_equiv": [
+        "Quot.sound"
+      ],
+      "RobustRefitPrice.orient_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.orient_single_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.orient_single_avg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.orient_pair_avg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.miss_x": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.miss_j": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.pairCover_complement": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.missAvg_comm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.missAvg_xx": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.missAvg_distinct_x": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.missAvg_xj": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.opposite_miss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.repeated_miss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.distinct_miss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.missAvg_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.missAvg_repeat": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.missAvg_distinct_pairs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.prior_type_average": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.family_cover_average": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.state_flip_equiv": [
+        "Quot.sound"
+      ],
+      "RobustRefitPrice.family_orientation_flip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.occupancy_family_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.split_indicator": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.split_mass_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.split_mass_ge_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.level_low": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.level_mid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.level_high": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.level_le_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.priorR_low": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.priorR_mid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.priorR_high": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.priorB_low": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.priorB_mid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.priorB_high": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.type_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.priorR_avg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.priorR_quadratic": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.priorB_avg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.priorR_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.priorB_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.priorR_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.priorB_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.prior_dom": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.cancel_pos_left": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.cancel_eq_left": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.surplus_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.numeric_distinct_x": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.numeric_z_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.numeric_y_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.numeric_other": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.boolVal_sq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.bool_ne_not": [],
+      "RobustRefitPrice.miss_same_x": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.three_type_table": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.three_type_range": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.three_type_single": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.typePrior_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.typePrior_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.scaled_weight_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.typePrior_dom": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.three_type_cover_R": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.three_type_cover_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.pairCover_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.three_type_single_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.three_type_cover_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.flip_fixes": [],
+      "RobustRefitPrice.three_type_refit_lower_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.count_ones": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.bool_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.quad_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.block_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.rej_quad": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.act_quad": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.rej_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.act_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.total_x": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.total_y": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.total_z": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.mask_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.three_type_instance_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.inv_scale": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.uniform_average": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.uniform_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.uniform_action_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.pair_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.uniform_pair_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.unassisted_value_of_prior": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.full_value_of_prior": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.joint_half_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.joint_rate_ge_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.exists_accept": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.three_type_finite_instance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.root_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.nat_ceiling": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.large_nat": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.tuned_integers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.rate_transfer_core": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.rate_transfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_instance_near": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.tuned_parameters": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.tuned_parameters_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.half_rate_instance_near_formula": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.exists_lub": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.exists_glb": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.lub_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.lub_of_approx": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.exists_nonneg_root": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_price_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_price_lower_instance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.fixed_target_price_isLUB": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.worst_price_isLUB": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.worst_price_formula": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.robust_refit_price": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.robust_refit_price_expansion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.robust_refit_price_theta": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.quarter_scale": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.tuned_square": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.tuned_slack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.tuned_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.ite_unit_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.not_twice": [],
+      "RobustRefitPrice.bool_ne_self": [],
+      "RobustRefitPrice.sum_one_nonempty": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.coordinate_le_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.normalize_weights": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.merge_weights_dec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.merge_weights": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.fiber_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.unpaid_masses": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.partition_catalogue_dec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.partition_catalogue_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.merge_policy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_to_masses": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.fiber_lotteries": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.fiber_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.masses_to_catalogue": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_iff_catalogue": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_partition_representation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.continuous_sum_dec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.continuous_fintype_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.closed_conj": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.closed_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.box_minimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.mass_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.mass_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.mass_minimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_rate_minimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_infimum_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.half_rate_minimum_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_price_iff_minimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.worst_minimum_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.robust_refit_price_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.robust_refit_price_attained_theta": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.lottery_value_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.unassisted_value_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.full_value_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.refit_to_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.joint_to_refit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.joint_rate_minimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.full_purchase_feasible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.optimal_joint_rate_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.ite_weight_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.ite_unpaid_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.ite_weight_mul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.plan_refit_of": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.plan_point_decoders": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.plans_to_refit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.product_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.observation_average": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.identical_average": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.observation_to_plans": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.plans_to_observation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.observation_refit_iff_plans": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.observation_to_refit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RobustRefitPrice.observation_rate_lower_instance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

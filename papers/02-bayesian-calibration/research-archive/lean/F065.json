@@ -1,0 +1,2852 @@
+{
+  "name": "refit_detection_rate",
+  "stage": "PARTIAL",
+  "round": 28,
+  "source_sha256": "28d714fb5e624cff859e30713af873c35a74d2531ca019e2a3dbb06d18000d80",
+  "review": {
+    "verdict": "PARTIAL",
+    "theorems": [
+      "RefitDetection.Source.law_lower",
+      "RefitDetection.Source.question_bound",
+      "RefitDetection.Source.full_upper",
+      "RefitDetection.Source.half_upper",
+      "RefitDetection.Source.full_witness",
+      "RefitDetection.Source.half_witness",
+      "RefitDetection.Source.full_greatest",
+      "RefitDetection.Source.joint_greatest",
+      "RefitDetection.Source.refit_greatest",
+      "RefitDetection.Source.full_iff",
+      "RefitDetection.Source.joint_iff",
+      "RefitDetection.Source.refit_iff",
+      "RefitDetection.Source.cond_exact_gap",
+      "RefitDetection.Source.cond_gap_tie",
+      "RefitDetection.Source.cond_gap_jump",
+      "RefitDetection.Source.cond_risk_eq",
+      "RefitDetection.Source.chi_law",
+      "RefitDetection.chi_tensor",
+      "RefitDetection.two_point",
+      "RefitDetection.Source.two_point_core",
+      "RefitDetection.cond_minimax_lower",
+      "RefitDetection.cond_zero_slack_lower",
+      "RefitDetection.bayes_best",
+      "RefitDetection.ceiling_iff",
+      "RefitDetection.full_repair",
+      "RefitDetection.half_repair",
+      "RefitDetection.dominate_mix",
+      "RefitDetection.refit_restore",
+      "RefitDetection.cond_gap_stable",
+      "RefitDetection.second_moment",
+      "RefitDetection.emp_is_law",
+      "RefitDetection.emp_distance",
+      "RefitDetection.plugin_upper_all",
+      "RefitDetection.cond_minimax_matching",
+      "RefitDetection.minimax_rate",
+      "RefitDetection.exists_root",
+      "RefitDetection.fill_dominates",
+      "RefitDetection.fill_success",
+      "RefitDetection.fill_full",
+      "RefitDetection.half_of_full",
+      "RefitDetection.full_le_twice",
+      "RefitDetection.gap_half_slack",
+      "RefitDetection.minimax_extinct",
+      "RefitDetection.minimax_rate_range",
+      "RefitDetection.full_attained",
+      "RefitDetection.joint_attained",
+      "RefitDetection.refit_free_all",
+      "RefitDetection.refit_attained",
+      "RefitDetection.gap_range_all",
+      "RefitDetection.gap_extinct_all",
+      "RefitDetection.bit_refit_all",
+      "RefitDetection.gap_two_symbols_all",
+      "RefitDetection.minimax_two_symbols_all",
+      "RefitDetection.minimax_zero_slack",
+      "RefitDetection.seed_no_gain",
+      "RefitDetection.gap_antitone",
+      "RefitDetection.exists_zero_gap",
+      "RefitDetection.interior_witness",
+      "RefitDetection.common_floor",
+      "RefitDetection.blend_chi",
+      "RefitDetection.path_step",
+      "RefitDetection.path_bound",
+      "RefitDetection.positive_gap_lower",
+      "RefitDetection.minimax_rate_endpoint",
+      "RefitDetection.minimax_dichotomy",
+      "RefitDetection.triple_swap",
+      "RefitDetection.group_act",
+      "RefitDetection.group_success_le",
+      "RefitDetection.group_level"
+    ],
+    "coverage": "The supplied checked statements establish the central minimax-rate theorem. The conditional definitions correctly encode arbitrary finite class-conditional pair laws, balanced classes, compulsory randomized decisions, unrestricted binary questions, the free Bayes mean-error ceiling plus 0.01, expected expenditure at most one half, separate full and scarce decoders, and componentwise lottery thinning. The success-based gap has the correct error-gap sign. All three population optima are attained, including refitting at zero slack. Both directions of the full, joint and refit feasibility equivalences are proved for the independent-free-symbol interior family. Its upper certificates and attaining policies establish the exact population gap, the zero-gap tie and the positive-parameter zero-slack formula. The sampling model correctly uses independent product draws across observations and classes while allowing dependence within each observed pair. The likelihood-ratio second-moment argument gives a genuine two-law lower bound with a uniform positive floor on joint probabilities. Feasibility repair and common-weight lottery mixing establish stability. For summed L1 distance d, the checked modulus is 402d + min(1,804d/δ), and the empirical distance bound is K|M||H|/√n. These establish the uniform plug-in upper rate at every positive slack. Matching deterministic minimax bounds hold for every n≥1 throughout an existential small-slack interval, with square-root existence proved. The zero-slack minimax risk has a uniform positive lower bound. Two-symbol extinction, extinction from slack one half, finite-private-seed reduction, and the conditional extension to every positive-gap endpoint are established. The endpoint dichotomy is also proved. The substantive new progress is the projection inequality for informative free symbols. group_act establishes the projected output identity, group_success_le bounds aggregate group success under an explicit domination hypothesis, and group_level converts this into a bound on every worst-class level for each nonempty group. These results permit label-dependent free observations. Their domination and group-size premises remain assumptions until the informative construction is instantiated. The interior statistical lower bound already rules out vanishing response probabilities as a necessary explanation for instability. Empirical attribution and literature priority remain outside the established conclusions.",
+    "advanced": true,
+    "remaining": "The informative-free-prediction construction remains incomplete. The new projection inequalities do not establish projected mass feasibility, unpaid totals, expenditure preservation, thinning, existence of the representative distribution, normalization and domination of the proposed class laws, free Bayes accuracy, scaled upper certificates, attaining lifted policies, safeguard satisfaction, or the scaled gap formula. No checked theorem supplies the informative positive-gap witness at δ=0.01. Full-lottery completion does not prove exact half-expenditure completion while retaining the original eligible witness. The sharper maximum-TV modulus and empirical bound √(K|M||H|/n)/2 remain unchecked. The alternative second-moment proof establishes the lower rate without establishing the proposed KL, Pinsker and 3/8 constants or the explicit threshold δ₀=D(g/4)/2. The explicit zero-gap versus positive-gap testing obstruction and sample-size inversion of order 1/(δ²ε²) lack checked conclusion theorems. The seed reduction covers finite seeds only. Source.cond_gap_jump gives pointwise values without a formal right-hand limit of g/(2K) or a discontinuity theorem. The numerical extinction threshold is explicitly unresolved in the original proposal as well.",
+    "next_step": "Complete the informative construction using the checked group projection foundation. First prove that groupFree and groupDec preserve the required mass identities, purchase totals and thinning. Exploit the balanced group sizes to construct the representative coupling directly. When r=s, use r matched pairs of mass 1/r. When r=s+1, use s matched pairs of mass 1/r and pair the remaining A label with each B label at mass 1/(rs). This gives uniform marginals on at most K−1 atoms. Embed these atoms in M and assign unused symbols zero mass. Define P_y(m,h)=ν(m)kα_y(m)L_group(h), with α equal to ρ for the representative and (1−ρ)/(k−1) otherwise. Prove normalization, the group_level domination premise, balanced expenditure and free Bayes accuracy ρr/K. Apply the raw Source.full_upper and Source.half_upper certificates to projected indexed masses without assuming a projected mean ceiling. Lift the attaining two-label policies that are independent of m through the representatives and prove classwise scaling by ρ and the safeguard. Derive the effective slack δ/ρ and establish the concrete full deficit 57/2600 and gap 1/800 at ρ=19/20, z=1/10 and δ=1/100. This supplies an unconditional informative witness for minimax_rate_endpoint. The indexed prior theorems share the stated toolchain, but their identical-law, specialized-experiment or unrelated algebraic assumptions do not establish these obligations."
+  },
+  "kernel": {
+    "passed": true,
+    "theorems": [
+      "CalibrationDecision.law_apply",
+      "CalibrationDecision.thinning",
+      "CalibrationDecision.question_mass",
+      "CalibrationDecision.split_success",
+      "CalibrationDecision.dual_bound",
+      "CalibrationDecision.refit_witness_threshold",
+      "CalibrationDecision.prod_weight_sum",
+      "CalibrationDecision.marg1",
+      "CalibrationDecision.iid_purchase",
+      "RefitDetection.tie_gap",
+      "RefitDetection.tie_condition",
+      "RefitDetection.source_tie",
+      "RefitDetection.cross_cert",
+      "RefitDetection.deficit_numerator",
+      "RefitDetection.rest_favors_B",
+      "RefitDetection.high_cell_favors_B",
+      "RefitDetection.full_value",
+      "RefitDetection.high_deficit",
+      "RefitDetection.norm_eq",
+      "RefitDetection.decoder_prob_le_one",
+      "RefitDetection.source_rows",
+      "RefitDetection.source_margins",
+      "RefitDetection.v_range",
+      "RefitDetection.paid_bounds",
+      "RefitDetection.half_budget_accounting",
+      "RefitDetection.z0_solves",
+      "RefitDetection.deficit_ratio",
+      "RefitDetection.separation_fraction",
+      "RefitDetection.perturbation_range",
+      "RefitDetection.two_point_numerics",
+      "RefitDetection.repair_budget",
+      "RefitDetection.repair_weight",
+      "RefitDetection.side_sum",
+      "RefitDetection.balanced_ratio",
+      "RefitDetection.groupMass_nonneg",
+      "RefitDetection.groupMass_le_one",
+      "RefitDetection.weighted_cell",
+      "RefitDetection.indicator_sum",
+      "RefitDetection.weighted_any",
+      "RefitDetection.weighted_merged",
+      "RefitDetection.weighted_paid",
+      "RefitDetection.sum_paid",
+      "RefitDetection.prior_lower",
+      "RefitDetection.high_merge",
+      "RefitDetection.ordinary_cases",
+      "RefitDetection.row_sum",
+      "RefitDetection.row_a",
+      "RefitDetection.row_b",
+      "RefitDetection.row_c",
+      "RefitDetection.row_other",
+      "RefitDetection.Source.P_sum",
+      "RefitDetection.Source.Q_sum",
+      "RefitDetection.Source.P_a",
+      "RefitDetection.Source.Q_a",
+      "RefitDetection.Source.P_b",
+      "RefitDetection.Source.Q_b",
+      "RefitDetection.Source.P_c",
+      "RefitDetection.Source.Q_c",
+      "RefitDetection.Source.P_other",
+      "RefitDetection.Source.Q_other",
+      "RefitDetection.Source.scalars",
+      "RefitDetection.Source.prior_facts",
+      "RefitDetection.Source.uv",
+      "RefitDetection.Source.law_pos",
+      "RefitDetection.cert_c",
+      "RefitDetection.Source.rest_B",
+      "RefitDetection.Source.question_bound",
+      "RefitDetection.Source.highMass_nonneg",
+      "RefitDetection.Source.highMass_le",
+      "RefitDetection.Source.highMass_mono",
+      "RefitDetection.Source.full_upper",
+      "RefitDetection.Source.sum_cell",
+      "RefitDetection.Source.sum_cell_le",
+      "RefitDetection.Source.const_sum",
+      "RefitDetection.Source.half_upper",
+      "RefitDetection.iso_sum",
+      "RefitDetection.pair_sum",
+      "RefitDetection.pick_true",
+      "RefitDetection.pick_false",
+      "RefitDetection.sum_two",
+      "RefitDetection.paid_pick",
+      "RefitDetection.Source.dec_ok",
+      "RefitDetection.Source.cell_A",
+      "RefitDetection.Source.cell_B",
+      "RefitDetection.Source.s_mul_T",
+      "RefitDetection.Source.iso_success",
+      "RefitDetection.Source.pair_success",
+      "RefitDetection.Source.full_witness",
+      "RefitDetection.Source.V_mul",
+      "RefitDetection.half_inv_aux",
+      "RefitDetection.Source.base_le",
+      "RefitDetection.Source.pA_le",
+      "RefitDetection.Source.pB_le",
+      "RefitDetection.Source.fill_total",
+      "RefitDetection.Source.half_paid",
+      "RefitDetection.Source.half_witness",
+      "RefitDetection.Source.full_greatest",
+      "RefitDetection.Source.le_V",
+      "RefitDetection.Source.joint_greatest",
+      "RefitDetection.Source.refit_greatest",
+      "RefitDetection.Source.gap_at_tie",
+      "RefitDetection.Source.exact_gap",
+      "RefitDetection.high_else",
+      "RefitDetection.sum_prod",
+      "RefitDetection.sampleWeight_sum",
+      "RefitDetection.sampleWeight_nonneg",
+      "RefitDetection.sampleWeight_mul",
+      "RefitDetection.tensor_step",
+      "RefitDetection.pow_tensor",
+      "RefitDetection.tensor_finish",
+      "RefitDetection.chi_tensor",
+      "RefitDetection.overlap_point",
+      "RefitDetection.overlap_sum",
+      "RefitDetection.two_point",
+      "RefitDetection.chi_point",
+      "RefitDetection.same_point",
+      "RefitDetection.inv_bound",
+      "RefitDetection.diff_sq",
+      "RefitDetection.chi_row",
+      "RefitDetection.Source.move_law_A",
+      "RefitDetection.Source.move_law_B",
+      "RefitDetection.Source.law_sum",
+      "RefitDetection.Source.law_lower",
+      "RefitDetection.Source.chi_law",
+      "RefitDetection.Source.card_labels",
+      "RefitDetection.rate_pos",
+      "RefitDetection.rate_zero",
+      "RefitDetection.rate_eq_min",
+      "RefitDetection.z_root",
+      "RefitDetection.d_value",
+      "RefitDetection.ratio_bound",
+      "RefitDetection.rate_step",
+      "RefitDetection.gap_combine",
+      "RefitDetection.Source.gap_zero",
+      "RefitDetection.Source.gap_lower",
+      "RefitDetection.small_total",
+      "RefitDetection.amp_facts",
+      "RefitDetection.final_combine",
+      "RefitDetection.Source.two_point_core",
+      "RefitDetection.Source.two_point_lower",
+      "RefitDetection.countB_mark",
+      "RefitDetection.exists_side",
+      "RefitDetection.count_total",
+      "RefitDetection.width_pos",
+      "RefitDetection.exists_source",
+      "RefitDetection.minimax_lower",
+      "RefitDetection.zero_slack_lower",
+      "RefitDetection.if_pos",
+      "RefitDetection.if_neg",
+      "RefitDetection.abs_average",
+      "RefitDetection.average_risk_le",
+      "RefitDetection.joint_weight",
+      "RefitDetection.minimax_lower_aux",
+      "RefitDetection.minimax_lower_free",
+      "RefitDetection.prod_upper",
+      "RefitDetection.nat_cast_mono",
+      "RefitDetection.one_le_cast",
+      "RefitDetection.nat_of_cast_eq",
+      "RefitDetection.inv_left_one",
+      "RefitDetection.inv_right_one",
+      "RefitDetection.coord_le_sum",
+      "RefitDetection.ite_zero_nonneg",
+      "RefitDetection.ite_zero_mono",
+      "RefitDetection.scale_half",
+      "RefitDetection.weight_const",
+      "RefitDetection.sum_pair_index",
+      "RefitDetection.normDec_ok",
+      "RefitDetection.normDec_mul",
+      "RefitDetection.prod_mean",
+      "RefitDetection.const_mean",
+      "RefitDetection.free_total",
+      "RefitDetection.prod_success",
+      "RefitDetection.prod_is_law",
+      "RefitDetection.Source.ceiling_congr",
+      "RefitDetection.Source.prod_ceiling",
+      "RefitDetection.Source.prod_budget",
+      "RefitDetection.index_total",
+      "RefitDetection.index_paid",
+      "RefitDetection.cond_index",
+      "RefitDetection.cond_index_full",
+      "RefitDetection.Source.full_of_cond",
+      "RefitDetection.Source.half_of_cond",
+      "RefitDetection.agg_swap",
+      "RefitDetection.agg_total",
+      "RefitDetection.agg_act",
+      "RefitDetection.agg_mono",
+      "RefitDetection.agg_dec_sum",
+      "RefitDetection.agg_masses",
+      "RefitDetection.agg_paid",
+      "RefitDetection.agg_success",
+      "RefitDetection.Source.cond_of_full",
+      "RefitDetection.Source.cond_of_half",
+      "RefitDetection.Source.full_intro",
+      "RefitDetection.Source.joint_intro",
+      "RefitDetection.Source.refit_intro",
+      "RefitDetection.Source.full_iff",
+      "RefitDetection.Source.joint_iff",
+      "RefitDetection.Source.cond_full_set",
+      "RefitDetection.Source.cond_joint_set",
+      "RefitDetection.Source.cond_full_value",
+      "RefitDetection.Source.refit_iff",
+      "RefitDetection.Source.cond_refit_set",
+      "RefitDetection.Source.cond_gap_eq",
+      "RefitDetection.Source.cond_exact_gap",
+      "RefitDetection.Source.cond_gap_tie",
+      "RefitDetection.sum_pairs",
+      "RefitDetection.pair_risk",
+      "RefitDetection.Source.cond_risk_eq",
+      "RefitDetection.unif_pos",
+      "RefitDetection.unif_sum",
+      "RefitDetection.cond_minimax_lower",
+      "RefitDetection.cond_zero_slack_lower",
+      "RefitDetection.lawDist_nonneg",
+      "RefitDetection.lawDist_comm",
+      "RefitDetection.mean_point",
+      "RefitDetection.mean_transport",
+      "RefitDetection.total_transport",
+      "RefitDetection.act_nonneg",
+      "RefitDetection.act_le_one",
+      "RefitDetection.success_transport",
+      "RefitDetection.ceiling_transport",
+      "RefitDetection.spend_transport",
+      "RefitDetection.mean_le_one",
+      "RefitDetection.success_le_one",
+      "RefitDetection.noFree_total",
+      "RefitDetection.cond_half_le_one",
+      "RefitDetection.cond_full_le_one",
+      "RefitDetection.mean_combine",
+      "RefitDetection.act_mix",
+      "RefitDetection.success_mix",
+      "RefitDetection.sum_combine",
+      "RefitDetection.total_combine",
+      "RefitDetection.weight_split",
+      "RefitDetection.convex_le",
+      "RefitDetection.convex_ge",
+      "RefitDetection.mix_nonneg",
+      "RefitDetection.masses_mix",
+      "RefitDetection.mix_total_arith",
+      "RefitDetection.free_mix_total",
+      "RefitDetection.lottery_mix_total",
+      "RefitDetection.dominate_mix",
+      "RefitDetection.spendAt_mix",
+      "RefitDetection.spend_mix",
+      "RefitDetection.mix_noFree",
+      "RefitDetection.full_success_mix",
+      "RefitDetection.ceiling_combine",
+      "RefitDetection.cond_full_mix",
+      "RefitDetection.cond_half_mix",
+      "RefitDetection.exists_label",
+      "RefitDetection.bestLabel_spec",
+      "RefitDetection.bayes_free",
+      "RefitDetection.label_max",
+      "RefitDetection.free_swap",
+      "RefitDetection.bayes_best",
+      "RefitDetection.bayesAt_nonneg",
+      "RefitDetection.card_one",
+      "RefitDetection.bayes_ceiling",
+      "RefitDetection.ignore_masses",
+      "RefitDetection.ignore_success",
+      "RefitDetection.ignore_bayes",
+      "RefitDetection.bayes_full",
+      "RefitDetection.zero_masses",
+      "RefitDetection.zero_total",
+      "RefitDetection.mean_zero",
+      "RefitDetection.spend_zero",
+      "RefitDetection.scarce_bayes",
+      "RefitDetection.bayes_total",
+      "RefitDetection.bayes_half",
+      "RefitDetection.repair_success",
+      "RefitDetection.ceiling_arith",
+      "RefitDetection.repair_ceiling",
+      "RefitDetection.budget_arith",
+      "RefitDetection.noFree_nonneg",
+      "RefitDetection.full_repair",
+      "RefitDetection.half_repair",
+      "RefitDetection.weight_pair",
+      "RefitDetection.repair_pick",
+      "RefitDetection.weight_small",
+      "RefitDetection.cond_full_weaken",
+      "RefitDetection.cond_half_weaken",
+      "RefitDetection.full_mk",
+      "RefitDetection.joint_mk",
+      "RefitDetection.refit_mk",
+      "RefitDetection.full_free",
+      "RefitDetection.full_le_one",
+      "RefitDetection.joint_le_one",
+      "RefitDetection.refit_joint",
+      "RefitDetection.full_nonempty",
+      "RefitDetection.joint_nonempty",
+      "RefitDetection.full_bdd",
+      "RefitDetection.joint_bdd",
+      "RefitDetection.refit_bdd",
+      "RefitDetection.le_full",
+      "RefitDetection.le_joint",
+      "RefitDetection.le_refit",
+      "RefitDetection.near_full",
+      "RefitDetection.refit_free",
+      "RefitDetection.refit_nonempty",
+      "RefitDetection.cond_gap_range",
+      "RefitDetection.full_transfer_at",
+      "RefitDetection.joint_transfer_at",
+      "RefitDetection.full_transfer",
+      "RefitDetection.joint_transfer",
+      "RefitDetection.full_stable",
+      "RefitDetection.joint_stable",
+      "RefitDetection.eligible_arith",
+      "RefitDetection.scarce_arith",
+      "RefitDetection.weight_min",
+      "RefitDetection.refit_restore",
+      "RefitDetection.refit_transfer_at",
+      "RefitDetection.refit_transfer",
+      "RefitDetection.refit_stable",
+      "RefitDetection.gap_transport",
+      "RefitDetection.cond_gap_stable",
+      "RefitDetection.scale_left",
+      "RefitDetection.cancel_left",
+      "RefitDetection.one_le_prod",
+      "RefitDetection.spot_same",
+      "RefitDetection.spot_other",
+      "RefitDetection.spot_weight",
+      "RefitDetection.moment_one",
+      "RefitDetection.moment_two",
+      "RefitDetection.second_moment",
+      "RefitDetection.abs_square",
+      "RefitDetection.mean_abs",
+      "RefitDetection.mean_le",
+      "RefitDetection.mean_scale",
+      "RefitDetection.mean_sum",
+      "RefitDetection.fin_const",
+      "RefitDetection.flag_self",
+      "RefitDetection.flag_ne",
+      "RefitDetection.flag_comm",
+      "RefitDetection.flag_range",
+      "RefitDetection.flag_pick",
+      "RefitDetection.flag_sum",
+      "RefitDetection.flag_total",
+      "RefitDetection.hit_range",
+      "RefitDetection.hit_sum",
+      "RefitDetection.hit_mean",
+      "RefitDetection.law_total",
+      "RefitDetection.law_le_one",
+      "RefitDetection.emp_is_law",
+      "RefitDetection.emp_scale",
+      "RefitDetection.dev_center",
+      "RefitDetection.square_bound",
+      "RefitDetection.dev_square",
+      "RefitDetection.dev_variance",
+      "RefitDetection.dev_sum",
+      "RefitDetection.error_arith",
+      "RefitDetection.emp_error",
+      "RefitDetection.cell_count_one",
+      "RefitDetection.emp_distance",
+      "RefitDetection.plugin_point",
+      "RefitDetection.plugin_upper",
+      "RefitDetection.cond_minimax_matching",
+      "RefitDetection.inf_sandwich",
+      "RefitDetection.minimax_rate",
+      "RefitDetection.exists_sup",
+      "RefitDetection.exists_step",
+      "RefitDetection.root_upper",
+      "RefitDetection.exists_root",
+      "RefitDetection.spike_sum",
+      "RefitDetection.fill_masses",
+      "RefitDetection.fill_lottery",
+      "RefitDetection.fill_dominates",
+      "RefitDetection.fill_act",
+      "RefitDetection.fill_success",
+      "RefitDetection.fill_full",
+      "RefitDetection.half_of_full",
+      "RefitDetection.full_le_twice",
+      "RefitDetection.near_joint",
+      "RefitDetection.joint_to_refit",
+      "RefitDetection.loss_arith",
+      "RefitDetection.refit_lossless",
+      "RefitDetection.gap_of_le",
+      "RefitDetection.gap_extinct",
+      "RefitDetection.gap_half_slack",
+      "RefitDetection.bit_masses",
+      "RefitDetection.bit_total",
+      "RefitDetection.bit_act",
+      "RefitDetection.bit_success",
+      "RefitDetection.bit_spend",
+      "RefitDetection.bit_full",
+      "RefitDetection.bit_half",
+      "RefitDetection.bit_refit",
+      "RefitDetection.gap_one_bit",
+      "RefitDetection.gap_two_symbols",
+      "RefitDetection.risk_exact",
+      "RefitDetection.cond_risk_nonneg",
+      "RefitDetection.plugin_upper_all",
+      "RefitDetection.exists_law",
+      "RefitDetection.minimax_between",
+      "RefitDetection.minimax_of_zero",
+      "RefitDetection.minimax_extinct",
+      "RefitDetection.minimax_two_symbols",
+      "RefitDetection.minimax_rate_range",
+      "RefitDetection.cont_sum_on",
+      "RefitDetection.cont_sum",
+      "RefitDetection.cont_mean",
+      "RefitDetection.cont_success",
+      "RefitDetection.closed_le",
+      "RefitDetection.closed_eq",
+      "RefitDetection.closed_and",
+      "RefitDetection.closed_all",
+      "RefitDetection.ceiling_iff",
+      "RefitDetection.closed_ceiling",
+      "RefitDetection.closed_masses",
+      "RefitDetection.closed_full",
+      "RefitDetection.closed_half",
+      "RefitDetection.compact_max",
+      "RefitDetection.box_max",
+      "RefitDetection.level_attained",
+      "RefitDetection.pack_box",
+      "RefitDetection.cont_lot",
+      "RefitDetection.cont_dec",
+      "RefitDetection.cont_free",
+      "RefitDetection.cont_level",
+      "RefitDetection.masses_box",
+      "RefitDetection.half_box",
+      "RefitDetection.closed_full_point",
+      "RefitDetection.closed_joint_point",
+      "RefitDetection.closed_refit_point",
+      "RefitDetection.full_attained",
+      "RefitDetection.joint_attained",
+      "RefitDetection.refit_free_all",
+      "RefitDetection.refit_attained",
+      "RefitDetection.gap_range_all",
+      "RefitDetection.gap_of_le_all",
+      "RefitDetection.gap_extinct_all",
+      "RefitDetection.bit_refit_all",
+      "RefitDetection.gap_two_symbols_all",
+      "RefitDetection.minimax_two_symbols_all",
+      "RefitDetection.zero_risk_le",
+      "RefitDetection.minimax_zero_slack",
+      "RefitDetection.Source.cond_gap_jump",
+      "RefitDetection.seed_no_gain",
+      "RefitDetection.compact_cut",
+      "RefitDetection.gap_antitone",
+      "RefitDetection.zero_gap_of_tie",
+      "RefitDetection.exists_zero_gap",
+      "RefitDetection.blend_is_law",
+      "RefitDetection.blend_floor",
+      "RefitDetection.dist_scale",
+      "RefitDetection.step_size",
+      "RefitDetection.interior_witness",
+      "RefitDetection.positive_floor",
+      "RefitDetection.common_floor",
+      "RefitDetection.move_square",
+      "RefitDetection.blend_point",
+      "RefitDetection.card_const",
+      "RefitDetection.blend_chi",
+      "RefitDetection.path_step",
+      "RefitDetection.cast_next",
+      "RefitDetection.climb",
+      "RefitDetection.path_bound",
+      "RefitDetection.exists_nat_root",
+      "RefitDetection.root_ge_one",
+      "RefitDetection.root_compare",
+      "RefitDetection.path_small",
+      "RefitDetection.path_finish",
+      "RefitDetection.positive_gap_lower",
+      "RefitDetection.large_slack",
+      "RefitDetection.minimax_rate_endpoint",
+      "RefitDetection.minimax_dichotomy",
+      "RefitDetection.triple_swap",
+      "RefitDetection.group_act",
+      "RefitDetection.group_success_le",
+      "RefitDetection.group_level"
+    ],
+    "axioms": {
+      "CalibrationDecision.law_apply": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.thinning": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.question_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.split_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.dual_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.refit_witness_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.prod_weight_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.marg1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.iid_purchase": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.tie_gap": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.tie_condition": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.source_tie": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cross_cert": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.deficit_numerator": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.rest_favors_B": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.high_cell_favors_B": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.full_value": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.high_deficit": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.norm_eq": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.decoder_prob_le_one": [
+        "propext"
+      ],
+      "RefitDetection.source_rows": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.source_margins": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.v_range": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.paid_bounds": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.half_budget_accounting": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.z0_solves": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.deficit_ratio": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.separation_fraction": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.perturbation_range": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.two_point_numerics": [],
+      "RefitDetection.repair_budget": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.repair_weight": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.side_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.balanced_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.groupMass_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.groupMass_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.weighted_cell": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.indicator_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.weighted_any": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.weighted_merged": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.weighted_paid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.sum_paid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.prior_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.high_merge": [],
+      "RefitDetection.ordinary_cases": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.row_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.row_a": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.row_b": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.row_c": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.row_other": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.P_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.Q_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.P_a": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.Q_a": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.P_b": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.Q_b": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.P_c": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.Q_c": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.P_other": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.Q_other": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.scalars": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.prior_facts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.uv": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.law_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cert_c": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.rest_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.question_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.highMass_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.highMass_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.highMass_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.full_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.sum_cell": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.sum_cell_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.const_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.half_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.iso_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.pair_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.pick_true": [],
+      "RefitDetection.pick_false": [],
+      "RefitDetection.sum_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.paid_pick": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.dec_ok": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.cell_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.cell_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.s_mul_T": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.iso_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.pair_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.full_witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.V_mul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.half_inv_aux": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.base_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.pA_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.pB_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.fill_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.half_paid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.half_witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.full_greatest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.le_V": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.joint_greatest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.refit_greatest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.gap_at_tie": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.exact_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.high_else": [],
+      "RefitDetection.sum_prod": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.sampleWeight_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.sampleWeight_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.sampleWeight_mul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.tensor_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.pow_tensor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.tensor_finish": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.chi_tensor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.overlap_point": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.overlap_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.two_point": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.chi_point": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.same_point": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.inv_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.diff_sq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.chi_row": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.move_law_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.move_law_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.law_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.law_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.chi_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.card_labels": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.rate_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.rate_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.rate_eq_min": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.z_root": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.d_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.ratio_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.rate_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.gap_combine": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.gap_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.gap_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.small_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.amp_facts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.final_combine": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.two_point_core": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.two_point_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.countB_mark": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.exists_side": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.count_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.width_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.exists_source": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.minimax_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.zero_slack_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.if_pos": [
+        "propext"
+      ],
+      "RefitDetection.if_neg": [
+        "propext"
+      ],
+      "RefitDetection.abs_average": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.average_risk_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.joint_weight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.minimax_lower_aux": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.minimax_lower_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.prod_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.nat_cast_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.one_le_cast": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.nat_of_cast_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.inv_left_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.inv_right_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.coord_le_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.ite_zero_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.ite_zero_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.scale_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.weight_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.sum_pair_index": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.normDec_ok": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.normDec_mul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.prod_mean": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.const_mean": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.free_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.prod_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.prod_is_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.ceiling_congr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.prod_ceiling": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.prod_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.index_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.index_paid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cond_index": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cond_index_full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.full_of_cond": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.half_of_cond": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.agg_swap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.agg_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.agg_act": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.agg_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.agg_dec_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.agg_masses": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.agg_paid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.agg_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.cond_of_full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.cond_of_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.full_intro": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.joint_intro": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.refit_intro": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.full_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.joint_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.cond_full_set": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.cond_joint_set": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.cond_full_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.refit_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.cond_refit_set": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.cond_gap_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.cond_exact_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.cond_gap_tie": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.sum_pairs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.pair_risk": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.cond_risk_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.unif_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.unif_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cond_minimax_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cond_zero_slack_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.lawDist_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.lawDist_comm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.mean_point": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.mean_transport": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.total_transport": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.act_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.act_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.success_transport": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.ceiling_transport": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.spend_transport": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.mean_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.success_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.noFree_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cond_half_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cond_full_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.mean_combine": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.act_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.success_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.sum_combine": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.total_combine": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.weight_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.convex_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.convex_ge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.mix_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.masses_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.mix_total_arith": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.free_mix_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.lottery_mix_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.dominate_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.spendAt_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.spend_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.mix_noFree": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.full_success_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.ceiling_combine": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cond_full_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cond_half_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.exists_label": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.bestLabel_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.bayes_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.label_max": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.free_swap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.bayes_best": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.bayesAt_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.card_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.bayes_ceiling": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.ignore_masses": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.ignore_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.ignore_bayes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.bayes_full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.zero_masses": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.zero_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.mean_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.spend_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.scarce_bayes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.bayes_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.bayes_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.repair_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.ceiling_arith": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.repair_ceiling": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.budget_arith": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.noFree_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.full_repair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.half_repair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.weight_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.repair_pick": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.weight_small": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cond_full_weaken": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cond_half_weaken": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.full_mk": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.joint_mk": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.refit_mk": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.full_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.full_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.joint_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.refit_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.full_nonempty": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.joint_nonempty": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.full_bdd": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.joint_bdd": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.refit_bdd": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.le_full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.le_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.le_refit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.near_full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.refit_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.refit_nonempty": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cond_gap_range": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.full_transfer_at": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.joint_transfer_at": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.full_transfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.joint_transfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.full_stable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.joint_stable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.eligible_arith": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.scarce_arith": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.weight_min": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.refit_restore": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.refit_transfer_at": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.refit_transfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.refit_stable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.gap_transport": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cond_gap_stable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.scale_left": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cancel_left": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.one_le_prod": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.spot_same": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.spot_other": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.spot_weight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.moment_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.moment_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.second_moment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.abs_square": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.mean_abs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.mean_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.mean_scale": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.mean_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.fin_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.flag_self": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.flag_ne": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.flag_comm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.flag_range": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.flag_pick": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.flag_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.flag_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.hit_range": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.hit_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.hit_mean": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.law_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.law_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.emp_is_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.emp_scale": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.dev_center": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.square_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.dev_square": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.dev_variance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.dev_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.error_arith": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.emp_error": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cell_count_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.emp_distance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.plugin_point": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.plugin_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cond_minimax_matching": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.inf_sandwich": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.minimax_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.exists_sup": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.exists_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.root_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.exists_root": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.spike_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.fill_masses": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.fill_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.fill_dominates": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.fill_act": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.fill_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.fill_full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.half_of_full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.full_le_twice": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.near_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.joint_to_refit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.loss_arith": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.refit_lossless": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.gap_of_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.gap_extinct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.gap_half_slack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.bit_masses": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.bit_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.bit_act": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.bit_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.bit_spend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.bit_full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.bit_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.bit_refit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.gap_one_bit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.gap_two_symbols": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.risk_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cond_risk_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.plugin_upper_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.exists_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.minimax_between": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.minimax_of_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.minimax_extinct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.minimax_two_symbols": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.minimax_rate_range": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cont_sum_on": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cont_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cont_mean": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cont_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.closed_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.closed_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.closed_and": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.closed_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.ceiling_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.closed_ceiling": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.closed_masses": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.closed_full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.closed_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.compact_max": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.box_max": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.level_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.pack_box": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cont_lot": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cont_dec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cont_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cont_level": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.masses_box": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.half_box": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.closed_full_point": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.closed_joint_point": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.closed_refit_point": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.full_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.joint_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.refit_free_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.refit_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.gap_range_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.gap_of_le_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.gap_extinct_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.bit_refit_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.gap_two_symbols_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.minimax_two_symbols_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.zero_risk_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.minimax_zero_slack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.Source.cond_gap_jump": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.seed_no_gain": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.compact_cut": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.gap_antitone": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.zero_gap_of_tie": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.exists_zero_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.blend_is_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.blend_floor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.dist_scale": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.step_size": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.interior_witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.positive_floor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.common_floor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.move_square": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.blend_point": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.card_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.blend_chi": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.path_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.cast_next": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.climb": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.path_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.exists_nat_root": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.root_ge_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.root_compare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.path_small": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.path_finish": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.positive_gap_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.large_slack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.minimax_rate_endpoint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.minimax_dichotomy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.triple_swap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.group_act": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.group_success_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitDetection.group_level": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

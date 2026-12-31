@@ -1,0 +1,2151 @@
+{
+  "name": "informative_price_ceiling",
+  "stage": "PARTIAL",
+  "round": 30,
+  "source_sha256": "992b24560703110dc065d1697345d4924e8ac53b1fa70c66a7cd948a7c56f857",
+  "review": {
+    "verdict": "PARTIAL",
+    "theorems": [
+      "PriceCeiling.pair_of_bit",
+      "PriceCeiling.bit_of_pair",
+      "PriceCeiling.pair_value",
+      "PriceCeiling.pair_joint",
+      "PriceCeiling.pair_separate",
+      "PriceCeiling.dual_all",
+      "PriceCeiling.dual_ord",
+      "PriceCeiling.family_free",
+      "PriceCeiling.family_bit",
+      "PriceCeiling.family_exact",
+      "PriceCeiling.family_twenty",
+      "PriceCeiling.family_rigid",
+      "PriceCeiling.family_refit",
+      "PriceCeiling.family_question",
+      "PriceCeiling.family_twenty_question",
+      "PriceCeiling.free_lower",
+      "PriceCeiling.bit_lower",
+      "PriceCeiling.tv_bound",
+      "PriceCeiling.two_labels",
+      "PriceCeiling.price_bound",
+      "PriceCeiling.zero_distance",
+      "PriceCeiling.family_tv",
+      "PriceCeiling.family_pair_lower",
+      "PriceCeiling.family_perm_dist",
+      "PriceCeiling.ratio_form",
+      "PriceCeiling.root_seq",
+      "PriceCeiling.root_limits",
+      "PriceCeiling.family_regime",
+      "PriceCeiling.family_root",
+      "PriceCeiling.family_fixed",
+      "PriceCeiling.thr_diameter",
+      "PriceCeiling.thr_perm",
+      "PriceCeiling.thr_avg",
+      "PriceCeiling.thr_free_rigid",
+      "PriceCeiling.thr_bit_rigid",
+      "PriceCeiling.balance",
+      "PriceCeiling.thr_value_free",
+      "PriceCeiling.thr_value_bit",
+      "PriceCeiling.thr_joint",
+      "PriceCeiling.thr_separate",
+      "PriceCeiling.threshold_unbounded",
+      "PriceCeiling.threshold_root",
+      "PriceCeiling.saving_lt_one",
+      "PriceCeiling.saving_sup",
+      "PriceCeiling.both_left",
+      "PriceCeiling.both_right",
+      "PriceCeiling.both_grule",
+      "PriceCeiling.garble_tv",
+      "PriceCeiling.finite_model",
+      "PriceCeiling.general_order",
+      "PriceCeiling.general_saving_sup",
+      "PriceCeiling.general_pair_of_bit",
+      "PriceCeiling.general_bit_of_pair",
+      "PriceCeiling.general_pair_value",
+      "PriceCeiling.general_pair_joint",
+      "PriceCeiling.general_pair_separate",
+      "PriceCeiling.kernel_limit",
+      "PriceCeiling.attain_compact",
+      "PriceCeiling.general_value",
+      "PriceCeiling.general_rates",
+      "PriceCeiling.general_distances",
+      "PriceCeiling.general_price_bound",
+      "PriceCeiling.general_pair_price_bound",
+      "PriceCeiling.fin_near",
+      "PriceCeiling.fin_seq",
+      "PriceCeiling.bmeas_compare",
+      "PriceCeiling.bmeas_limit",
+      "PriceCeiling.bmeas_sigma",
+      "PriceCeiling.bmeas_obs",
+      "PriceCeiling.bmeas_event",
+      "PriceCeiling.stair_squeeze",
+      "PriceCeiling.near_events",
+      "PriceCeiling.bmeas_near",
+      "PriceCeiling.event_near",
+      "PriceCeiling.event_perm_dist",
+      "PriceCeiling.event_diameter",
+      "PriceCeiling.measurable_price_bound",
+      "PriceCeiling.measurable_pair_price_bound"
+    ],
+    "coverage": "The finite encoding correctly models distinct state labels, compulsory completion, observation-dependent randomized noiseless questions, constant-rate purchasing and favorable minimax ties. The bit-to-pair domination and exact reverse realization establish equivalent attained values and purchase minima in both directions. The primal and dual certificates prove the exact family throughout N≥4 and 1/(2N)<e≤1/2−1/N. family_twenty establishes x=37/80, y=11/20, j=1/7≤1/5, s=3/7, ratio 3 and saving 2/7. family_rigid proves the universal standalone-optimum equalities. family_refit establishes existence of a standalone-optimal assisted rule attaining the joint optimum after refitting the singleton. family_question establishes simultaneous attainment with the same fixed question and assisted rule for every admissible even N. price_bound proves finite-observation attainment, distance extrema, d≤D, 0<j≤s, and both ratio and saving bounds below their respective thresholds. zero_distance gives equality at d=0. The family distance theorems establish d=1/2−e. root_seq and family_root establish the full inverse-square-root sequence and all four claimed limits. family_fixed proves both sharpness limits for every 0<d<1/2 at target 1/2. threshold_root establishes all four limits for every fixed 0<t<1 and t≤D≤1, including both endpoints, with both distances exactly D. saving_sup and saving_lt_one establish the unattained finite-instance supremum. The abstract reduction uses conditionally independent product draws with verified marginal recovery and TV contraction. The general compactness and optimization theorems establish attainment under their stated expectation hypotheses. This revision substantively advances the previous obligations. bmeas_obs and bmeas_sigma prove the required function-class closure on arbitrary measurable spaces. bmeas_event identifies measurable indicators, and near_events and bmeas_near prove both directions of the bounded-test versus measurable-event characterization under IsExp. event_perm_dist and event_diameter transfer this characterization to both distance extrema. The two measurable price theorems now establish the full conclusions for bits and distinct pairs conditional on IsExp and IsSeqCont. Their presence in the checked list resolves the stale checker-acceptance concern.",
+    "advanced": true,
+    "remaining": "No checked theorem constructs or specializes an expectation for every arbitrary probability measure and proves IsExp, agreement with measurable-event probabilities, and IsSeqCont. The measurable price theorems still take these expectation properties as hypotheses. Their event-distance characterizations consequently concern abstract functionals whose connection to the supplied probability laws remains unproved. The unrestricted measurable-observation variation and attainment claims therefore lack a complete kernel-checked witness. No mathematical contradiction was identified.",
+    "next_step": "Prove a probability-measure representation theorem producing E with IsExp BMeas E, IsSeqCont BMeas E and E(ind A)=μ(A) for every measurable event A. Use bounded measurable integration and dominated convergence if exposed by the permitted toolchain. Otherwise construct the integral through uniformly convergent finite-valued approximations, prove positivity and linearity by common measurable partition refinement, and derive bounded convergence from continuity of probability on decreasing tail-error events. Substitute these witnesses into measurable_price_bound and measurable_pair_price_bound, then use event_perm_dist and event_diameter to express both extrema directly in ordinary probability-law TV, using complements to recover absolute differences. None of the supplied indexed prior theorems discharges this obligation."
+  },
+  "kernel": {
+    "passed": true,
+    "theorems": [
+      "CalibrationDecision.law_apply",
+      "CalibrationDecision.thinning",
+      "CalibrationDecision.question_mass",
+      "CalibrationDecision.split_success",
+      "CalibrationDecision.dual_bound",
+      "CalibrationDecision.refit_witness_threshold",
+      "CalibrationDecision.prod_weight_sum",
+      "CalibrationDecision.marg1",
+      "CalibrationDecision.iid_purchase",
+      "PriceCeiling.pairBit_hit",
+      "PriceCeiling.bit_le",
+      "PriceCeiling.tv_shift",
+      "PriceCeiling.free_lower",
+      "PriceCeiling.bit_lower",
+      "PriceCeiling.tv_bound",
+      "PriceCeiling.diameter_bound",
+      "PriceCeiling.dual_all",
+      "PriceCeiling.dual_ord",
+      "PriceCeiling.family_core",
+      "PriceCeiling.family_exact",
+      "PriceCeiling.family_twenty",
+      "PriceCeiling.family_unbounded",
+      "PriceCeiling.family_tv",
+      "PriceCeiling.family_perm_lower",
+      "PriceCeiling.family_sharp",
+      "PriceCeiling.eq_of_scaled",
+      "PriceCeiling.two_labels",
+      "PriceCeiling.diameter_bound_gap",
+      "PriceCeiling.family_bit",
+      "PriceCeiling.family_free",
+      "PriceCeiling.scale_down",
+      "PriceCeiling.family_values",
+      "PriceCeiling.family_joint",
+      "PriceCeiling.family_separate",
+      "PriceCeiling.family_sharp_exact",
+      "PriceCeiling.ite_lower",
+      "PriceCeiling.ite_upper",
+      "PriceCeiling.le_of_mul_le_mul_right",
+      "PriceCeiling.le_of_mul_le_mul_left",
+      "PriceCeiling.lt_of_mul_lt_mul_right",
+      "PriceCeiling.shift_lt",
+      "PriceCeiling.unshift_lt",
+      "PriceCeiling.unshift_shift",
+      "PriceCeiling.shift_unshift",
+      "PriceCeiling.mul_one_div_cancel",
+      "PriceCeiling.swap_twice",
+      "PriceCeiling.obsTest_bounds",
+      "PriceCeiling.perm_le_diameter",
+      "PriceCeiling.perm_bound",
+      "PriceCeiling.joint_le_separate",
+      "PriceCeiling.zero_distance",
+      "PriceCeiling.saving_lt_one",
+      "PriceCeiling.family_perm_dist",
+      "PriceCeiling.tv_common",
+      "PriceCeiling.pointRule_rule",
+      "PriceCeiling.inc_point",
+      "PriceCeiling.win_point",
+      "PriceCeiling.freeHit_self",
+      "PriceCeiling.freeHit_ne",
+      "PriceCeiling.pair_left",
+      "PriceCeiling.pair_right",
+      "PriceCeiling.fin_sum_one",
+      "PriceCeiling.hits_zero",
+      "PriceCeiling.hits_all",
+      "PriceCeiling.hits_col",
+      "PriceCeiling.quot_exists",
+      "PriceCeiling.lab_sum",
+      "PriceCeiling.thr_c",
+      "PriceCeiling.thr_b",
+      "PriceCeiling.thr_a",
+      "PriceCeiling.thr_rule",
+      "PriceCeiling.thr_is_rule",
+      "PriceCeiling.thr_tv_le",
+      "PriceCeiling.thr_tv_c",
+      "PriceCeiling.thr_diameter",
+      "PriceCeiling.thr_perm",
+      "PriceCeiling.cap_rows",
+      "PriceCeiling.thr_total",
+      "PriceCeiling.avg_arith",
+      "PriceCeiling.thr_avg",
+      "PriceCeiling.thr_free_rigid",
+      "PriceCeiling.thr_bit_rigid",
+      "PriceCeiling.ans_win",
+      "PriceCeiling.pair_win",
+      "PriceCeiling.thr_free_exists",
+      "PriceCeiling.thr_bit_exists",
+      "PriceCeiling.balance",
+      "PriceCeiling.thr_value_free",
+      "PriceCeiling.thr_value_bit",
+      "PriceCeiling.thr_joint",
+      "PriceCeiling.thr_separate",
+      "PriceCeiling.thr_rates",
+      "PriceCeiling.threshold_unbounded",
+      "PriceCeiling.joint_pos",
+      "PriceCeiling.closed_all",
+      "PriceCeiling.sum_cont",
+      "PriceCeiling.coord_cont",
+      "PriceCeiling.win_cont",
+      "PriceCeiling.rules_compact",
+      "PriceCeiling.least",
+      "PriceCeiling.win_bounds",
+      "PriceCeiling.value_exists",
+      "PriceCeiling.rates_exist",
+      "PriceCeiling.distances_exist",
+      "PriceCeiling.price_bound",
+      "PriceCeiling.if_pos",
+      "PriceCeiling.if_neg",
+      "PriceCeiling.family_refit",
+      "PriceCeiling.saving_sup",
+      "PriceCeiling.pairHit_nonneg",
+      "PriceCeiling.pad_ne",
+      "PriceCeiling.bit_mem",
+      "PriceCeiling.pad_mem",
+      "PriceCeiling.pad_hit",
+      "PriceCeiling.scale_le",
+      "PriceCeiling.pair_of_bit",
+      "PriceCeiling.bit_of_pair",
+      "PriceCeiling.pair_value",
+      "PriceCeiling.sum_rigid",
+      "PriceCeiling.free_rigid",
+      "PriceCeiling.bit_rigid",
+      "PriceCeiling.half_form",
+      "PriceCeiling.quarter_form",
+      "PriceCeiling.range_forms",
+      "PriceCeiling.family_rigid",
+      "PriceCeiling.splitBit_hit",
+      "PriceCeiling.askPlan_ask",
+      "PriceCeiling.askPlan_hit",
+      "PriceCeiling.askRule_rule",
+      "PriceCeiling.askRule_only",
+      "PriceCeiling.askRule_win",
+      "PriceCeiling.askRule_ord",
+      "PriceCeiling.askRule_par",
+      "PriceCeiling.bool_ne",
+      "PriceCeiling.flip_lt",
+      "PriceCeiling.flip_flip",
+      "PriceCeiling.halfSwap_val",
+      "PriceCeiling.halfAsk_partner",
+      "PriceCeiling.halfAsk_swap",
+      "PriceCeiling.halfSwap_ne",
+      "PriceCeiling.mix_lower",
+      "PriceCeiling.family_question_core",
+      "PriceCeiling.family_question",
+      "PriceCeiling.family_twenty_question",
+      "PriceCeiling.pair_feasible",
+      "PriceCeiling.bit_feasible",
+      "PriceCeiling.pair_joint",
+      "PriceCeiling.pair_separate",
+      "PriceCeiling.quot_mul",
+      "PriceCeiling.tends_low",
+      "PriceCeiling.tends_high",
+      "PriceCeiling.tends_of",
+      "PriceCeiling.tends_top",
+      "PriceCeiling.top_ge",
+      "PriceCeiling.nat_scale",
+      "PriceCeiling.ratio_top",
+      "PriceCeiling.price_limits_of",
+      "PriceCeiling.rate_forms",
+      "PriceCeiling.jRate_low",
+      "PriceCeiling.jRate_high",
+      "PriceCeiling.jRate_pos",
+      "PriceCeiling.sRate_low",
+      "PriceCeiling.sRate_high",
+      "PriceCeiling.range_of_gap",
+      "PriceCeiling.family_eventual",
+      "PriceCeiling.family_limits",
+      "PriceCeiling.family_regime",
+      "PriceCeiling.cast_one_le",
+      "PriceCeiling.cast_two_le",
+      "PriceCeiling.inv_root",
+      "PriceCeiling.root_seq",
+      "PriceCeiling.root_limits",
+      "PriceCeiling.family_root",
+      "PriceCeiling.ratio_cancel",
+      "PriceCeiling.ratio_form",
+      "PriceCeiling.ratio_low",
+      "PriceCeiling.ratio_high",
+      "PriceCeiling.ratio_fixed",
+      "PriceCeiling.family_fixed",
+      "PriceCeiling.rate_limits",
+      "PriceCeiling.thr_bounds",
+      "PriceCeiling.thr_params",
+      "PriceCeiling.thr_case",
+      "PriceCeiling.threshold_root",
+      "PriceCeiling.double_form",
+      "PriceCeiling.family_pair_lower",
+      "PriceCeiling.exp_const",
+      "PriceCeiling.obs_sum",
+      "PriceCeiling.exp_sum",
+      "PriceCeiling.inc_chain",
+      "PriceCeiling.chain_assoc",
+      "PriceCeiling.chain_is_rule",
+      "PriceCeiling.chain_grule",
+      "PriceCeiling.garble_rule",
+      "PriceCeiling.chain_win",
+      "PriceCeiling.garble_tv",
+      "PriceCeiling.point_sum",
+      "PriceCeiling.sum_both",
+      "PriceCeiling.both_left",
+      "PriceCeiling.both_right",
+      "PriceCeiling.both_grule",
+      "PriceCeiling.reads_left",
+      "PriceCeiling.reads_right",
+      "PriceCeiling.reads_trans",
+      "PriceCeiling.reads_win",
+      "PriceCeiling.garble_value",
+      "PriceCeiling.garble_joint",
+      "PriceCeiling.garble_separate",
+      "PriceCeiling.finite_model",
+      "PriceCeiling.general_bound",
+      "PriceCeiling.general_diameter",
+      "PriceCeiling.general_order",
+      "PriceCeiling.all_obs",
+      "PriceCeiling.fin_exp",
+      "PriceCeiling.fin_win",
+      "PriceCeiling.fin_value",
+      "PriceCeiling.fin_joint",
+      "PriceCeiling.fin_separate",
+      "PriceCeiling.fin_near",
+      "PriceCeiling.general_saving_sup",
+      "PriceCeiling.signWeight_spec",
+      "PriceCeiling.general_pair_of_bit",
+      "PriceCeiling.general_bit_of_pair",
+      "PriceCeiling.general_pair_value",
+      "PriceCeiling.general_pair_feasible",
+      "PriceCeiling.general_bit_feasible",
+      "PriceCeiling.general_pair_joint",
+      "PriceCeiling.general_pair_separate",
+      "PriceCeiling.general_pair_bound",
+      "PriceCeiling.ind_true",
+      "PriceCeiling.ind_false",
+      "PriceCeiling.ind_bounds",
+      "PriceCeiling.ind_not",
+      "PriceCeiling.ind_and",
+      "PriceCeiling.ind_mono",
+      "PriceCeiling.upto_succ",
+      "PriceCeiling.ind_upto_succ",
+      "PriceCeiling.tends_eventual",
+      "PriceCeiling.tends_ge",
+      "PriceCeiling.tends_sum",
+      "PriceCeiling.ind_upto_tends",
+      "PriceCeiling.lub_exists",
+      "PriceCeiling.halves_zero",
+      "PriceCeiling.halves_succ",
+      "PriceCeiling.halves_pos",
+      "PriceCeiling.halves_add",
+      "PriceCeiling.halves_scale",
+      "PriceCeiling.halves_small",
+      "PriceCeiling.le_of_halves",
+      "PriceCeiling.fast_limit",
+      "PriceCeiling.obs_congr",
+      "PriceCeiling.obs_scale",
+      "PriceCeiling.obs_two",
+      "PriceCeiling.exp_two",
+      "PriceCeiling.exp_nonneg",
+      "PriceCeiling.exp_le_one",
+      "PriceCeiling.obs_ind_not",
+      "PriceCeiling.obs_ind_upto",
+      "PriceCeiling.obs_ind_all",
+      "PriceCeiling.obs_ind_ex",
+      "PriceCeiling.tail_weight",
+      "PriceCeiling.all_weight",
+      "PriceCeiling.eventual_obs",
+      "PriceCeiling.eventual_weight",
+      "PriceCeiling.good_event",
+      "PriceCeiling.rule_le_one",
+      "PriceCeiling.energy_nonneg",
+      "PriceCeiling.energy_le_one",
+      "PriceCeiling.gap_nonneg",
+      "PriceCeiling.energy_obs",
+      "PriceCeiling.gap_obs",
+      "PriceCeiling.gap_identity",
+      "PriceCeiling.energy_step",
+      "PriceCeiling.energy_total",
+      "PriceCeiling.gap_step",
+      "PriceCeiling.middle_grule",
+      "PriceCeiling.middle_garble",
+      "PriceCeiling.close_mono",
+      "PriceCeiling.close_middle",
+      "PriceCeiling.near_min",
+      "PriceCeiling.fast_kernels",
+      "PriceCeiling.blend_grule",
+      "PriceCeiling.blend_exp",
+      "PriceCeiling.kernel_limit",
+      "PriceCeiling.attain_compact",
+      "PriceCeiling.gwin_inc",
+      "PriceCeiling.gwin_bounds",
+      "PriceCeiling.inc_cont",
+      "PriceCeiling.general_value",
+      "PriceCeiling.general_rate",
+      "PriceCeiling.general_rates",
+      "PriceCeiling.near_mono",
+      "PriceCeiling.dist_exists",
+      "PriceCeiling.worst_exists",
+      "PriceCeiling.general_distances",
+      "PriceCeiling.fin_perm_dist",
+      "PriceCeiling.general_price_bound",
+      "PriceCeiling.all_sigma",
+      "PriceCeiling.fin_seq",
+      "PriceCeiling.ind_exists",
+      "PriceCeiling.le_by",
+      "PriceCeiling.selection",
+      "PriceCeiling.general_pair_price_bound",
+      "PriceCeiling.nat_ind",
+      "PriceCeiling.half_times",
+      "PriceCeiling.halves_double",
+      "PriceCeiling.cube_double",
+      "PriceCeiling.half_sum",
+      "PriceCeiling.square_identity",
+      "PriceCeiling.rat_countable",
+      "PriceCeiling.compare_measurable",
+      "PriceCeiling.ind_bmeas",
+      "PriceCeiling.bmeas_compare",
+      "PriceCeiling.meas_of_iff",
+      "PriceCeiling.tends_le",
+      "PriceCeiling.limit_level",
+      "PriceCeiling.bmeas_limit",
+      "PriceCeiling.bmeas_sigma",
+      "PriceCeiling.const_level",
+      "PriceCeiling.lower_level",
+      "PriceCeiling.add_level",
+      "PriceCeiling.root_exists",
+      "PriceCeiling.square_between",
+      "PriceCeiling.square_level",
+      "PriceCeiling.mul_level",
+      "PriceCeiling.prod_bounds",
+      "PriceCeiling.bmeas_const",
+      "PriceCeiling.bmeas_add",
+      "PriceCeiling.bmeas_mul",
+      "PriceCeiling.bmeas_obs",
+      "PriceCeiling.bmeas_event",
+      "PriceCeiling.cast_step",
+      "PriceCeiling.stair_succ",
+      "PriceCeiling.stair_start",
+      "PriceCeiling.stair_step",
+      "PriceCeiling.stair_ok",
+      "PriceCeiling.stair_obs",
+      "PriceCeiling.stair_exp",
+      "PriceCeiling.stair_squeeze",
+      "PriceCeiling.range_sum_le",
+      "PriceCeiling.near_events",
+      "PriceCeiling.bmeas_near",
+      "PriceCeiling.measurable_price_bound",
+      "PriceCeiling.event_near",
+      "PriceCeiling.event_perm_dist",
+      "PriceCeiling.event_diameter",
+      "PriceCeiling.measurable_pair_price_bound",
+      "PriceCeiling.measurableSet_setOf"
+    ],
+    "axioms": {
+      "CalibrationDecision.law_apply": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.thinning": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.question_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.split_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.dual_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.refit_witness_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.prod_weight_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.marg1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.iid_purchase": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.pairBit_hit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.bit_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.tv_shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.free_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.bit_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.tv_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.diameter_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.dual_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.dual_ord": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.family_core": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.family_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.family_twenty": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.family_unbounded": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.family_tv": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.family_perm_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.family_sharp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.eq_of_scaled": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.two_labels": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.diameter_bound_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.family_bit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.family_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.scale_down": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.family_values": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.family_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.family_separate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.family_sharp_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.ite_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.ite_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.le_of_mul_le_mul_right": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.le_of_mul_le_mul_left": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.lt_of_mul_lt_mul_right": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.shift_lt": [
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.unshift_lt": [
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.unshift_shift": [
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.shift_unshift": [
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.mul_one_div_cancel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.swap_twice": [],
+      "PriceCeiling.obsTest_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.perm_le_diameter": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.perm_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.joint_le_separate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.zero_distance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.saving_lt_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.family_perm_dist": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.tv_common": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.pointRule_rule": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.inc_point": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.win_point": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.freeHit_self": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.freeHit_ne": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.pair_left": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.pair_right": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.fin_sum_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.hits_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.hits_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.hits_col": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.quot_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.lab_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.thr_c": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.thr_b": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.thr_a": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.thr_rule": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.thr_is_rule": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.thr_tv_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.thr_tv_c": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.thr_diameter": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.thr_perm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.cap_rows": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.thr_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.avg_arith": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.thr_avg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.thr_free_rigid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.thr_bit_rigid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.ans_win": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.pair_win": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.thr_free_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.thr_bit_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.balance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.thr_value_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.thr_value_bit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.thr_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.thr_separate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.thr_rates": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.threshold_unbounded": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.joint_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.closed_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.sum_cont": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.coord_cont": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.win_cont": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.rules_compact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.least": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.win_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.value_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.rates_exist": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.distances_exist": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.price_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.if_pos": [
+        "propext"
+      ],
+      "PriceCeiling.if_neg": [
+        "propext"
+      ],
+      "PriceCeiling.family_refit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.saving_sup": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.pairHit_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.pad_ne": [
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.bit_mem": [],
+      "PriceCeiling.pad_mem": [
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.pad_hit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.scale_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.pair_of_bit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.bit_of_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.pair_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.sum_rigid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.free_rigid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.bit_rigid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.half_form": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.quarter_form": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.range_forms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.family_rigid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.splitBit_hit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.askPlan_ask": [
+        "Quot.sound"
+      ],
+      "PriceCeiling.askPlan_hit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.askRule_rule": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.askRule_only": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.askRule_win": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.askRule_ord": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.askRule_par": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.bool_ne": [],
+      "PriceCeiling.flip_lt": [
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.flip_flip": [
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.halfSwap_val": [
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.halfAsk_partner": [
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.halfAsk_swap": [
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.halfSwap_ne": [
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.mix_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.family_question_core": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.family_question": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.family_twenty_question": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.pair_feasible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.bit_feasible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.pair_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.pair_separate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.quot_mul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.tends_low": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.tends_high": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.tends_of": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.tends_top": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.top_ge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.nat_scale": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.ratio_top": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.price_limits_of": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.rate_forms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.jRate_low": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.jRate_high": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.jRate_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.sRate_low": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.sRate_high": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.range_of_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.family_eventual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.family_limits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.family_regime": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.cast_one_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.cast_two_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.inv_root": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.root_seq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.root_limits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.family_root": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.ratio_cancel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.ratio_form": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.ratio_low": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.ratio_high": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.ratio_fixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.family_fixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.rate_limits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.thr_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.thr_params": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.thr_case": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.threshold_root": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.double_form": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.family_pair_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.exp_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.obs_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.exp_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.inc_chain": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.chain_assoc": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.chain_is_rule": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.chain_grule": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.garble_rule": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.chain_win": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.garble_tv": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.point_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.sum_both": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.both_left": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.both_right": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.both_grule": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.reads_left": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.reads_right": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.reads_trans": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.reads_win": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.garble_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.garble_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.garble_separate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.finite_model": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.general_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.general_diameter": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.general_order": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.all_obs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.fin_exp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.fin_win": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.fin_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.fin_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.fin_separate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.fin_near": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.general_saving_sup": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.signWeight_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.general_pair_of_bit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.general_bit_of_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.general_pair_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.general_pair_feasible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.general_bit_feasible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.general_pair_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.general_pair_separate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.general_pair_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.ind_true": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.ind_false": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.ind_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.ind_not": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.ind_and": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.ind_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.upto_succ": [
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.ind_upto_succ": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.tends_eventual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.tends_ge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.tends_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.ind_upto_tends": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.lub_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.halves_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.halves_succ": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.halves_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.halves_add": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.halves_scale": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.halves_small": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.le_of_halves": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.fast_limit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.obs_congr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.obs_scale": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.obs_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.exp_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.exp_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.exp_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.obs_ind_not": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.obs_ind_upto": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.obs_ind_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.obs_ind_ex": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.tail_weight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.all_weight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.eventual_obs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.eventual_weight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.good_event": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.rule_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.energy_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.energy_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.gap_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.energy_obs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.gap_obs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.gap_identity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.energy_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.energy_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.gap_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.middle_grule": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.middle_garble": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.close_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.close_middle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.near_min": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.fast_kernels": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.blend_grule": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.blend_exp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.kernel_limit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.attain_compact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.gwin_inc": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.gwin_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.inc_cont": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.general_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.general_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.general_rates": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.near_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.dist_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.worst_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.general_distances": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.fin_perm_dist": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.general_price_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.all_sigma": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.fin_seq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.ind_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.le_by": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.selection": [
+        "Classical.choice"
+      ],
+      "PriceCeiling.general_pair_price_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.nat_ind": [],
+      "PriceCeiling.half_times": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.halves_double": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.cube_double": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.half_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.square_identity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.rat_countable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.compare_measurable": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.ind_bmeas": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.bmeas_compare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.meas_of_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.tends_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.limit_level": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.bmeas_limit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.bmeas_sigma": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.const_level": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.lower_level": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.add_level": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.root_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.square_between": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.square_level": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.mul_level": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.prod_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.bmeas_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.bmeas_add": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.bmeas_mul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.bmeas_obs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.bmeas_event": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.cast_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.stair_succ": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.stair_start": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.stair_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.stair_ok": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.stair_obs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.stair_exp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.stair_squeeze": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.range_sum_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.near_events": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.bmeas_near": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.measurable_price_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.event_near": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.event_perm_dist": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.event_diameter": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.measurable_pair_price_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PriceCeiling.measurableSet_setOf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

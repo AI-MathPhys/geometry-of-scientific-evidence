@@ -1,0 +1,3629 @@
+{
+  "name": "revision_c6d57be0d4063137_2",
+  "stage": "PARTIAL",
+  "round": 25,
+  "source_sha256": "7ff15682100aaa26bcec5b57090687f0b7c37d50b7182a28b95329002b4eb27d",
+  "review": {
+    "verdict": "PARTIAL",
+    "theorems": [
+      "PairReview.enc_nx",
+      "PairReview.enc_injective",
+      "PairReview.enc_surjective",
+      "PairReview.u_ne_v",
+      "PairReview.row_sum",
+      "PairReview.K_nonneg",
+      "PairReview.pair_reduction",
+      "PairReview.eight_support",
+      "PairReview.ten_support",
+      "PairReview.tab_pair",
+      "PairReview.split_realized",
+      "PairReview.mean_floor",
+      "PairReview.mean_floor_attained",
+      "PairReview.tight_split",
+      "PairReview.pair_program",
+      "PairReview.freeBayes_eq",
+      "PairReview.free_errors",
+      "PairReview.free_any",
+      "PairReview.global_bound",
+      "PairReview.refined_bound",
+      "PairReview.const_bound",
+      "PairReview.count_facts",
+      "PairReview.count_tri",
+      "PairReview.linked_worst",
+      "PairReview.cycle_config",
+      "PairReview.full_gap",
+      "PairReview.full_optimum",
+      "PairReview.full_attained",
+      "PairReview.optFull_spec",
+      "PairReview.optFull_star",
+      "PairReview.eligible_def",
+      "PairReview.eligible_small",
+      "PairReview.eligible_iff",
+      "PairReview.joint_half",
+      "PairReview.restricted_half_profile",
+      "PairReview.constant_half",
+      "PairReview.joint_rate",
+      "PairReview.restricted_rate",
+      "PairReview.first_instance_gains",
+      "PairReview.joint_half_exact",
+      "PairReview.restricted_half_exact",
+      "PairReview.restricted_half_large_exact",
+      "PairReview.constant_half_bits",
+      "PairReview.prior2_pos",
+      "PairReview.prior2_sum",
+      "PairReview.row_sum2",
+      "PairReview.K2_nonneg",
+      "PairReview.old_class",
+      "PairReview.new_pair",
+      "PairReview.new_pair_uncut",
+      "PairReview.mean2_ge",
+      "PairReview.spend2_eq",
+      "PairReview.freeBayes2_eq",
+      "PairReview.freePol2_rule",
+      "PairReview.freePol2_errors",
+      "PairReview.wit2_inl",
+      "PairReview.wit2_inr",
+      "PairReview.wit2_spend",
+      "PairReview.mean2_split",
+      "PairReview.turn_only",
+      "PairReview.turnPol_mean",
+      "PairReview.turnPol2_old",
+      "PairReview.turnPol2_errors",
+      "PairReview.safeguard_not_groupwise",
+      "PairReview.full2_optimum",
+      "PairReview.full2_attained",
+      "PairReview.optFull2_spec",
+      "PairReview.optFull2_star",
+      "PairReview.eligible2_def",
+      "PairReview.eligible2_iff",
+      "PairReview.joint2_half",
+      "PairReview.joint2_binding",
+      "PairReview.relaxed2_half",
+      "PairReview.restricted2_half",
+      "PairReview.restricted2_half_large",
+      "PairReview.constant2_half",
+      "PairReview.joint2_half_exact",
+      "PairReview.restricted2_half_exact",
+      "PairReview.constant2_half_bits",
+      "PairReview.second_instance_binding",
+      "PairReview.relaxed_restricted2_half",
+      "PairReview.class_indep",
+      "PairReview.mean_indep",
+      "PairReview.spend_indep",
+      "PairReview.draw_bound",
+      "PairReview.lotX_lower",
+      "PairReview.lotX_floor",
+      "PairReview.lotX_half",
+      "PairReview.lotX_half_large",
+      "PairReview.jq_law",
+      "PairReview.twist_indep",
+      "PairReview.twist_label",
+      "PairReview.twist_class",
+      "PairReview.fam_spend",
+      "PairReview.lotM_half",
+      "PairReview.lottery_contrast",
+      "PairReview.lotX_half_bits",
+      "PairReview.lotX_half_large_bits",
+      "PairReview.lotM_half_bits",
+      "PairReview.cond_indep_all",
+      "PairReview.class_indep2",
+      "PairReview.mean_indep2",
+      "PairReview.spend_indep2",
+      "PairReview.old_avg_le",
+      "PairReview.lot2_floor",
+      "PairReview.lot2_tradeoff",
+      "PairReview.lot2_bound",
+      "PairReview.mix2_witness",
+      "PairReview.av_two",
+      "PairReview.mix2_class",
+      "PairReview.lot2_member",
+      "PairReview.lot2_profile",
+      "PairReview.lot2_hundredth",
+      "PairReview.second_lottery_gap",
+      "PairReview.sideBudget_spec",
+      "PairReview.parityBudget_spec",
+      "PairReview.lot2_full_weights",
+      "PairReview.lot2_weights",
+      "PairReview.lot2_optimizer",
+      "PairReview.finite_attainment",
+      "PairReview.lottery_attainment",
+      "PairReview.rate_attainment",
+      "PairReview.rate_infeasible",
+      "PairReview.rate_feasible_iff",
+      "PairReview.rates_eight",
+      "PairReview.kernel_of_mass",
+      "PairReview.table_of_mass",
+      "PairReview.raise_review",
+      "PairReview.promote_full",
+      "PairReview.saturate_budget",
+      "PairReview.exact_budget",
+      "PairReview.exact_optimum",
+      "PairReview.joint_rates_iff",
+      "PairReview.near_iff",
+      "PairReview.restricted_rates_iff",
+      "PairReview.cross_full",
+      "PairReview.cross_half",
+      "PairReview.rat_tight",
+      "PairReview.rat_approach",
+      "PairReview.rat_member",
+      "PairReview.rat_infimum",
+      "PairReview.rat_attained_iff",
+      "PairReview.rat_unattained",
+      "PairReview.rat_large",
+      "PairReview.saturate_lottery",
+      "PairReview.saturate_draws",
+      "PairReview.lot_exact_iff",
+      "PairReview.lot_exact_optimum",
+      "PairReview.ignore_bit",
+      "PairReview.coarse_near",
+      "PairReview.star_bits",
+      "PairReview.two_bits_optima",
+      "PairReview.draw_combined",
+      "PairReview.draw_attainment",
+      "PairReview.lot2_obs_attained",
+      "PairReview.lot2_obs_draws",
+      "PairReview.eight_near",
+      "PairReview.eight_core",
+      "PairReview.eight_lot_iff",
+      "PairReview.eight_exact_iff",
+      "PairReview.eight_draw_iff",
+      "PairReview.eight_bits_iff",
+      "PairReview.eight_saturation",
+      "PairReview.eight_exact_half",
+      "PairReview.eight_lottery_attained",
+      "PairReview.eight_draws_attained",
+      "PairReview.ten_near",
+      "PairReview.ten_core",
+      "PairReview.ten_lot_iff",
+      "PairReview.ten_exact_iff",
+      "PairReview.ten_draw_iff",
+      "PairReview.ten_saturation",
+      "PairReview.ten_exact_half",
+      "PairReview.ten_lottery_attained",
+      "PairReview.ten_draws_attained",
+      "PairReview.blend_tables",
+      "PairReview.mixG_law",
+      "PairReview.mixG_indAll",
+      "PairReview.classG_indAll",
+      "PairReview.mean_blend",
+      "PairReview.blend_lottery",
+      "PairReview.near_mix",
+      "PairReview.lottery_convex",
+      "PairReview.lottery_value_convex",
+      "PairReview.lottery_convex_draws",
+      "PairReview.ten_draw_convex"
+    ],
+    "coverage": "The checked statements faithfully encode finite observations, global binary partitions, H=Y through direct evaluation of the true label's bit, unrestricted randomized prediction kernels, population-weighted expenditure, class errors and the safeguard. The concrete priors and conditional laws are explicit rational expressions in ℝ. Normalization, nonnegativity, positive priors and paired support are established. The general pair_reduction theorem derives endpoints under the positive-probability-only support hypothesis and proves both directions of policy feasibility, including null observations. The endpoint inequalities, realization of every admissible error split and attained mean floor are covered.\n\nFor eight labels, the designated free rule gives classwise error and G equal to 2/5. Full-review attainment, F*=1/8 and eligibility exactly at (C,D)=(4,0) throughout 0≤η<1/40 are established. The stronger worst-class argument excludes intermediate configurations. The attained half-budget optima are A=3/20, AR=1/5 below the threshold and 3/20 at and above it, and J=21/80. The deterministic gains are 1/20 and 9/80. The purchase rates at target 3/20 are 1/2 and 2/3 at tolerance 1/100, implying the ratio 4/3 by arithmetic.\n\nFor ten labels, freePol2_rule and freePol2_errors now identify the designated decoder itself, including fair cross guesses, oriented cycle guesses and prediction U on the new pair. They establish its error vector, G=541/2700 and zero expenditure. The checked full-review optimum is 1/8. Eligibility below 1/40 requires the original count configuration and separation of U,V. The safeguarded half-budget values are A=21/100, AR=477/2030 and J=7887/22000 at the specified tolerance. The unsafeguarded joint value is 41/200, with restricted value 23/104. Every safeguarded joint optimizer satisfies E=G. The deterministic gains 507/20300 and 297/2000 and strict safeguard increase establish both requested existence claims.\n\nThe new turn_only, turnPol2_errors and safeguard_not_groupwise statements establish the previously missing explicit counterexample to groupwise safety. Reversing one cycle decision gives original-group mean 17/40 and full-review population mean 153/800<G. A separate exact-half-expenditure witness is also established.\n\nThe lottery encodings preserve one joint law across both budgets and maximize after combining class errors. Joint independence permits conditional application of the fixed-partition bounds. The eight-class exogenous optimum is 1/5−2η on the closed interval [0,1/40] and 3/20 thereafter. Under observation independence alone the optimum is zero for every nonnegative tolerance. The explicit coupling preserves the prescribed law and even separate label independence. The conditional-independence implication is established. The ten-class exogenous optimum is max{21/100,(954−7800η)/4060}, including 219/1015 at η=1/100. Its gap 117/20300 is strictly below 1/100. These results distinguish the information disclosed by partition identity from the benefit of redesigning a partition.\n\nThe new lot2_full_weights, lot2_weights and lot2_optimizer statements close the previous ten-class lottery witness gap. They identify the product-law mixture weights, full-review errors, explicit budgeted policy family, equations determining its rates and new-pair guess, combined class errors, binding safeguard and separate exact half budgets. The parameter range 0≤s≤13/25 corresponds to 0≤η≤13/1000 through s=40η. The new blend_tables and blend_lottery statements establish kernel interpolation for shared partitions under joint independence, preserving conditional class-error combinations and draw expenditures. The convexity results correctly distinguish combined budgets from a common separate budget and do not assume independence for arbitrary couplings.\n\nGeneral deterministic, lottery and feasible purchase-rate attainment are covered. Exact expenditure preserves attainable errors for fixed partitions and fixed lottery laws. Separate saturation requires separate budget inequalities. Both-bit restrictions preserve the general deterministic optima with at least two labels. All requested concrete half-budget lottery optima survive both-bit support and separate exact half budgets. General restricted-support attainment is established independently of equality with the unrestricted optimum. The concrete-to-general membership equivalences preserve the relevant support predicates, full-review eligibility and objective definitions in both directions.\n\nThe rational-weight results establish the infimum, rational approximation, attainment exactly at rational tolerances on the closed interval and conditional nonattainment at irrational tolerances. The supplied checked list includes the new declarations, superseding the narrative's pending-elaboration warning for this statement-level audit. No independent Lean execution was performed. The pinned lexical matches use the stated toolchain, but their weighted-average, finite-minimum and unrelated statistical results supply none of the missing construction-specific conclusions. The checked shared foundation already contains the applicable averaging and kernel lemmas. No mathematical contradiction with the claimed numerical optima was identified.",
+    "advanced": true,
+    "remaining": "The main requested numerical conclusions are covered, and three substantive witness-level obligations from the previous audit have been completed. The following gaps prevent exact coverage of the entire supplied mathematical argument.\n\n1. The explicit coloring L=0001,R=0110 and its uniformly rotated lottery remain absent. There is no named checked theorem establishing its counts (2,4), the eight-step rotation's preservation of the observation law, its individual full-review Bayes mean 11/80, its specified half-review mean 7/40, or class equalization under uniform rotation. The general optimum at η=1/80 does not certify this particular construction. The additional assertion about perfect decoding of L₃ after correcting cut-pair decisions also lacks a named witness.\n\n2. General elimination of constant partitions from combined-budget lotteries remains unresolved. The deterministic imitation theorem and exogenous interpolation machinery provide ingredients, but no checked theorem combines them to establish the exogenous support restriction. Observation-independent couplings require a separate analysis because the disclosed partition identity can carry label information. General restricted-support attainment alone does not establish invariance.\n\n3. Irrational-weight nonattainment is correctly quantified conditionally. No named checked theorem exhibits an irrational tolerance strictly between zero and 1/40. This is a smaller gap if the intended conclusion is solely the conditional statement.\n\n4. The ten-class observation-independent problem has general-form attainment theorems but no checked numerical characterization. This exceeds the explicitly requested ten-class exogenous evaluation and should be distinguished from the missing claimed rotation construction.\n\nThe historical novelty, empirical prevalence, reported empirical comparisons and proposed retrospective diagnostic have no supporting mathematical or empirical certification in the supplied statements. The formal results establish instance-specific existence and sharp values.",
+    "next_step": "Formalize the outstanding rotation construction first. Define the label permutation σ(L_i)=R_{i+1}, σ(R_i)=L_i and its induced observation permutation. It exchanges the two cross types while reversing endpoint order on crosses, where the endpoint probabilities coincide. It preserves the orientation of cycle edges. Prove K(σy,σm)=K(y,m), σ⁸=id and transitivity. Define the explicit coloring and verify its counts, the absence of uncut edges incident to L₃, and its full-review Bayes mean. Define the half-budget router that reviews all six cut crosses and half of each of the four cut cycles. Prove expenditure 1/2 and mean 7/40. Transport the policies through all eight rotations and establish the uniform product lottery's classwise values 11/80 and 7/40, separate expenditures, both-bit support and optimality using lotX_half at η=1/80.\n\nNext use ignore_bit, blend_tables and the checked kernel reconstruction to merge constant exogenous draws into a chosen nonconstant partition. Preserve both policy families, their combined class errors and the combined expenditure. For observation independence, formalize the distinct two-label, zero-budget counterexample strategy. Take equiprobable observations with first-label posteriors 1/4 and 1/3. Three disclosed partitions with observation-independent weights 1/4,1/12,2/3 can encode the label through nested subsets. With only the two nonconstant partitions, perfect zero-budget decoding would require both posteriors to belong to {0,w,1−w,1}, which is impossible. This would establish the precise limitation of a general both-bit invariance claim.\n\nFor the optional ten-class observation-independent extension, test four distinct nonconstant partitions with weights 135/270,54/270,71/270,10/270. Their cumulative weights realize the three required first-endpoint posteriors 1/2,7/10,26/27. A checked construction should recover the label from the disclosed partition and observation, preserve the prescribed joint law and ignore the reviewed bit at both budgets. These proposed extensions remain unverified."
+  },
+  "kernel": {
+    "passed": true,
+    "theorems": [
+      "CalibrationDecision.law_apply",
+      "CalibrationDecision.thinning",
+      "CalibrationDecision.question_mass",
+      "CalibrationDecision.split_success",
+      "CalibrationDecision.dual_bound",
+      "CalibrationDecision.refit_witness_threshold",
+      "CalibrationDecision.prod_weight_sum",
+      "CalibrationDecision.marg1",
+      "CalibrationDecision.iid_purchase",
+      "PairReview.enc_nx",
+      "PairReview.enc_injective",
+      "PairReview.enc_surjective",
+      "PairReview.u_ne_v",
+      "PairReview.row_sum",
+      "PairReview.mean_eq",
+      "PairReview.miss_pair",
+      "PairReview.mean_ge",
+      "PairReview.global_bound",
+      "PairReview.refined_bound",
+      "PairReview.const_bound",
+      "PairReview.count_facts",
+      "PairReview.freeBayes_eq",
+      "PairReview.free_errors",
+      "PairReview.full_optimum",
+      "PairReview.eligible_iff",
+      "PairReview.joint_half",
+      "PairReview.restricted_half",
+      "PairReview.constant_half",
+      "PairReview.joint_rate",
+      "PairReview.restricted_rate",
+      "PairReview.first_instance_gains",
+      "PairReview.tri_sum",
+      "PairReview.square_even",
+      "PairReview.count_arith",
+      "PairReview.count_lower",
+      "PairReview.count_gap",
+      "PairReview.ite_val_nonneg",
+      "PairReview.eligible_small",
+      "PairReview.parity_half",
+      "PairReview.restricted_half_small",
+      "PairReview.Q_full_err",
+      "PairReview.eligible_side",
+      "PairReview.restricted_half_large",
+      "PairReview.side_bits",
+      "PairReview.parity_bits",
+      "PairReview.joint_half_exact",
+      "PairReview.restricted_half_exact",
+      "PairReview.K_nonneg",
+      "PairReview.pair_le_sum",
+      "PairReview.class_ge_one",
+      "PairReview.class_ge_two",
+      "PairReview.gp_uncut",
+      "PairReview.miss_uncut",
+      "PairReview.pU_cross",
+      "PairReview.pV_cross",
+      "PairReview.pU_cycle",
+      "PairReview.pV_cycle",
+      "PairReview.chain_core",
+      "PairReview.linked_worst",
+      "PairReview.nx_orbit",
+      "PairReview.cycle_config",
+      "PairReview.cross_four",
+      "PairReview.full_gap",
+      "PairReview.restricted_half_profile",
+      "PairReview.sum_label2",
+      "PairReview.sum_obs2",
+      "PairReview.univ2_ne",
+      "PairReview.prior2_inl",
+      "PairReview.prior2_U",
+      "PairReview.prior2_V",
+      "PairReview.prior2_sum",
+      "PairReview.row_sum2",
+      "PairReview.class2_inl",
+      "PairReview.class2_inr",
+      "PairReview.class_le_worst2",
+      "PairReview.worst2_eq",
+      "PairReview.class2_all",
+      "PairReview.squash_ge",
+      "PairReview.squash_nonneg",
+      "PairReview.squash_sum",
+      "PairReview.old_miss",
+      "PairReview.old_class",
+      "PairReview.old_worst_le",
+      "PairReview.old_mean_le",
+      "PairReview.new_two",
+      "PairReview.new_pair",
+      "PairReview.new_pair_uncut",
+      "PairReview.mean2_ge",
+      "PairReview.mean2_const",
+      "PairReview.mass2_some",
+      "PairReview.mass2_none",
+      "PairReview.spend2_eq",
+      "PairReview.K_le",
+      "PairReview.max_mass2_some",
+      "PairReview.max_mass2_none",
+      "PairReview.freeBayes2_eq",
+      "PairReview.joint2_lower",
+      "PairReview.joint2_binding",
+      "PairReview.relaxed2_lower",
+      "PairReview.restricted2_lower",
+      "PairReview.constant2_lower",
+      "PairReview.lift0_nonneg",
+      "PairReview.lift0_sum",
+      "PairReview.pair0_nonneg",
+      "PairReview.pair0_sum",
+      "PairReview.hit_bounds",
+      "PairReview.hit_self",
+      "PairReview.hit_ne",
+      "PairReview.rate2_nonneg",
+      "PairReview.rate2_le_one",
+      "PairReview.free2_nonneg",
+      "PairReview.free2_sum",
+      "PairReview.paid2_nonneg",
+      "PairReview.paid2_sum",
+      "PairReview.wit2_spec",
+      "PairReview.extend2_split",
+      "PairReview.oldB_extend2",
+      "PairReview.parity2_cross",
+      "PairReview.parity2_cycle",
+      "PairReview.rateX_nonneg",
+      "PairReview.rateX_le_one",
+      "PairReview.side_cross",
+      "PairReview.side_cycle",
+      "PairReview.X_err",
+      "PairReview.X_spend",
+      "PairReview.side2_policy",
+      "PairReview.parity2_policy",
+      "PairReview.const2_policy",
+      "PairReview.free_errors2",
+      "PairReview.full2_member",
+      "PairReview.full2_optimum",
+      "PairReview.eligible2_iff",
+      "PairReview.joint2_witness",
+      "PairReview.joint2_half",
+      "PairReview.relaxed2_half",
+      "PairReview.restricted2_witness",
+      "PairReview.restricted2_half",
+      "PairReview.constant2_half",
+      "PairReview.extend2_bits",
+      "PairReview.joint2_half_exact",
+      "PairReview.restricted2_half_exact",
+      "PairReview.second_instance_binding",
+      "PairReview.lot_class_le",
+      "PairReview.lot_mean_le",
+      "PairReview.lot_worst_const",
+      "PairReview.lot_mean_const",
+      "PairReview.lot_worst_nonneg",
+      "PairReview.wt_nonneg",
+      "PairReview.wt_sum",
+      "PairReview.avg_lower",
+      "PairReview.mix2",
+      "PairReview.indep_obs",
+      "PairReview.draw_eq",
+      "PairReview.spend_indep",
+      "PairReview.class_indep",
+      "PairReview.mean_indep",
+      "PairReview.count_tri",
+      "PairReview.draw_bound",
+      "PairReview.lotX_lower",
+      "PairReview.lotX_floor",
+      "PairReview.twoPt_sum",
+      "PairReview.twoPt_total",
+      "PairReview.twoPt_nonneg",
+      "PairReview.twoPt_l",
+      "PairReview.twoPt_r",
+      "PairReview.twoPt_o",
+      "PairReview.twoPt_scale",
+      "PairReview.ite_push",
+      "PairReview.twoPt_push",
+      "PairReview.lot_nonneg",
+      "PairReview.lot_law",
+      "PairReview.prod_wt",
+      "PairReview.prod_indep",
+      "PairReview.prod_class",
+      "PairReview.parity_ne_side",
+      "PairReview.pick_side",
+      "PairReview.pick_parity",
+      "PairReview.pick_or",
+      "PairReview.mix_witness",
+      "PairReview.full_class",
+      "PairReview.half_class",
+      "PairReview.lotX_member",
+      "PairReview.draw_feas",
+      "PairReview.least_both",
+      "PairReview.lotX_bound",
+      "PairReview.lotX_half",
+      "PairReview.lotX_half_large",
+      "PairReview.twist_flip",
+      "PairReview.sel_twist",
+      "PairReview.j_facts",
+      "PairReview.j_law",
+      "PairReview.jq_nonneg",
+      "PairReview.jq_case",
+      "PairReview.jq_law",
+      "PairReview.jq_obs",
+      "PairReview.twist_wt",
+      "PairReview.twist_indep",
+      "PairReview.polZ_sure",
+      "PairReview.polZ_zero",
+      "PairReview.fam_twist",
+      "PairReview.twist_class",
+      "PairReview.rateC_nonneg",
+      "PairReview.rateC_le_one",
+      "PairReview.fam_spend",
+      "PairReview.lotM_member",
+      "PairReview.lotM_half",
+      "PairReview.lottery_contrast",
+      "PairReview.if_pos",
+      "PairReview.if_neg",
+      "PairReview.jq_label",
+      "PairReview.twist_row",
+      "PairReview.twist_label",
+      "PairReview.jq_first",
+      "PairReview.prior2_pos",
+      "PairReview.K2_nonneg",
+      "PairReview.eighth_sum",
+      "PairReview.avg_upper",
+      "PairReview.lin3",
+      "PairReview.shuffle4",
+      "PairReview.share_exists",
+      "PairReview.lot2_class_le",
+      "PairReview.lot2_worst_le",
+      "PairReview.lot2_worst_eq",
+      "PairReview.wt2_nonneg",
+      "PairReview.wt2_sum",
+      "PairReview.av_lin",
+      "PairReview.av_lower",
+      "PairReview.av_mono",
+      "PairReview.av_congr",
+      "PairReview.av3_lower",
+      "PairReview.draw_eq2",
+      "PairReview.spend_indep2",
+      "PairReview.class_indep2",
+      "PairReview.mean_indep2",
+      "PairReview.mean_low",
+      "PairReview.spend_split",
+      "PairReview.pair_low",
+      "PairReview.global_low",
+      "PairReview.trade_low",
+      "PairReview.old_avg_le",
+      "PairReview.vNew_le",
+      "PairReview.lot2_floor",
+      "PairReview.lot2_tradeoff",
+      "PairReview.lot2_bound",
+      "PairReview.lot2_nonneg",
+      "PairReview.lot2_law",
+      "PairReview.prod2_wt",
+      "PairReview.prod2_indep",
+      "PairReview.mix2_witness",
+      "PairReview.av_two",
+      "PairReview.parity2_ne_side2",
+      "PairReview.pick2_side",
+      "PairReview.pick2_parity",
+      "PairReview.pick2_or",
+      "PairReview.mix2_class",
+      "PairReview.lot2_mean_const",
+      "PairReview.side2_full",
+      "PairReview.parity2_full",
+      "PairReview.lot2_member",
+      "PairReview.draw_feas2",
+      "PairReview.least_both2",
+      "PairReview.lot2_half",
+      "PairReview.lot2_half_large",
+      "PairReview.lot2_profile",
+      "PairReview.lot2_hundredth",
+      "PairReview.second_lottery_gap",
+      "PairReview.prior2_cancel",
+      "PairReview.closed_le",
+      "PairReview.closed_eq",
+      "PairReview.closed_and",
+      "PairReview.closed_all",
+      "PairReview.cont_sum",
+      "PairReview.cont_scale",
+      "PairReview.cont_flip",
+      "PairReview.min_point",
+      "PairReview.max_attained",
+      "PairReview.cont_slot",
+      "PairReview.cont_R",
+      "PairReview.cont_F",
+      "PairReview.cont_P",
+      "PairReview.valid_le_one",
+      "PairReview.valid_compact",
+      "PairReview.cont_miss",
+      "PairReview.cont_class",
+      "PairReview.cont_mean",
+      "PairReview.cont_spend",
+      "PairReview.pack_valid",
+      "PairReview.tab_least",
+      "PairReview.const_closed",
+      "PairReview.budget_closed",
+      "PairReview.bayes_mean",
+      "PairReview.bayes_table",
+      "PairReview.const_least",
+      "PairReview.budget_least",
+      "PairReview.pick_least",
+      "PairReview.all_least",
+      "PairReview.finite_attainment",
+      "PairReview.label_ne",
+      "PairReview.full_vals_eq",
+      "PairReview.full_attained",
+      "PairReview.optFull_spec",
+      "PairReview.optFull_ge",
+      "PairReview.optFull_star",
+      "PairReview.optFull_gap",
+      "PairReview.eligible_def",
+      "PairReview.full2_vals_eq",
+      "PairReview.full2_attained",
+      "PairReview.optFull2_spec",
+      "PairReview.optFull2_ge",
+      "PairReview.optFull2_star",
+      "PairReview.eligible2_def",
+      "PairReview.valid_closed",
+      "PairReview.least_le",
+      "PairReview.least_mk",
+      "PairReview.cont_fix",
+      "PairReview.cont_mul",
+      "PairReview.cont_coord",
+      "PairReview.cont_family",
+      "PairReview.box_compact",
+      "PairReview.term_le_total",
+      "PairReview.cancel_pos",
+      "PairReview.valid_fam_closed",
+      "PairReview.classG_le",
+      "PairReview.worstG_le",
+      "PairReview.tabClass_le",
+      "PairReview.tabWorst_le",
+      "PairReview.cont_wtG",
+      "PairReview.cont_classG",
+      "PairReview.cont_meanG",
+      "PairReview.cont_spendG",
+      "PairReview.indAll_closed",
+      "PairReview.indObs_closed",
+      "PairReview.indAll_obs",
+      "PairReview.plan_closed",
+      "PairReview.plan_lift",
+      "PairReview.plQ_cont",
+      "PairReview.plP_cont",
+      "PairReview.plF_cont",
+      "PairReview.plan_compact",
+      "PairReview.prodG_class",
+      "PairReview.ptG_law",
+      "PairReview.ptG_wt",
+      "PairReview.ptG_indAll",
+      "PairReview.ptG_class",
+      "PairReview.ptG_mean",
+      "PairReview.spendG_zero",
+      "PairReview.plan_nonempty",
+      "PairReview.lotG_least",
+      "PairReview.lottery_attainment",
+      "PairReview.lot2_obs_attained",
+      "PairReview.rate_least",
+      "PairReview.pick_feasible",
+      "PairReview.rate_over",
+      "PairReview.rate_attainment",
+      "PairReview.bits_draw",
+      "PairReview.mix_class",
+      "PairReview.lotX_bits",
+      "PairReview.lotX_half_bits",
+      "PairReview.lotX_half_large_bits",
+      "PairReview.twist_bits",
+      "PairReview.lotM_half_bits",
+      "PairReview.nx_four",
+      "PairReview.cond_pair",
+      "PairReview.cond_indep_all",
+      "PairReview.mem_of",
+      "PairReview.of_mem",
+      "PairReview.least_congr",
+      "PairReview.kernel_of_mass",
+      "PairReview.table_of_mass",
+      "PairReview.raise_review",
+      "PairReview.promote_full",
+      "PairReview.class_congr",
+      "PairReview.mean_congr",
+      "PairReview.worst_congr",
+      "PairReview.tab_total",
+      "PairReview.raise_term",
+      "PairReview.raise_spend",
+      "PairReview.saturate_budget",
+      "PairReview.exact_budget",
+      "PairReview.exact_optimum",
+      "PairReview.star_le_worst",
+      "PairReview.rate_infeasible",
+      "PairReview.rate_feasible_iff",
+      "PairReview.gapOf_same",
+      "PairReview.gapOf_diff",
+      "PairReview.gapOf_nonneg",
+      "PairReview.tab_miss_nonneg",
+      "PairReview.tab_pair",
+      "PairReview.pair_table",
+      "PairReview.share_or_zero",
+      "PairReview.bit_split",
+      "PairReview.split_realized",
+      "PairReview.sum_pair",
+      "PairReview.mean_pair",
+      "PairReview.min_split",
+      "PairReview.mean_floor",
+      "PairReview.cheap_split",
+      "PairReview.mean_floor_attained",
+      "PairReview.trim_split",
+      "PairReview.tight_split",
+      "PairReview.pairClass_le",
+      "PairReview.pairClass_eq",
+      "PairReview.pair_program",
+      "PairReview.polTab_valid",
+      "PairReview.polTab_mean",
+      "PairReview.polTab_worst",
+      "PairReview.polTab_spend",
+      "PairReview.tabBayes_eight",
+      "PairReview.rate_member_iff",
+      "PairReview.joint_rates_iff",
+      "PairReview.star_iff",
+      "PairReview.eight_star",
+      "PairReview.near_iff",
+      "PairReview.restricted_rates_iff",
+      "PairReview.rates_eight",
+      "PairReview.relaxed_restricted2_lower",
+      "PairReview.relaxed_restricted2_half",
+      "PairReview.rat_zero",
+      "PairReview.rat_one",
+      "PairReview.rat_add",
+      "PairReview.rat_mul",
+      "PairReview.rat_one_sub",
+      "PairReview.rat_nat",
+      "PairReview.rat_sum",
+      "PairReview.rat_twoPt",
+      "PairReview.rat_cross",
+      "PairReview.cross_full",
+      "PairReview.cross_half",
+      "PairReview.rat_forget",
+      "PairReview.rat_lower",
+      "PairReview.rat_tight",
+      "PairReview.rat_bits",
+      "PairReview.rat_share",
+      "PairReview.rat_approach",
+      "PairReview.rat_member",
+      "PairReview.glb_of",
+      "PairReview.rat_infimum",
+      "PairReview.rat_attained_iff",
+      "PairReview.rat_unattained",
+      "PairReview.rat_large",
+      "PairReview.restricted_half_large_exact",
+      "PairReview.constant_half_bits",
+      "PairReview.eligible_side2",
+      "PairReview.restricted2_half_large",
+      "PairReview.constant2_half_bits",
+      "PairReview.pick_fun",
+      "PairReview.sum_lin2",
+      "PairReview.spendG_draws",
+      "PairReview.wtG_swap",
+      "PairReview.wtG_nonneg",
+      "PairReview.wtG_total",
+      "PairReview.raise_family",
+      "PairReview.draw_raise",
+      "PairReview.spend_raise",
+      "PairReview.draw_const",
+      "PairReview.spend_of_draws",
+      "PairReview.saturate_lottery",
+      "PairReview.saturate_draws",
+      "PairReview.classG_congr",
+      "PairReview.meanG_congr",
+      "PairReview.worstG_congr",
+      "PairReview.lot_exact_iff",
+      "PairReview.lot_exact_optimum",
+      "PairReview.mark_self",
+      "PairReview.mark_ne",
+      "PairReview.mark_two",
+      "PairReview.one_value",
+      "PairReview.ignore_bit",
+      "PairReview.class_shift",
+      "PairReview.mean_shift",
+      "PairReview.worst_shift",
+      "PairReview.spend_shift",
+      "PairReview.coarse_const",
+      "PairReview.coarse_budget",
+      "PairReview.coarse_near",
+      "PairReview.star_bits",
+      "PairReview.bits_all",
+      "PairReview.bits_class",
+      "PairReview.two_bits_optima",
+      "PairReview.draw_combined",
+      "PairReview.closed_congr",
+      "PairReview.cont_drawG",
+      "PairReview.draw_closed",
+      "PairReview.support_closed",
+      "PairReview.plan_bounds",
+      "PairReview.drawOK_closed",
+      "PairReview.lotDraw_least",
+      "PairReview.lotDraw_nonempty",
+      "PairReview.draw_attainment",
+      "PairReview.lot2_obs_draws",
+      "PairReview.eight_tables",
+      "PairReview.eight_policies",
+      "PairReview.eight_class",
+      "PairReview.eight_mean",
+      "PairReview.eight_worst",
+      "PairReview.eight_draw",
+      "PairReview.eight_near",
+      "PairReview.eight_lottery",
+      "PairReview.eight_core",
+      "PairReview.eight_indAll",
+      "PairReview.eight_indObs",
+      "PairReview.eight_lot_iff",
+      "PairReview.eight_exact_iff",
+      "PairReview.eight_draw_core",
+      "PairReview.eight_draw_iff",
+      "PairReview.eight_bits_iff",
+      "PairReview.lottery_ext",
+      "PairReview.lift_law",
+      "PairReview.eight_saturation",
+      "PairReview.eight_exact_half",
+      "PairReview.eight_lottery_attained",
+      "PairReview.eight_draws_attained",
+      "PairReview.ten_tables",
+      "PairReview.ten_policies",
+      "PairReview.ten_class",
+      "PairReview.ten_mean",
+      "PairReview.ten_worst",
+      "PairReview.ten_draw",
+      "PairReview.ten_bayes",
+      "PairReview.ten_star",
+      "PairReview.ten_near",
+      "PairReview.ten_lottery",
+      "PairReview.ten_core",
+      "PairReview.ten_indAll",
+      "PairReview.ten_lot_iff",
+      "PairReview.ten_exact_iff",
+      "PairReview.ten_draw_iff",
+      "PairReview.ten_saturation",
+      "PairReview.ten_exact_half",
+      "PairReview.ten_lottery_attained",
+      "PairReview.ten_draws_attained",
+      "PairReview.two_labels",
+      "PairReview.endpoint_pair",
+      "PairReview.pair_reduction",
+      "PairReview.pair_pos",
+      "PairReview.label_support",
+      "PairReview.eight_support",
+      "PairReview.ten_support",
+      "PairReview.spend_same",
+      "PairReview.wit2_inl",
+      "PairReview.wit2_inr",
+      "PairReview.wit2_spend",
+      "PairReview.free_any",
+      "PairReview.freePol2_rule",
+      "PairReview.freePol2_errors",
+      "PairReview.mean2_split",
+      "PairReview.spot_self",
+      "PairReview.turnU_bounds",
+      "PairReview.turnGuess_nonneg",
+      "PairReview.turnGuess_sum",
+      "PairReview.turn_only",
+      "PairReview.turn_term",
+      "PairReview.turnPol_miss",
+      "PairReview.turnPol_mean",
+      "PairReview.turnFree2_nonneg",
+      "PairReview.turnFree2_sum",
+      "PairReview.turnPaid2_nonneg",
+      "PairReview.turnPaid2_sum",
+      "PairReview.turnPol2_old",
+      "PairReview.turnPol2_errors",
+      "PairReview.safeguard_not_groupwise",
+      "PairReview.half_facts",
+      "PairReview.sideBudget_spec",
+      "PairReview.parityBudget_spec",
+      "PairReview.lot2_full_weights",
+      "PairReview.lot2_weights",
+      "PairReview.lot2_optimizer",
+      "PairReview.sum_of_lin",
+      "PairReview.mix_le",
+      "PairReview.share_mix",
+      "PairReview.miss_mass",
+      "PairReview.blend_tables",
+      "PairReview.mixG_law",
+      "PairReview.wtG_mix",
+      "PairReview.mixG_indAll",
+      "PairReview.classG_indAll",
+      "PairReview.mean_blend",
+      "PairReview.blend_lottery",
+      "PairReview.near_mix",
+      "PairReview.lottery_convex",
+      "PairReview.lottery_value_convex",
+      "PairReview.lottery_convex_draws",
+      "PairReview.ten_draw_convex"
+    ],
+    "axioms": {
+      "CalibrationDecision.law_apply": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.thinning": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.question_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.split_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.dual_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.refit_witness_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.prod_weight_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.marg1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.iid_purchase": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.enc_nx": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.enc_injective": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.enc_surjective": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.u_ne_v": [],
+      "PairReview.row_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mean_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.miss_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mean_ge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.global_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.refined_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.const_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.count_facts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.freeBayes_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.free_errors": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.full_optimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eligible_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.joint_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.restricted_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.constant_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.joint_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.restricted_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.first_instance_gains": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.tri_sum": [],
+      "PairReview.square_even": [],
+      "PairReview.count_arith": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.count_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.count_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ite_val_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eligible_small": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.parity_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.restricted_half_small": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.Q_full_err": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eligible_side": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.restricted_half_large": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.side_bits": [],
+      "PairReview.parity_bits": [],
+      "PairReview.joint_half_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.restricted_half_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.K_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.pair_le_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.class_ge_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.class_ge_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.gp_uncut": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.miss_uncut": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.pU_cross": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.pV_cross": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.pU_cycle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.pV_cycle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.chain_core": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.linked_worst": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.nx_orbit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cycle_config": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cross_four": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.full_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.restricted_half_profile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.sum_label2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.sum_obs2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.univ2_ne": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.prior2_inl": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.prior2_U": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.prior2_V": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.prior2_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.row_sum2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.class2_inl": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.class2_inr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.class_le_worst2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.worst2_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.class2_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.squash_ge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.squash_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.squash_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.old_miss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.old_class": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.old_worst_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.old_mean_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.new_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.new_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.new_pair_uncut": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mean2_ge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mean2_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mass2_some": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mass2_none": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.spend2_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.K_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.max_mass2_some": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.max_mass2_none": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.freeBayes2_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.joint2_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.joint2_binding": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.relaxed2_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.restricted2_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.constant2_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lift0_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lift0_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.pair0_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.pair0_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.hit_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.hit_self": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.hit_ne": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rate2_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rate2_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.free2_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.free2_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.paid2_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.paid2_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.wit2_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.extend2_split": [],
+      "PairReview.oldB_extend2": [
+        "Quot.sound"
+      ],
+      "PairReview.parity2_cross": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.parity2_cycle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rateX_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rateX_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.side_cross": [],
+      "PairReview.side_cycle": [],
+      "PairReview.X_err": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.X_spend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.side2_policy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.parity2_policy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.const2_policy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.free_errors2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.full2_member": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.full2_optimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eligible2_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.joint2_witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.joint2_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.relaxed2_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.restricted2_witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.restricted2_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.constant2_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.extend2_bits": [],
+      "PairReview.joint2_half_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.restricted2_half_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.second_instance_binding": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot_class_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot_mean_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot_worst_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot_mean_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot_worst_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.wt_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.wt_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.avg_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mix2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.indep_obs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.draw_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.spend_indep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.class_indep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mean_indep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.count_tri": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.draw_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lotX_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lotX_floor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.twoPt_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.twoPt_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.twoPt_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.twoPt_l": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.twoPt_r": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.twoPt_o": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.twoPt_scale": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ite_push": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.twoPt_push": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.prod_wt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.prod_indep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.prod_class": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.parity_ne_side": [],
+      "PairReview.pick_side": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.pick_parity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.pick_or": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mix_witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.full_class": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.half_class": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lotX_member": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.draw_feas": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.least_both": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lotX_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lotX_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lotX_half_large": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.twist_flip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.sel_twist": [],
+      "PairReview.j_facts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.j_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.jq_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.jq_case": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.jq_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.jq_obs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.twist_wt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.twist_indep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.polZ_sure": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.polZ_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.fam_twist": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.twist_class": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rateC_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rateC_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.fam_spend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lotM_member": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lotM_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lottery_contrast": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.if_pos": [
+        "propext"
+      ],
+      "PairReview.if_neg": [
+        "propext"
+      ],
+      "PairReview.jq_label": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.twist_row": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.twist_label": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.jq_first": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.prior2_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.K2_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eighth_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.avg_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lin3": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.shuffle4": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.share_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot2_class_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot2_worst_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot2_worst_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.wt2_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.wt2_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.av_lin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.av_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.av_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.av_congr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.av3_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.draw_eq2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.spend_indep2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.class_indep2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mean_indep2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mean_low": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.spend_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.pair_low": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.global_low": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.trade_low": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.old_avg_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.vNew_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot2_floor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot2_tradeoff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot2_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot2_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot2_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.prod2_wt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.prod2_indep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mix2_witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.av_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.parity2_ne_side2": [
+        "Quot.sound"
+      ],
+      "PairReview.pick2_side": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.pick2_parity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.pick2_or": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mix2_class": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot2_mean_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.side2_full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.parity2_full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot2_member": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.draw_feas2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.least_both2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot2_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot2_half_large": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot2_profile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot2_hundredth": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.second_lottery_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.prior2_cancel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.closed_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.closed_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.closed_and": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.closed_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cont_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cont_scale": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cont_flip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.min_point": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.max_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cont_slot": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cont_R": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cont_F": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cont_P": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.valid_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.valid_compact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cont_miss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cont_class": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cont_mean": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cont_spend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.pack_valid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.tab_least": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.const_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.budget_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.bayes_mean": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.bayes_table": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.const_least": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.budget_least": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.pick_least": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.all_least": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.finite_attainment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.label_ne": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.full_vals_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.full_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.optFull_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.optFull_ge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.optFull_star": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.optFull_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eligible_def": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.full2_vals_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.full2_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.optFull2_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.optFull2_ge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.optFull2_star": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eligible2_def": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.valid_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.least_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.least_mk": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cont_fix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cont_mul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cont_coord": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cont_family": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.box_compact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.term_le_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cancel_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.valid_fam_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.classG_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.worstG_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.tabClass_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.tabWorst_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cont_wtG": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cont_classG": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cont_meanG": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cont_spendG": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.indAll_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.indObs_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.indAll_obs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.plan_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.plan_lift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.plQ_cont": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.plP_cont": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.plF_cont": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.plan_compact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.prodG_class": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ptG_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ptG_wt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ptG_indAll": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ptG_class": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ptG_mean": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.spendG_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.plan_nonempty": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lotG_least": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lottery_attainment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot2_obs_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rate_least": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.pick_feasible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rate_over": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rate_attainment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.bits_draw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mix_class": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lotX_bits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lotX_half_bits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lotX_half_large_bits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.twist_bits": [],
+      "PairReview.lotM_half_bits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.nx_four": [],
+      "PairReview.cond_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cond_indep_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mem_of": [],
+      "PairReview.of_mem": [],
+      "PairReview.least_congr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.kernel_of_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.table_of_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.raise_review": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.promote_full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.class_congr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mean_congr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.worst_congr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.tab_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.raise_term": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.raise_spend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.saturate_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.exact_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.exact_optimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.star_le_worst": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rate_infeasible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rate_feasible_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.gapOf_same": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.gapOf_diff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.gapOf_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.tab_miss_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.tab_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.pair_table": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.share_or_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.bit_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.split_realized": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.sum_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mean_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.min_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mean_floor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cheap_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mean_floor_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.trim_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.tight_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.pairClass_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.pairClass_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.pair_program": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.polTab_valid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.polTab_mean": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.polTab_worst": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.polTab_spend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.tabBayes_eight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rate_member_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.joint_rates_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.star_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eight_star": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.near_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.restricted_rates_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rates_eight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.relaxed_restricted2_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.relaxed_restricted2_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rat_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rat_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rat_add": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rat_mul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rat_one_sub": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rat_nat": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rat_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rat_twoPt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rat_cross": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cross_full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cross_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rat_forget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rat_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rat_tight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rat_bits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rat_share": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rat_approach": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rat_member": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.glb_of": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rat_infimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rat_attained_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rat_unattained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.rat_large": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.restricted_half_large_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.constant_half_bits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eligible_side2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.restricted2_half_large": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.constant2_half_bits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.pick_fun": [
+        "Classical.choice"
+      ],
+      "PairReview.sum_lin2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.spendG_draws": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.wtG_swap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.wtG_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.wtG_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.raise_family": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.draw_raise": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.spend_raise": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.draw_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.spend_of_draws": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.saturate_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.saturate_draws": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.classG_congr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.meanG_congr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.worstG_congr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot_exact_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot_exact_optimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mark_self": [
+        "propext"
+      ],
+      "PairReview.mark_ne": [
+        "propext"
+      ],
+      "PairReview.mark_two": [
+        "propext"
+      ],
+      "PairReview.one_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ignore_bit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.class_shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mean_shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.worst_shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.spend_shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.coarse_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.coarse_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.coarse_near": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.star_bits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.bits_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.bits_class": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.two_bits_optima": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.draw_combined": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.closed_congr": [
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.cont_drawG": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.draw_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.support_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.plan_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.drawOK_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lotDraw_least": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lotDraw_nonempty": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.draw_attainment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot2_obs_draws": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eight_tables": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eight_policies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eight_class": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eight_mean": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eight_worst": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eight_draw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eight_near": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eight_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eight_core": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eight_indAll": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eight_indObs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eight_lot_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eight_exact_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eight_draw_core": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eight_draw_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eight_bits_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lottery_ext": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lift_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eight_saturation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eight_exact_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eight_lottery_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eight_draws_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ten_tables": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ten_policies": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ten_class": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ten_mean": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ten_worst": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ten_draw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ten_bayes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ten_star": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ten_near": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ten_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ten_core": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ten_indAll": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ten_lot_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ten_exact_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ten_draw_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ten_saturation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ten_exact_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ten_lottery_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ten_draws_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.two_labels": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.endpoint_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.pair_reduction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.pair_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.label_support": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.eight_support": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ten_support": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.spend_same": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.wit2_inl": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.wit2_inr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.wit2_spend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.free_any": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.freePol2_rule": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.freePol2_errors": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mean2_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.spot_self": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.turnU_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.turnGuess_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.turnGuess_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.turn_only": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.turn_term": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.turnPol_miss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.turnPol_mean": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.turnFree2_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.turnFree2_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.turnPaid2_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.turnPaid2_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.turnPol2_old": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.turnPol2_errors": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.safeguard_not_groupwise": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.half_facts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.sideBudget_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.parityBudget_spec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot2_full_weights": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot2_weights": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lot2_optimizer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.sum_of_lin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mix_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.share_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.miss_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.blend_tables": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mixG_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.wtG_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mixG_indAll": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.classG_indAll": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.mean_blend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.blend_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.near_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lottery_convex": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lottery_value_convex": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.lottery_convex_draws": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "PairReview.ten_draw_convex": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

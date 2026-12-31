@@ -1,0 +1,3095 @@
+{
+  "name": "k_answer_refit_frontier",
+  "stage": "VERIFIED",
+  "round": 33,
+  "source_sha256": "b0739468a3dcb24bd77a502a8befeff0b58374021c04e5dec1f20ff411d7b6db",
+  "review": {
+    "verdict": "EXACT",
+    "theorems": [
+      "KAnswerRefit.joint_unit_bound",
+      "KAnswerRefit.joint_union_bound",
+      "KAnswerRefit.independent_draws_strict",
+      "KAnswerRefit.joint_rate_bound",
+      "KAnswerRefit.strict_universal_bound",
+      "KAnswerRefit.refit_rate_lower",
+      "KAnswerRefit.optimal_plan_covers",
+      "KAnswerRefit.supported_decoder",
+      "KAnswerRefit.redirected_answer_cap",
+      "KAnswerRefit.witness_list_refit_cap",
+      "KAnswerRefit.fam_free_value",
+      "KAnswerRefit.fam_list_cap",
+      "KAnswerRefit.fam_separated",
+      "KAnswerRefit.fam_same_block",
+      "KAnswerRefit.orient_pair",
+      "KAnswerRefit.fam_joint_mass",
+      "KAnswerRefit.fam_vacant_mass",
+      "KAnswerRefit.fam_witness_list",
+      "KAnswerRefit.fam_paid_value",
+      "KAnswerRefit.fam_exact_rates",
+      "KAnswerRefit.fam_ratio_identity",
+      "KAnswerRefit.refit_ratio_approach",
+      "KAnswerRefit.sharp_frontier",
+      "KAnswerRefit.ternary_miss_rows",
+      "KAnswerRefit.ternary_miss_min",
+      "KAnswerRefit.ternary_profile_cap",
+      "KAnswerRefit.ternary_small_cap",
+      "KAnswerRefit.ternary_small_witness",
+      "KAnswerRefit.canon_rates",
+      "KAnswerRefit.canon_faithful",
+      "KAnswerRefit.ternary_canon_count",
+      "KAnswerRefit.ternary_action_count",
+      "KAnswerRefit.ternary_canon_infima",
+      "KAnswerRefit.ternary_canon_witness",
+      "KAnswerRefit.ternary_frontier",
+      "KAnswerRefit.k_answer_refit_reduced_certificate",
+      "KAnswerRefit.refit_coupling",
+      "KAnswerRefit.refit_realization",
+      "KAnswerRefit.joint_operational_iff",
+      "KAnswerRefit.refit_operational_iff",
+      "KAnswerRefit.exact_infima",
+      "KAnswerRefit.finite_rates_attained",
+      "KAnswerRefit.finite_instance_complete",
+      "KAnswerRefit.seq_exact",
+      "KAnswerRefit.fam_rates_eq",
+      "KAnswerRefit.family_limits",
+      "KAnswerRefit.family_slack_limit",
+      "KAnswerRefit.prob_test",
+      "KAnswerRefit.draw_test",
+      "KAnswerRefit.plan_lottery",
+      "KAnswerRefit.measured_values_iff",
+      "KAnswerRefit.joint_measured_iff",
+      "KAnswerRefit.refit_measured_iff",
+      "KAnswerRefit.separate_measured_iff",
+      "KAnswerRefit.measured_ratio_iff",
+      "KAnswerRefit.measured_separate_ratio_iff",
+      "KAnswerRefit.measured_frontier",
+      "KAnswerRefit.exact_instance_measured",
+      "KAnswerRefit.k_answer_refit_measured_certificate",
+      "KAnswerRefit.refit_slack_rate",
+      "KAnswerRefit.refit_slack_exact",
+      "KAnswerRefit.refit_rate_convex",
+      "KAnswerRefit.refit_slack_linear",
+      "KAnswerRefit.measured_slack_ratio",
+      "KAnswerRefit.k_answer_refit_slack_certificate",
+      "KAnswerRefit.refit_slack_persistent",
+      "KAnswerRefit.measured_slack_persistent",
+      "KAnswerRefit.tolerant_of_exact",
+      "KAnswerRefit.tolerant_ratio_lt",
+      "KAnswerRefit.tolerant_frontier",
+      "KAnswerRefit.k_answer_refit_tolerance_certificate"
+    ],
+    "coverage": "The supplied checked statements establish the entire mathematical target. For every integer k≥2, including every requested k≥3, sharp_frontier establishes that both qR/qJ and qS/qJ have supremum C=1/[1−(1−1/k)^(k−1)]. IsUnattainedSup explicitly requires strict inequality for every admissible instance and an instance exceeding every smaller constant. The strict independent-draw improvement and universal purchase bounds establish nonattainment. The explicit family and refit_ratio_approach establish sharpness. The policy definitions enforce compulsory completion, unrestricted noiseless questions, unrestricted replacement decoders and question-wise purchase-mass domination. The coupling and realization theorems establish the operational interpretation in both directions. The measured equivalences preserve optimal values and feasible rates under every prescribed common observation law on an arbitrary measurable space. Admissibility excludes empty acceptable sets. The finite-instance results establish existence and uniqueness of optimal values, attainment of all three minimum rates and agreement with the infimum definitions. The full-support list argument constrains every supported optimal question, and redirected_answer_cap controls partial reuse of answer positions under arbitrary refitting. The family counting theorems distinguish independent orientations from dependent block occupancies. The asymptotic construction uses a valid uniform-subset prior in place of the proposed equal mixture. Its exact rates and convergence results establish convergence of the full-purchase value to 1−(1−1/k)^k, the target to 1/k, both ratios to C and all three purchase rates to zero. The ternary calculation establishes the three miss-probability minima and the strict exclusion of competing ranges. Canonical reduction preserves feasible rates and yields 153090 pairwise distinct acceptable sets and 27 actions, with x=1/3, y=4/5, t=2/5, qJ=1/10 and qR=qS=1/7. The exact ratio is 10/7 and the ternary supremum is 9/5. The slack results establish restoration of the joint minimum at slack at least qJ·y and eventual restoration along the family for every fixed positive slack. They additionally establish persistence for sufficiently small instance-dependent positive slack, preservation of the supremum under that quantifier order, and the strict relative-slack bound 1+(1−c)(C−1) for 0<c<1. These conclusions directly exclude a smaller universal exact-optimality bound arising from multi-answer decoder refitting. The indexed prior theorems concern different mathematical problems and supply no necessary coverage. The previous checked version already discharged the target, including the persistence extension. No additional substantive obligation has been resolved since that review.",
+    "advanced": false,
+    "remaining": "none",
+    "next_step": "none"
+  },
+  "kernel": {
+    "passed": true,
+    "theorems": [
+      "CalibrationDecision.law_apply",
+      "CalibrationDecision.thinning",
+      "CalibrationDecision.question_mass",
+      "CalibrationDecision.split_success",
+      "CalibrationDecision.dual_bound",
+      "CalibrationDecision.refit_witness_threshold",
+      "CalibrationDecision.prod_weight_sum",
+      "CalibrationDecision.marg1",
+      "CalibrationDecision.iid_purchase",
+      "KAnswerRefit.joint_rate_of_indexed",
+      "KAnswerRefit.refit_of_separate",
+      "KAnswerRefit.joint_of_refit",
+      "KAnswerRefit.separate_exists",
+      "KAnswerRefit.joint_unit_bound",
+      "KAnswerRefit.joint_union_bound",
+      "KAnswerRefit.independent_draws_strict",
+      "KAnswerRefit.joint_rate_bound",
+      "KAnswerRefit.strict_universal_bound",
+      "KAnswerRefit.refit_rate_lower",
+      "KAnswerRefit.redirected_answer_cap",
+      "KAnswerRefit.IsPolicy.free_nonneg",
+      "KAnswerRefit.IsPolicy.paid_nonneg",
+      "KAnswerRefit.IsPolicy.total",
+      "KAnswerRefit.IsPolicy.rate",
+      "KAnswerRefit.IsPolicy.guarantee",
+      "KAnswerRefit.hit_le_listHit",
+      "KAnswerRefit.optimal_plan_covers",
+      "KAnswerRefit.supported_decoder",
+      "KAnswerRefit.witness_list_refit_cap",
+      "KAnswerRefit.refit_ratio_lower",
+      "KAnswerRefit.refit_ratio_of_witness_lists",
+      "KAnswerRefit.base_range",
+      "KAnswerRefit.pow_split",
+      "KAnswerRefit.pow_decay",
+      "KAnswerRefit.half_of_double",
+      "KAnswerRefit.half_power",
+      "KAnswerRefit.threshold_core",
+      "KAnswerRefit.value_threshold",
+      "KAnswerRefit.gap_algebra",
+      "KAnswerRefit.gap_identity",
+      "KAnswerRefit.ratio_core",
+      "KAnswerRefit.near_sharp_value",
+      "KAnswerRefit.refit_ratio_uniform",
+      "KAnswerRefit.refit_ratio_near_sharp",
+      "KAnswerRefit.paidSuccess_nonneg",
+      "KAnswerRefit.paidSuccess_mix",
+      "KAnswerRefit.refit_slack_rate",
+      "KAnswerRefit.refit_rate_relax",
+      "KAnswerRefit.refit_slack_value",
+      "KAnswerRefit.exists_le_of_average",
+      "KAnswerRefit.free_value_of_prior",
+      "KAnswerRefit.paid_value_of_list_cap",
+      "KAnswerRefit.geometric_tail",
+      "KAnswerRefit.exponent_chord",
+      "KAnswerRefit.union_miss_power",
+      "KAnswerRefit.choose_step",
+      "KAnswerRefit.choose_miss",
+      "KAnswerRefit.slice_miss_card",
+      "KAnswerRefit.slice_miss_sum",
+      "KAnswerRefit.slice_total",
+      "KAnswerRefit.slice_miss_bound",
+      "KAnswerRefit.slice_sum",
+      "KAnswerRefit.slice_split",
+      "KAnswerRefit.fam_hit_sample",
+      "KAnswerRefit.fam_hit_label",
+      "KAnswerRefit.fam_hit_block",
+      "KAnswerRefit.fam_joint",
+      "KAnswerRefit.fam_free_guarantee",
+      "KAnswerRefit.fam_paid_guarantee",
+      "KAnswerRefit.free_algebra",
+      "KAnswerRefit.target_algebra",
+      "KAnswerRefit.fam_ratio_of_priors",
+      "KAnswerRefit.if_pos",
+      "KAnswerRefit.if_neg",
+      "KAnswerRefit.choose_cast",
+      "KAnswerRefit.sum_split",
+      "KAnswerRefit.mass_one",
+      "KAnswerRefit.mass_le_one",
+      "KAnswerRefit.labelW_pos",
+      "KAnswerRefit.label_lottery",
+      "KAnswerRefit.label_marginal",
+      "KAnswerRefit.sliceW_pos",
+      "KAnswerRefit.slice_lottery",
+      "KAnswerRefit.orient_lottery",
+      "KAnswerRefit.orient_marginal",
+      "KAnswerRefit.pascal_cast",
+      "KAnswerRefit.slice_count_mem",
+      "KAnswerRefit.slice_count_pair",
+      "KAnswerRefit.ratio_algebra",
+      "KAnswerRefit.typeB_lottery",
+      "KAnswerRefit.typeB_zero",
+      "KAnswerRefit.typeB_sample",
+      "KAnswerRefit.fam_factor",
+      "KAnswerRefit.famPrior_lottery",
+      "KAnswerRefit.famPrior_pos",
+      "KAnswerRefit.fam_hit_answer",
+      "KAnswerRefit.fam_hit_endpoint",
+      "KAnswerRefit.fam_free_cap",
+      "KAnswerRefit.le_scale",
+      "KAnswerRefit.sample_rate",
+      "KAnswerRefit.fam_free_value",
+      "KAnswerRefit.fam_ratio_of_lists",
+      "KAnswerRefit.slice_occupancy",
+      "KAnswerRefit.fam_endpoint_mass",
+      "KAnswerRefit.fam_entry_mass",
+      "KAnswerRefit.paid_guarantee_of_plans",
+      "KAnswerRefit.fam_point_mass",
+      "KAnswerRefit.avoid_cases",
+      "KAnswerRefit.slice_avoid",
+      "KAnswerRefit.list_scalar",
+      "KAnswerRefit.fam_action_cases",
+      "KAnswerRefit.fam_profile",
+      "KAnswerRefit.fam_list_cap",
+      "KAnswerRefit.fam_separated",
+      "KAnswerRefit.ind_nonneg",
+      "KAnswerRefit.ind_le_one",
+      "KAnswerRefit.ite_le_mul",
+      "KAnswerRefit.both_one",
+      "KAnswerRefit.four_factors",
+      "KAnswerRefit.inside_scalar",
+      "KAnswerRefit.outside_scalar",
+      "KAnswerRefit.prod_point",
+      "KAnswerRefit.orient_product",
+      "KAnswerRefit.orient_pair",
+      "KAnswerRefit.slice_nonempty",
+      "KAnswerRefit.slice_pair_exists",
+      "KAnswerRefit.slice_vacancy",
+      "KAnswerRefit.fam_ok_sample",
+      "KAnswerRefit.fam_ok_label",
+      "KAnswerRefit.fam_ok_endpoint",
+      "KAnswerRefit.fam_same_block",
+      "KAnswerRefit.fam_event_cap",
+      "KAnswerRefit.fam_joint_mass",
+      "KAnswerRefit.fam_vacant_mass",
+      "KAnswerRefit.fam_witness_list",
+      "KAnswerRefit.fam_ratio_explicit",
+      "KAnswerRefit.unit_cancel",
+      "KAnswerRefit.pos_of_unit",
+      "KAnswerRefit.unit_anti",
+      "KAnswerRefit.block_rate",
+      "KAnswerRefit.ratio_mono",
+      "KAnswerRefit.param_exists_aux",
+      "KAnswerRefit.param_exists",
+      "KAnswerRefit.shift_count",
+      "KAnswerRefit.size_pos",
+      "KAnswerRefit.block_count",
+      "KAnswerRefit.param_blocks",
+      "KAnswerRefit.power_window",
+      "KAnswerRefit.family_scalars",
+      "KAnswerRefit.small_step",
+      "KAnswerRefit.fam_paid_value",
+      "KAnswerRefit.fam_instance",
+      "KAnswerRefit.refit_ratio_approach",
+      "KAnswerRefit.refit_ratio_mem",
+      "KAnswerRefit.separate_ratio_mem",
+      "KAnswerRefit.refit_frontier",
+      "KAnswerRefit.separate_frontier",
+      "KAnswerRefit.sharp_frontier",
+      "KAnswerRefit.cancel_le",
+      "KAnswerRefit.scale_le",
+      "KAnswerRefit.value_ratio",
+      "KAnswerRefit.rate_le_of_bound",
+      "KAnswerRefit.refit_slack_exact",
+      "KAnswerRefit.exact_rates",
+      "KAnswerRefit.fam_exact_rates",
+      "KAnswerRefit.cast_value",
+      "KAnswerRefit.ternary_counts",
+      "KAnswerRefit.ternary_cube",
+      "KAnswerRefit.ternary_scalars",
+      "KAnswerRefit.ternary_consts",
+      "KAnswerRefit.ternary_quotient",
+      "KAnswerRefit.base_third",
+      "KAnswerRefit.square_value",
+      "KAnswerRefit.ternary_gap",
+      "KAnswerRefit.ternary_rates",
+      "KAnswerRefit.ternary_witness",
+      "KAnswerRefit.ternary_frontier",
+      "KAnswerRefit.k_answer_refit_frontier",
+      "KAnswerRefit.min_rate_sInf",
+      "KAnswerRefit.hit_of_rejected",
+      "KAnswerRefit.hit_of_accepted",
+      "KAnswerRefit.insert_card_pos",
+      "KAnswerRefit.fam_action_kind",
+      "KAnswerRefit.fam_endpoint_label_mass",
+      "KAnswerRefit.fam_label_profile",
+      "KAnswerRefit.fam_miss_average",
+      "KAnswerRefit.mix_in",
+      "KAnswerRefit.mix_out",
+      "KAnswerRefit.mix_lottery",
+      "KAnswerRefit.avoid_insert",
+      "KAnswerRefit.avoid_count",
+      "KAnswerRefit.mix_point",
+      "KAnswerRefit.mix_average",
+      "KAnswerRefit.label_set_mass",
+      "KAnswerRefit.prior_cover",
+      "KAnswerRefit.listHit_le_miss",
+      "KAnswerRefit.fam_mixed_cover",
+      "KAnswerRefit.listHit_congr",
+      "KAnswerRefit.fam_cover_transfer",
+      "KAnswerRefit.fam_mix_pos",
+      "KAnswerRefit.fam_mixed_rates",
+      "KAnswerRefit.small_choose_values",
+      "KAnswerRefit.ternary_miss_eval",
+      "KAnswerRefit.ternary_miss_rows",
+      "KAnswerRefit.ternary_miss_min",
+      "KAnswerRefit.list_margin",
+      "KAnswerRefit.ternary_profile_cap",
+      "KAnswerRefit.ternary_mix_total",
+      "KAnswerRefit.ternary_small_scalars",
+      "KAnswerRefit.ternary_small_cap",
+      "KAnswerRefit.ternary_small_rates",
+      "KAnswerRefit.ternary_small_infima",
+      "KAnswerRefit.ternary_small_ratio",
+      "KAnswerRefit.ternary_small_witness",
+      "KAnswerRefit.k_answer_refit_frontier_certificate",
+      "KAnswerRefit.exact_infima",
+      "KAnswerRefit.endpoint_split",
+      "KAnswerRefit.count_split",
+      "KAnswerRefit.miss_split",
+      "KAnswerRefit.miss_total",
+      "KAnswerRefit.mix_total_scalar",
+      "KAnswerRefit.mix_miss_scalar",
+      "KAnswerRefit.unit_middle",
+      "KAnswerRefit.cast_bound",
+      "KAnswerRefit.choose_at",
+      "KAnswerRefit.ternary_row_scalars",
+      "KAnswerRefit.ternary_weight_sum",
+      "KAnswerRefit.ternary_rate_scalars",
+      "KAnswerRefit.hit_pull",
+      "KAnswerRefit.free_success_pull",
+      "KAnswerRefit.paid_hit_pull",
+      "KAnswerRefit.paid_success_pull",
+      "KAnswerRefit.question_mass_test",
+      "KAnswerRefit.question_mass_sum",
+      "KAnswerRefit.question_mass_pull",
+      "KAnswerRefit.question_mass_mono",
+      "KAnswerRefit.policy_pull",
+      "KAnswerRefit.joint_rate_pull",
+      "KAnswerRefit.refit_rate_pull",
+      "KAnswerRefit.separate_rate_pull",
+      "KAnswerRefit.free_value_pull",
+      "KAnswerRefit.paid_value_pull",
+      "KAnswerRefit.reduction_rates",
+      "KAnswerRefit.min_rate_transfer",
+      "KAnswerRefit.canonForm_canon",
+      "KAnswerRefit.canonForm_label",
+      "KAnswerRefit.canonForm_orient",
+      "KAnswerRefit.bool_ext",
+      "KAnswerRefit.canonForm_ok",
+      "KAnswerRefit.canon_rates",
+      "KAnswerRefit.fam_ok_sub",
+      "KAnswerRefit.canon_faithful",
+      "KAnswerRefit.subtype_count",
+      "KAnswerRefit.ind_and_forall",
+      "KAnswerRefit.sum_four",
+      "KAnswerRefit.fiber_in",
+      "KAnswerRefit.fiber_out",
+      "KAnswerRefit.label_fiber",
+      "KAnswerRefit.label_total",
+      "KAnswerRefit.orient_total",
+      "KAnswerRefit.canon_count",
+      "KAnswerRefit.pow_at",
+      "KAnswerRefit.ternary_canon_count",
+      "KAnswerRefit.fam_action_count",
+      "KAnswerRefit.ternary_action_count",
+      "KAnswerRefit.ternary_canon_rates",
+      "KAnswerRefit.ternary_canon_infima",
+      "KAnswerRefit.ternary_canon_witness",
+      "KAnswerRefit.fam_ratio_identity",
+      "KAnswerRefit.k_answer_refit_reduced_certificate",
+      "KAnswerRefit.ternary_action_total",
+      "KAnswerRefit.exact_instance_mem",
+      "KAnswerRefit.one_test",
+      "KAnswerRefit.zero_test",
+      "KAnswerRefit.unit_sum",
+      "KAnswerRefit.unit_lottery",
+      "KAnswerRefit.unit_scale",
+      "KAnswerRefit.split_mass",
+      "KAnswerRefit.sum_type_split",
+      "KAnswerRefit.atom_sum",
+      "KAnswerRefit.dominated_coupling",
+      "KAnswerRefit.refit_coupling",
+      "KAnswerRefit.paid_sum",
+      "KAnswerRefit.coupled_question_sum",
+      "KAnswerRefit.refit_realization",
+      "KAnswerRefit.observed_joint_intro",
+      "KAnswerRefit.observed_refit_intro",
+      "KAnswerRefit.observed_of_joint",
+      "KAnswerRefit.observed_of_refit",
+      "KAnswerRefit.point_sum",
+      "KAnswerRefit.scatter_sum",
+      "KAnswerRefit.opt_point_nonneg",
+      "KAnswerRefit.opt_point_sum",
+      "KAnswerRefit.part_split",
+      "KAnswerRefit.left_mass_nonneg",
+      "KAnswerRefit.right_mass_nonneg",
+      "KAnswerRefit.left_mass_sum",
+      "KAnswerRefit.right_mass_sum",
+      "KAnswerRefit.parts_sum",
+      "KAnswerRefit.elim_one",
+      "KAnswerRefit.policy_of_parts",
+      "KAnswerRefit.left_question_le",
+      "KAnswerRefit.refit_question_mass_le",
+      "KAnswerRefit.refit_of_indexed",
+      "KAnswerRefit.observed_sum",
+      "KAnswerRefit.observed_reduce",
+      "KAnswerRefit.product_lottery",
+      "KAnswerRefit.joint_of_observed",
+      "KAnswerRefit.refit_of_observed",
+      "KAnswerRefit.joint_operational_iff",
+      "KAnswerRefit.refit_operational_iff",
+      "KAnswerRefit.op_joint_eq",
+      "KAnswerRefit.op_refit_eq",
+      "KAnswerRefit.op_ratio_eq",
+      "KAnswerRefit.operational_ratio_iff",
+      "KAnswerRefit.sup_transfer",
+      "KAnswerRefit.exact_instance_operational",
+      "KAnswerRefit.k_answer_refit_operational_certificate",
+      "KAnswerRefit.closed_and",
+      "KAnswerRefit.closed_forall",
+      "KAnswerRefit.coord_continuous",
+      "KAnswerRefit.weight_continuous",
+      "KAnswerRefit.sum_continuous",
+      "KAnswerRefit.finite_min",
+      "KAnswerRefit.min_rate_exists",
+      "KAnswerRefit.weight_le_sum",
+      "KAnswerRefit.lottery_weight_le",
+      "KAnswerRefit.point_lottery",
+      "KAnswerRefit.lottery_exists",
+      "KAnswerRefit.nonneg_closed",
+      "KAnswerRefit.lottery_closed",
+      "KAnswerRefit.value_point_closed",
+      "KAnswerRefit.maxmin_exists",
+      "KAnswerRefit.free_value_exists",
+      "KAnswerRefit.paid_value_exists",
+      "KAnswerRefit.free_value_le",
+      "KAnswerRefit.paid_value_le",
+      "KAnswerRefit.free_success_continuous",
+      "KAnswerRefit.paid_success_continuous",
+      "KAnswerRefit.question_mass_continuous",
+      "KAnswerRefit.free_floor_closed",
+      "KAnswerRefit.paid_floor_closed",
+      "KAnswerRefit.question_closed",
+      "KAnswerRefit.mix_floor_closed",
+      "KAnswerRefit.policy_closed",
+      "KAnswerRefit.policy_box",
+      "KAnswerRefit.joint_point_closed",
+      "KAnswerRefit.joint_min_exists",
+      "KAnswerRefit.refit_point_closed",
+      "KAnswerRefit.refit_min_exists",
+      "KAnswerRefit.separate_point_closed",
+      "KAnswerRefit.separate_min_exists",
+      "KAnswerRefit.finite_rates_attained",
+      "KAnswerRefit.finite_instance_complete",
+      "KAnswerRefit.attained_ratio_mem",
+      "KAnswerRefit.attained_of_refit_ratio",
+      "KAnswerRefit.refit_ratio_of_attained",
+      "KAnswerRefit.attained_ratio_iff",
+      "KAnswerRefit.attained_frontier",
+      "KAnswerRefit.k_answer_refit_attained_certificate",
+      "KAnswerRefit.add_continuous",
+      "KAnswerRefit.mul_continuous",
+      "KAnswerRefit.sub_continuous",
+      "KAnswerRefit.neg_continuous",
+      "KAnswerRefit.finite_sum_continuous",
+      "KAnswerRefit.closed_le",
+      "KAnswerRefit.closed_eq",
+      "KAnswerRefit.nat_sub_of_add",
+      "KAnswerRefit.unit_scaled",
+      "KAnswerRefit.mix_window",
+      "KAnswerRefit.near_of_sides",
+      "KAnswerRefit.near_above",
+      "KAnswerRefit.zero_window",
+      "KAnswerRefit.below_window",
+      "KAnswerRefit.drop_lt",
+      "KAnswerRefit.shift_le",
+      "KAnswerRefit.slack_covers",
+      "KAnswerRefit.scaled_tail",
+      "KAnswerRefit.inv_facts",
+      "KAnswerRefit.unit_range",
+      "KAnswerRefit.seq_size",
+      "KAnswerRefit.seq_shape",
+      "KAnswerRefit.seq_blocks",
+      "KAnswerRefit.seq_casts",
+      "KAnswerRefit.seq_value",
+      "KAnswerRefit.seq_rate_unit",
+      "KAnswerRefit.seq_scalars",
+      "KAnswerRefit.seq_exact",
+      "KAnswerRefit.seq_value_window",
+      "KAnswerRefit.seq_ratio_window",
+      "KAnswerRefit.seq_rate_window",
+      "KAnswerRefit.seq_target_gap",
+      "KAnswerRefit.seq_refit_rate_window",
+      "KAnswerRefit.tendsto_of_seq",
+      "KAnswerRefit.tail_small",
+      "KAnswerRefit.limit_of_scaled",
+      "KAnswerRefit.limit_congr",
+      "KAnswerRefit.seq_c_limit",
+      "KAnswerRefit.seq_value_limit",
+      "KAnswerRefit.seq_target_limit",
+      "KAnswerRefit.seq_rate_limit",
+      "KAnswerRefit.seq_refit_rate_limit",
+      "KAnswerRefit.seq_ratio_limit",
+      "KAnswerRefit.fam_rates_eq",
+      "KAnswerRefit.family_slack_limit",
+      "KAnswerRefit.family_limits",
+      "KAnswerRefit.joint_with_intro",
+      "KAnswerRefit.refit_with_intro",
+      "KAnswerRefit.const_average",
+      "KAnswerRefit.prescribed_sum",
+      "KAnswerRefit.joint_prescribed_iff",
+      "KAnswerRefit.refit_prescribed_iff",
+      "KAnswerRefit.prescribed_rates_attained",
+      "KAnswerRefit.prescribed_ratio_iff",
+      "KAnswerRefit.prescribed_frontier",
+      "KAnswerRefit.prescribed_floor_iff",
+      "KAnswerRefit.best_of_value",
+      "KAnswerRefit.cap_of_best",
+      "KAnswerRefit.best_floor_iff",
+      "KAnswerRefit.best_floor_transfer",
+      "KAnswerRefit.free_value_prescribed_iff",
+      "KAnswerRefit.paid_value_prescribed_iff",
+      "KAnswerRefit.k_answer_refit_limit_certificate",
+      "KAnswerRefit.lower_of_near",
+      "KAnswerRefit.upper_of_near",
+      "KAnswerRefit.cast_succ_pos",
+      "KAnswerRefit.prob_nonneg",
+      "KAnswerRefit.prob_empty",
+      "KAnswerRefit.prob_univ",
+      "KAnswerRefit.prob_union",
+      "KAnswerRefit.const_event",
+      "KAnswerRefit.prob_const",
+      "KAnswerRefit.prob_finset",
+      "KAnswerRefit.prob_test",
+      "KAnswerRefit.draw_test",
+      "KAnswerRefit.plan_lottery",
+      "KAnswerRefit.ignore_draw",
+      "KAnswerRefit.trivial_device",
+      "KAnswerRefit.hit_zero_one",
+      "KAnswerRefit.paid_hit_zero_one",
+      "KAnswerRefit.joint_hit_zero_one",
+      "KAnswerRefit.refit_hit_zero_one",
+      "KAnswerRefit.purchased_zero_one",
+      "KAnswerRefit.free_branch_zero_one",
+      "KAnswerRefit.paid_branch_zero_one",
+      "KAnswerRefit.branch_split",
+      "KAnswerRefit.branch_sum",
+      "KAnswerRefit.branch_lottery",
+      "KAnswerRefit.lottery_of_measured",
+      "KAnswerRefit.measured_of_lottery",
+      "KAnswerRefit.measured_floor_iff",
+      "KAnswerRefit.free_value_measured_iff",
+      "KAnswerRefit.paid_value_measured_iff",
+      "KAnswerRefit.measured_values_iff",
+      "KAnswerRefit.measured_joint_intro",
+      "KAnswerRefit.measured_refit_intro",
+      "KAnswerRefit.measured_separate_draw",
+      "KAnswerRefit.joint_of_measured",
+      "KAnswerRefit.measured_of_joint",
+      "KAnswerRefit.joint_measured_iff",
+      "KAnswerRefit.refit_of_measured",
+      "KAnswerRefit.measured_of_refit",
+      "KAnswerRefit.refit_measured_iff",
+      "KAnswerRefit.scaled_lottery",
+      "KAnswerRefit.separate_of_masses",
+      "KAnswerRefit.separate_of_branches",
+      "KAnswerRefit.separate_of_measured",
+      "KAnswerRefit.measured_separate_of_masses",
+      "KAnswerRefit.measured_of_separate",
+      "KAnswerRefit.separate_measured_iff",
+      "KAnswerRefit.nonempty_of_free_value",
+      "KAnswerRefit.measured_ratio_mem",
+      "KAnswerRefit.refit_ratio_of_measured",
+      "KAnswerRefit.separate_ratio_of_measured",
+      "KAnswerRefit.measured_ratio_iff",
+      "KAnswerRefit.measured_separate_ratio_iff",
+      "KAnswerRefit.measured_frontier",
+      "KAnswerRefit.exact_instance_measured",
+      "KAnswerRefit.k_answer_refit_measured_certificate",
+      "KAnswerRefit.blend_sum",
+      "KAnswerRefit.blend_test",
+      "KAnswerRefit.blend_free",
+      "KAnswerRefit.blend_paid",
+      "KAnswerRefit.blend_question",
+      "KAnswerRefit.refit_rate_convex",
+      "KAnswerRefit.refit_slack_linear",
+      "KAnswerRefit.slack_scalar",
+      "KAnswerRefit.slack_ratio_scalar",
+      "KAnswerRefit.slack_bound_lt",
+      "KAnswerRefit.one_lt_recip",
+      "KAnswerRefit.sharp_constant_gt_one",
+      "KAnswerRefit.refit_slack_ratio",
+      "KAnswerRefit.measured_slack_ratio",
+      "KAnswerRefit.k_answer_refit_slack_certificate",
+      "KAnswerRefit.slack_point_closed",
+      "KAnswerRefit.slack_point_box",
+      "KAnswerRefit.slack_point_of_rate",
+      "KAnswerRefit.refit_slack_persistent",
+      "KAnswerRefit.measured_slack_persistent",
+      "KAnswerRefit.quotient_mul",
+      "KAnswerRefit.mul_lt_of_quotient",
+      "KAnswerRefit.lt_quotient",
+      "KAnswerRefit.tolerant_of_exact",
+      "KAnswerRefit.tolerant_ratio_lt",
+      "KAnswerRefit.tolerant_frontier",
+      "KAnswerRefit.k_answer_refit_tolerance_certificate"
+    ],
+    "axioms": {
+      "CalibrationDecision.law_apply": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.thinning": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.question_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.split_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.dual_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.refit_witness_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.prod_weight_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.marg1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.iid_purchase": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.joint_rate_of_indexed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_of_separate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.joint_of_refit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.separate_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.joint_unit_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.joint_union_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.independent_draws_strict": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.joint_rate_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.strict_universal_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_rate_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.redirected_answer_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.IsPolicy.free_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.IsPolicy.paid_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.IsPolicy.total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.IsPolicy.rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.IsPolicy.guarantee": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.hit_le_listHit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.optimal_plan_covers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.supported_decoder": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.witness_list_refit_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_ratio_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_ratio_of_witness_lists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.base_range": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.pow_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.pow_decay": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.half_of_double": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.half_power": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.threshold_core": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.value_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.gap_algebra": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.gap_identity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ratio_core": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.near_sharp_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_ratio_uniform": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_ratio_near_sharp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.paidSuccess_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.paidSuccess_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_slack_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_rate_relax": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_slack_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.exists_le_of_average": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.free_value_of_prior": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.paid_value_of_list_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.geometric_tail": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.exponent_chord": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.union_miss_power": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.choose_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.choose_miss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.slice_miss_card": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.slice_miss_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.slice_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.slice_miss_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.slice_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.slice_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_hit_sample": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_hit_label": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_hit_block": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_free_guarantee": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_paid_guarantee": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.free_algebra": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.target_algebra": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_ratio_of_priors": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.if_pos": [
+        "propext"
+      ],
+      "KAnswerRefit.if_neg": [
+        "propext"
+      ],
+      "KAnswerRefit.choose_cast": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.sum_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.mass_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.mass_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.labelW_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.label_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.label_marginal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.sliceW_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.slice_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.orient_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.orient_marginal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.pascal_cast": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.slice_count_mem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.slice_count_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ratio_algebra": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.typeB_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.typeB_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.typeB_sample": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_factor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.famPrior_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.famPrior_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_hit_answer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_hit_endpoint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_free_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.le_scale": [
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.sample_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_free_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_ratio_of_lists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.slice_occupancy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_endpoint_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_entry_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.paid_guarantee_of_plans": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_point_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.avoid_cases": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.slice_avoid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.list_scalar": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_action_cases": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_profile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_list_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_separated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ind_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ind_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ite_le_mul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.both_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.four_factors": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.inside_scalar": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.outside_scalar": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.prod_point": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.orient_product": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.orient_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.slice_nonempty": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.slice_pair_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.slice_vacancy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_ok_sample": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_ok_label": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_ok_endpoint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_same_block": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_event_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_joint_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_vacant_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_witness_list": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_ratio_explicit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.unit_cancel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.pos_of_unit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.unit_anti": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.block_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ratio_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.param_exists_aux": [
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.param_exists": [
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.shift_count": [
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.size_pos": [
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.block_count": [
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.param_blocks": [
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.power_window": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.family_scalars": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.small_step": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_paid_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_instance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_ratio_approach": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_ratio_mem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.separate_ratio_mem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_frontier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.separate_frontier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.sharp_frontier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.cancel_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.scale_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.value_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.rate_le_of_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_slack_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.exact_rates": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_exact_rates": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.cast_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_counts": [
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_cube": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_scalars": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_consts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_quotient": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.base_third": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.square_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_rates": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_frontier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.k_answer_refit_frontier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.min_rate_sInf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.hit_of_rejected": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.hit_of_accepted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.insert_card_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_action_kind": [],
+      "KAnswerRefit.fam_endpoint_label_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_label_profile": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_miss_average": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.mix_in": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.mix_out": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.mix_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.avoid_insert": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.avoid_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.mix_point": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.mix_average": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.label_set_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.prior_cover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.listHit_le_miss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_mixed_cover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.listHit_congr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_cover_transfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_mix_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_mixed_rates": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.small_choose_values": [],
+      "KAnswerRefit.ternary_miss_eval": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_miss_rows": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_miss_min": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.list_margin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_profile_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_mix_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_small_scalars": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_small_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_small_rates": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_small_infima": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_small_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_small_witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.k_answer_refit_frontier_certificate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.exact_infima": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.endpoint_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.count_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.miss_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.miss_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.mix_total_scalar": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.mix_miss_scalar": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.unit_middle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.cast_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.choose_at": [],
+      "KAnswerRefit.ternary_row_scalars": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_weight_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_rate_scalars": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.hit_pull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.free_success_pull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.paid_hit_pull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.paid_success_pull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.question_mass_test": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.question_mass_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.question_mass_pull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.question_mass_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.policy_pull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.joint_rate_pull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_rate_pull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.separate_rate_pull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.free_value_pull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.paid_value_pull": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.reduction_rates": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.min_rate_transfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.canonForm_canon": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.canonForm_label": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.canonForm_orient": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.bool_ext": [],
+      "KAnswerRefit.canonForm_ok": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.canon_rates": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_ok_sub": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.canon_faithful": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.subtype_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ind_and_forall": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.sum_four": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fiber_in": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fiber_out": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.label_fiber": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.label_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.orient_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.canon_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.pow_at": [
+        "propext"
+      ],
+      "KAnswerRefit.ternary_canon_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_action_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_action_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_canon_rates": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_canon_infima": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_canon_witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_ratio_identity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.k_answer_refit_reduced_certificate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ternary_action_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.exact_instance_mem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.one_test": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.zero_test": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.unit_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.unit_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.unit_scale": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.split_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.sum_type_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.atom_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.dominated_coupling": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_coupling": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.paid_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.coupled_question_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_realization": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.observed_joint_intro": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.observed_refit_intro": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.observed_of_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.observed_of_refit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.point_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.scatter_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.opt_point_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.opt_point_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.part_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.left_mass_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.right_mass_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.left_mass_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.right_mass_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.parts_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.elim_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.policy_of_parts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.left_question_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_question_mass_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_of_indexed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.observed_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.observed_reduce": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.product_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.joint_of_observed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_of_observed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.joint_operational_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_operational_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.op_joint_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.op_refit_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.op_ratio_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.operational_ratio_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.sup_transfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.exact_instance_operational": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.k_answer_refit_operational_certificate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.closed_and": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.closed_forall": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.coord_continuous": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.weight_continuous": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.sum_continuous": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.finite_min": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.min_rate_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.weight_le_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.lottery_weight_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.point_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.lottery_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.nonneg_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.lottery_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.value_point_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.maxmin_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.free_value_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.paid_value_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.free_value_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.paid_value_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.free_success_continuous": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.paid_success_continuous": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.question_mass_continuous": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.free_floor_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.paid_floor_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.question_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.mix_floor_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.policy_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.policy_box": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.joint_point_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.joint_min_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_point_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_min_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.separate_point_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.separate_min_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.finite_rates_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.finite_instance_complete": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.attained_ratio_mem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.attained_of_refit_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_ratio_of_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.attained_ratio_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.attained_frontier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.k_answer_refit_attained_certificate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.add_continuous": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.mul_continuous": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.sub_continuous": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.neg_continuous": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.finite_sum_continuous": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.closed_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.closed_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.nat_sub_of_add": [
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.unit_scaled": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.mix_window": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.near_of_sides": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.near_above": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.zero_window": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.below_window": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.drop_lt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.shift_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.slack_covers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.scaled_tail": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.inv_facts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.unit_range": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.seq_size": [
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.seq_shape": [
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.seq_blocks": [
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.seq_casts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.seq_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.seq_rate_unit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.seq_scalars": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.seq_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.seq_value_window": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.seq_ratio_window": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.seq_rate_window": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.seq_target_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.seq_refit_rate_window": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.tendsto_of_seq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.tail_small": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.limit_of_scaled": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.limit_congr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.seq_c_limit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.seq_value_limit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.seq_target_limit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.seq_rate_limit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.seq_refit_rate_limit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.seq_ratio_limit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.fam_rates_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.family_slack_limit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.family_limits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.joint_with_intro": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_with_intro": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.const_average": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.prescribed_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.joint_prescribed_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_prescribed_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.prescribed_rates_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.prescribed_ratio_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.prescribed_frontier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.prescribed_floor_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.best_of_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.cap_of_best": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.best_floor_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.best_floor_transfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.free_value_prescribed_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.paid_value_prescribed_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.k_answer_refit_limit_certificate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.lower_of_near": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.upper_of_near": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.cast_succ_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.prob_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.prob_empty": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.prob_univ": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.prob_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.const_event": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.prob_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.prob_finset": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.prob_test": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.draw_test": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.plan_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.ignore_draw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.trivial_device": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.hit_zero_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.paid_hit_zero_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.joint_hit_zero_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_hit_zero_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.purchased_zero_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.free_branch_zero_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.paid_branch_zero_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.branch_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.branch_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.branch_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.lottery_of_measured": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.measured_of_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.measured_floor_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.free_value_measured_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.paid_value_measured_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.measured_values_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.measured_joint_intro": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.measured_refit_intro": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.measured_separate_draw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.joint_of_measured": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.measured_of_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.joint_measured_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_of_measured": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.measured_of_refit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_measured_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.scaled_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.separate_of_masses": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.separate_of_branches": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.separate_of_measured": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.measured_separate_of_masses": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.measured_of_separate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.separate_measured_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.nonempty_of_free_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.measured_ratio_mem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_ratio_of_measured": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.separate_ratio_of_measured": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.measured_ratio_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.measured_separate_ratio_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.measured_frontier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.exact_instance_measured": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.k_answer_refit_measured_certificate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.blend_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.blend_test": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.blend_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.blend_paid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.blend_question": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_rate_convex": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_slack_linear": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.slack_scalar": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.slack_ratio_scalar": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.slack_bound_lt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.one_lt_recip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.sharp_constant_gt_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_slack_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.measured_slack_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.k_answer_refit_slack_certificate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.slack_point_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.slack_point_box": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.slack_point_of_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.refit_slack_persistent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.measured_slack_persistent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.quotient_mul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.mul_lt_of_quotient": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.lt_quotient": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.tolerant_of_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.tolerant_ratio_lt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.tolerant_frontier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "KAnswerRefit.k_answer_refit_tolerance_certificate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

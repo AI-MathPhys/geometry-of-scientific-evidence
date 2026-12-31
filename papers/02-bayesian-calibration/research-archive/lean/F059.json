@@ -1,0 +1,1531 @@
+{
+  "name": "fixed_bit_compatibility",
+  "stage": "VERIFIED",
+  "round": 9,
+  "source_sha256": "6ab065a5af3dc270e26053774e081cf64d9598fef438368542614115cdacd3aa",
+  "review": {
+    "verdict": "EXACT",
+    "theorems": [
+      "FixedBit.certificate",
+      "FixedBit.eight_distinct",
+      "FixedBit.eightA_pos",
+      "FixedBit.eightB_pos",
+      "FixedBit.eight_marg",
+      "FixedBit.eight_prior",
+      "FixedBit.edge_bound",
+      "FixedBit.bayes_left",
+      "FixedBit.bayes_right",
+      "FixedBit.eight_class",
+      "FixedBit.eight_joint_bound",
+      "FixedBit.eight_refit_bound",
+      "FixedBit.eight_const_bound",
+      "FixedBit.full_restrict",
+      "FixedBit.eligible_cross",
+      "FixedBit.fixed_bit_separation",
+      "FixedBit.purchase_penalty",
+      "FixedBit.purchase_factor",
+      "FixedBit.lottery_lower",
+      "FixedBit.lottery_full_optimum",
+      "FixedBit.lottery_optimum",
+      "FixedBit.lottery_separation",
+      "FixedBit.ten_distinct",
+      "FixedBit.tenA_pos",
+      "FixedBit.tenB_pos",
+      "FixedBit.ten_total",
+      "FixedBit.fold_class",
+      "FixedBit.ten_mean_lower",
+      "FixedBit.ten_fold_rate",
+      "FixedBit.ten_pair_bound",
+      "FixedBit.ten_pair_same",
+      "FixedBit.ten_eligible_restrict",
+      "FixedBit.ten_tradeoff",
+      "FixedBit.ten_joint_rigid",
+      "FixedBit.ten_open_rigid",
+      "FixedBit.ten_exact_profiles",
+      "FixedBit.ten_binding",
+      "FixedBit.ten_class_separation"
+    ],
+    "coverage": "The supplied checked declarations establish the separation and both extensions. The rational pair laws have distinct positive endpoints and verified normalization. Policy represents H=Y, a globally fixed deterministic partition, arbitrary observation-dependent review probabilities and normalized randomized compulsory decoders. Universal policy inequalities and exhaustive partition certificates cover every competitor. Eligibility includes boundary ties through arbitrarily small positive slack. Applying full_restrict to the eligibility witness at slack 1/500 establishes C=4 and D=0. The eight-class IsLeast results prove attainment and optimality for free Bayes, full review, joint design, adaptive refitting and constant-half design at 2/5, 1/8, 3/20, 1/5 and 21/80 respectively. The gains are 0.05 and 0.1125. Purchase minima are attained at 1/2 and 2/3, giving the exact factor 4/3. The independent global partition lottery has attained value 1/5−2η throughout [0,1/40], including 9/50 at η=1/100, with aggregate constraints and classwise averaging before maximization. The ten-class proofs establish prevalence-weighted expenditure and error, unrestricted decoder restriction, eligibility transfer and exact attained optima. The safeguarded rival values 477/2030 and 7887/22000 strengthen the proposed lower bounds. The safeguarded joint optimum is 21/100 versus 41/200 without the safeguard. The rigidity and profile theorems establish exact expenditure, routing, class errors and binding mean error 541/2700. The stated 211/1100 and 231/1100 are class-conditional errors incorporating nonreview, with population contributions obtained by multiplying by the respective priors. This terminology correction leaves the mathematical conclusions intact. All six indexed prior results share the toolchain but supply no applicable premises. The previous checked version already covered these conclusions, so no substantive new proof progress is recorded.",
+    "advanced": false,
+    "remaining": "none",
+    "next_step": "none"
+  },
+  "kernel": {
+    "passed": true,
+    "theorems": [
+      "CalibrationDecision.law_apply",
+      "CalibrationDecision.thinning",
+      "CalibrationDecision.question_mass",
+      "CalibrationDecision.split_success",
+      "CalibrationDecision.dual_bound",
+      "CalibrationDecision.refit_witness_threshold",
+      "CalibrationDecision.prod_weight_sum",
+      "CalibrationDecision.marg1",
+      "CalibrationDecision.iid_purchase",
+      "FixedBit.certificate",
+      "FixedBit.parity_eligible",
+      "FixedBit.pick_sum",
+      "FixedBit.miss_eq",
+      "FixedBit.mean_eq",
+      "FixedBit.pair_mass",
+      "FixedBit.edge_weigh",
+      "FixedBit.edge_mix",
+      "FixedBit.edge_bound",
+      "FixedBit.mean_lower",
+      "FixedBit.mean_le_worst",
+      "FixedBit.pairDec_nonneg",
+      "FixedBit.pairDec_sum",
+      "FixedBit.pairDec_left",
+      "FixedBit.pairDec_right",
+      "FixedBit.param_bounds",
+      "FixedBit.bayes_left",
+      "FixedBit.bayes_right",
+      "FixedBit.table_sum",
+      "FixedBit.eight_distinct",
+      "FixedBit.eightA_pos",
+      "FixedBit.eightB_pos",
+      "FixedBit.eight_marg",
+      "FixedBit.rowA_eq",
+      "FixedBit.rowB_eq",
+      "FixedBit.row_table",
+      "FixedBit.eight_prior",
+      "FixedBit.const8",
+      "FixedBit.lin8",
+      "FixedBit.sum_kind",
+      "FixedBit.eight_mean_le",
+      "FixedBit.eightMin_nonneg",
+      "FixedBit.eightMin_le_a",
+      "FixedBit.eightMin_le_b",
+      "FixedBit.unc_le_one",
+      "FixedBit.crossSame_nonneg",
+      "FixedBit.cycleSame_nonneg",
+      "FixedBit.crossSame_le",
+      "FixedBit.crossSame_sum",
+      "FixedBit.cycleSame_sum",
+      "FixedBit.total_cert",
+      "FixedBit.total_cert_real",
+      "FixedBit.eight_mean",
+      "FixedBit.eight_rate_split",
+      "FixedBit.term_joint",
+      "FixedBit.term_cross",
+      "FixedBit.term_cycle",
+      "FixedBit.eight_joint_bound",
+      "FixedBit.eight_refit_bound",
+      "FixedBit.eight_const_bound",
+      "FixedBit.eightX_nonneg",
+      "FixedBit.eightX_le",
+      "FixedBit.skip_nonneg",
+      "FixedBit.skip_le",
+      "FixedBit.eight_route",
+      "FixedBit.weight_eq",
+      "FixedBit.chargeA_eq",
+      "FixedBit.chargeB_eq",
+      "FixedBit.eight_missU",
+      "FixedBit.eight_missV",
+      "FixedBit.eight_class",
+      "FixedBit.eight_rate",
+      "FixedBit.meets_mono",
+      "FixedBit.eight_meets",
+      "FixedBit.skipFull_le",
+      "FixedBit.skipHalf_le",
+      "FixedBit.skipFree_le",
+      "FixedBit.skipJoint_le",
+      "FixedBit.skipRefit_le",
+      "FixedBit.skipBuy_le",
+      "FixedBit.full_table",
+      "FixedBit.half_table",
+      "FixedBit.free_table",
+      "FixedBit.joint_table",
+      "FixedBit.refit_table",
+      "FixedBit.buy_table",
+      "FixedBit.joint_skip_sum",
+      "FixedBit.refit_skip_sum",
+      "FixedBit.buy_skip_sum",
+      "FixedBit.full_meets",
+      "FixedBit.half_meets",
+      "FixedBit.free_meets",
+      "FixedBit.joint_meets",
+      "FixedBit.refit_meets",
+      "FixedBit.buy_meets",
+      "FixedBit.full_route",
+      "FixedBit.half_route",
+      "FixedBit.free_route",
+      "FixedBit.joint_rate",
+      "FixedBit.refit_rate",
+      "FixedBit.buy_rate",
+      "FixedBit.free_bayes",
+      "FixedBit.full_optimum",
+      "FixedBit.parity_near_optimal",
+      "FixedBit.eligible_cross",
+      "FixedBit.joint_optimum",
+      "FixedBit.refit_optimum",
+      "FixedBit.half_optimum",
+      "FixedBit.fixed_bit_separation",
+      "FixedBit.purchase_penalty",
+      "FixedBit.pick_nonneg",
+      "FixedBit.pick_cast",
+      "FixedBit.sum8",
+      "FixedBit.rowA_cycle",
+      "FixedBit.rowA_cross",
+      "FixedBit.rowB_cycle",
+      "FixedBit.rowB_cross",
+      "FixedBit.forall8",
+      "FixedBit.cross_distinct",
+      "FixedBit.cycle_distinct",
+      "FixedBit.sum16_eq",
+      "FixedBit.eightMin_cross",
+      "FixedBit.eightMin_cycle",
+      "FixedBit.guess_cycle",
+      "FixedBit.guess_cross",
+      "FixedBit.ite_le_six",
+      "FixedBit.eight_cross_bound",
+      "FixedBit.triangle_total",
+      "FixedBit.triangle_real",
+      "FixedBit.full_floor",
+      "FixedBit.lottery_component",
+      "FixedBit.eight_mean_avg",
+      "FixedBit.lottery_mean_le",
+      "FixedBit.lottery_lower",
+      "FixedBit.twoPoint_true",
+      "FixedBit.twoPoint_false",
+      "FixedBit.twoPoint_sum",
+      "FixedBit.twoPoint_total",
+      "FixedBit.twoPoint_nonneg",
+      "FixedBit.twoPoint_bit",
+      "FixedBit.twoPoint_route",
+      "FixedBit.twoPoint_meets",
+      "FixedBit.twoPoint_rate",
+      "FixedBit.eight_bit",
+      "FixedBit.side_full_table",
+      "FixedBit.side_full_meets",
+      "FixedBit.side_full_route",
+      "FixedBit.lottery_full_optimum",
+      "FixedBit.lottery_optimum",
+      "FixedBit.lottery_one_point",
+      "FixedBit.lottery_separation",
+      "FixedBit.purchase_factor",
+      "FixedBit.sum_opt",
+      "FixedBit.sum_lab",
+      "FixedBit.ten_pair_distinct",
+      "FixedBit.ten_distinct",
+      "FixedBit.tenA_pos",
+      "FixedBit.tenB_pos",
+      "FixedBit.ten_mass_old",
+      "FixedBit.ten_mass_none",
+      "FixedBit.ten_mass_new",
+      "FixedBit.ten_mass_major",
+      "FixedBit.ten_mass_minor",
+      "FixedBit.ten_prior_old",
+      "FixedBit.ten_prior_new",
+      "FixedBit.ten_prior_major",
+      "FixedBit.ten_prior_minor",
+      "FixedBit.ten_total",
+      "FixedBit.ten_miss_old",
+      "FixedBit.ten_miss_new",
+      "FixedBit.eight_class_mass",
+      "FixedBit.ten_class_mass",
+      "FixedBit.ten_class_major",
+      "FixedBit.ten_class_minor",
+      "FixedBit.ten_mean_split",
+      "FixedBit.ten_rate_sum",
+      "FixedBit.foldDec_ge",
+      "FixedBit.foldDec_nonneg",
+      "FixedBit.foldDec_sum",
+      "FixedBit.fold_bit",
+      "FixedBit.fold_route",
+      "FixedBit.fold_hit",
+      "FixedBit.eight_joint_nonneg",
+      "FixedBit.fold_miss",
+      "FixedBit.fold_class",
+      "FixedBit.ten_level",
+      "FixedBit.ten_mean_lower",
+      "FixedBit.ten_fold_rate",
+      "FixedBit.ten_pair_bound",
+      "FixedBit.ten_pair_same",
+      "FixedBit.ten_major_nonneg",
+      "FixedBit.bayes_hit",
+      "FixedBit.blend_id",
+      "FixedBit.mixRoute_nonneg",
+      "FixedBit.mixRoute_le",
+      "FixedBit.blend_hit",
+      "FixedBit.blend_route",
+      "FixedBit.mix_miss",
+      "FixedBit.mix_class",
+      "FixedBit.mix_rate",
+      "FixedBit.blend_build",
+      "FixedBit.skipHold_le",
+      "FixedBit.side_free_table",
+      "FixedBit.hold_table",
+      "FixedBit.free_skip_sum",
+      "FixedBit.hold_skip_sum",
+      "FixedBit.side_free_meets",
+      "FixedBit.hold_meets",
+      "FixedBit.side_free_rate",
+      "FixedBit.hold_rate",
+      "FixedBit.bitVal_nonneg",
+      "FixedBit.bitVal_le",
+      "FixedBit.tenRoute_nonneg",
+      "FixedBit.tenRoute_le",
+      "FixedBit.tenDec_nonneg",
+      "FixedBit.tenDec_sum",
+      "FixedBit.ten_hit_old",
+      "FixedBit.ten_hit_major",
+      "FixedBit.ten_hit_minor",
+      "FixedBit.ten_ext_miss",
+      "FixedBit.ten_ext_class",
+      "FixedBit.ten_ext_mean",
+      "FixedBit.ten_ext_rate",
+      "FixedBit.ten_build",
+      "FixedBit.ten_route_all",
+      "FixedBit.ten_free_lower",
+      "FixedBit.ten_free_bayes",
+      "FixedBit.ten_full_exists",
+      "FixedBit.ten_full_optimum",
+      "FixedBit.ten_parity_near",
+      "FixedBit.full_restrict",
+      "FixedBit.ten_eligible_restrict",
+      "FixedBit.ten_joint_lower",
+      "FixedBit.ten_open_lower",
+      "FixedBit.ten_refit_lower",
+      "FixedBit.ten_half_lower",
+      "FixedBit.ten_joint_exists",
+      "FixedBit.ten_open_exists",
+      "FixedBit.ten_refit_exists",
+      "FixedBit.ten_half_exists",
+      "FixedBit.ten_joint_optimum",
+      "FixedBit.ten_open_optimum",
+      "FixedBit.ten_refit_optimum",
+      "FixedBit.ten_half_optimum",
+      "FixedBit.ten_binding",
+      "FixedBit.ten_class_separation",
+      "FixedBit.if_pos",
+      "FixedBit.if_neg",
+      "FixedBit.ten_tradeoff",
+      "FixedBit.level_sharp",
+      "FixedBit.ten_old_sharp",
+      "FixedBit.ten_joint_rigid",
+      "FixedBit.ten_open_rigid",
+      "FixedBit.side_routed",
+      "FixedBit.ten_exact_profiles"
+    ],
+    "axioms": {
+      "CalibrationDecision.law_apply": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.thinning": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.question_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.split_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.dual_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.refit_witness_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.prod_weight_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.marg1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.iid_purchase": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.certificate": [],
+      "FixedBit.parity_eligible": [],
+      "FixedBit.pick_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.miss_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.mean_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.pair_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.edge_weigh": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.edge_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.edge_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.mean_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.mean_le_worst": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.pairDec_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.pairDec_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.pairDec_left": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.pairDec_right": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.param_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.bayes_left": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.bayes_right": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.table_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eight_distinct": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eightA_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eightB_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eight_marg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.rowA_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.rowB_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.row_table": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eight_prior": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.const8": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.lin8": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.sum_kind": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eight_mean_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eightMin_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eightMin_le_a": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eightMin_le_b": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.unc_le_one": [],
+      "FixedBit.crossSame_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.cycleSame_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.crossSame_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.crossSame_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.cycleSame_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.total_cert": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.total_cert_real": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eight_mean": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eight_rate_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.term_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.term_cross": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.term_cycle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eight_joint_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eight_refit_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eight_const_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eightX_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eightX_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.skip_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.skip_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eight_route": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.weight_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.chargeA_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.chargeB_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eight_missU": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eight_missV": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eight_class": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eight_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.meets_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eight_meets": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.skipFull_le": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.skipHalf_le": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.skipFree_le": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.skipJoint_le": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.skipRefit_le": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.skipBuy_le": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.full_table": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.half_table": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.free_table": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.joint_table": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.refit_table": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.buy_table": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.joint_skip_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.refit_skip_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.buy_skip_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.full_meets": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.half_meets": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.free_meets": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.joint_meets": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.refit_meets": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.buy_meets": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.full_route": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.half_route": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.free_route": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.joint_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.refit_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.buy_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.free_bayes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.full_optimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.parity_near_optimal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eligible_cross": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.joint_optimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.refit_optimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.half_optimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.fixed_bit_separation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.purchase_penalty": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.pick_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.pick_cast": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.sum8": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.rowA_cycle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.rowA_cross": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.rowB_cycle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.rowB_cross": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.forall8": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.cross_distinct": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.cycle_distinct": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.sum16_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eightMin_cross": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eightMin_cycle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.guess_cycle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.guess_cross": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ite_le_six": [
+        "propext"
+      ],
+      "FixedBit.eight_cross_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.triangle_total": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.triangle_real": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.full_floor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.lottery_component": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eight_mean_avg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.lottery_mean_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.lottery_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.twoPoint_true": [],
+      "FixedBit.twoPoint_false": [],
+      "FixedBit.twoPoint_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.twoPoint_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.twoPoint_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.twoPoint_bit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.twoPoint_route": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.twoPoint_meets": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.twoPoint_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eight_bit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.side_full_table": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.side_full_meets": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.side_full_route": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.lottery_full_optimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.lottery_optimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.lottery_one_point": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.lottery_separation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.purchase_factor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.sum_opt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.sum_lab": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_pair_distinct": [],
+      "FixedBit.ten_distinct": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.tenA_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.tenB_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_mass_old": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_mass_none": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_mass_new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_mass_major": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_mass_minor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_prior_old": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_prior_new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_prior_major": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_prior_minor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_miss_old": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_miss_new": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eight_class_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_class_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_class_major": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_class_minor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_mean_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_rate_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.foldDec_ge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.foldDec_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.foldDec_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.fold_bit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.fold_route": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.fold_hit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.eight_joint_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.fold_miss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.fold_class": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_level": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_mean_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_fold_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_pair_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_pair_same": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_major_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.bayes_hit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.blend_id": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.mixRoute_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.mixRoute_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.blend_hit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.blend_route": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.mix_miss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.mix_class": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.mix_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.blend_build": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.skipHold_le": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.side_free_table": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.hold_table": [
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.free_skip_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.hold_skip_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.side_free_meets": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.hold_meets": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.side_free_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.hold_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.bitVal_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.bitVal_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.tenRoute_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.tenRoute_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.tenDec_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.tenDec_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_hit_old": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_hit_major": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_hit_minor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_ext_miss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_ext_class": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_ext_mean": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_ext_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_build": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_route_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_free_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_free_bayes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_full_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_full_optimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_parity_near": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.full_restrict": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_eligible_restrict": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_joint_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_open_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_refit_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_half_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_joint_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_open_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_refit_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_half_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_joint_optimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_open_optimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_refit_optimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_half_optimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_binding": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_class_separation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.if_pos": [
+        "propext"
+      ],
+      "FixedBit.if_neg": [
+        "propext"
+      ],
+      "FixedBit.ten_tradeoff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.level_sharp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_old_sharp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_joint_rigid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_open_rigid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.side_routed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FixedBit.ten_exact_profiles": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

@@ -1,5 +1,9 @@
 # Bayesian calibration research archive
 
+[Three-model synthesis](synthesis/README.md) · [Formalization records](lean/README.md) · [Historical proof locations](historical.md)
+
+This directory preserves the original inventory. The subsequent synthesis records a verification update for F061 and an ongoing dispute for F055. The Lean subdirectory contains the newer F061 module. The source manuscript has not changed.
+
 [All 72 records](inventory.md) · [Manuscript at review](https://github.com/AI-MathPhys/bayesian-experimental-design/blob/783ea1df5593f321dff37090f3afc103fb4a7e09/papers/02-bayesian-calibration/paper/main.pdf) · [Earlier manuscript](https://github.com/AI-MathPhys/bayesian-experimental-design/blob/8d8dba572225da56b8d371f19bec9cda3690f0b9/papers/02-bayesian-calibration/paper/main.pdf) · [Finite checks](../verification/exploration_checks.md)
 
 The index covers 42 campaign receipts, earlier evidence, initial screens and ten explicit additions covering manuscript results and diagnostic checks. There are 15 original theory investigations and three revised formulations. The 72 entries include repeated views of the same data, including pilot and full studies. They are not 72 independent tests.

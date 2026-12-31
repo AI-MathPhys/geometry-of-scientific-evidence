@@ -1,0 +1,3325 @@
+{
+  "name": "revision_565ec22db85a783d_2",
+  "stage": "PARTIAL",
+  "round": 18,
+  "source_sha256": "32f4bf4256a3ec5d41cb41048fbb2f833e784ee8cd0c6f707939e1cced6e6ceb",
+  "review": {
+    "verdict": "PARTIAL",
+    "theorems": [
+      "QuestionCommitment.commit_bound",
+      "QuestionCommitment.refit_le",
+      "QuestionCommitment.gain_mass_le",
+      "QuestionCommitment.unpaid_optimum",
+      "QuestionCommitment.compulsory_optimum",
+      "QuestionCommitment.first_costs",
+      "QuestionCommitment.capped_frontier",
+      "QuestionCommitment.joint_least",
+      "QuestionCommitment.support_zero",
+      "QuestionCommitment.support_positive",
+      "QuestionCommitment.first_penalty",
+      "QuestionCommitment.capped_threshold",
+      "QuestionCommitment.slackC_eq",
+      "QuestionCommitment.support_threshold",
+      "QuestionCommitment.slackS_eq",
+      "QuestionCommitment.plan_tight",
+      "QuestionCommitment.plan_matched",
+      "QuestionCommitment.oriented_unique",
+      "QuestionCommitment.pair_mass",
+      "QuestionCommitment.eligible_lottery",
+      "QuestionCommitment.eligible_blank_iff",
+      "FiniteCommitment.canon_mean",
+      "FiniteCommitment.canon_value",
+      "FiniteCommitment.canon_cost",
+      "FiniteCommitment.canon_asked",
+      "FiniteCommitment.canon_paid",
+      "FiniteCommitment.canon_on",
+      "FiniteCommitment.common_support",
+      "FiniteCommitment.support_as_joint",
+      "FiniteCommitment.general_costs",
+      "FiniteCommitment.positive_tolerance",
+      "FiniteCommitment.capped_coupling",
+      "FiniteCommitment.draw_iff_cap",
+      "FiniteCommitment.draw_inf",
+      "FiniteCommitment.general_thresholds",
+      "FiniteCommitment.reveal_greatest",
+      "FiniteCommitment.eligible_down",
+      "FiniteCommitment.eligible_up",
+      "FiniteCommitment.reveal_joint_iff",
+      "FiniteCommitment.reveal_cap_iff",
+      "FiniteCommitment.reveal_supp_iff",
+      "FiniteCommitment.reveal_joint_inf",
+      "FiniteCommitment.reveal_cap_inf",
+      "FiniteCommitment.reveal_supp_inf",
+      "FiniteCommitment.reveal_costs_at",
+      "FiniteCommitment.reveal_slack_iff",
+      "FiniteCommitment.reveal_threshold",
+      "FiniteCommitment.fixed_target_transfer",
+      "BlockCommitment.bacc_ok",
+      "BlockCommitment.blockLaw_nonneg",
+      "BlockCommitment.blockLaw_total",
+      "BlockCommitment.score_le",
+      "BlockCommitment.column_le",
+      "BlockCommitment.ends_le",
+      "BlockCommitment.group_A",
+      "BlockCommitment.group_B",
+      "BlockCommitment.local_core_real",
+      "BlockCommitment.blank_row",
+      "BlockCommitment.column_two",
+      "BlockCommitment.shared_two",
+      "BlockCommitment.named_le",
+      "BlockCommitment.forced_plan",
+      "BlockCommitment.mean_group",
+      "BlockCommitment.forced_upper",
+      "BlockCommitment.mix_forced",
+      "BlockCommitment.mix_value_A",
+      "BlockCommitment.mix_value_B",
+      "BlockCommitment.shift_exists",
+      "BlockCommitment.mix_value_ge",
+      "BlockCommitment.block_forced",
+      "BlockCommitment.rate_mul",
+      "BlockCommitment.rate_nonneg",
+      "BlockCommitment.rate_total",
+      "BlockCommitment.block_rate",
+      "BlockCommitment.rate_star",
+      "BlockCommitment.rate_zero",
+      "BlockCommitment.block_star",
+      "BlockCommitment.block_zero",
+      "BlockCommitment.six_blocks"
+    ],
+    "coverage": "The checked revision substantively advances the previous version by establishing the compulsory optimum for both block laws. The block experiment uses the full indexed state and action spaces, block-confined acceptance, block blanks, unindexed A descriptions, indexed B names and the common B symbol. Probability validity is checked. The deterministic bounds allow out-of-block outputs and use twelve design A states per block together with all B states. forced_upper proves the weighted upper bound equivalent to 3v≤F₀+2H. The attaining lottery uses one early question, a uniform pair and block, a fixed-point-free block permutation and a component of mass β. Its statewise A and B performances are checked. block_forced proves attained optimality under the stated rate identity, and block_rate discharges that identity for every N≥6 and 0≤β≤1. block_star and block_zero establish F=F₀ and F=F₀+p(1−p)/9 respectively, in both sampling models. six_blocks checks the two name probabilities and compulsory values 7/18 and 131/324. These results agree with the corrected derivation. Previously checked results establish the general finite-lottery attainment and cost ordering, the capped coupling and sampling equivalence, positive-tolerance bounds, attained capped thresholds and the support-threshold criterion. The coupling preserves the complete eligible question profile through conditional draws. The revelation theorems establish bidirectional feasibility, the distinct compulsory and cost-minimizing extensions, affine scaling of optimal values, scaling of all three costs with the corresponding tolerance change, preservation of exact ratios and scaling of the capped threshold under their stated premises. The specialized first experiment establishes x=1/2, F=2/3, q_J=1/5, q_C(ε)=max(1/5,3/5−66ε), q_S(0)=3/5 and q_S(ε)=1/5 for ε>0, with attainment at each fixed tolerance. Both exact ratios are 3 and differences are 2/5. The capped threshold 1/165 is attained and the support threshold zero is unattained. eligible_blank_iff proves both directions of individual question eligibility with the common flip on active A states and corresponding B endpoints. eligible_lottery proves the necessary mass 1/6 per pair.",
+    "advanced": true,
+    "remaining": "The block compulsory optimum is now checked, but the block purchase and sensitivity results remain open. No checked theorem establishes the attained unpaid optimum x=p/2+(1−p)p, the target inequalities, q_J=p, q_C=p+(1−β)/3, or the different support costs p+1/3 for h* and p for h₀. The corresponding ratios, differences and six-block cost evaluations remain unchecked. The separate B-average identity H=F₀+pβ/2 and full optimal blank structure have no explicit theorem witnesses. Equality on the twelve-state A design alone cannot establish the required full-state characterization. Endpoints from different pairs with opposite bits have disjoint coverage on that design because its endpoint functions are constant, although they overlap on the full state space. The exact capped frontier max(p,p+(1−β)/3−5ε/p), its attaining policies and threshold p(1−β)/15 remain unproved. The general revelation theorem still lacks the block cost premises and their specialization to target 3/5. No checked result establishes the simplified scale factor, modified numerical costs and differences, limits 2/15 and 4/45, the infinite unattained ratio supremum, the relative threshold 2/(35−30p), or divergent capped ratios for every fixed relative slack fraction below 2/35. Canonicalization assumes a finite seed type. The measurable pushforward from arbitrary independent private randomness, converse realization and explicit correspondence between the specialized first experiment and general policy encoding remain unchecked. The indexed prior theorems concern distinct objectives or lack compatible verification evidence and supply none of these missing results.",
+    "next_step": "Prove the block cost lower bounds using the existing design and a blockwise extension of QuestionCommitment.commit_bound and refit_le. Restrict each global question to block i and define its normalized design gain g_i. Use score_le to accommodate out-of-block outputs. Average the weighted compulsory inequality over blocks to obtain pG≤pβ/3+5ε, where G is the mean eligible gain. Separately bound refitted A success by x+D/6+pL+pG using unconditional blank and description purchase masses D and L. Together with D≤p and D+L≤q this gives the sharp capped lower bound. At β=ε=0, nonnegativity forces every supported gain to vanish, giving the support lower bound without requiring a full equality classification. Construct explicit unpaid, joint and capped attaining lotteries from mixLottery, including the positive Y component for h₀ and the flipped Y component for the slack endpoint. Prove the full-state structural claim separately by averaging the design over index permutations and independent endpoint flips, which restores full A support and permits pointwise equality extraction. Then instantiate fixed_target_transfer and prove the numerical limits and quantified unboundedness statements."
+  },
+  "kernel": {
+    "passed": true,
+    "theorems": [
+      "CalibrationDecision.law_apply",
+      "CalibrationDecision.thinning",
+      "CalibrationDecision.question_mass",
+      "CalibrationDecision.split_success",
+      "CalibrationDecision.dual_bound",
+      "CalibrationDecision.refit_witness_threshold",
+      "CalibrationDecision.prod_weight_sum",
+      "CalibrationDecision.marg1",
+      "CalibrationDecision.iid_purchase",
+      "QuestionCommitment.commit_bound",
+      "QuestionCommitment.refit_le",
+      "QuestionCommitment.gain_mass_le",
+      "QuestionCommitment.compulsory_le",
+      "QuestionCommitment.best_value",
+      "QuestionCommitment.compulsory_optimum",
+      "QuestionCommitment.joint_cost_ge",
+      "QuestionCommitment.capped_cost_ge",
+      "QuestionCommitment.support_cost_ge",
+      "QuestionCommitment.const_sum",
+      "QuestionCommitment.cost_le_one",
+      "QuestionCommitment.names_value",
+      "QuestionCommitment.qmass_mono",
+      "QuestionCommitment.qmass_zero",
+      "QuestionCommitment.qmass_absent",
+      "QuestionCommitment.qmass_pos",
+      "QuestionCommitment.qmass_sum",
+      "QuestionCommitment.paidWeight_le",
+      "QuestionCommitment.sampled_supp",
+      "QuestionCommitment.sampled_of_match",
+      "QuestionCommitment.mix_value",
+      "QuestionCommitment.mix_cost",
+      "QuestionCommitment.mix_early",
+      "QuestionCommitment.mix_cap",
+      "QuestionCommitment.fair_early",
+      "QuestionCommitment.fair_value_A",
+      "QuestionCommitment.fair_cost",
+      "QuestionCommitment.bitBuy_early",
+      "QuestionCommitment.bitBuy_value_A",
+      "QuestionCommitment.matchedBuy_early",
+      "QuestionCommitment.matchedBuy_value_A",
+      "QuestionCommitment.matchedBuy_cap",
+      "QuestionCommitment.unpaid_le",
+      "QuestionCommitment.unpaid_optimum",
+      "QuestionCommitment.joint_attained",
+      "QuestionCommitment.capped_attained",
+      "QuestionCommitment.first_costs",
+      "QuestionCommitment.face_card",
+      "QuestionCommitment.mem_face",
+      "QuestionCommitment.inFace_sum",
+      "QuestionCommitment.hit_zA",
+      "QuestionCommitment.yA_all",
+      "QuestionCommitment.yA_half",
+      "QuestionCommitment.zA_all",
+      "QuestionCommitment.zA_half",
+      "QuestionCommitment.yB_none",
+      "QuestionCommitment.zB_one",
+      "QuestionCommitment.turn_of_ne",
+      "QuestionCommitment.max_split",
+      "QuestionCommitment.pair_same",
+      "QuestionCommitment.pair_mixed",
+      "QuestionCommitment.pair_endpoints",
+      "QuestionCommitment.mix_nonneg",
+      "QuestionCommitment.mix_total",
+      "QuestionCommitment.qmass_scale",
+      "QuestionCommitment.mix_qmass",
+      "QuestionCommitment.mix_paid",
+      "QuestionCommitment.mix_cap_pair",
+      "QuestionCommitment.mix_compulsory",
+      "QuestionCommitment.sampled_mix",
+      "QuestionCommitment.turn_turn",
+      "QuestionCommitment.flip_hit",
+      "QuestionCommitment.flip_hit_real",
+      "QuestionCommitment.yread_early",
+      "QuestionCommitment.zread_early",
+      "QuestionCommitment.yread_compulsory",
+      "QuestionCommitment.zread_compulsory",
+      "QuestionCommitment.yread_value_A",
+      "QuestionCommitment.zread_value_A",
+      "QuestionCommitment.zread_value_B",
+      "QuestionCommitment.zread_mass",
+      "QuestionCommitment.flipLottery_early",
+      "QuestionCommitment.slackLottery_early",
+      "QuestionCommitment.flipLottery_compulsory",
+      "QuestionCommitment.slackLottery_compulsory",
+      "QuestionCommitment.flip_value",
+      "QuestionCommitment.slack_value",
+      "QuestionCommitment.yBuy_early",
+      "QuestionCommitment.yBuy_value_A",
+      "QuestionCommitment.yBuy_cap",
+      "QuestionCommitment.slackRefit_early",
+      "QuestionCommitment.slackRefit_value",
+      "QuestionCommitment.slackRefit_cost",
+      "QuestionCommitment.slackRefit_cap",
+      "QuestionCommitment.slackRefit_sampled",
+      "QuestionCommitment.tilted_value",
+      "QuestionCommitment.slack_pair",
+      "QuestionCommitment.support_pair",
+      "QuestionCommitment.capped_frontier",
+      "QuestionCommitment.joint_least",
+      "QuestionCommitment.support_zero",
+      "QuestionCommitment.support_positive",
+      "QuestionCommitment.qJ_eq",
+      "QuestionCommitment.qC_eq",
+      "QuestionCommitment.qS_zero",
+      "QuestionCommitment.qS_pos",
+      "QuestionCommitment.first_penalty",
+      "QuestionCommitment.capped_threshold",
+      "QuestionCommitment.slackC_eq",
+      "QuestionCommitment.support_threshold",
+      "QuestionCommitment.slackS_eq",
+      "QuestionCommitment.if_pos",
+      "QuestionCommitment.if_neg",
+      "QuestionCommitment.hit_le_expo",
+      "QuestionCommitment.expo_total",
+      "QuestionCommitment.expo_total_real",
+      "QuestionCommitment.sum_tight",
+      "QuestionCommitment.tight",
+      "QuestionCommitment.out_compulsory",
+      "QuestionCommitment.blank_B",
+      "QuestionCommitment.exposure_ge",
+      "QuestionCommitment.exposure_swap",
+      "QuestionCommitment.exposure_sum",
+      "QuestionCommitment.exposure_eq",
+      "QuestionCommitment.plan_total",
+      "QuestionCommitment.act_cases",
+      "QuestionCommitment.endpoint_outputs",
+      "QuestionCommitment.plan_outputs",
+      "QuestionCommitment.endpoint_split",
+      "QuestionCommitment.expo_split",
+      "QuestionCommitment.degree_A",
+      "QuestionCommitment.exposure_A",
+      "QuestionCommitment.plan_tight",
+      "QuestionCommitment.common_face",
+      "QuestionCommitment.hit_active",
+      "QuestionCommitment.hit_active_eq",
+      "QuestionCommitment.hit_inactive",
+      "QuestionCommitment.hit_end",
+      "QuestionCommitment.hit_other",
+      "QuestionCommitment.turn_false",
+      "QuestionCommitment.turn_true",
+      "QuestionCommitment.turn_ne",
+      "QuestionCommitment.turn_cover",
+      "QuestionCommitment.turn_cover_end",
+      "QuestionCommitment.expo_active",
+      "QuestionCommitment.expo_end",
+      "QuestionCommitment.expo_absent",
+      "QuestionCommitment.pair_index",
+      "QuestionCommitment.tight_matched",
+      "QuestionCommitment.plan_matched",
+      "QuestionCommitment.oriented_unique",
+      "QuestionCommitment.pair_mass",
+      "QuestionCommitment.qmass_witness",
+      "QuestionCommitment.eligible_matched",
+      "QuestionCommitment.eligible_lottery",
+      "QuestionCommitment.oriented_hit",
+      "QuestionCommitment.swapped_early",
+      "QuestionCommitment.swapped_compulsory",
+      "QuestionCommitment.swapped_hit",
+      "QuestionCommitment.swapped_value",
+      "QuestionCommitment.swapped_mass",
+      "QuestionCommitment.eligible_blank_iff",
+      "FiniteCommitment.ind_bounds",
+      "FiniteCommitment.avg_bounds",
+      "FiniteCommitment.planValue_bounds",
+      "FiniteCommitment.planCost_bounds",
+      "FiniteCommitment.mean_bounds",
+      "FiniteCommitment.value_bounds",
+      "FiniteCommitment.cost_bounds",
+      "FiniteCommitment.mean_mono",
+      "FiniteCommitment.mean_congr",
+      "FiniteCommitment.mean_zero",
+      "FiniteCommitment.asksOne_self",
+      "FiniteCommitment.asksOne_ne",
+      "FiniteCommitment.asksOne_nonneg",
+      "FiniteCommitment.paysOne_self",
+      "FiniteCommitment.paysOne_nonneg",
+      "FiniteCommitment.paysOne_le",
+      "FiniteCommitment.asked_nonneg",
+      "FiniteCommitment.asked_pos",
+      "FiniteCommitment.paid_pos",
+      "FiniteCommitment.asked_witness",
+      "FiniteCommitment.atom_exists",
+      "FiniteCommitment.obs_nonempty",
+      "FiniteCommitment.canon_total",
+      "FiniteCommitment.canon_mean",
+      "FiniteCommitment.canon_value",
+      "FiniteCommitment.canon_cost",
+      "FiniteCommitment.canon_asked",
+      "FiniteCommitment.canon_paid",
+      "FiniteCommitment.canon_on",
+      "FiniteCommitment.coord_cont",
+      "FiniteCommitment.sum_cont",
+      "FiniteCommitment.linear_cont",
+      "FiniteCommitment.closed_le",
+      "FiniteCommitment.closed_and",
+      "FiniteCommitment.closed_all",
+      "FiniteCommitment.closed_eq",
+      "FiniteCommitment.closed_support",
+      "FiniteCommitment.coordinate_min",
+      "FiniteCommitment.base_closed",
+      "FiniteCommitment.base_box",
+      "FiniteCommitment.lottery_min",
+      "FiniteCommitment.encode_base",
+      "FiniteCommitment.unit_base",
+      "FiniteCommitment.decode_on",
+      "FiniteCommitment.single_on",
+      "FiniteCommitment.value_greatest",
+      "FiniteCommitment.joint_least",
+      "FiniteCommitment.pair_base",
+      "FiniteCommitment.capSys_closed",
+      "FiniteCommitment.capSys_encode",
+      "FiniteCommitment.capped_least",
+      "FiniteCommitment.compound_total",
+      "FiniteCommitment.compound_mean",
+      "FiniteCommitment.compound_on",
+      "FiniteCommitment.compound_eligible",
+      "FiniteCommitment.compound_asked_pos",
+      "FiniteCommitment.uniform_total",
+      "FiniteCommitment.canon_eligible",
+      "FiniteCommitment.common_support",
+      "FiniteCommitment.support_as_joint",
+      "FiniteCommitment.support_least",
+      "FiniteCommitment.map_on",
+      "FiniteCommitment.skip_idle",
+      "FiniteCommitment.skip_value",
+      "FiniteCommitment.skip_value_le",
+      "FiniteCommitment.joint_gap",
+      "FiniteCommitment.joint_of_supp",
+      "FiniteCommitment.repair_yes",
+      "FiniteCommitment.repair_no",
+      "FiniteCommitment.repair_supported",
+      "FiniteCommitment.repair_out",
+      "FiniteCommitment.repair_cost",
+      "FiniteCommitment.supp_of_cap",
+      "FiniteCommitment.coin_nonneg",
+      "FiniteCommitment.coin_total",
+      "FiniteCommitment.blend_mean",
+      "FiniteCommitment.blend_on",
+      "FiniteCommitment.idle_cost",
+      "FiniteCommitment.idle_paid",
+      "FiniteCommitment.cap_mix",
+      "FiniteCommitment.cap_interpolation",
+      "FiniteCommitment.general_costs",
+      "FiniteCommitment.force_forced",
+      "FiniteCommitment.force_out",
+      "FiniteCommitment.force_asks",
+      "FiniteCommitment.cap_of_joint",
+      "FiniteCommitment.full_support",
+      "FiniteCommitment.supp_of_joint",
+      "FiniteCommitment.positive_tolerance",
+      "FiniteCommitment.finset_cont",
+      "FiniteCommitment.ratio_le_one",
+      "FiniteCommitment.mul_shuffle",
+      "FiniteCommitment.pays_bought",
+      "FiniteCommitment.pays_free",
+      "FiniteCommitment.skipOne_bought",
+      "FiniteCommitment.skipOne_free",
+      "FiniteCommitment.skipOne_nonneg",
+      "FiniteCommitment.skipped_nonneg",
+      "FiniteCommitment.skipped_pos",
+      "FiniteCommitment.match_term",
+      "FiniteCommitment.match_sum",
+      "FiniteCommitment.paid_ratio_sum",
+      "FiniteCommitment.residual_sum",
+      "FiniteCommitment.residual_zero",
+      "FiniteCommitment.kern_nonneg",
+      "FiniteCommitment.kern_total",
+      "FiniteCommitment.kern_avg",
+      "FiniteCommitment.prod_sum_all",
+      "FiniteCommitment.pi_marginal",
+      "FiniteCommitment.coupledWeight_nonneg",
+      "FiniteCommitment.coupled_row",
+      "FiniteCommitment.coupled_total",
+      "FiniteCommitment.coupled_local",
+      "FiniteCommitment.same_asked",
+      "FiniteCommitment.coupled_draw",
+      "FiniteCommitment.coupled_on",
+      "FiniteCommitment.mean_obs",
+      "FiniteCommitment.hitStat_free",
+      "FiniteCommitment.value_obs",
+      "FiniteCommitment.cost_obs",
+      "FiniteCommitment.payStat_free",
+      "FiniteCommitment.coupled_value",
+      "FiniteCommitment.coupled_cost",
+      "FiniteCommitment.coupled_paid",
+      "FiniteCommitment.capped_coupling",
+      "FiniteCommitment.draw_iff_cap",
+      "FiniteCommitment.draw_inf",
+      "FiniteCommitment.least_inf",
+      "FiniteCommitment.cap_feasible",
+      "FiniteCommitment.cap_slack_iff",
+      "FiniteCommitment.slackSys_closed",
+      "FiniteCommitment.slack_point",
+      "FiniteCommitment.slack_decode",
+      "FiniteCommitment.slack_min",
+      "FiniteCommitment.cap_threshold",
+      "FiniteCommitment.supp_inf_pos",
+      "FiniteCommitment.supp_glb",
+      "FiniteCommitment.supp_threshold_zero",
+      "FiniteCommitment.supp_attained_iff",
+      "FiniteCommitment.general_thresholds",
+      "FiniteCommitment.reveal_sum",
+      "FiniteCommitment.reveal_nonneg",
+      "FiniteCommitment.reveal_total",
+      "FiniteCommitment.rightAct_acc",
+      "FiniteCommitment.restrict_extend",
+      "FiniteCommitment.restrict_timing",
+      "FiniteCommitment.extend_timing",
+      "FiniteCommitment.restrict_idle",
+      "FiniteCommitment.restrict_forced",
+      "FiniteCommitment.extend_idle",
+      "FiniteCommitment.extend_forced",
+      "FiniteCommitment.reveal_value",
+      "FiniteCommitment.reveal_cost",
+      "FiniteCommitment.restrict_value",
+      "FiniteCommitment.restrict_cost",
+      "FiniteCommitment.extend_value",
+      "FiniteCommitment.extend_cost",
+      "FiniteCommitment.carry_on",
+      "FiniteCommitment.mean_affine",
+      "FiniteCommitment.restricted_timing",
+      "FiniteCommitment.extended_timing",
+      "FiniteCommitment.restricted_asked",
+      "FiniteCommitment.restricted_paid",
+      "FiniteCommitment.extended_asked_inl",
+      "FiniteCommitment.extended_asked_inr",
+      "FiniteCommitment.extended_paid_inl",
+      "FiniteCommitment.extend_pays_free",
+      "FiniteCommitment.extended_paid_inr",
+      "FiniteCommitment.restricted_value",
+      "FiniteCommitment.restricted_cost",
+      "FiniteCommitment.extended_value",
+      "FiniteCommitment.extended_cost",
+      "FiniteCommitment.extended_free_cost",
+      "FiniteCommitment.scale_le",
+      "FiniteCommitment.undo_scale",
+      "FiniteCommitment.extended_value_ge",
+      "FiniteCommitment.extended_cost_le",
+      "FiniteCommitment.restricted_value_ge",
+      "FiniteCommitment.restricted_cost_le",
+      "FiniteCommitment.reveal_value_iff",
+      "FiniteCommitment.reveal_greatest",
+      "FiniteCommitment.eligible_down",
+      "FiniteCommitment.eligible_up",
+      "FiniteCommitment.reveal_joint_iff",
+      "FiniteCommitment.reveal_cap_iff",
+      "FiniteCommitment.reveal_supp_iff",
+      "FiniteCommitment.scaled_least",
+      "FiniteCommitment.scaled_inf",
+      "FiniteCommitment.reveal_joint_inf",
+      "FiniteCommitment.reveal_cap_inf",
+      "FiniteCommitment.reveal_supp_inf",
+      "FiniteCommitment.reveal_costs_at",
+      "FiniteCommitment.reveal_slack_iff",
+      "FiniteCommitment.reveal_threshold",
+      "FiniteCommitment.weight_facts",
+      "FiniteCommitment.target_weight",
+      "FiniteCommitment.fixed_target_transfer",
+      "FiniteCommitment.sum_cases",
+      "FiniteCommitment.extend_out",
+      "BlockCommitment.dl_eq",
+      "BlockCommitment.dl_self",
+      "BlockCommitment.dl_ne",
+      "BlockCommitment.dl_sum",
+      "BlockCommitment.point_sum",
+      "BlockCommitment.sum_two",
+      "BlockCommitment.sum_three",
+      "BlockCommitment.const_fin",
+      "BlockCommitment.row_sum",
+      "BlockCommitment.grid_sum",
+      "BlockCommitment.grid_swap",
+      "BlockCommitment.grid_const",
+      "BlockCommitment.bacc_ok",
+      "BlockCommitment.lawA_sum",
+      "BlockCommitment.lawB_sum",
+      "BlockCommitment.lawA_nonneg",
+      "BlockCommitment.lawB_nonneg",
+      "BlockCommitment.lawA_total",
+      "BlockCommitment.lawB_total",
+      "BlockCommitment.blockLaw_nonneg",
+      "BlockCommitment.blockLaw_total",
+      "BlockCommitment.score_nonneg",
+      "BlockCommitment.score_le_one",
+      "BlockCommitment.score_zero",
+      "BlockCommitment.score_off",
+      "BlockCommitment.score_in",
+      "BlockCommitment.score_le",
+      "BlockCommitment.score_point",
+      "BlockCommitment.column_le",
+      "BlockCommitment.ends_row",
+      "BlockCommitment.ends_le",
+      "BlockCommitment.route_sum",
+      "BlockCommitment.plan_A",
+      "BlockCommitment.plan_B",
+      "BlockCommitment.got_forced",
+      "BlockCommitment.group_A",
+      "BlockCommitment.group_B",
+      "BlockCommitment.local_core",
+      "BlockCommitment.local_core_real",
+      "BlockCommitment.blank_row_aux",
+      "BlockCommitment.blank_row",
+      "BlockCommitment.column_two",
+      "BlockCommitment.shared_two",
+      "BlockCommitment.named_le",
+      "BlockCommitment.forced_plan",
+      "BlockCommitment.mean_sum",
+      "BlockCommitment.mean_two",
+      "BlockCommitment.mean_on_le",
+      "BlockCommitment.mean_group",
+      "BlockCommitment.forced_upper",
+      "BlockCommitment.base_B",
+      "BlockCommitment.mix_ask",
+      "BlockCommitment.mix_buy",
+      "BlockCommitment.mix_forced",
+      "BlockCommitment.blank_out",
+      "BlockCommitment.desc_out",
+      "BlockCommitment.shared_out",
+      "BlockCommitment.name_out",
+      "BlockCommitment.pick_score",
+      "BlockCommitment.end_hit",
+      "BlockCommitment.shared_score",
+      "BlockCommitment.loc_A",
+      "BlockCommitment.loc_B",
+      "BlockCommitment.mix_plan_A",
+      "BlockCommitment.mix_plan_B",
+      "BlockCommitment.inner_sum",
+      "BlockCommitment.lottery_sum",
+      "BlockCommitment.six_sum",
+      "BlockCommitment.mix_total",
+      "BlockCommitment.gA_true",
+      "BlockCommitment.gA_false",
+      "BlockCommitment.block_pair",
+      "BlockCommitment.mix_value_A",
+      "BlockCommitment.mix_value_B",
+      "BlockCommitment.shift_exists",
+      "BlockCommitment.mix_value_ge",
+      "BlockCommitment.block_forced",
+      "BlockCommitment.rate_mul",
+      "BlockCommitment.rate_nonneg",
+      "BlockCommitment.rate_total",
+      "BlockCommitment.block_rate",
+      "BlockCommitment.rate_star",
+      "BlockCommitment.rate_zero",
+      "BlockCommitment.optV_star",
+      "BlockCommitment.optV_zero",
+      "BlockCommitment.block_star",
+      "BlockCommitment.block_zero",
+      "BlockCommitment.six_blocks",
+      "BlockCommitment.real_sum",
+      "BlockCommitment.real_total",
+      "BlockCommitment.real_weigh",
+      "BlockCommitment.real_pair",
+      "BlockCommitment.real_one",
+      "BlockCommitment.real_zero",
+      "BlockCommitment.real_six",
+      "BlockCommitment.route_bit",
+      "BlockCommitment.ratio_mul"
+    ],
+    "axioms": {
+      "CalibrationDecision.law_apply": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.thinning": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.question_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.split_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.dual_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.refit_witness_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.prod_weight_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.marg1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.iid_purchase": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.Policy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.Policy.value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.Policy.cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.Policy.Early": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.Policy.Compulsory": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.Policy.CapRefit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.Policy.SuppRefit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.commit_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.refit_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.gain_mass_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.compulsory_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.best_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.compulsory_optimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.joint_cost_ge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.capped_cost_ge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.support_cost_ge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.const_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.cost_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.names_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.qmass_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.qmass_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.qmass_absent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.qmass_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.qmass_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.paidWeight_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.Policy.Sampled": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.sampled_supp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.sampled_of_match": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.mix_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.mix_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.mix_early": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.mix_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.fair_early": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.fair_value_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.fair_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.bitBuy_early": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.bitBuy_value_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.matchedBuy_early": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.matchedBuy_value_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.matchedBuy_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.unpaid_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.unpaid_optimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.joint_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.capped_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.JointCost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.CapCost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.SuppCost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.first_costs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.face_card": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.mem_face": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.inFace_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.hit_zA": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.yA_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.yA_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.zA_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.zA_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.yB_none": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.zB_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.turn_of_ne": [],
+      "QuestionCommitment.max_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.pair_same": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.pair_mixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.pair_endpoints": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.mix_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.mix_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.qmass_scale": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.mix_qmass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.mix_paid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.mix_cap_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.mix_compulsory": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.sampled_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.turn_turn": [],
+      "QuestionCommitment.flip_hit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.flip_hit_real": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.yread_early": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.zread_early": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.yread_compulsory": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.zread_compulsory": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.yread_value_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.zread_value_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.zread_value_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.zread_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.flipLottery_early": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.slackLottery_early": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.flipLottery_compulsory": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.slackLottery_compulsory": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.flip_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.slack_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.yBuy_early": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.yBuy_value_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.yBuy_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.slackRefit_early": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.slackRefit_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.slackRefit_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.slackRefit_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.slackRefit_sampled": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.tilted_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.slack_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.support_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.capped_frontier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.joint_least": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.support_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.support_positive": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.qJ": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.qC": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.qS": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.slackC": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.slackS": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.qJ_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.qC_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.qS_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.qS_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.first_penalty": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.capped_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.slackC_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.support_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.slackS_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.if_pos": [
+        "propext"
+      ],
+      "QuestionCommitment.if_neg": [
+        "propext"
+      ],
+      "QuestionCommitment.expo": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.hit_le_expo": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.expo_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.expo_total_real": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.sum_tight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.tight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.out_compulsory": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.blank_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.exposure_ge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.exposure_swap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.exposure_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.exposure_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.plan_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.act_cases": [],
+      "QuestionCommitment.endpoint_outputs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.plan_outputs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.endpoint_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.expo_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.degree_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.exposure_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.plan_tight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.Oriented": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.MatchedTo": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.common_face": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.pairState": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.hit_active": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.hit_active_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.hit_inactive": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.hit_end": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.hit_other": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.turn_false": [],
+      "QuestionCommitment.turn_true": [],
+      "QuestionCommitment.turn_ne": [
+        "propext"
+      ],
+      "QuestionCommitment.turn_cover": [
+        "propext"
+      ],
+      "QuestionCommitment.turn_cover_end": [
+        "propext"
+      ],
+      "QuestionCommitment.expo_active": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.expo_end": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.expo_absent": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.pair_index": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.tight_matched": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.plan_matched": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.oriented_unique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.pairMass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.pair_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.qmass_witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.eligible_matched": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.eligible_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.oriented_hit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.swapped": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.swapped_early": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.swapped_compulsory": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.swapped_hit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.swapped_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.swapped_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.EligibleBlank": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "QuestionCommitment.eligible_blank_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.Experiment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.Plan": [],
+      "FiniteCommitment.Policy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.planOut": [],
+      "FiniteCommitment.planValue": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.planCost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.asksOne": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.paysOne": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.Policy.mean": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.Policy.value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.Policy.cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.Policy.asked": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.Policy.paid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.Policy.On": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.SingleQuestion": [],
+      "FiniteCommitment.Timing": [],
+      "FiniteCommitment.Idle": [],
+      "FiniteCommitment.Forced": [],
+      "FiniteCommitment.ind_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.avg_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.planValue_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.planCost_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.mean_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.value_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.cost_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.mean_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.mean_congr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.mean_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.asksOne_self": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.asksOne_ne": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.asksOne_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.paysOne_self": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.paysOne_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.paysOne_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.asked_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.asked_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.paid_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.asked_witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.atom_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.obs_nonempty": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.canon_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.canon": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.canon_mean": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.canon_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.canon_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.canon_asked": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.canon_paid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.canon_on": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.ClosedPred": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.coord_cont": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.sum_cont": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.linear_cont": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.closed_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.closed_and": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.closed_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.closed_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.closed_support": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.coordinate_min": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.Base": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.base_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.base_box": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.lottery_min": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.encode": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.encode_base": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.unit_base": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.decodePolicy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.decode_on": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.single": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.single_on": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.ValueAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.JointCost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.value_greatest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.joint_least": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.Eligible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.CapCost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.SuppCost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.pairPolicy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.capClass": [],
+      "FiniteCommitment.pair_base": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.CapSys": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.capSys_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.capSys_encode": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.capped_least": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.compound_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.compound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.compound_mean": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.compound_on": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.compound_eligible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.compound_asked_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.uniform_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.canon_eligible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.EligibleAsk": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.common_support": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.SuppClass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.support_as_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.support_least": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.Policy.map": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.map_on": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.skipPlan": [],
+      "FiniteCommitment.skip_idle": [],
+      "FiniteCommitment.skip_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.skip_value_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.joint_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.joint_of_supp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.repair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.repair_yes": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.repair_no": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.repair_supported": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.repair_out": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.repair_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.supp_of_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.coin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.coin_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.coin_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.blend": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.blend_mean": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.blend_on": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.idle_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.idle_paid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.cap_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.cap_interpolation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.general_costs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.forcePlan": [],
+      "FiniteCommitment.force_forced": [],
+      "FiniteCommitment.force_out": [
+        "propext"
+      ],
+      "FiniteCommitment.force_asks": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.cap_of_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.full_support": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.supp_of_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.positive_tolerance": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.finset_cont": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.ratio_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.mul_shuffle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.pays_bought": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.pays_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.skipOne": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.skipOne_bought": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.skipOne_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.skipOne_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.Policy.skipped": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.skipped_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.skipped_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.match_term": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.match_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.paid_ratio_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.residual_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.residual_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.kern": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.kern_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.kern_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.kern_avg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.prod_sum_all": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.pi_marginal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.coupledWeight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.coupledWeight_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.coupled_row": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.coupled_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.coupled": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.coupled_local": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.SameDraw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.same_asked": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.coupled_draw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.coupled_on": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.mean_obs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.hitStat": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.hitStat_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.value_obs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.buyStat": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.cost_obs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.payStat": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.payStat_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.coupled_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.coupled_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.coupled_paid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.capped_coupling": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.DrawCost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.draw_iff_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.jointInf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.capInf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.suppInf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.CapSlack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.SuppSlack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.capThreshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.suppThreshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.draw_inf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.least_inf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.cap_feasible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.cap_slack_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.SlackSys": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.slackSys_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.slack_point": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.slack_decode": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.slack_min": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.cap_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.supp_inf_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.supp_glb": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.supp_threshold_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.supp_attained_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.general_thresholds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.revealLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.reveal_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.reveal_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.reveal_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.revealed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.rightAct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.rightAct_acc": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.restrictPlan": [],
+      "FiniteCommitment.extendPlan": [],
+      "FiniteCommitment.restrict_extend": [],
+      "FiniteCommitment.restrict_timing": [],
+      "FiniteCommitment.extend_timing": [],
+      "FiniteCommitment.restrict_idle": [],
+      "FiniteCommitment.restrict_forced": [],
+      "FiniteCommitment.extend_idle": [],
+      "FiniteCommitment.extend_forced": [],
+      "FiniteCommitment.reveal_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.reveal_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.restrict_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.restrict_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.extend_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.extend_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.Policy.carry": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.carry_on": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.mean_affine": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.restricted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.extended": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.restricted_timing": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.extended_timing": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.restricted_asked": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.restricted_paid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.extended_asked_inl": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.extended_asked_inr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.extended_paid_inl": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.extend_pays_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.extended_paid_inr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.restricted_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.restricted_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.extended_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.extended_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.extended_free_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.scale_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.undo_scale": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.extended_value_ge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.extended_cost_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.restricted_value_ge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.restricted_cost_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.reveal_value_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.reveal_greatest": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.eligible_down": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.eligible_up": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.reveal_joint_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.reveal_cap_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.reveal_supp_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.scaled_least": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.scaled_inf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.reveal_joint_inf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.reveal_cap_inf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.reveal_supp_inf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.reveal_costs_at": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.reveal_slack_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.reveal_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.weight_facts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.target_weight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.fixed_target_transfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "FiniteCommitment.sum_cases": [],
+      "FiniteCommitment.extend_out": [],
+      "BlockCommitment.BSt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.BAct": [],
+      "BlockCommitment.BObs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.Weights": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.dl": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.dl_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.dl_self": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.dl_ne": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.dl_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.point_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.sum_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.sum_three": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.const_fin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.row_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.grid_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.grid_swap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.grid_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.bacc": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.bacc_ok": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.lawA": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.lawB": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.lawA_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.lawB_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.lawA_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.lawB_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.lawA_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.lawB_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.blockLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.blockLaw_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.blockLaw_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.blockExp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.score": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.score_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.score_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.score_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.score_off": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.score_in": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.score_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.score_point": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.column_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.ends_row": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.ends_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.route_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.got": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.plan_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.plan_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.got_forced": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.dLoc": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.blankA": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.blankB": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.descr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.named": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.shared": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.sumA": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.sumB": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.group_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.group_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.local_core": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.local_core_real": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.blank_row_aux": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.blank_row": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.column_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.shared_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.named_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.forced_plan": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.mean_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.mean_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.mean_on_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.mean_group": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.forced_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.Idx": [],
+      "BlockCommitment.base": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.base_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.loc": [],
+      "BlockCommitment.askQ": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.mixPlan": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.mix_ask": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.mix_buy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.mix_forced": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.blank_out": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.desc_out": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.shared_out": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.name_out": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.pick_score": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.end_hit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.shared_score": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.gA": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.gB": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.loc_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.loc_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.mix_plan_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.mix_plan_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.inner_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.lottery_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.six_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.mix_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.mixLottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.gA_true": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.gA_false": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.block_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.mix_value_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.mix_value_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.shift_exists": [
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.optV": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.mix_value_ge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.block_forced": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.hStar": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.hZero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.rate_mul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.rate_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.rate_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.famW": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.block_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.rate_star": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.rate_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.optV_star": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.optV_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.block_star": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.block_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.six_blocks": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.real_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.real_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.real_weigh": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.real_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.real_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.real_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.real_six": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.route_bit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BlockCommitment.ratio_mul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

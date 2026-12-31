@@ -1,0 +1,1347 @@
+{
+  "name": "complete_binary_frontier",
+  "stage": "PARTIAL",
+  "round": 9,
+  "source_sha256": "5df218ebb58a198f34208da9c7efd8a03e0702d256947295269c46e11b216a0e",
+  "review": {
+    "verdict": "PARTIAL",
+    "theorems": [
+      "CompleteBinaryFrontier.rival_strictly_excluded",
+      "CompleteBinaryFrontier.frontier_branches_agree_at_third",
+      "BinaryFrontierModel.product_coverage",
+      "BinaryFrontierModel.singleton_double_bound",
+      "BinaryFrontierModel.singleton_paid_bound",
+      "BinaryFrontierModel.secant_low",
+      "BinaryFrontierModel.secant_high",
+      "BinaryFrontierModel.coverage_from_joint",
+      "BinaryFrontierModel.appending_from_joint",
+      "BinaryFrontierModel.real_rare_optimization",
+      "BinaryFrontierModel.real_appending_optimization",
+      "BinaryFrontierModel.frontier_original_form",
+      "BinaryFrontierModel.refit_of_separate",
+      "BinaryFrontierModel.joint_of_refit",
+      "BinaryFrontierModel.separate_at_ratio",
+      "BinaryFrontierModel.universal_frontier_bound",
+      "BinaryFrontierModel.separate_overhead_bound",
+      "BinaryFrontierModel.exact_question_forced",
+      "BinaryFrontierModel.purchased_question_supported",
+      "BinaryFrontierModel.refit_prior_bound",
+      "BinaryFrontierModel.certified_rates",
+      "BinaryFrontierModel.rate_approaches",
+      "BinaryFrontierModel.sharp_of_certified",
+      "BinaryFrontierModel.upper_sharp_of_certified",
+      "BinaryFrontierModel.endpoint_attained",
+      "BinaryFrontierModel.endpoint_sharp",
+      "BinaryFrontierModel.perm_pair_average",
+      "BinaryFrontierModel.witness_nonempty",
+      "BinaryFrontierModel.witness_joint",
+      "BinaryFrontierModel.witness_y_decoder",
+      "BinaryFrontierModel.witness_certificate_of_lists",
+      "BinaryFrontierModel.xx_bound",
+      "BinaryFrontierModel.x_other_bound",
+      "BinaryFrontierModel.zz_flip_average",
+      "BinaryFrontierModel.yy_average",
+      "BinaryFrontierModel.list_class",
+      "BinaryFrontierModel.mixture_miss",
+      "BinaryFrontierModel.rare_certified",
+      "BinaryFrontierModel.rare_instances",
+      "BinaryFrontierModel.lower_certified",
+      "BinaryFrontierModel.rare_frontier_sharp",
+      "BinaryFrontierModel.lower_frontier_sharp",
+      "BinaryFrontierModel.refit_rate_le",
+      "BinaryFrontierModel.separate_rate_le",
+      "BinaryFrontierModel.refit_supremum",
+      "BinaryFrontierModel.separate_supremum",
+      "BinaryFrontierModel.rare_supremum_original_form"
+    ],
+    "coverage": "The checked finite-lottery model establishes both universal upper-bound regimes given the named optima, using independent product duplication, both secant cases, appending, real optimization and feasible thinning. It permits favorable optimal-question choices and arbitrary refitted decoders under eventwise purchase-mass domination. The ordering j≤q_R≤q_S≤F(j), rare closed form, rational rival exclusion, branch agreement and overhead upper bounds are covered. The endpoint j=1 is attained. This revision substantively closes the previous rare-regime construction obligations. list_class exhausts two-action ranges including repetitions. Opposite Z endpoints have miss d−1/n, Y-only lists have mixture miss at least d, and remaining lists have mixture miss at least d−1/(2n). The decoder obstruction covers opposite Z endpoints even at different indices. rare_certified and lower_certified establish actual certificates at arbitrarily small positive perturbations for every rational 0<j≤1/3. certified_rates verifies all five optima at the prescribed target for certified instances. lower_frontier_sharp proves epsilon-sharpness through j=1/3. refit_supremum and separate_supremum independently remove the equal-restricted-rate restriction of RealizedRates. rare_supremum_original_form directly proves the conjectured refitted supremum for rational 0<j<1/3 within this model. These conclusions are present in the supplied checked inventory.",
+    "advanced": true,
+    "remaining": "Sharpness for rational 1/3<j<1 remains conditional on unproved certificate existence. The current table has one Y pair, no A-state Y occupancy, a shared X/Z permutation and a common Z orientation. It establishes a valid alternative rare-regime witness but does not establish the proposal's independent Z construction or designated-pair-only optimality. Strict finite-instance nonattainment for 0<j<1 and uniqueness of the maximizing target remain unproved. The fixed-target approximation ingredients are checked below and at one third, but the supremum predicates still existentially quantify the target. Real-j sharpness, the limiting factor-two ratio and sharpness of the quarter saving are missing. General existence of the five optima, reduction of identical free observation laws and arbitrary private randomness to finite plan lotteries, and both directions of the equivalence between eventwise and individual-question mass constraints remain unverified. No mathematical contradiction with the claimed frontier was identified.",
+    "next_step": "Prove unconditional certificate existence for rational 1/3<j<1. Generalize the table to G Y pairs with cG occupied on A and all occupied on B, where c=(3j−1)/(2j). Use independent uniform permutations for X, Y and Z occupancies and independent endpoint orientation bits, retaining fixed occupancy counts within each family. With p=j/(2−j) and d=(1−j)/(2(2−j)), prove designated Y miss p(1−c)=d, designated Z miss d−1/n, and strict mixture separation for every other range. Use orientation flips to bound every refitted Y decoder on B by 1−y_n/2 and classify all remaining decoders. Clear the rational denominators with arbitrarily large admissible sizes, instantiate certified_rates and upper_sharp_of_certified, and strengthen the approximation conclusion to retain t=(1+j)/2 explicitly. All six indexed prior matches use the stated toolchain but concern unrelated inequalities and supply none of these obligations."
+  },
+  "kernel": {
+    "passed": true,
+    "theorems": [
+      "CalibrationDecision.law_apply",
+      "CalibrationDecision.thinning",
+      "CalibrationDecision.question_mass",
+      "CalibrationDecision.split_success",
+      "CalibrationDecision.dual_bound",
+      "CalibrationDecision.refit_witness_threshold",
+      "CalibrationDecision.prod_weight_sum",
+      "CalibrationDecision.marg1",
+      "CalibrationDecision.iid_purchase",
+      "CompleteBinaryFrontier.denom_E_pos",
+      "CompleteBinaryFrontier.denom_D_pos",
+      "CompleteBinaryFrontier.one_sub_two_jt_pos",
+      "CompleteBinaryFrontier.d_closed_form",
+      "CompleteBinaryFrontier.frontier_closed_form",
+      "CompleteBinaryFrontier.rival_gap_identity",
+      "CompleteBinaryFrontier.rival_strictly_excluded",
+      "CompleteBinaryFrontier.frontier_branches_agree_at_third",
+      "CompleteBinaryFrontier.secant_majorant_interior",
+      "CompleteBinaryFrontier.secant_majorant_truncated",
+      "CompleteBinaryFrontier.coverage_bound",
+      "CompleteBinaryFrontier.rare_purchase_optimization",
+      "CompleteBinaryFrontier.rare_purchase_bound",
+      "CompleteBinaryFrontier.extremal_slack",
+      "CompleteBinaryFrontier.appending_optimization",
+      "CompleteBinaryFrontier.mixture_identity",
+      "CompleteBinaryFrontier.a_state_success",
+      "CompleteBinaryFrontier.d_le_quarter",
+      "CompleteBinaryFrontier.x_pair_miss_bound",
+      "BinaryFrontierModel.div_cancel_pos",
+      "BinaryFrontierModel.ratio_le",
+      "BinaryFrontierModel.ratio_le_ratio",
+      "BinaryFrontierModel.real_cancel",
+      "BinaryFrontierModel.exists_scale",
+      "BinaryFrontierModel.unscale",
+      "BinaryFrontierModel.secant_low",
+      "BinaryFrontierModel.secant_high",
+      "BinaryFrontierModel.append_scalar",
+      "BinaryFrontierModel.scale_sum",
+      "BinaryFrontierModel.miss_sum",
+      "BinaryFrontierModel.weighted_le",
+      "BinaryFrontierModel.product_sum",
+      "BinaryFrontierModel.hit_nonneg",
+      "BinaryFrontierModel.hit_le_one",
+      "BinaryFrontierModel.pair_hit",
+      "BinaryFrontierModel.list_miss_le",
+      "BinaryFrontierModel.hit_le_add",
+      "BinaryFrontierModel.free_scaled",
+      "BinaryFrontierModel.paid_scaled",
+      "BinaryFrontierModel.product_coverage",
+      "BinaryFrontierModel.joint_split",
+      "BinaryFrontierModel.joint_rate_range",
+      "BinaryFrontierModel.joint_misses",
+      "BinaryFrontierModel.singleton_double_bound",
+      "BinaryFrontierModel.singleton_paid_bound",
+      "BinaryFrontierModel.coverage_from_joint",
+      "BinaryFrontierModel.appending_from_joint",
+      "BinaryFrontierModel.real_rare_optimization",
+      "BinaryFrontierModel.real_appending_optimization",
+      "BinaryFrontierModel.excess_pos",
+      "BinaryFrontierModel.frontier_cleared",
+      "BinaryFrontierModel.frontier_original_form",
+      "BinaryFrontierModel.mass_false",
+      "BinaryFrontierModel.mass_true",
+      "BinaryFrontierModel.mass_sum",
+      "BinaryFrontierModel.ite_scale",
+      "BinaryFrontierModel.mass_scale_le",
+      "BinaryFrontierModel.success_sum",
+      "BinaryFrontierModel.refit_intro",
+      "BinaryFrontierModel.refit_of_separate",
+      "BinaryFrontierModel.joint_of_refit",
+      "BinaryFrontierModel.separate_of_ratio",
+      "BinaryFrontierModel.separate_at_ratio",
+      "BinaryFrontierModel.free_value_range",
+      "BinaryFrontierModel.paid_le_one",
+      "BinaryFrontierModel.ratio_le_frontier",
+      "BinaryFrontierModel.frontier_policy_exists",
+      "BinaryFrontierModel.universal_frontier_bound",
+      "BinaryFrontierModel.separate_overhead_bound",
+      "BinaryFrontierModel.free_intro",
+      "BinaryFrontierModel.paid_intro",
+      "BinaryFrontierModel.two_state_column",
+      "BinaryFrontierModel.two_state_row",
+      "BinaryFrontierModel.two_state_diag",
+      "BinaryFrontierModel.half_lottery",
+      "BinaryFrontierModel.two_state_free",
+      "BinaryFrontierModel.two_state_paid",
+      "BinaryFrontierModel.endpoint_attained",
+      "BinaryFrontierModel.elim_nonneg",
+      "BinaryFrontierModel.real_low_cert",
+      "BinaryFrontierModel.real_high_cert",
+      "BinaryFrontierModel.real_append_low_cert",
+      "BinaryFrontierModel.real_append_high_cert",
+      "BinaryFrontierModel.paid_le_cover",
+      "BinaryFrontierModel.cover_le_one",
+      "BinaryFrontierModel.lottery_const",
+      "BinaryFrontierModel.average_mono",
+      "BinaryFrontierModel.average_congr",
+      "BinaryFrontierModel.le_average",
+      "BinaryFrontierModel.average_le",
+      "BinaryFrontierModel.average_swap",
+      "BinaryFrontierModel.tight_average",
+      "BinaryFrontierModel.average_tight",
+      "BinaryFrontierModel.average_paid_le_cover",
+      "BinaryFrontierModel.supported_dual_bound",
+      "BinaryFrontierModel.policy_prior_bound",
+      "BinaryFrontierModel.free_prior_bound",
+      "BinaryFrontierModel.paid_prior_bound",
+      "BinaryFrontierModel.joint_prior_bound",
+      "BinaryFrontierModel.exact_question_forced",
+      "BinaryFrontierModel.mass_nonpos",
+      "BinaryFrontierModel.mass_atom_le",
+      "BinaryFrontierModel.both_true",
+      "BinaryFrontierModel.question_event",
+      "BinaryFrontierModel.purchased_question_supported",
+      "BinaryFrontierModel.refit_prior_bound",
+      "BinaryFrontierModel.certified_rates",
+      "BinaryFrontierModel.realized_le_frontier",
+      "BinaryFrontierModel.realized_of_certificate",
+      "BinaryFrontierModel.rate_approaches",
+      "BinaryFrontierModel.sharp_of_certified",
+      "BinaryFrontierModel.rare_slack",
+      "BinaryFrontierModel.upper_slack",
+      "BinaryFrontierModel.rare_sharp_of_certified",
+      "BinaryFrontierModel.upper_sharp_of_certified",
+      "BinaryFrontierModel.two_state_nonempty",
+      "BinaryFrontierModel.endpoint_sharp",
+      "BinaryFrontierModel.card_real_pos",
+      "BinaryFrontierModel.uni_lottery",
+      "BinaryFrontierModel.average_uni",
+      "BinaryFrontierModel.average_scale",
+      "BinaryFrontierModel.average_add",
+      "BinaryFrontierModel.shrink",
+      "BinaryFrontierModel.perm_reindex",
+      "BinaryFrontierModel.perm_point",
+      "BinaryFrontierModel.perm_single",
+      "BinaryFrontierModel.spike_sum",
+      "BinaryFrontierModel.perm_pair",
+      "BinaryFrontierModel.perm_average",
+      "BinaryFrontierModel.pair_algebra",
+      "BinaryFrontierModel.perm_pair_average",
+      "BinaryFrontierModel.affine_average",
+      "BinaryFrontierModel.rej_values",
+      "BinaryFrontierModel.rej_range",
+      "BinaryFrontierModel.rej_idem",
+      "BinaryFrontierModel.rej_range_sum",
+      "BinaryFrontierModel.rej_sum",
+      "BinaryFrontierModel.accept_x",
+      "BinaryFrontierModel.accept_y_empty",
+      "BinaryFrontierModel.accept_y_single",
+      "BinaryFrontierModel.accept_z",
+      "BinaryFrontierModel.witness_nonempty",
+      "BinaryFrontierModel.uniform_miss",
+      "BinaryFrontierModel.uniform_x",
+      "BinaryFrontierModel.witness_free",
+      "BinaryFrontierModel.witness_paid",
+      "BinaryFrontierModel.joint_intro",
+      "BinaryFrontierModel.unit_lottery",
+      "BinaryFrontierModel.witness_joint",
+      "BinaryFrontierModel.mix_average",
+      "BinaryFrontierModel.mix_zero",
+      "BinaryFrontierModel.mix_lottery",
+      "BinaryFrontierModel.mix_pos",
+      "BinaryFrontierModel.witness_singleton",
+      "BinaryFrontierModel.answer_forced",
+      "BinaryFrontierModel.y_decoder_layer",
+      "BinaryFrontierModel.witness_y_decoder",
+      "BinaryFrontierModel.witness_certificate_of_lists",
+      "BinaryFrontierModel.y_flip",
+      "BinaryFrontierModel.z_flip",
+      "BinaryFrontierModel.bool_self",
+      "BinaryFrontierModel.bool_flip",
+      "BinaryFrontierModel.miss2_comm",
+      "BinaryFrontierModel.miss2_nonneg",
+      "BinaryFrontierModel.average_compl",
+      "BinaryFrontierModel.cover_average",
+      "BinaryFrontierModel.layer_turn",
+      "BinaryFrontierModel.layer_miss_nonneg",
+      "BinaryFrontierModel.miss_x",
+      "BinaryFrontierModel.orient_half",
+      "BinaryFrontierModel.x_other_bound",
+      "BinaryFrontierModel.xx_layer",
+      "BinaryFrontierModel.xx_bound",
+      "BinaryFrontierModel.z_const",
+      "BinaryFrontierModel.flip_product",
+      "BinaryFrontierModel.yz_layer",
+      "BinaryFrontierModel.zz_same_layer",
+      "BinaryFrontierModel.zz_flip_layer",
+      "BinaryFrontierModel.zz_flip_average",
+      "BinaryFrontierModel.yy_average",
+      "BinaryFrontierModel.flat_bound",
+      "BinaryFrontierModel.list_class",
+      "BinaryFrontierModel.mixture_miss",
+      "BinaryFrontierModel.rare_certified",
+      "BinaryFrontierModel.whole_add",
+      "BinaryFrontierModel.whole_mul",
+      "BinaryFrontierModel.whole_one",
+      "BinaryFrontierModel.whole_two",
+      "BinaryFrontierModel.whole_three",
+      "BinaryFrontierModel.whole_four",
+      "BinaryFrontierModel.whole_five",
+      "BinaryFrontierModel.whole_sixteen",
+      "BinaryFrontierModel.whole_ge_one",
+      "BinaryFrontierModel.size_x",
+      "BinaryFrontierModel.size_z",
+      "BinaryFrontierModel.rare_params",
+      "BinaryFrontierModel.rare_instances",
+      "BinaryFrontierModel.lower_parameters",
+      "BinaryFrontierModel.lower_certified",
+      "BinaryFrontierModel.rare_frontier_sharp",
+      "BinaryFrontierModel.lower_frontier_sharp",
+      "BinaryFrontierModel.refit_rate_le",
+      "BinaryFrontierModel.separate_rate_le",
+      "BinaryFrontierModel.refit_supremum",
+      "BinaryFrontierModel.separate_supremum",
+      "BinaryFrontierModel.rare_supremum_original_form"
+    ],
+    "axioms": {
+      "CalibrationDecision.law_apply": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.thinning": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.question_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.split_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.dual_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.refit_witness_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.prod_weight_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.marg1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.iid_purchase": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CompleteBinaryFrontier.denom_E_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CompleteBinaryFrontier.denom_D_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CompleteBinaryFrontier.one_sub_two_jt_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CompleteBinaryFrontier.d_closed_form": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CompleteBinaryFrontier.frontier_closed_form": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CompleteBinaryFrontier.rival_gap_identity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CompleteBinaryFrontier.rival_strictly_excluded": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CompleteBinaryFrontier.frontier_branches_agree_at_third": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CompleteBinaryFrontier.secant_majorant_interior": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CompleteBinaryFrontier.secant_majorant_truncated": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CompleteBinaryFrontier.coverage_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CompleteBinaryFrontier.rare_purchase_optimization": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CompleteBinaryFrontier.rare_purchase_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CompleteBinaryFrontier.extremal_slack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CompleteBinaryFrontier.appending_optimization": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CompleteBinaryFrontier.mixture_identity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CompleteBinaryFrontier.a_state_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CompleteBinaryFrontier.d_le_quarter": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CompleteBinaryFrontier.x_pair_miss_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.div_cancel_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.ratio_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.ratio_le_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.real_cancel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.exists_scale": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.unscale": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.secant_low": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.secant_high": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.append_scalar": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.scale_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.miss_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.weighted_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.product_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.hit_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.hit_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.pair_hit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.list_miss_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.hit_le_add": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.free_scaled": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.paid_scaled": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.product_coverage": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.joint_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.joint_rate_range": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.joint_misses": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.singleton_double_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.singleton_paid_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.coverage_from_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.appending_from_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.real_rare_optimization": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.real_appending_optimization": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.excess_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.frontier_cleared": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.frontier_original_form": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.mass_false": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.mass_true": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.mass_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.ite_scale": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.mass_scale_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.success_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.refit_intro": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.refit_of_separate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.joint_of_refit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.separate_of_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.separate_at_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.free_value_range": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.paid_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.ratio_le_frontier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.frontier_policy_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.universal_frontier_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.separate_overhead_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.free_intro": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.paid_intro": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.two_state_column": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.two_state_row": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.two_state_diag": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.half_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.two_state_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.two_state_paid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.endpoint_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.elim_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.real_low_cert": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.real_high_cert": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.real_append_low_cert": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.real_append_high_cert": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.paid_le_cover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.cover_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.lottery_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.average_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.average_congr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.le_average": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.average_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.average_swap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.tight_average": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.average_tight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.average_paid_le_cover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.supported_dual_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.policy_prior_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.free_prior_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.paid_prior_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.joint_prior_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.exact_question_forced": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.mass_nonpos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.mass_atom_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.both_true": [],
+      "BinaryFrontierModel.question_event": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.purchased_question_supported": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.refit_prior_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.certified_rates": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.realized_le_frontier": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.realized_of_certificate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.rate_approaches": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.sharp_of_certified": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.rare_slack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.upper_slack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.rare_sharp_of_certified": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.upper_sharp_of_certified": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.two_state_nonempty": [
+        "propext"
+      ],
+      "BinaryFrontierModel.endpoint_sharp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.card_real_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.uni_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.average_uni": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.average_scale": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.average_add": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.shrink": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.perm_reindex": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.perm_point": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.perm_single": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.spike_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.perm_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.perm_average": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.pair_algebra": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.perm_pair_average": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.affine_average": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.rej_values": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.rej_range": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.rej_idem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.rej_range_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.rej_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.accept_x": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.accept_y_empty": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.accept_y_single": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.accept_z": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.witness_nonempty": [
+        "Quot.sound"
+      ],
+      "BinaryFrontierModel.uniform_miss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.uniform_x": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.witness_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.witness_paid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.joint_intro": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.unit_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.witness_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.mix_average": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.mix_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.mix_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.mix_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.witness_singleton": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.answer_forced": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.y_decoder_layer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.witness_y_decoder": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.witness_certificate_of_lists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.y_flip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.z_flip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.bool_self": [
+        "propext"
+      ],
+      "BinaryFrontierModel.bool_flip": [
+        "propext"
+      ],
+      "BinaryFrontierModel.miss2_comm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.miss2_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.average_compl": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.cover_average": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.layer_turn": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.layer_miss_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.miss_x": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.orient_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.x_other_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.xx_layer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.xx_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.z_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.flip_product": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.yz_layer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.zz_same_layer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.zz_flip_layer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.zz_flip_average": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.yy_average": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.flat_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.list_class": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.mixture_miss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.rare_certified": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.whole_add": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.whole_mul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.whole_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.whole_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.whole_three": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.whole_four": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.whole_five": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.whole_sixteen": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.whole_ge_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.size_x": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.size_z": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.rare_params": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.rare_instances": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.lower_parameters": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.lower_certified": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.rare_frontier_sharp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.lower_frontier_sharp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.refit_rate_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.separate_rate_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.refit_supremum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.separate_supremum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinaryFrontierModel.rare_supremum_original_form": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

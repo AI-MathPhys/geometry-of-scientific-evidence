@@ -1,0 +1,1159 @@
+{
+  "name": "binary_slack_split",
+  "stage": "PARTIAL",
+  "round": 11,
+  "source_sha256": "c17d3c4ca49e0bc2de9a201abd1107db11755b4572ffa01199619c71250eff6e",
+  "review": {
+    "verdict": "PARTIAL",
+    "theorems": [
+      "BinarySlack.core",
+      "BinarySlack.upgrade",
+      "BinarySlack.rate_refinement",
+      "BinarySlack.mixture_facts",
+      "BinarySlack.separate_feasible",
+      "BinarySlack.separate_numeric",
+      "BinarySlack.separate_upper",
+      "BinarySlack.separate_ratio",
+      "BinarySlack.refit_feasible",
+      "BinarySlack.refit_numeric",
+      "BinarySlack.refit_exact",
+      "BinarySlack.refit_upper",
+      "BinarySlack.refit_ratio",
+      "BinarySlack.refit_account",
+      "BinarySlack.separate_account",
+      "BinarySlack.fam_optima",
+      "BinarySlack.fam_best",
+      "BinarySlack.famE_refit",
+      "BinarySlack.famE_decoder",
+      "BinarySlack.fam_separate_lower",
+      "BinarySlack.fam_refit_lower",
+      "BinarySlack.limit_dl",
+      "BinarySlack.separate_sup",
+      "BinarySlack.refit_ratio_lower",
+      "BinarySlack.refit_sup",
+      "BinarySlack.refit_sixteen",
+      "BinarySlack.pi_marginal",
+      "BinarySlack.branch_coupling",
+      "BinarySlack.coupling_unassisted",
+      "BinarySlack.coupling_compulsory",
+      "BinarySlack.kernel_coupling",
+      "BinarySlack.info_pos",
+      "BinarySlack.info_refit_feasible",
+      "BinarySlack.info_numeric",
+      "BinarySlack.info_ceiling",
+      "BinarySlack.info_ratio",
+      "BinarySlack.cap_events",
+      "BinarySlack.info_refit_slice",
+      "BinarySlack.identical_reduction",
+      "BinarySlack.identical_unassisted",
+      "BinarySlack.identical_compulsory",
+      "BinarySlack.identical_joint",
+      "BinarySlack.identical_optima",
+      "BinarySlack.identical_refit"
+    ],
+    "coverage": "The private-lottery encoding permits arbitrary binary questions, full completion, overlapping acceptable sets and unrestricted decoder refitting. Both branch floors and questionwise domination by one compulsory lottery are explicit. Assuming Optima, core and the mixture results establish positivity, the rate refinement, feasible upper bounds and exact joint-rate recovery when η≥jy. The modified family proves the decoder excess inequality, finite lower bounds and limiting arguments. separate_sup establishes the exact least upper bound 2/(1+4η/3) for 0≤η≤1/256. refit_sup establishes both square-root bounds for η=e² and 0≤e≤1/16, including zero. Both ratio sets use infimal feasible rates. refit_sixteen verifies j=1/17 and q≥7/102 for the modified family. Substantive new progress establishes the informative-law control. pi_marginal proves a product-weight identity, branch_coupling establishes existence of measures with prescribed marginals including zero mass, and kernel_coupling preserves constant purchase rates and conditional successes. info_ceiling and info_ratio prove the proposed ceiling for every positive η under InfoOptima and finite observations. info_refit_slice transfers coupled commitments to conditional caps. Under identical finite observation laws, identical_reduction preserves costs, branch contributions and question masses, while identical_optima and identical_refit establish two-way equivalence of the encoded optima and refitted rates.",
+    "advanced": true,
+    "remaining": "General finite-instance attainment remains unproved. Optima and InfoOptima assume the standalone maxima and joint minimum, while the envelope definitions use infima without establishing separate and refitted minima. No observation-dependent separate-rate set and corresponding two-way equality are established. The observation results require finite observation types. The original X/Y family and its extension with n/2 Z pairs, 3n/8+1 active pairs and independently selectable endpoints remain unverified. The checked family instead has n Z pairs, 3n/4+2 active pairs and a shared endpoint bit. Consequently the original n=16 check, the weighted (20,21,71) decoder certificate and the attaining policy proving Rη=365/4828 remain open. The numerical mixture statements provide existential weights without asserting the specified allocation formulas. The indexed prior theorems share the toolchain but supply no applicable proof of these missing results.",
+    "next_step": "Formalize the original n=16 instance using permutations of sixteen X actions and eight Z pairs, seven active pairs and an independently selectable endpoint function. Prove the four refined decoder cases and apply refit_account with weights (20,21,71) to derive q≥365/4828. Construct the compulsory XX, XY and ZZ lottery with masses 15/4828, 26/4828 and 4787/4828, verify the refitted purchase masses and statewise guarantees, and conclude IsLeast at 365/4828. For general attainment, aggregate arbitrary private lotteries onto the finite type of deterministic plans and prove compactness of the closed feasible weight sets."
+  },
+  "kernel": {
+    "passed": true,
+    "theorems": [
+      "CalibrationDecision.law_apply",
+      "CalibrationDecision.thinning",
+      "CalibrationDecision.question_mass",
+      "CalibrationDecision.split_success",
+      "CalibrationDecision.dual_bound",
+      "CalibrationDecision.refit_witness_threshold",
+      "CalibrationDecision.prod_weight_sum",
+      "CalibrationDecision.marg1",
+      "CalibrationDecision.iid_purchase",
+      "BinarySlack.cancel_pos",
+      "BinarySlack.rate_refinement",
+      "BinarySlack.two_action",
+      "BinarySlack.unpaid_action",
+      "BinarySlack.upgrade",
+      "BinarySlack.mixture_facts",
+      "BinarySlack.core",
+      "BinarySlack.separate_feasible",
+      "BinarySlack.separate_numeric",
+      "BinarySlack.separate_upper",
+      "BinarySlack.separate_ratio",
+      "BinarySlack.refit_feasible",
+      "BinarySlack.refit_numeric",
+      "BinarySlack.refit_exact",
+      "BinarySlack.refit_upper",
+      "BinarySlack.refit_ratio",
+      "BinarySlack.card_real_pos",
+      "BinarySlack.mean_mono",
+      "BinarySlack.mean_const",
+      "BinarySlack.mean_floor",
+      "BinarySlack.mean_ceil",
+      "BinarySlack.mean_add",
+      "BinarySlack.mean_sum",
+      "BinarySlack.mean_one_sub",
+      "BinarySlack.mean_prod",
+      "BinarySlack.mean_fst",
+      "BinarySlack.mean_snd",
+      "BinarySlack.uni_indep",
+      "BinarySlack.mean_two",
+      "BinarySlack.avgHit_le_one",
+      "BinarySlack.avg_paid",
+      "BinarySlack.avg_split",
+      "BinarySlack.regroup",
+      "BinarySlack.regroup_le",
+      "BinarySlack.refit_account",
+      "BinarySlack.separate_account",
+      "BinarySlack.perm_single",
+      "BinarySlack.mean_perm",
+      "BinarySlack.sum_one_special",
+      "BinarySlack.perm_pair",
+      "BinarySlack.gx_reject",
+      "BinarySlack.count_lt",
+      "BinarySlack.sum_gx",
+      "BinarySlack.pair_reject",
+      "BinarySlack.mean_X",
+      "BinarySlack.mean_ite",
+      "BinarySlack.mean_Z",
+      "BinarySlack.famK_pos",
+      "BinarySlack.famK_le",
+      "BinarySlack.famK_real_le",
+      "BinarySlack.famK_real_ge",
+      "BinarySlack.famK_some",
+      "BinarySlack.famK_none",
+      "BinarySlack.famAcc_nonempty",
+      "BinarySlack.ite_dec",
+      "BinarySlack.ite_and_mul",
+      "BinarySlack.fam_hit_X",
+      "BinarySlack.fam_hit_Y",
+      "BinarySlack.fam_hit_Z",
+      "BinarySlack.four_pos_real",
+      "BinarySlack.dl_eq",
+      "BinarySlack.dl_nonneg",
+      "BinarySlack.two_le_real",
+      "BinarySlack.dl_le",
+      "BinarySlack.cast_four",
+      "BinarySlack.cell_X",
+      "BinarySlack.cell_Y",
+      "BinarySlack.cell_Z_le",
+      "BinarySlack.cell_some_le",
+      "BinarySlack.cell_any_le",
+      "BinarySlack.cell2_comm",
+      "BinarySlack.cell2_XX",
+      "BinarySlack.cell2_XZ",
+      "BinarySlack.cell2_sum",
+      "BinarySlack.cell2_le",
+      "BinarySlack.avg_two",
+      "BinarySlack.hit_union",
+      "BinarySlack.avg_le_cell2",
+      "BinarySlack.bool_drop",
+      "BinarySlack.avg_drop",
+      "BinarySlack.one_Y",
+      "BinarySlack.isY_true",
+      "BinarySlack.bd_true",
+      "BinarySlack.bd_false",
+      "BinarySlack.cell_le_bd",
+      "BinarySlack.fam_table",
+      "BinarySlack.fam_free",
+      "BinarySlack.align",
+      "BinarySlack.align_B",
+      "BinarySlack.fam_decoder",
+      "BinarySlack.fam_best",
+      "BinarySlack.jm_eq",
+      "BinarySlack.jm_pos",
+      "BinarySlack.jm_le",
+      "BinarySlack.uni_total",
+      "BinarySlack.fam_x_mem",
+      "BinarySlack.fam_free_opt",
+      "BinarySlack.fam_A_le",
+      "BinarySlack.fam_paid_opt",
+      "BinarySlack.yPol_some",
+      "BinarySlack.fam_joint_opt",
+      "BinarySlack.fam_optima",
+      "BinarySlack.separate_nonneg",
+      "BinarySlack.refit_nonneg",
+      "BinarySlack.fam_separate_lower",
+      "BinarySlack.fam_refit_lower",
+      "BinarySlack.limit_dl",
+      "BinarySlack.separate_sup",
+      "BinarySlack.refit_ratio_upper",
+      "BinarySlack.fam_refit_member",
+      "BinarySlack.refit_ratio_lower",
+      "BinarySlack.refit_sup",
+      "BinarySlack.uni_free",
+      "BinarySlack.uni_paid",
+      "BinarySlack.famE_nonneg",
+      "BinarySlack.famE_refit",
+      "BinarySlack.famE_decoder",
+      "BinarySlack.refit_sixteen",
+      "BinarySlack.law_mono",
+      "BinarySlack.law_const",
+      "BinarySlack.law_comb",
+      "BinarySlack.law_shift",
+      "BinarySlack.law_same",
+      "BinarySlack.law_nonempty",
+      "BinarySlack.kernel_nonneg",
+      "BinarySlack.coupled_nonneg",
+      "BinarySlack.coupled_le_one",
+      "BinarySlack.coupled_mix",
+      "BinarySlack.coupled_eq_kernel",
+      "BinarySlack.pi_marginal",
+      "BinarySlack.branch_coupling",
+      "BinarySlack.coupling_unassisted",
+      "BinarySlack.coupling_compulsory",
+      "BinarySlack.jointC_pw_inl",
+      "BinarySlack.jointC_pw_inr",
+      "BinarySlack.jointC_fw_inl",
+      "BinarySlack.jointC_fw_inr",
+      "BinarySlack.kernel_coupling",
+      "BinarySlack.fw_le_w",
+      "BinarySlack.freeOnly_value",
+      "BinarySlack.info_unpaid",
+      "BinarySlack.info_pos",
+      "BinarySlack.floor_numeric",
+      "BinarySlack.commit_numeric",
+      "BinarySlack.cap_numeric",
+      "BinarySlack.info_refit_feasible",
+      "BinarySlack.info_numeric",
+      "BinarySlack.ceiling_form",
+      "BinarySlack.info_ceiling",
+      "BinarySlack.info_refit_nonneg",
+      "BinarySlack.info_ratio",
+      "BinarySlack.and_ite",
+      "BinarySlack.ind_nonneg",
+      "BinarySlack.purchased_sum",
+      "BinarySlack.cap_events",
+      "BinarySlack.slice_value",
+      "BinarySlack.info_refit_slice",
+      "BinarySlack.sum_flat",
+      "BinarySlack.scale_ite",
+      "BinarySlack.scale_ite_free",
+      "BinarySlack.flatten_cost",
+      "BinarySlack.flatten_unpaid",
+      "BinarySlack.flatten_paid",
+      "BinarySlack.flatten_value",
+      "BinarySlack.flatten_purchased",
+      "BinarySlack.flatten_law",
+      "BinarySlack.flatten_const_cost",
+      "BinarySlack.identical_reduction",
+      "BinarySlack.identical_unassisted",
+      "BinarySlack.identical_compulsory",
+      "BinarySlack.identical_joint",
+      "BinarySlack.identical_optima",
+      "BinarySlack.spread_value",
+      "BinarySlack.identical_refit"
+    ],
+    "axioms": {
+      "CalibrationDecision.law_apply": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.thinning": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.question_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.split_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.dual_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.refit_witness_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.prod_weight_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.marg1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.iid_purchase": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.cancel_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.rate_refinement": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.two_action": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.unpaid_action": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.upgrade": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.mixture_facts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.core": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.separate_feasible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.separate_numeric": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.separate_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.separate_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.refit_feasible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.refit_numeric": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.refit_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.refit_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.refit_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.card_real_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.mean_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.mean_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.mean_floor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.mean_ceil": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.mean_add": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.mean_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.mean_one_sub": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.mean_prod": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.mean_fst": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.mean_snd": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.uni_indep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.mean_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.avgHit_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.avg_paid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.avg_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.regroup": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.regroup_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.refit_account": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.separate_account": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.perm_single": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.mean_perm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.sum_one_special": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.perm_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.gx_reject": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.count_lt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.sum_gx": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.pair_reject": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.mean_X": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.mean_ite": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.mean_Z": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.famK_pos": [
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.famK_le": [
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.famK_real_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.famK_real_ge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.famK_some": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.famK_none": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.famAcc_nonempty": [
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.ite_dec": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.ite_and_mul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.fam_hit_X": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.fam_hit_Y": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.fam_hit_Z": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.four_pos_real": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.dl_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.dl_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.two_le_real": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.dl_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.cast_four": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.cell_X": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.cell_Y": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.cell_Z_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.cell_some_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.cell_any_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.cell2_comm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.cell2_XX": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.cell2_XZ": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.cell2_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.cell2_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.avg_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.hit_union": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.avg_le_cell2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.bool_drop": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.avg_drop": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.one_Y": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.isY_true": [
+        "propext"
+      ],
+      "BinarySlack.bd_true": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.bd_false": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.cell_le_bd": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.fam_table": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.fam_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.align": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.align_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.fam_decoder": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.fam_best": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.jm_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.jm_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.jm_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.uni_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.fam_x_mem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.fam_free_opt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.fam_A_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.fam_paid_opt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.yPol_some": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.fam_joint_opt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.fam_optima": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.separate_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.refit_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.fam_separate_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.fam_refit_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.limit_dl": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.separate_sup": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.refit_ratio_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.fam_refit_member": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.refit_ratio_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.refit_sup": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.uni_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.uni_paid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.famE_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.famE_refit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.famE_decoder": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.refit_sixteen": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.law_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.law_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.law_comb": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.law_shift": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.law_same": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.law_nonempty": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.kernel_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.coupled_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.coupled_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.coupled_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.coupled_eq_kernel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.pi_marginal": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.branch_coupling": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.coupling_unassisted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.coupling_compulsory": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.jointC_pw_inl": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.jointC_pw_inr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.jointC_fw_inl": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.jointC_fw_inr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.kernel_coupling": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.fw_le_w": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.freeOnly_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.info_unpaid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.info_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.floor_numeric": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.commit_numeric": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.cap_numeric": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.info_refit_feasible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.info_numeric": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.ceiling_form": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.info_ceiling": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.info_refit_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.info_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.and_ite": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.ind_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.purchased_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.cap_events": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.slice_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.info_refit_slice": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.sum_flat": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.scale_ite": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.scale_ite_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.flatten_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.flatten_unpaid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.flatten_paid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.flatten_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.flatten_purchased": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.flatten_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.flatten_const_cost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.identical_reduction": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.identical_unassisted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.identical_compulsory": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.identical_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.identical_optima": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.spread_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "BinarySlack.identical_refit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

@@ -1,0 +1,2305 @@
+{
+  "name": "noisy_refit_transition",
+  "stage": "VERIFIED",
+  "round": 16,
+  "source_sha256": "bc053f8da51d70267b3e1ec411444d2226d4896b3efbfe7b0dd39019f9760a1f",
+  "review": {
+    "verdict": "EXACT",
+    "theorems": [
+      "NoisyRefit.exists_weak_coloring",
+      "NoisyRefit.exists_coupled_question",
+      "NoisyRefit.prodLaw_fst",
+      "NoisyRefit.prodLaw_snd",
+      "NoisyRefit.prodLaw_lottery",
+      "NoisyRefit.planLoss_le",
+      "NoisyRefit.repair_thinning",
+      "NoisyRefit.coupled_repair",
+      "NoisyRefit.optRisk_attained",
+      "NoisyRefit.refitRisk_sandwich",
+      "NoisyRefit.full_review_equivalence",
+      "NoisyRefit.full_review_optimum",
+      "NoisyRefit.pair_constraints",
+      "NoisyRefit.pair_of_refit",
+      "NoisyRefit.refit_attained",
+      "NoisyRefit.noiseless_refit_value",
+      "NoisyRefit.eight_law",
+      "NoisyRefit.eight_prior",
+      "NoisyRefit.eight_noiseRate",
+      "NoisyRefit.eight_obsMass",
+      "NoisyRefit.eight_classErr",
+      "NoisyRefit.eight_buyRate",
+      "NoisyRefit.free_baseline",
+      "NoisyRefit.a_full",
+      "NoisyRefit.a_half",
+      "NoisyRefit.review_dual",
+      "NoisyRefit.half_dual",
+      "NoisyRefit.sep_thin",
+      "NoisyRefit.full_attains",
+      "NoisyRefit.full_review_value",
+      "NoisyRefit.unrestricted_half_attains",
+      "NoisyRefit.half_review_value",
+      "NoisyRefit.exact_refit_attains",
+      "NoisyRefit.exact_refit_value",
+      "NoisyRefit.positive_noise_gap",
+      "NoisyRefit.zero_noise_gap",
+      "NoisyRefit.noisy_refit_discontinuity",
+      "NoisyRefit.slackReview_eligible",
+      "NoisyRefit.slack_thin",
+      "NoisyRefit.slack_endpoint_attains",
+      "NoisyRefit.refit_mix",
+      "NoisyRefit.slack_curve_attains",
+      "NoisyRefit.slack_curve_floor",
+      "NoisyRefit.slack_value_above",
+      "NoisyRefit.slack_curve_value",
+      "NoisyRefit.policy_equalization",
+      "NoisyRefit.refit_optimizer_equalized",
+      "NoisyRefit.zero_excess_safeguard",
+      "NoisyRefit.refit_construct",
+      "NoisyRefit.repair_weight",
+      "NoisyRefit.repair_mean",
+      "NoisyRefit.refit_continuity_margin",
+      "NoisyRefit.refit_continuity_safeguard",
+      "NoisyRefit.refit_continuity_mixed",
+      "NoisyRefit.refit_continuity_uniform",
+      "NoisyRefit.refit_uniform_limit",
+      "NoisyRefit.noisy_refit_transition",
+      "NoisyRefit.noisy_refit_transition_attained"
+    ],
+    "coverage": "The real-valued model faithfully represents finite classification, positive priors and mean weights, arbitrary conditional joint observation-response laws, compulsory decisions, randomized observation-dependent binary questions and decoders, expected budgets, and question-specific thinning under the unchanged mean ceiling. The product-law results establish a sufficient independent coupling with the required marginals. Common coloring and coupled_repair establish simultaneous classwise loss control, purchase preservation and thinning. Both directions of full-review equivalence, attainment of both feasible optimization problems, policy inclusion and attained noiseless equality R₀(b)=C(b) are checked. The eight-class instance has the specified fixed observation law, uniform prior, exact classwise noise and optimal free mean error 445/640. Policy-level dual bounds and explicit feasible witnesses establish F=79/160, C(1/2)=11/20 and R₀(1/2)=157/280 for positive noise, including strict nonsaturation. The formal construction uses a fixed opposite pair at each c observation, achieving the same required class errors as the written randomized construction. Matching lower bounds, endpoint attainment and feasible mixtures prove the entire gap (3/280) max(0,1−320δ/ε) for every 0<ε≤1 and δ≥0. The gap is 3/280 arbitrarily close to zero noise and vanishes at zero. Equalization and zero-excess safeguard witnesses cover the attaining policies. The continuity results establish the two-margin bound, the free-rule repair L(T)=ε(μ+T₀−T)/(μ+ε), the mixed regime and uniform convergence with radius η/(1+1/μ) at fixed μ>0. The stated margin conditions remain explicit hypotheses. No indexed prior theorem is needed. The previous checked version already covered these obligations, and no substantive new result appears.",
+    "advanced": false,
+    "remaining": "none",
+    "next_step": "none"
+  },
+  "kernel": {
+    "passed": true,
+    "theorems": [
+      "CalibrationDecision.law_apply",
+      "CalibrationDecision.thinning",
+      "CalibrationDecision.question_mass",
+      "CalibrationDecision.split_success",
+      "CalibrationDecision.dual_bound",
+      "CalibrationDecision.refit_witness_threshold",
+      "CalibrationDecision.prod_weight_sum",
+      "CalibrationDecision.marg1",
+      "CalibrationDecision.iid_purchase",
+      "NoisyRefit.bool_ne_of_true_false",
+      "NoisyRefit.exists_common_coloring",
+      "NoisyRefit.exists_weak_coloring",
+      "NoisyRefit.recolor_left",
+      "NoisyRefit.recolor_right",
+      "NoisyRefit.recolor_correct",
+      "NoisyRefit.range_two",
+      "NoisyRefit.compatibility_pointwise",
+      "NoisyRefit.noisy_recoloring_pointwise",
+      "NoisyRefit.nonseparating_at_most_one",
+      "NoisyRefit.bool_third",
+      "NoisyRefit.separating_question_costs_noise",
+      "NoisyRefit.separating_question_loses_half_noise",
+      "NoisyRefit.h_odd_pair_identified",
+      "NoisyRefit.h_even_pair_identified",
+      "NoisyRefit.a1_full_question",
+      "NoisyRefit.a2_full_question",
+      "NoisyRefit.a1_slack_question",
+      "NoisyRefit.a2_slack_question",
+      "NoisyRefit.full_review_A_bound",
+      "NoisyRefit.full_review_slack_bound",
+      "NoisyRefit.half_budget_upper_bound",
+      "NoisyRefit.unrestricted_half_budget_bound",
+      "NoisyRefit.exact_refit_half_budget_bound",
+      "NoisyRefit.slack_refit_half_budget_bound",
+      "NoisyRefit.unrestricted_policy_arithmetic",
+      "NoisyRefit.exact_refit_policy_arithmetic",
+      "NoisyRefit.slack_construction_arithmetic",
+      "NoisyRefit.slack_construction_thinning",
+      "NoisyRefit.gap_formula",
+      "NoisyRefit.mean_safeguard_arithmetic",
+      "NoisyRefit.safeguard_mean",
+      "NoisyRefit.safeguard_worst",
+      "NoisyRefit.wsum_le",
+      "NoisyRefit.wsum_add",
+      "NoisyRefit.wsum_le_add",
+      "NoisyRefit.indicator_le",
+      "NoisyRefit.indicator_le_one",
+      "NoisyRefit.indicator_true",
+      "NoisyRefit.recolorDec_eq",
+      "NoisyRefit.full_recolor_noisy",
+      "NoisyRefit.plan_recolor_noisy",
+      "NoisyRefit.exists_coupled_question",
+      "NoisyRefit.classSuccess_le_add_noise",
+      "NoisyRefit.coupled_refit_classwise",
+      "NoisyRefit.coupled_refit_noiseless",
+      "NoisyRefit.coupled_refit_noise_bound",
+      "NoisyRefit.purchased_mass_dominated",
+      "NoisyRefit.worst_constraint_mono",
+      "NoisyRefit.mean_constraint_mono",
+      "NoisyRefit.noiseless_refit_sufficiency",
+      "NoisyRefit.noiseless_refit_levels",
+      "NoisyRefit.pushLaw_sum",
+      "NoisyRefit.pushLaw_lottery",
+      "NoisyRefit.mixLaw_sum",
+      "NoisyRefit.mixLaw_lottery",
+      "NoisyRefit.prodLaw_fst",
+      "NoisyRefit.prodLaw_snd",
+      "NoisyRefit.prodLaw_lottery",
+      "NoisyRefit.expect_push",
+      "NoisyRefit.expect_mix",
+      "NoisyRefit.expect_mono",
+      "NoisyRefit.expect_add_const",
+      "NoisyRefit.expect_fst",
+      "NoisyRefit.expect_snd",
+      "NoisyRefit.mixPush_sum",
+      "NoisyRefit.mixPush_same",
+      "NoisyRefit.expectMix_same",
+      "NoisyRefit.repair_bound",
+      "NoisyRefit.miss_eq_zero",
+      "NoisyRefit.miss_eq_one",
+      "NoisyRefit.miss_nonneg",
+      "NoisyRefit.miss_le_one",
+      "NoisyRefit.miss_transfer",
+      "NoisyRefit.problem_nonempty",
+      "NoisyRefit.planLoss_nonneg",
+      "NoisyRefit.planLoss_le_mass",
+      "NoisyRefit.classErr_nonneg",
+      "NoisyRefit.classErr_le_one",
+      "NoisyRefit.planLoss_le",
+      "NoisyRefit.recolorFull_act",
+      "NoisyRefit.recolorPlan_act",
+      "NoisyRefit.ind_and_le",
+      "NoisyRefit.repair_thinning",
+      "NoisyRefit.coupled_repair",
+      "NoisyRefit.closed_forall",
+      "NoisyRefit.closed_and",
+      "NoisyRefit.lottery_le_one",
+      "NoisyRefit.levelRegion_closed",
+      "NoisyRefit.lottery_min",
+      "NoisyRefit.optRisk_attained",
+      "NoisyRefit.optRisk_nonneg",
+      "NoisyRefit.refitRisk_sandwich",
+      "NoisyRefit.wmean_repair",
+      "NoisyRefit.refit_construct",
+      "NoisyRefit.refit_continuity_margin",
+      "NoisyRefit.noiseless_refit_value",
+      "NoisyRefit.free_feasible",
+      "NoisyRefit.repair_weight",
+      "NoisyRefit.repair_mean",
+      "NoisyRefit.repairCost_uniform",
+      "NoisyRefit.refit_continuity_safeguard",
+      "NoisyRefit.refit_continuity_mixed",
+      "NoisyRefit.refit_continuity_uniform",
+      "NoisyRefit.continuous_sum_real",
+      "NoisyRefit.avg_six",
+      "NoisyRefit.avg_range",
+      "NoisyRefit.sum_ite_mul",
+      "NoisyRefit.ite_nonneg_real",
+      "NoisyRefit.sum_labels",
+      "NoisyRefit.sum_obs",
+      "NoisyRefit.noiseHalf_bounds",
+      "NoisyRefit.channel_nonneg",
+      "NoisyRefit.obsLaw_nonneg",
+      "NoisyRefit.channel_sum",
+      "NoisyRefit.obs_row",
+      "NoisyRefit.law_total",
+      "NoisyRefit.eighth_sum",
+      "NoisyRefit.eight_law_sum",
+      "NoisyRefit.eight_planLoss",
+      "NoisyRefit.eight_obsMass",
+      "NoisyRefit.eight_classErr",
+      "NoisyRefit.eight_buyRate",
+      "NoisyRefit.expand_A",
+      "NoisyRefit.expand_B",
+      "NoisyRefit.err_A",
+      "NoisyRefit.err_B",
+      "NoisyRefit.miss_two",
+      "NoisyRefit.miss_three",
+      "NoisyRefit.miss_four",
+      "NoisyRefit.miss_two_slots",
+      "NoisyRefit.paid_cases",
+      "NoisyRefit.paid_range",
+      "NoisyRefit.qLoss_ge",
+      "NoisyRefit.qLoss_nonneg",
+      "NoisyRefit.slot_free",
+      "NoisyRefit.qLoss_clean",
+      "NoisyRefit.slots_three",
+      "NoisyRefit.slots_four",
+      "NoisyRefit.splitB_range",
+      "NoisyRefit.sepPaid_range",
+      "NoisyRefit.a_half",
+      "NoisyRefit.a_full",
+      "NoisyRefit.review_lower",
+      "NoisyRefit.half_lower",
+      "NoisyRefit.full_budget_floor",
+      "NoisyRefit.half_budget_floor",
+      "NoisyRefit.asPlan_lottery",
+      "NoisyRefit.asPlan_err",
+      "NoisyRefit.sep_thin",
+      "NoisyRefit.refit_half_lower",
+      "NoisyRefit.if_pos",
+      "NoisyRefit.if_neg",
+      "NoisyRefit.eight_law",
+      "NoisyRefit.eight_prior",
+      "NoisyRefit.splitB_zero",
+      "NoisyRefit.splitB_one",
+      "NoisyRefit.eight_noiseRate",
+      "NoisyRefit.obsPush_lottery",
+      "NoisyRefit.obsPush_avg",
+      "NoisyRefit.sum_bool_real",
+      "NoisyRefit.qLoss_zero",
+      "NoisyRefit.qLoss_le_one",
+      "NoisyRefit.full_zero_h",
+      "NoisyRefit.full_zero_a",
+      "NoisyRefit.full_zero_c",
+      "NoisyRefit.fullPolicy_lottery",
+      "NoisyRefit.fullPolicy_avg",
+      "NoisyRefit.full_err_A",
+      "NoisyRefit.full_err_B",
+      "NoisyRefit.wmean_le",
+      "NoisyRefit.full_attains",
+      "NoisyRefit.full_review_value",
+      "NoisyRefit.scaled_le",
+      "NoisyRefit.scaled_zero",
+      "NoisyRefit.free_flag",
+      "NoisyRefit.paid_free",
+      "NoisyRefit.paid_pair",
+      "NoisyRefit.paid_full_h",
+      "NoisyRefit.paid_full_c",
+      "NoisyRefit.free_zero",
+      "NoisyRefit.pair_zero_B",
+      "NoisyRefit.halfWt_nonneg",
+      "NoisyRefit.halfWt_sum",
+      "NoisyRefit.halfPolicy_lottery",
+      "NoisyRefit.half_avg_h",
+      "NoisyRefit.half_avg_a",
+      "NoisyRefit.half_avg_c",
+      "NoisyRefit.half_h_A",
+      "NoisyRefit.half_a_B",
+      "NoisyRefit.half_c_same",
+      "NoisyRefit.half_c_other",
+      "NoisyRefit.half_err_A",
+      "NoisyRefit.half_err_B",
+      "NoisyRefit.half_pay_h",
+      "NoisyRefit.half_pay_a",
+      "NoisyRefit.half_pay_c",
+      "NoisyRefit.half_buy",
+      "NoisyRefit.half_attains",
+      "NoisyRefit.unrestricted_half_attains",
+      "NoisyRefit.half_review_value",
+      "NoisyRefit.fullReview_lottery",
+      "NoisyRefit.full_flag",
+      "NoisyRefit.fullReview_avg",
+      "NoisyRefit.fullReview_err",
+      "NoisyRefit.full_eligible",
+      "NoisyRefit.askInd_nonneg",
+      "NoisyRefit.askInd_free",
+      "NoisyRefit.askInd_true",
+      "NoisyRefit.askMass_avg",
+      "NoisyRefit.fullAsk_avg",
+      "NoisyRefit.half_thin",
+      "NoisyRefit.exact_refit_attains",
+      "NoisyRefit.refit_floor",
+      "NoisyRefit.exact_refit_floor",
+      "NoisyRefit.exact_refit_value",
+      "NoisyRefit.positive_noise_gap",
+      "NoisyRefit.noiseHalf_le",
+      "NoisyRefit.zero_noise_gap",
+      "NoisyRefit.noisy_refit_discontinuity",
+      "NoisyRefit.qLoss_half",
+      "NoisyRefit.pos_odd_A",
+      "NoisyRefit.pos_even_A",
+      "NoisyRefit.pos_zero_B",
+      "NoisyRefit.paid_position",
+      "NoisyRefit.askInd_position",
+      "NoisyRefit.slackWt_nonneg",
+      "NoisyRefit.slackWt_sum",
+      "NoisyRefit.slackReview_lottery",
+      "NoisyRefit.slack_flag",
+      "NoisyRefit.slackReview_avg",
+      "NoisyRefit.slack_avg_h",
+      "NoisyRefit.slack_avg_a",
+      "NoisyRefit.slack_avg_c",
+      "NoisyRefit.slack_err_A",
+      "NoisyRefit.slack_err_B",
+      "NoisyRefit.slackReview_eligible",
+      "NoisyRefit.slackHalf_avg_h",
+      "NoisyRefit.slackHalf_avg_a",
+      "NoisyRefit.slackHalf_avg_c",
+      "NoisyRefit.slackHalf_nonneg",
+      "NoisyRefit.slackHalf_sum",
+      "NoisyRefit.slackHalf_lottery",
+      "NoisyRefit.slackHalf_err_A",
+      "NoisyRefit.slackHalf_err_B",
+      "NoisyRefit.slackHalf_buy",
+      "NoisyRefit.slackHalf_attains",
+      "NoisyRefit.slack_thin",
+      "NoisyRefit.slack_endpoint_attains",
+      "NoisyRefit.mix_le",
+      "NoisyRefit.mix_le_same",
+      "NoisyRefit.buyRate_mix",
+      "NoisyRefit.classErr_mix",
+      "NoisyRefit.fullErr_mix",
+      "NoisyRefit.askMass_mix",
+      "NoisyRefit.fullAsk_mix",
+      "NoisyRefit.refit_mix",
+      "NoisyRefit.refit_slack_mono",
+      "NoisyRefit.refit_value_of_bounds",
+      "NoisyRefit.slack_curve_attains",
+      "NoisyRefit.slack_curve_floor",
+      "NoisyRefit.slack_value_below",
+      "NoisyRefit.slack_value_above",
+      "NoisyRefit.slack_weight_range",
+      "NoisyRefit.slack_curve_value",
+      "NoisyRefit.eight_freeErr",
+      "NoisyRefit.free_err_A",
+      "NoisyRefit.free_err_B",
+      "NoisyRefit.free_mean",
+      "NoisyRefit.avg_miss_two",
+      "NoisyRefit.avg_miss_three",
+      "NoisyRefit.avg_miss_four",
+      "NoisyRefit.free_floor",
+      "NoisyRefit.freeLaw_avg",
+      "NoisyRefit.freeLaw_lottery",
+      "NoisyRefit.freeLaw_mean",
+      "NoisyRefit.free_baseline",
+      "NoisyRefit.noisy_refit_transition",
+      "NoisyRefit.toFull_act",
+      "NoisyRefit.toFull_loss",
+      "NoisyRefit.toFull_err",
+      "NoisyRefit.expect_zero",
+      "NoisyRefit.obsMass_nonneg",
+      "NoisyRefit.obsMass_sum",
+      "NoisyRefit.buyRate_le_one",
+      "NoisyRefit.full_review_equivalence",
+      "NoisyRefit.full_review_optimum",
+      "NoisyRefit.exists_recip",
+      "NoisyRefit.expect_scale",
+      "NoisyRefit.expect_abs_bound",
+      "NoisyRefit.expect_weighted",
+      "NoisyRefit.gapCost_none",
+      "NoisyRefit.gapCost_some",
+      "NoisyRefit.lottery_exact",
+      "NoisyRefit.wmean_expect",
+      "NoisyRefit.expect_at",
+      "NoisyRefit.avg_sub",
+      "NoisyRefit.pairLevel_mono",
+      "NoisyRefit.joint_ask",
+      "NoisyRefit.pair_constraints",
+      "NoisyRefit.pair_of_refit",
+      "NoisyRefit.refit_attained",
+      "NoisyRefit.avg_slots_three",
+      "NoisyRefit.avg_slots_four",
+      "NoisyRefit.avg_a_half",
+      "NoisyRefit.avg_a_full",
+      "NoisyRefit.eight_buy_expand",
+      "NoisyRefit.half_dual",
+      "NoisyRefit.half_equalized",
+      "NoisyRefit.half_optimizer_equalized",
+      "NoisyRefit.review_dual",
+      "NoisyRefit.review_A_equalized",
+      "NoisyRefit.full_optimizer_equalized",
+      "NoisyRefit.slack_weight_exists",
+      "NoisyRefit.refit_optimizer_equalized",
+      "NoisyRefit.sep_position",
+      "NoisyRefit.slack_review_equalized",
+      "NoisyRefit.full_policy_B",
+      "NoisyRefit.policy_equalization",
+      "NoisyRefit.zero_excess_pair",
+      "NoisyRefit.zero_excess_safeguard",
+      "NoisyRefit.freeErr_le_one",
+      "NoisyRefit.refit_uniform_limit",
+      "NoisyRefit.noisy_refit_transition_attained",
+      "NoisyRefit.option_cases",
+      "NoisyRefit.pair_cases",
+      "NoisyRefit.label_cases",
+      "NoisyRefit.bool_pair_cases",
+      "NoisyRefit.tight_four",
+      "NoisyRefit.tight_eight",
+      "NoisyRefit.full_policy_B_sum",
+      "NoisyRefit.le_of_scaled"
+    ],
+    "axioms": {
+      "CalibrationDecision.law_apply": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.thinning": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.question_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.split_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.dual_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.refit_witness_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.prod_weight_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.marg1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.iid_purchase": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.bool_ne_of_true_false": [],
+      "NoisyRefit.exists_common_coloring": [],
+      "NoisyRefit.exists_weak_coloring": [],
+      "NoisyRefit.recolor": [],
+      "NoisyRefit.recolor_left": [
+        "propext"
+      ],
+      "NoisyRefit.recolor_right": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.recolor_correct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.range_two": [],
+      "NoisyRefit.compatibility_pointwise": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.noisy_recoloring_pointwise": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.nonseparating_at_most_one": [],
+      "NoisyRefit.bool_third": [],
+      "NoisyRefit.separating_question_costs_noise": [],
+      "NoisyRefit.separating_question_loses_half_noise": [],
+      "NoisyRefit.Label": [],
+      "NoisyRefit.responses": [
+        "propext"
+      ],
+      "NoisyRefit.pairDecoder": [],
+      "NoisyRefit.sideA1": [
+        "propext"
+      ],
+      "NoisyRefit.sideA3": [
+        "propext"
+      ],
+      "NoisyRefit.sideA2": [
+        "propext"
+      ],
+      "NoisyRefit.slackA1": [
+        "propext"
+      ],
+      "NoisyRefit.slackA3": [
+        "propext"
+      ],
+      "NoisyRefit.h_odd_pair_identified": [
+        "propext"
+      ],
+      "NoisyRefit.h_even_pair_identified": [
+        "propext"
+      ],
+      "NoisyRefit.a1_full_question": [
+        "propext"
+      ],
+      "NoisyRefit.a2_full_question": [
+        "propext"
+      ],
+      "NoisyRefit.a1_slack_question": [
+        "propext"
+      ],
+      "NoisyRefit.a2_slack_question": [
+        "propext"
+      ],
+      "NoisyRefit.full_review_A_bound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.full_review_slack_bound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.half_budget_upper_bound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.unrestricted_half_budget_bound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.exact_refit_half_budget_bound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slack_refit_half_budget_bound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.unrestricted_policy_arithmetic": [
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.exact_refit_policy_arithmetic": [
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slack_construction_arithmetic": [
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slack_construction_thinning": [
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.gap_formula": [
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.mean_safeguard_arithmetic": [
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.safeguard_mean": [
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.safeguard_worst": [
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.wsum": [],
+      "NoisyRefit.wsum_le": [],
+      "NoisyRefit.wsum_add": [
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.wsum_le_add": [
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.indicator": [],
+      "NoisyRefit.indicator_le": [
+        "propext"
+      ],
+      "NoisyRefit.indicator_le_one": [
+        "propext"
+      ],
+      "NoisyRefit.indicator_true": [
+        "propext"
+      ],
+      "NoisyRefit.planOut": [],
+      "NoisyRefit.recolorDec": [],
+      "NoisyRefit.recolorDec_eq": [],
+      "NoisyRefit.full_recolor_noisy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.plan_recolor_noisy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.exists_coupled_question": [
+        "Classical.choice"
+      ],
+      "NoisyRefit.classSuccess": [],
+      "NoisyRefit.noiseMass": [],
+      "NoisyRefit.classSuccess_le_add_noise": [
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.coupled_refit_classwise": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.coupled_refit_noiseless": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.coupled_refit_noise_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.purchased_mass_dominated": [
+        "propext"
+      ],
+      "NoisyRefit.worst_constraint_mono": [],
+      "NoisyRefit.mean_constraint_mono": [],
+      "NoisyRefit.noiseless_refit_sufficiency": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.noiseless_refit_levels": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.expectCost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.IsLottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.pushLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.mixLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.prodLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.pushLaw_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.pushLaw_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.mixLaw_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.mixLaw_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.prodLaw_fst": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.prodLaw_snd": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.prodLaw_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.expect_push": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.expect_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.expect_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.expect_add_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.expect_fst": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.expect_snd": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.mixPush_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.mixPush_same": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.expectMix_same": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.repair_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.Problem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.miss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.miss_eq_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.miss_eq_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.miss_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.miss_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.miss_transfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.planAct": [],
+      "NoisyRefit.planLoss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.freeLoss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.noiseAt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.noiseRate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.obsMass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.classErr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.fullErr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.freeErr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.wmean": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.buyRate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.askMass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.fullAsk": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.Attains": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.optRisk": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.Eligible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.RefitAttains": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.refitRisk": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.problem_nonempty": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.planLoss_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.planLoss_le_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.classErr_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.classErr_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.planLoss_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.recolorFull": [],
+      "NoisyRefit.recolorPlan": [],
+      "NoisyRefit.recolorFull_act": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.recolorPlan_act": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.mapFull": [],
+      "NoisyRefit.mapFullFree": [],
+      "NoisyRefit.mapPlan": [],
+      "NoisyRefit.mapPlanFree": [],
+      "NoisyRefit.ind_and_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.repair_thinning": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.coupled_repair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.closed_forall": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.closed_and": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.lottery_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.LevelSet": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.levelRegion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.levelRegion_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.lottery_min": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.optRisk_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.optRisk_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.refitRisk_sandwich": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.wmean_repair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.refit_construct": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.refit_continuity_margin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.noiseless_refit_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.freePlan": [],
+      "NoisyRefit.free_feasible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.repairCost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.repair_weight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.repair_mean": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.repairCost_uniform": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.refit_continuity_safeguard": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.refit_continuity_mixed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.refit_continuity_uniform": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.continuous_sum_real": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.avgL": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.avg_six": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.avg_range": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.sum_ite_mul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.ite_nonneg_real": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.sum_labels": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.sum_obs": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.noiseHalf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.channel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.obsLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.obsWt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.noiseHalf_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.channel_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.obsLaw_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.channel_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.obs_row": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.law_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.eighth_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.eightClass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.qLoss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.paid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.eight_law_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.eight_planLoss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.eight_obsMass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.eight_classErr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.eight_buyRate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.expand_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.expand_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.err_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.err_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.miss_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.miss_three": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.miss_four": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.miss_two_slots": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.paid_cases": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.paid_range": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.qLoss_ge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.qLoss_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slot_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.qLoss_clean": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slots_three": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slots_four": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.splitB": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.sepPaid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.splitB_range": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.sepPaid_range": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.a_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.a_full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.review_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.half_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.full_budget_floor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.half_budget_floor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.asPlan": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.asPlan_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.asPlan_err": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.sep_thin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.refit_half_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.if_pos": [
+        "propext"
+      ],
+      "NoisyRefit.if_neg": [
+        "propext"
+      ],
+      "NoisyRefit.eight_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.eight_prior": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.splitB_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.splitB_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.eight_noiseRate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.obsPush": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.obsPush_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.obsPush_avg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.sum_bool_real": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.supportAsk": [],
+      "NoisyRefit.pairPlan": [],
+      "NoisyRefit.fullPlan": [],
+      "NoisyRefit.qLoss_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.qLoss_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.full_zero_h": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.full_zero_a": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.full_zero_c": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.fullPolicy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.fullPolicy_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.fullPolicy_avg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.full_err_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.full_err_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.wmean_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.full_attains": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.full_review_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.scaled_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.scaled_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.free_flag": [],
+      "NoisyRefit.paid_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.paid_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.paid_full_h": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.paid_full_c": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.free_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.pair_zero_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.halfWt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.halfPlan": [],
+      "NoisyRefit.halfPolicy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.halfWt_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.halfWt_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.halfPolicy_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.half_avg_h": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.half_avg_a": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.half_avg_c": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.half_h_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.half_a_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.half_c_same": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.half_c_other": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.half_err_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.half_err_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.half_pay_h": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.half_pay_a": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.half_pay_c": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.half_buy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.half_attains": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.unrestricted_half_attains": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.half_review_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.fullReview": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.fullReview_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.full_flag": [],
+      "NoisyRefit.fullReview_avg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.fullReview_err": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.full_eligible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.askInd": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.askInd_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.askInd_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.askInd_true": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.askMass_avg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.fullAsk_avg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.half_thin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.exact_refit_attains": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.refit_floor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.exact_refit_floor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.exact_refit_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.positive_noise_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.noiseHalf_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.zero_noise_gap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.noisy_refit_discontinuity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.posAsk": [],
+      "NoisyRefit.posPlan": [],
+      "NoisyRefit.qLoss_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.pos_odd_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.pos_even_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.pos_zero_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.paid_position": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.askInd_position": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slackPlan": [],
+      "NoisyRefit.slackWt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slackReview": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slackWt_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slackWt_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slackReview_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slack_flag": [],
+      "NoisyRefit.slackReview_avg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slack_avg_h": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slack_avg_a": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slack_avg_c": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slack_err_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slack_err_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slackReview_eligible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slackHalf": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slackHalf_avg_h": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slackHalf_avg_a": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slackHalf_avg_c": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slackHalf_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slackHalf_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slackHalf_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slackHalf_err_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slackHalf_err_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slackHalf_buy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slackHalf_attains": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slack_thin": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slack_endpoint_attains": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.mix_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.mix_le_same": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.buyRate_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.classErr_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.fullErr_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.askMass_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.fullAsk_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.refit_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.refit_slack_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.refit_value_of_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slack_curve_attains": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slack_curve_floor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slack_value_below": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slack_value_above": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slack_weight_range": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slack_curve_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.outMiss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.eight_freeErr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.free_err_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.free_err_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.free_mean": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.avg_miss_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.avg_miss_three": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.avg_miss_four": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.free_floor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.freeRule": [],
+      "NoisyRefit.freeLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.freeLaw_avg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.freeLaw_lottery": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.freeLaw_mean": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.free_baseline": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.noisy_refit_transition": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.toFull": [],
+      "NoisyRefit.toFull_act": [],
+      "NoisyRefit.toFull_loss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.toFull_err": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.expect_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.obsMass_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.obsMass_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.buyRate_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.full_review_equivalence": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.full_review_optimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.exists_recip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.expect_scale": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.expect_abs_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.expect_weighted": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.gapCost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.gapCost_none": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.gapCost_some": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.lottery_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.wmean_expect": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.expect_at": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.avg_sub": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.pairCost": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.pairLevel": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.pairLevel_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.joint_ask": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.pair_constraints": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.pair_of_refit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.refit_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.avg_slots_three": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.avg_slots_four": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.avg_a_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.avg_a_full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.eight_buy_expand": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.half_dual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.half_equalized": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.half_optimizer_equalized": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.review_dual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.review_A_equalized": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.full_optimizer_equalized": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slack_weight_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.refit_optimizer_equalized": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.sep_position": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.slack_review_equalized": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.full_policy_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.policy_equalization": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.zero_excess_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.zero_excess_safeguard": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.freeErr_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.refit_uniform_limit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.noisy_refit_transition_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.option_cases": [],
+      "NoisyRefit.pair_cases": [],
+      "NoisyRefit.label_cases": [],
+      "NoisyRefit.bool_pair_cases": [],
+      "NoisyRefit.tight_four": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.tight_eight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.full_policy_B_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "NoisyRefit.le_of_scaled": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

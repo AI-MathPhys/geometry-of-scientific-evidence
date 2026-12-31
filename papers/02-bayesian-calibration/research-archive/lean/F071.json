@@ -1,0 +1,1174 @@
+{
+  "name": "separate_slack_law",
+  "stage": "PARTIAL",
+  "round": 24,
+  "source_sha256": "2138b9048448c74116a5a072bfab6567cd36f4571fec1cf7dcefa143ca02f491",
+  "review": {
+    "verdict": "PARTIAL",
+    "theorems": [
+      "SeparateSlack.coin_success",
+      "SeparateSlack.joint_rule_eligible",
+      "SeparateSlack.complementary_threshold",
+      "SeparateSlack.eligible_or_large",
+      "SeparateSlack.clipped_conversion",
+      "SeparateSlack.eligible_conversion",
+      "SeparateSlack.eligible_minimum_ratio",
+      "SeparateSlack.threshold_ratio",
+      "SeparateSlack.threshold_dichotomy",
+      "SeparateSlack.separate_slack_law",
+      "SeparateSlack.rules_compact",
+      "SeparateSlack.image_compact",
+      "SeparateSlack.optima_attained",
+      "SeparateSlack.unpaid_mix",
+      "SeparateSlack.rates_attained",
+      "SeparateSlack.infima_are_minima",
+      "SeparateSlack.attained_slack_law",
+      "SeparateSlack.target_slack_law",
+      "SeparateSlack.low_slack_law",
+      "SeparateSlack.tight_unpaid_budget",
+      "SeparateSlack.tight_paid_budget",
+      "SeparateSlack.tight_unpaid_optimum",
+      "SeparateSlack.tight_paid_optimum",
+      "SeparateSlack.tight_joint_rate",
+      "SeparateSlack.tight_slack_rate",
+      "SeparateSlack.tight_lower",
+      "SeparateSlack.steep_unpaid_cap",
+      "SeparateSlack.steep_paid_cap",
+      "SeparateSlack.steep_paid_level",
+      "SeparateSlack.steep_joint_rate",
+      "SeparateSlack.steep_slack_rate",
+      "SeparateSlack.mixed_lower",
+      "SeparateSlack.steep_lower",
+      "SeparateSlack.fixed_target_law",
+      "SeparateSlack.low_target_law",
+      "SeparateSlack.square_root",
+      "SeparateSlack.interior_target_law",
+      "SeparateSlack.half_target_supremum",
+      "SeparateSlack.universal_supremum",
+      "SeparateSlack.unbounded_without_slack",
+      "SeparateSlack.saving_bound",
+      "SeparateSlack.saving_lower",
+      "SeparateSlack.saving_supremum",
+      "SeparateSlack.slack_vacuous",
+      "SeparateSlack.full_target_minima",
+      "SeparateSlack.pair_hit",
+      "SeparateSlack.plan_hit",
+      "SeparateSlack.bit_covers",
+      "SeparateSlack.bit_names_two",
+      "SeparateSlack.design_cap",
+      "SeparateSlack.tight_design_slack",
+      "SeparateSlack.library_lower",
+      "SeparateSlack.fixed_bit_supremum",
+      "SeparateSlack.free_bit_supremum",
+      "SeparateSlack.unpaid_budget",
+      "SeparateSlack.paid_budget",
+      "SeparateSlack.recorded_family_values",
+      "SeparateSlack.small_family_values"
+    ],
+    "coverage": "The experiment encoding permits arbitrary finite joint observation laws, retained free observations, compulsory randomized decisions and independent constant-rate purchasing. Compactness and attainment establish both branch optima and purchase minima. attained_slack_law proves 0<j≤s≤1, the proposed max(y,1−t+η)/η bound and the universal 1/η bound for η≤1. clipped_conversion verifies the explicit mixture and purchase rate with b=min(1,η/y), agreeing with the proposed coefficient when η≤y. The newly checked threshold_ratio removes the separate eligibility premise under the small-rate condition. threshold_dichotomy establishes both alternatives at attained minima for t<1, including j=1, with the sharper eligible-case ratio and the strict complementary threshold. full_target_minima newly establishes both minima equal to one at t=1 for every η≥0. interior_target_law proves both unrestricted fixed-target supremum branches, including t=η. Quantified finite witnesses establish sharpness without requiring supremum attainment. The universal ratio, half-target formula, unrestricted absolute-saving supremum, zero-slack divergence and equality for η≥1 are checked. Fixed and freely designed noiseless bits have the claimed B-regime and universal ratio suprema. The design encoding allows correlated question-decoder plans, while the product constructions implement a particular fixed-bit embedding. recorded_family_values establishes attained x=7801/16000, y=2001/4000, j=199/4001, s=39/43 and ratio 156039/8557 for the reconstructed 8000-state experiment. small_family_values establishes attained x=37/80, y=11/20, j=1/7 and s=3/7 for the reconstructed 40-state experiment.",
+    "advanced": true,
+    "remaining": "The section 4 independent-index construction remains entirely inside inactive comments. The checked steep family uses flagged observations and deterministic indices on duplicated B states. It establishes the unrestricted envelope through a different construction, leaving the proposed independent uniform index on each B_l, exact paid optimum y, common allocation inequalities, policy certificates and ordered limiting argument unverified for the stated family. mixed_lower does not require its witness to have paid optimum exactly y. The symbolic numerical-family optima and rate formulas remain inactive beyond the two concrete instances. The checked absolute-saving supremum does not preserve the fixed deterministic-bit restriction in its conclusion. Identity of either reconstruction with the omitted original observation table remains uncertifiable. Binary-only sharpness of C and a fixed-target absolute-saving formula are outside the claimed conclusions. None of the supplied prior theorem matches discharges these gaps.",
+    "next_step": "Kernel-check the independent-index experiment using states Fin L × Option (Fin M) and product samples Option Bool × Fin M. Prove a reusable expectation identity from the checked pair_sum and prod_split lemmas, then derive normalization and all four statewise success formulas, especially the uniform independent B_l expectation. Establish the shared allocation z and both paid average bounds together, construct the decoder attaining y, and derive the joint and slack-rate certificates. Prove the ordered parameter choices for every strict lower constant. Separately check the symbolic numerical-family formulas under their feasibility conditions and retain the fixed-bit predicate in the absolute-saving witnesses and supremum."
+  },
+  "kernel": {
+    "passed": true,
+    "theorems": [
+      "CalibrationDecision.law_apply",
+      "CalibrationDecision.thinning",
+      "CalibrationDecision.question_mass",
+      "CalibrationDecision.split_success",
+      "CalibrationDecision.dual_bound",
+      "CalibrationDecision.refit_witness_threshold",
+      "CalibrationDecision.prod_weight_sum",
+      "CalibrationDecision.marg1",
+      "CalibrationDecision.iid_purchase",
+      "SeparateSlack.coin_success",
+      "SeparateSlack.joint_rule_eligible",
+      "SeparateSlack.transfer",
+      "SeparateSlack.separate_slack_law",
+      "SeparateSlack.unpaid_budget",
+      "SeparateSlack.paid_budget",
+      "SeparateSlack.witness_values",
+      "SeparateSlack.recorded_family_values",
+      "SeparateSlack.positive_factor",
+      "SeparateSlack.cancel_le",
+      "SeparateSlack.cancel_lt",
+      "SeparateSlack.envelope",
+      "SeparateSlack.target_transfer",
+      "SeparateSlack.target_slack_law",
+      "SeparateSlack.ratio_mem",
+      "SeparateSlack.glb_exists",
+      "SeparateSlack.rates_exist",
+      "SeparateSlack.tightWt_nonneg",
+      "SeparateSlack.tightWt_total",
+      "SeparateSlack.tight_unpaid_A",
+      "SeparateSlack.tight_unpaid_B",
+      "SeparateSlack.tight_paid_A",
+      "SeparateSlack.tight_paid_B",
+      "SeparateSlack.rule_le_one",
+      "SeparateSlack.affine_sum",
+      "SeparateSlack.tight_unpaid_budget",
+      "SeparateSlack.tight_paid_budget",
+      "SeparateSlack.tightFree_isRule",
+      "SeparateSlack.tightPaid_isRule",
+      "SeparateSlack.tightFree_A",
+      "SeparateSlack.tightFree_B",
+      "SeparateSlack.tightPaid_A",
+      "SeparateSlack.tightPaid_B",
+      "SeparateSlack.tight_unpaid_optimum",
+      "SeparateSlack.tight_paid_optimum",
+      "SeparateSlack.tight_joint_rate",
+      "SeparateSlack.tight_slack_rate",
+      "SeparateSlack.ratio_compare",
+      "SeparateSlack.tight_ratio",
+      "SeparateSlack.tight_lower",
+      "SeparateSlack.fixed_target_supremum",
+      "SeparateSlack.half_target_supremum",
+      "SeparateSlack.universal_supremum",
+      "SeparateSlack.unbounded_without_slack",
+      "SeparateSlack.fin_sum",
+      "SeparateSlack.fin_floor",
+      "SeparateSlack.fin_bound",
+      "SeparateSlack.fin_constraint",
+      "SeparateSlack.exists_low",
+      "SeparateSlack.hit_point",
+      "SeparateSlack.hit_aim_A",
+      "SeparateSlack.hit_aim_B",
+      "SeparateSlack.split_aim",
+      "SeparateSlack.row_le_one",
+      "SeparateSlack.cell_le_one",
+      "SeparateSlack.column_le_one",
+      "SeparateSlack.steepWt_nonneg",
+      "SeparateSlack.steepWt_total",
+      "SeparateSlack.steep_unpaid_A",
+      "SeparateSlack.steep_unpaid_B",
+      "SeparateSlack.steep_paid_A",
+      "SeparateSlack.steep_paid_B",
+      "SeparateSlack.steep_unpaid_row",
+      "SeparateSlack.steep_unpaid_cap",
+      "SeparateSlack.steep_paid_cap",
+      "SeparateSlack.lastB_nonneg",
+      "SeparateSlack.lastB_total",
+      "SeparateSlack.steepBuy_isRule",
+      "SeparateSlack.steep_joint_rate",
+      "SeparateSlack.steep_slack_rate",
+      "SeparateSlack.steep_lower",
+      "SeparateSlack.fixed_target_law",
+      "SeparateSlack.low_slack_law",
+      "SeparateSlack.coordinate",
+      "SeparateSlack.sum_cont",
+      "SeparateSlack.floor_closed",
+      "SeparateSlack.compact_congr",
+      "SeparateSlack.rules_compact",
+      "SeparateSlack.image_compact",
+      "SeparateSlack.level_exists",
+      "SeparateSlack.some_rule",
+      "SeparateSlack.optima_attained",
+      "SeparateSlack.steep_paid_level",
+      "SeparateSlack.hit_cont",
+      "SeparateSlack.sure_self",
+      "SeparateSlack.sure_rule",
+      "SeparateSlack.steepRule_isRule",
+      "SeparateSlack.mixed_lower",
+      "SeparateSlack.low_target_law",
+      "SeparateSlack.square_root",
+      "SeparateSlack.interior_target_law",
+      "SeparateSlack.joint_compact",
+      "SeparateSlack.slack_compact",
+      "SeparateSlack.least_exists",
+      "SeparateSlack.rates_attained",
+      "SeparateSlack.glb_least",
+      "SeparateSlack.infima_are_minima",
+      "SeparateSlack.div_back",
+      "SeparateSlack.complementary_threshold",
+      "SeparateSlack.eligible_or_large",
+      "SeparateSlack.saving_mem",
+      "SeparateSlack.saving_bound",
+      "SeparateSlack.saving_lower",
+      "SeparateSlack.saving_supremum",
+      "SeparateSlack.attained_slack_law",
+      "SeparateSlack.slack_vacuous",
+      "SeparateSlack.full_target_rates",
+      "SeparateSlack.saving_parameters",
+      "SeparateSlack.unpaid_mix",
+      "SeparateSlack.cond_same",
+      "SeparateSlack.design_solvable",
+      "SeparateSlack.part_nonneg",
+      "SeparateSlack.keep_left",
+      "SeparateSlack.keep_right",
+      "SeparateSlack.point_mass",
+      "SeparateSlack.prod_split",
+      "SeparateSlack.pair_sum",
+      "SeparateSlack.pair_hit",
+      "SeparateSlack.plan_hit",
+      "SeparateSlack.plan_total",
+      "SeparateSlack.bit_covers",
+      "SeparateSlack.pick_bound",
+      "SeparateSlack.name_once",
+      "SeparateSlack.bit_names_two",
+      "SeparateSlack.design_cap",
+      "SeparateSlack.design_algebra",
+      "SeparateSlack.tight_design_slack",
+      "SeparateSlack.compact_rates",
+      "SeparateSlack.joint_positive",
+      "SeparateSlack.pair_bound",
+      "SeparateSlack.library_bound",
+      "SeparateSlack.library_slack_law",
+      "SeparateSlack.design_parameters",
+      "SeparateSlack.tight_design_lower",
+      "SeparateSlack.library_lower",
+      "SeparateSlack.fixed_bit_mem",
+      "SeparateSlack.free_bit_mem",
+      "SeparateSlack.fixed_bit_upper",
+      "SeparateSlack.free_bit_upper",
+      "SeparateSlack.fixed_bit_lower",
+      "SeparateSlack.free_bit_lower",
+      "SeparateSlack.sharp_supremum",
+      "SeparateSlack.fixed_bit_supremum",
+      "SeparateSlack.free_bit_supremum",
+      "SeparateSlack.both_groups",
+      "SeparateSlack.small_free",
+      "SeparateSlack.small_paid",
+      "SeparateSlack.small_values",
+      "SeparateSlack.tenth_nonneg",
+      "SeparateSlack.tenth_le_half",
+      "SeparateSlack.small_family_values",
+      "SeparateSlack.clipped_conversion",
+      "SeparateSlack.eligible_conversion",
+      "SeparateSlack.eligible_minimum_ratio",
+      "SeparateSlack.threshold_ratio",
+      "SeparateSlack.full_target_minima",
+      "SeparateSlack.threshold_dichotomy"
+    ],
+    "axioms": {
+      "CalibrationDecision.law_apply": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.thinning": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.question_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.split_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.dual_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.refit_witness_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.prod_weight_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.marg1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.iid_purchase": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.Experiment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.Experiment.ofJointLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.unpaidSet": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.paidSet": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.levels": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.jointRates": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.slackRates": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.coin_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.joint_rule_eligible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.transfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.separate_slack_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.unpaid_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.paid_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.witness_values": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.recorded_family_values": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.positive_factor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.cancel_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.cancel_lt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.envelope": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.target_transfer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.target_slack_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.ratios": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.ratio_mem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.glb_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.rates_exist": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.Admissible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.tight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.tightWt_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.tightWt_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.tight_unpaid_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.tight_unpaid_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.tight_paid_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.tight_paid_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.rule_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.affine_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.tight_unpaid_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.tight_paid_budget": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.tightFree_isRule": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.tightPaid_isRule": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.tightFree_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.tightFree_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.tightPaid_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.tightPaid_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.tight_unpaid_optimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.tight_paid_optimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.tight_joint_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.tight_slack_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.ratio_compare": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.tight_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.tight_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.fixed_target_supremum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.half_target_supremum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.universal_supremum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.unbounded_without_slack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.fin_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.fin_floor": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.fin_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.fin_constraint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.exists_low": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.hit_point": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.hit_aim_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.hit_aim_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.split_aim": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.row_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.cell_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.column_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.Mixing": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.steep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.steepWt_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.steepWt_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.steep_unpaid_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.steep_unpaid_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.steep_paid_A": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.steep_paid_B": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.steep_unpaid_row": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.steep_unpaid_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.steep_paid_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.lastB_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.lastB_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.steepBuy_isRule": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.steep_joint_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.steep_slack_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.steep_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.fixed_target_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.low_slack_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.coordinate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.sum_cont": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.floor_closed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.compact_congr": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.rules_compact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.image_compact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.level_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.some_rule": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.optima_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.steep_paid_level": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.hit_cont": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.sure_self": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.sure_rule": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.steepRule_isRule": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.mixed_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.low_target_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.square_root": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.interior_target_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.joint_compact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.slack_compact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.least_exists": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.rates_attained": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.glb_least": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.infima_are_minima": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.div_back": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.complementary_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.eligible_or_large": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.savings": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.saving_mem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.saving_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.saving_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.saving_supremum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.attained_slack_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.slack_vacuous": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.full_target_rates": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.saving_parameters": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.blind": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.unpaid_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.bitOk": [],
+      "SeparateSlack.cond_same": [
+        "propext"
+      ],
+      "SeparateSlack.design_solvable": [
+        "propext"
+      ],
+      "SeparateSlack.design": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.part_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.keep_left": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.keep_right": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.point_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.prod_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.pair_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.pair_hit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.plan_hit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.plan_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.planRule": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.bit_covers": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.pick_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.name_once": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.named": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.bit_names_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.design_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.design_algebra": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.tight_design_slack": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.compact_rates": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.joint_positive": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.Penalty": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.pair_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.library_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.library_slack_law": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.design_parameters": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.tight_design_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.library_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.fixedBitRatios": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.freeBitRatios": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.fixed_bit_mem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.free_bit_mem": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.fixed_bit_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.free_bit_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.fixed_bit_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.free_bit_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.sharp_supremum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.fixed_bit_supremum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.free_bit_supremum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.both_groups": [],
+      "SeparateSlack.small_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.small_paid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.small_values": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.tenth_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.tenth_le_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.small_family_values": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.clipped_conversion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.eligible_conversion": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.eligible_minimum_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.threshold_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.full_target_minima": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "SeparateSlack.threshold_dichotomy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

@@ -8,6 +8,8 @@
 
 [Final scientific review](review/final-review.md) · [Review PDF](review/final-review.pdf) · [Individual reviews](review/final-review.json) · [Drafting history](review/commitment-split.md)
 
+[Research archive](research-archive/README.md) · [Full inventory](research-archive/inventory.md) · [Lean records](research-archive/lean/README.md) · [Pre-draft synthesis](research-archive/synthesis/README.md)
+
 A binary question can support two different decision rules. With perfect replies a suitable full-review question distribution can be reused at the optimal purchase rate. An equally good full-review distribution can require far more purchases after refitting. The paper identifies when a specific distribution can meet a proposed budget and shows how standalone performance constraints can prevent the branches from compensating for each other's errors.
 
 The manuscript has nine main pages, a page of references and ten supplementary pages. Its image and sensor studies do not establish a purchase saving at matched quality. Mathematical verification is partial and [human review](review/human.md) is pending. This is an unreleased draft. Compile main.tex twice with pdfLaTeX in the paper directory. The figures and bibliography are embedded.

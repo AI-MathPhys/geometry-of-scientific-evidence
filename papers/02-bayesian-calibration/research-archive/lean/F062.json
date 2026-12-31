@@ -1,0 +1,623 @@
+{
+  "name": "label_count_price",
+  "stage": "PARTIAL",
+  "round": 8,
+  "source_sha256": "3149329863f365dcc64fcda03b7872d55e32f5647a92841f7205363a5d2d0201",
+  "review": {
+    "verdict": "PARTIAL",
+    "theorems": [
+      "LabelCountPrice.question_to_list",
+      "LabelCountPrice.list_to_question",
+      "LabelCountPrice.randomized_question",
+      "LabelCountPrice.question_of_list",
+      "LabelCountPrice.random_list",
+      "LabelCountPrice.augment",
+      "LabelCountPrice.mix_paid",
+      "LabelCountPrice.paid_gain",
+      "LabelCountPrice.joint_lower",
+      "LabelCountPrice.free_of_joint",
+      "LabelCountPrice.free_success_lower",
+      "LabelCountPrice.success_bound",
+      "LabelCountPrice.paid_value_of_joint",
+      "LabelCountPrice.separate_of_joint",
+      "LabelCountPrice.label_count_bound",
+      "LabelCountPrice.witness_joint",
+      "LabelCountPrice.witness_exact",
+      "LabelCountPrice.sharp_constant",
+      "LabelCountPrice.certificate_eight",
+      "LabelCountPrice.certificate_ten",
+      "LabelCountPrice.family_isLaw",
+      "LabelCountPrice.family_free_total",
+      "LabelCountPrice.family_paid_total",
+      "LabelCountPrice.family_paid_left",
+      "LabelCountPrice.family_paid_rule",
+      "LabelCountPrice.family_free_value",
+      "LabelCountPrice.family_paid_value",
+      "LabelCountPrice.family_joint",
+      "LabelCountPrice.family_exact",
+      "LabelCountPrice.family_ratio",
+      "LabelCountPrice.family_limit",
+      "LabelCountPrice.family_certificate_eight",
+      "LabelCountPrice.family_certificate_ten",
+      "LabelCountPrice.frontier_upper",
+      "LabelCountPrice.uniform_rate",
+      "LabelCountPrice.frontier_necessity",
+      "LabelCountPrice.low_isLaw",
+      "LabelCountPrice.low_free_total",
+      "LabelCountPrice.low_paid_total",
+      "LabelCountPrice.low_free_cap",
+      "LabelCountPrice.low_paid_cap",
+      "LabelCountPrice.low_paid_rule",
+      "LabelCountPrice.low_joint",
+      "LabelCountPrice.low_exact",
+      "LabelCountPrice.low_ratio",
+      "LabelCountPrice.low_sharp",
+      "LabelCountPrice.half_sharp",
+      "LabelCountPrice.half_certificate_eight",
+      "LabelCountPrice.half_certificate_ten"
+    ],
+    "coverage": "The finite model encodes observation-dependent randomized decisions, independent constant-rate purchase and favorable minimax ties, identifying states with labels. Randomized questions induce lists with identical conditional success. The reverse construction establishes statewise domination, sufficient for equivalence of achievable guarantees. For 2≤k≤K, the checked inequalities establish augmentation, both joint lower bounds, the success-dependent ceiling, the universal ceiling and its fixed-j refinement under the stated optimality hypotheses. Equality when K=k follows from separate feasibility implying joint feasibility. witness_exact attains the fixed-j ceiling on kt=U, where U=1+(k−1)j, and sharp_constant establishes unrestricted sharpness. The reconstructed 2N-label family has checked minimax values and attained minimum rates j=(2Ne−1)/(N+1) and s=(2Ne−1)/(2Ne+3) for N≥4 and 1≤2Ne≤N−2. Both rates vanish at the endpoint. family_limit proves the punctured right-hand limit (N+1)/4, with nearby existence supplied by family_exact. The family certificates establish ratios 10/9 and 4/3 through exact minimum-rate pairs. The earlier witness certificates concern t=11/20. frontier_upper proves the proposed cross-multiplied conditional upper bound for either candidate for X. Substantive new checked progress resolves frontier necessity U≤Kt for positive joint minima. low_exact proves off-curve attainment with genuine minimum rates for K=k+L, L>0, U≤Kt, (k−1)j≤kt≤U, 0≤j<1 and t<1. Weighted bounds and explicit feasible rules support this construction. low_sharp establishes the matching fixed-target supremum for 1/K<t≤1/k through a universal-bound implication. half_sharp gives K−1 at binary target 1/2, including factors 7 and 9. The new existential half-target certificates establish exact rate pairs (1/10,23/56) and (1/10,89/188), yielding ratios 115/28 and 445/94. The checked declaration list confirms these advances despite the stale build caveat.",
+    "advanced": true,
+    "remaining": "Frontier attainment for kt>U is unproved. Low-target attainment still excludes kt<(k−1)j, a genuine gap exemplified by K=8, k=2, j=1/2, t=1/5. The fixed-target supremum for 1/k<t<1 remains open. The low-target sharpness implications establish optimal constants, but explicit approaching-family limit theorems and the general necessity of rare purchases are missing. No assembled theorem establishes the full conditional maximum with X=max(t/U,(t−j)/(1−j)). General existence of minimax branches and attained minimum rates for arbitrary finite laws remains assumed through the optimality predicates. The j=1 and t=1 boundary characterizations, k>K reduction and total-variation comparison lack general checked witnesses. The reverse question construction does not establish identical conditional success. The encoding does not cover multiple states sharing a correct label. The stronger half-target certificates existentially quantify their laws without identifying the specified transition matrices or standalone values in their conclusions. Identification of familyLaw with the unavailable original recorded matrix remains unverified. None of the supplied indexed prior theorems resolves these obligations.",
+    "next_step": "Formalize high-target attainment for kt≥U using k core labels and L=K−k outer labels with one observation per label. Set X=(t−j)/(1−j), give core rows diagonal mass X and off-diagonal core mass (1−X)/(k−1), and give outer rows own mass t with uniform remaining core mass. Prove normalization and joint feasibility using identity guesses and all-core paid lists. Bound total singleton core success by kX to establish joint minimality. For paid rules use core weight w=(k−1)(1−j)/k and outer weight 1 to prove the weighted success cap kw+Lt. Combine paid_value_of_joint with equality in this full-support bound to force every paid optimum to bind at Y. Sum the separate guarantees over core labels to obtain the matching lower bound and prove attained minimum rates. This construction also supplies fixed-target sharpness for t>1/k as j decreases to zero. Then generalize the low construction by separating the core count h from the answer budget k and using uniform k-subsets and (k−1)-subsets of the h core labels."
+  },
+  "kernel": {
+    "passed": true,
+    "theorems": [
+      "CalibrationDecision.law_apply",
+      "CalibrationDecision.thinning",
+      "CalibrationDecision.question_mass",
+      "CalibrationDecision.split_success",
+      "CalibrationDecision.dual_bound",
+      "CalibrationDecision.refit_witness_threshold",
+      "CalibrationDecision.prod_weight_sum",
+      "CalibrationDecision.marg1",
+      "CalibrationDecision.iid_purchase",
+      "LabelCountPrice.question_to_list",
+      "LabelCountPrice.list_to_question",
+      "LabelCountPrice.count_subsets",
+      "LabelCountPrice.random_list",
+      "LabelCountPrice.augment",
+      "LabelCountPrice.mix_paid",
+      "LabelCountPrice.paid_value_of_joint",
+      "LabelCountPrice.separate_of_joint",
+      "LabelCountPrice.label_count_bound",
+      "LabelCountPrice.witness_joint",
+      "LabelCountPrice.witness_exact",
+      "LabelCountPrice.sharp_constant",
+      "LabelCountPrice.certificate_eight",
+      "LabelCountPrice.certificate_ten",
+      "LabelCountPrice.scale_eq",
+      "LabelCountPrice.paid_gain",
+      "LabelCountPrice.joint_lower",
+      "LabelCountPrice.mul_recip",
+      "LabelCountPrice.ite_zero_nonneg",
+      "LabelCountPrice.ite_zero_le",
+      "LabelCountPrice.cast_le_real",
+      "LabelCountPrice.two_le_real",
+      "LabelCountPrice.pos_real",
+      "LabelCountPrice.mixed_list",
+      "LabelCountPrice.randomized_question",
+      "LabelCountPrice.question_of_list",
+      "LabelCountPrice.free_of_joint",
+      "LabelCountPrice.free_success_lower",
+      "LabelCountPrice.success_bound",
+      "LabelCountPrice.four_le_real",
+      "LabelCountPrice.sum_own",
+      "LabelCountPrice.term_le_sum",
+      "LabelCountPrice.mix_sum",
+      "LabelCountPrice.min_rate_unique",
+      "LabelCountPrice.family_value_left",
+      "LabelCountPrice.family_value_right",
+      "LabelCountPrice.family_total_mass",
+      "LabelCountPrice.family_isLaw",
+      "LabelCountPrice.family_total_bound",
+      "LabelCountPrice.family_free_total",
+      "LabelCountPrice.family_paid_total",
+      "LabelCountPrice.family_paid_left",
+      "LabelCountPrice.familyFree_isFree",
+      "LabelCountPrice.familyFree_left",
+      "LabelCountPrice.familyFree_right",
+      "LabelCountPrice.family_paid_rule",
+      "LabelCountPrice.family_free_value",
+      "LabelCountPrice.family_paid_value",
+      "LabelCountPrice.family_joint",
+      "LabelCountPrice.family_exact",
+      "LabelCountPrice.family_ratio",
+      "LabelCountPrice.family_limit",
+      "LabelCountPrice.family_certificate_eight",
+      "LabelCountPrice.family_certificate_ten",
+      "LabelCountPrice.frontier_upper",
+      "LabelCountPrice.value_const",
+      "LabelCountPrice.uniform_rate",
+      "LabelCountPrice.frontier_necessity",
+      "LabelCountPrice.sum_opt",
+      "LabelCountPrice.sum_split",
+      "LabelCountPrice.low_value_core",
+      "LabelCountPrice.low_value_outer",
+      "LabelCountPrice.low_isLaw",
+      "LabelCountPrice.low_sum_core",
+      "LabelCountPrice.low_sum_outer",
+      "LabelCountPrice.low_free_arith",
+      "LabelCountPrice.low_paid_arith",
+      "LabelCountPrice.low_free_total",
+      "LabelCountPrice.low_paid_total",
+      "LabelCountPrice.low_free_cap",
+      "LabelCountPrice.low_paid_cap",
+      "LabelCountPrice.lowList_none",
+      "LabelCountPrice.lowList_some",
+      "LabelCountPrice.lowList_card",
+      "LabelCountPrice.low_paid_rule",
+      "LabelCountPrice.low_outer_ge",
+      "LabelCountPrice.low_joint",
+      "LabelCountPrice.low_exact",
+      "LabelCountPrice.low_ratio",
+      "LabelCountPrice.low_sharp",
+      "LabelCountPrice.half_sharp",
+      "LabelCountPrice.half_certificate_eight",
+      "LabelCountPrice.half_certificate_ten"
+    ],
+    "axioms": {
+      "CalibrationDecision.law_apply": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.thinning": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.question_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.split_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.dual_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.refit_witness_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.prod_weight_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.marg1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.iid_purchase": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.question_to_list": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.list_to_question": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.count_subsets": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.random_list": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.augment": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.mix_paid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.paid_value_of_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.separate_of_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.label_count_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.witness_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.witness_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.sharp_constant": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.certificate_eight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.certificate_ten": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.scale_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.paid_gain": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.joint_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.mul_recip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.ite_zero_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.ite_zero_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.cast_le_real": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.two_le_real": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.pos_real": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.mixed_list": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.randomized_question": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.question_of_list": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.free_of_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.free_success_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.success_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.four_le_real": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.sum_own": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.term_le_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.mix_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.min_rate_unique": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.family_value_left": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.family_value_right": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.family_total_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.family_isLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.family_total_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.family_free_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.family_paid_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.family_paid_left": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.familyFree_isFree": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.familyFree_left": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.familyFree_right": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.family_paid_rule": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.family_free_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.family_paid_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.family_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.family_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.family_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.family_limit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.family_certificate_eight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.family_certificate_ten": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.frontier_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.value_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.uniform_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.frontier_necessity": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.sum_opt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.sum_split": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.low_value_core": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.low_value_outer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.low_isLaw": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.low_sum_core": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.low_sum_outer": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.low_free_arith": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.low_paid_arith": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.low_free_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.low_paid_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.low_free_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.low_paid_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.lowList_none": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.lowList_some": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.lowList_card": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.low_paid_rule": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.low_outer_ge": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.low_joint": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.low_exact": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.low_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.low_sharp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.half_sharp": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.half_certificate_eight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "LabelCountPrice.half_certificate_ten": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}

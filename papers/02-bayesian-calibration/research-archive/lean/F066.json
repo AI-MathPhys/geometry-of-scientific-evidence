@@ -1,0 +1,2336 @@
+{
+  "name": "refit_only_price",
+  "stage": "VERIFIED",
+  "round": 23,
+  "source_sha256": "d1bff322c57ec61d82c67180152baa20227b625a2432fb211a869ab27a16d1a2",
+  "review": {
+    "verdict": "EXACT",
+    "theorems": [
+      "RefitOnlyPrice.success_le_hit",
+      "RefitOnlyPrice.hit_attained",
+      "RefitOnlyPrice.answer_identifies_endpoint",
+      "RefitOnlyPrice.fam_targets",
+      "RefitWitness.refit_only_price_witness",
+      "RefitWitness.unassisted_optimum",
+      "RefitWitness.universal_implementability_fails",
+      "RefitWitness.arbitrary_randomness_bounds",
+      "RefitFamily.nonempty_L",
+      "RefitFamily.nonempty_H",
+      "RefitFamily.regL",
+      "RefitFamily.regH",
+      "RefitFamily.miss_single",
+      "RefitFamily.miss_desig",
+      "RefitFamily.miss_same",
+      "RefitFamily.miss_cross",
+      "RefitFamily.uniform_coverage",
+      "RefitFamily.uniform_singleton",
+      "RefitFamily.uniform_single_R",
+      "RefitFamily.full_tight",
+      "RefitFamily.family_face_witness",
+      "RefitFamily.refit_L_avg",
+      "RefitFamily.refit_D_cap",
+      "RefitFamily.face_iff",
+      "RefitFamily.question_D",
+      "RefitFamily.redistribution_lower",
+      "RefitFamily.policy_dual",
+      "RefitFamily.class_counts",
+      "RefitFamily.faceMix_value",
+      "RefitFamily.faceMix_full",
+      "RefitFamily.faceMix_rate",
+      "RefitFamily.faceMix_onFace",
+      "RefitFamily.faceMix_target",
+      "RefitFamily.jointMix_value",
+      "RefitFamily.jointMix_rate",
+      "RefitFamily.game_free_upper",
+      "RefitFamily.game_full_upper",
+      "RefitFamily.game_joint_lower",
+      "RefitFamily.game_face_lower",
+      "RefitFamily.family_optima",
+      "RefitFamily.family_separation",
+      "RefitFamily.min_rates",
+      "RefitFamily.qR_ratio",
+      "RefitFamily.family_rate_limits",
+      "RefitFamily.family_law_policy",
+      "RefitFamily.family_plan_randomness",
+      "RefitFamily.family_at_one"
+    ],
+    "coverage": "For every integer s≥1, the game includes all prescribed L and H states, indicator utilities, compulsory actions, unrestricted binary questions and state-independent purchasing. Both directions of the deterministic list reduction are checked. Uniform-class counting establishes the coverage formulas and strict inequalities for undesignated lists. Optimality forces every positive-weight realization to decode a designated X pair correctly on every L hit. Endpoint identification and the orbit bound establish the refitting obstruction. Both directions of optimal-face membership are proved, and the restricted dual bound survives arbitrary redistribution across the union of optimal supports. The random-plan theorem permits arbitrary dependence among measurable plan components, including question-dependent thinning and separate witnessing and refitted decoders. Explicit normalized mixtures and matching game-level dual bounds establish the attained unassisted and full-purchase values (3−e)/6 and 1−e, and the attained joint and restricted minima 1/2 and (14s+3)/(20s+6) at target (3−e)/4. Strict separation holds throughout the family. The checked specialization at s=1 gives the 24-action witness with values 17/36, 5/6, 17/24, 1/2 and 17/26. Universal implementability is refuted. The actual restricted minima converge to 7/10 and their ratios to the joint minima converge to 7/5. No sharp global supremum is claimed. The previous checked version already covered every substantive obligation, including the specialization.",
+    "advanced": false,
+    "remaining": "none",
+    "next_step": "none"
+  },
+  "kernel": {
+    "passed": true,
+    "theorems": [
+      "CalibrationDecision.law_apply",
+      "CalibrationDecision.thinning",
+      "CalibrationDecision.question_mass",
+      "CalibrationDecision.split_success",
+      "CalibrationDecision.dual_bound",
+      "CalibrationDecision.refit_witness_threshold",
+      "CalibrationDecision.prod_weight_sum",
+      "CalibrationDecision.marg1",
+      "CalibrationDecision.iid_purchase",
+      "RefitOnlyPrice.bor_left",
+      "RefitOnlyPrice.bor_right",
+      "RefitOnlyPrice.success_le_hit",
+      "RefitOnlyPrice.hit_attained",
+      "RefitOnlyPrice.answer_identifies_endpoint",
+      "RefitOnlyPrice.refit_flip",
+      "RefitOnlyPrice.s1_table_consistency",
+      "RefitOnlyPrice.s1_unassisted_dual",
+      "RefitOnlyPrice.s1_unassisted_primal",
+      "RefitOnlyPrice.s1_full_dual",
+      "RefitOnlyPrice.s1_face",
+      "RefitOnlyPrice.s1_joint_dual",
+      "RefitOnlyPrice.s1_joint_primal",
+      "RefitOnlyPrice.s1_restricted_dual",
+      "RefitOnlyPrice.s1_restricted_primal",
+      "RefitOnlyPrice.s1_restricted_half_impossible",
+      "RefitOnlyPrice.mul_affine",
+      "RefitOnlyPrice.affine_mul_s",
+      "RefitOnlyPrice.affine_mul_affine",
+      "RefitOnlyPrice.affine_mul_lin",
+      "RefitOnlyPrice.fam_table",
+      "RefitOnlyPrice.fam_XY_factors",
+      "RefitOnlyPrice.fam_unassisted",
+      "RefitOnlyPrice.fam_full_purchase",
+      "RefitOnlyPrice.fam_D_bounds",
+      "RefitOnlyPrice.fam_crossX_counts",
+      "RefitOnlyPrice.fam_crossX_dual",
+      "RefitOnlyPrice.fam_XY",
+      "RefitOnlyPrice.fam_refit_bound",
+      "RefitOnlyPrice.fam_targets",
+      "RefitOnlyPrice.fam_joint_dual",
+      "RefitOnlyPrice.fam_restricted_dual",
+      "RefitOnlyPrice.fam_restricted_primal",
+      "RefitOnlyPrice.fam_restricted_half_impossible",
+      "RefitOnlyPrice.fam_ratio",
+      "RefitOnlyPrice.fam_ratio_limit",
+      "RefitOnlyPrice.fam_at_one",
+      "RefitOnlyPrice.bit_le_one",
+      "RefitOnlyPrice.bit_mono",
+      "RefitOnlyPrice.bit_reflect",
+      "RefitOnlyPrice.bit_eq_zero_of_not",
+      "RefitOnlyPrice.bit_not",
+      "RefitOnlyPrice.mem_head",
+      "RefitOnlyPrice.mem_tail",
+      "RefitOnlyPrice.mem_nil_elim",
+      "RefitOnlyPrice.mem_cons_inv",
+      "RefitOnlyPrice.cnt_mono",
+      "RefitOnlyPrice.cnt_tight",
+      "RefitOnlyPrice.success_count_le_hit",
+      "RefitOnlyPrice.face_forces_success",
+      "RefitOnlyPrice.total_le",
+      "RefitOnlyPrice.total_tight",
+      "RefitOnlyPrice.total_add",
+      "RefitOnlyPrice.lottery_tight",
+      "RefitOnlyPrice.lottery_L_tight",
+      "RefitOnlyPrice.single_ne",
+      "RefitOnlyPrice.single_hit",
+      "RefitOnlyPrice.single_congr",
+      "RefitOnlyPrice.both_length",
+      "RefitOnlyPrice.refit_half",
+      "RefitOnlyPrice.optimal_face_refit",
+      "RefitOnlyPrice.refit_units",
+      "RefitOnlyPrice.fam_face_refit",
+      "RefitOnlyPrice.s1_face_refit",
+      "RefitWitness.pt_mono",
+      "RefitWitness.pt_le",
+      "RefitWitness.pt_split",
+      "RefitWitness.pt_eq",
+      "RefitWitness.xor_cancel",
+      "RefitWitness.occ_key",
+      "RefitWitness.hit_key",
+      "RefitWitness.ask_hit",
+      "RefitWitness.occ_sum",
+      "RefitWitness.hit_sum",
+      "RefitWitness.counts",
+      "RefitWitness.idx_sum",
+      "RefitWitness.mixW_nonneg",
+      "RefitWitness.mixW_total",
+      "RefitWitness.util_ask",
+      "RefitWitness.occ_cast",
+      "RefitWitness.mix_value",
+      "RefitWitness.mix_full",
+      "RefitWitness.mix_rate",
+      "RefitWitness.joint_reaches",
+      "RefitWitness.face_reaches",
+      "RefitWitness.face_full",
+      "RefitWitness.full_feasible",
+      "RefitWitness.lst_ok",
+      "RefitWitness.hst_ok",
+      "RefitWitness.single_caps",
+      "RefitWitness.pair_XX",
+      "RefitWitness.pair_XY",
+      "RefitWitness.pair_YY",
+      "RefitWitness.lstX_hit",
+      "RefitWitness.lstX_end",
+      "RefitWitness.tot14",
+      "RefitWitness.two_comm",
+      "RefitWitness.single_cap",
+      "RefitWitness.list_R",
+      "RefitWitness.list_D",
+      "RefitWitness.list_Y",
+      "RefitWitness.list_tight",
+      "RefitWitness.cL_mono",
+      "RefitWitness.cH_mono",
+      "RefitWitness.cR_mono",
+      "RefitWitness.cD_mono",
+      "RefitWitness.cL_eq",
+      "RefitWitness.cH_eq",
+      "RefitWitness.cL_tight",
+      "RefitWitness.ask_two",
+      "RefitWitness.asked_R",
+      "RefitWitness.prior_avg",
+      "RefitWitness.card_L",
+      "RefitWitness.card_H",
+      "RefitWitness.prior_L",
+      "RefitWitness.prior_H",
+      "RefitWitness.prior_comb",
+      "RefitWitness.prior_R",
+      "RefitWitness.prior_D",
+      "RefitWitness.natcap",
+      "RefitWitness.cap_cast",
+      "RefitWitness.avg_le",
+      "RefitWitness.support_dual",
+      "RefitWitness.weighted_tight",
+      "RefitWitness.full_upper",
+      "RefitWitness.face_onFace",
+      "RefitWitness.face_support",
+      "RefitWitness.lstY",
+      "RefitWitness.refit_cap",
+      "RefitWitness.face_D",
+      "RefitWitness.hitAt_free",
+      "RefitWitness.hitAt_paid",
+      "RefitWitness.joint_lower",
+      "RefitWitness.face_lower",
+      "RefitWitness.joint_rate",
+      "RefitWitness.face_rate",
+      "RefitWitness.refit_only_price_witness",
+      "RefitWitness.face_exceeds_half",
+      "RefitWitness.Policy.nonneg",
+      "RefitWitness.Policy.total",
+      "RefitWitness.cast_back",
+      "RefitWitness.universal_implementability_fails",
+      "RefitWitness.lin_shuffle",
+      "RefitWitness.num_level",
+      "RefitWitness.occ_key1",
+      "RefitWitness.occ_key2",
+      "RefitWitness.occ_key3",
+      "RefitWitness.tab_lx",
+      "RefitWitness.tab_ly",
+      "RefitWitness.tab_hx0",
+      "RefitWitness.tab_hx1",
+      "RefitWitness.tab_hx2",
+      "RefitWitness.tab_hy",
+      "RefitWitness.pt_or",
+      "RefitWitness.or_miss",
+      "RefitWitness.and_miss",
+      "RefitWitness.flip_miss",
+      "RefitWitness.ypair_miss",
+      "RefitWitness.not_flip",
+      "RefitWitness.full_key",
+      "RefitWitness.end_key",
+      "RefitWitness.two_self",
+      "RefitWitness.pair_le",
+      "RefitWitness.pair_miss",
+      "RefitWitness.tab_two",
+      "RefitWitness.tab_three",
+      "RefitWitness.tab_five",
+      "RefitWitness.tab_35",
+      "RefitWitness.tab_30",
+      "RefitWitness.tab_33",
+      "RefitWitness.tab_20",
+      "RefitWitness.tab_24",
+      "RefitWitness.tab_12",
+      "RefitWitness.cL_rows",
+      "RefitWitness.rowL",
+      "RefitWitness.cL_le",
+      "RefitWitness.rowH",
+      "RefitWitness.rowL_none",
+      "RefitWitness.rowH_none",
+      "RefitWitness.rowH_one",
+      "RefitWitness.rowH_half",
+      "RefitWitness.cL_row",
+      "RefitWitness.cH_row",
+      "RefitWitness.lst_none",
+      "RefitWitness.hst_none",
+      "RefitWitness.hst_flip",
+      "RefitWitness.hst_yflip",
+      "RefitWitness.same_L",
+      "RefitWitness.same_H",
+      "RefitWitness.tab_near",
+      "RefitWitness.cross_H",
+      "RefitWitness.lxx_key",
+      "RefitWitness.tab_xx_t",
+      "RefitWitness.tab_xx_f",
+      "RefitWitness.tab_xx",
+      "RefitWitness.cross_L",
+      "RefitWitness.lx_key",
+      "RefitWitness.tab_lx10",
+      "RefitWitness.cL_X",
+      "RefitWitness.hx_key",
+      "RefitWitness.tab_hx27",
+      "RefitWitness.cH_X",
+      "RefitWitness.ly_key",
+      "RefitWitness.cL_Y",
+      "RefitWitness.hy_key",
+      "RefitWitness.tab_hy12",
+      "RefitWitness.cH_Y",
+      "RefitWitness.lxy_key",
+      "RefitWitness.tab_lxy",
+      "RefitWitness.cL_XY",
+      "RefitWitness.cH_XY",
+      "RefitWitness.cH_sub",
+      "RefitWitness.cH_YY",
+      "RefitWitness.action_cond",
+      "RefitWitness.if_as_cond",
+      "RefitWitness.value_sum",
+      "RefitWitness.rate_sum",
+      "RefitOnlyPrice.fam_ratio_tendsto",
+      "RefitWitness.free_rate",
+      "RefitWitness.free_reaches",
+      "RefitWitness.free_upper",
+      "RefitWitness.unassisted_optimum",
+      "RefitWitness.law_weights",
+      "RefitWitness.law_total",
+      "RefitWitness.law_policy",
+      "RefitWitness.arbitrary_randomness_bounds",
+      "RefitWitness.full_upper_any",
+      "RefitFamily.rej_key",
+      "RefitFamily.rej_sq_key",
+      "RefitFamily.rej_prod",
+      "RefitFamily.rj_sq",
+      "RefitFamily.cov_key",
+      "RefitFamily.xor_twice",
+      "RefitFamily.xor_ff",
+      "RefitFamily.flip_eq",
+      "RefitFamily.rej_sum",
+      "RefitFamily.rej_sq_sum",
+      "RefitFamily.sw_left",
+      "RefitFamily.sw_other",
+      "RefitFamily.sw_sw",
+      "RefitFamily.swapA_inv",
+      "RefitFamily.flipA_inv",
+      "RefitFamily.relabel_twice",
+      "RefitFamily.sum_keep",
+      "RefitFamily.rej_swap",
+      "RefitFamily.num_swap",
+      "RefitFamily.occ_flip",
+      "RefitFamily.num_flip",
+      "RefitFamily.keep_swap",
+      "RefitFamily.keep_flip",
+      "RefitFamily.regL",
+      "RefitFamily.regH",
+      "RefitFamily.below",
+      "RefitFamily.thr_zero",
+      "RefitFamily.thr_one",
+      "RefitFamily.thr_two",
+      "RefitFamily.mk_has",
+      "RefitFamily.nonempty_L",
+      "RefitFamily.nonempty_H",
+      "RefitFamily.const_sum",
+      "RefitFamily.split_sum",
+      "RefitFamily.pair_count",
+      "RefitFamily.prod_swap",
+      "RefitFamily.prod_sum",
+      "RefitFamily.same_count",
+      "RefitFamily.cross_count",
+      "RefitFamily.fl_hit",
+      "RefitFamily.fl_miss",
+      "RefitFamily.rej_miss",
+      "RefitFamily.end_half",
+      "RefitFamily.single_half",
+      "RefitFamily.cross_half",
+      "RefitFamily.arith_pair",
+      "RefitFamily.arith_same",
+      "RefitFamily.arith_cross",
+      "RefitFamily.miss_comm",
+      "RefitFamily.cover_eq",
+      "RefitFamily.to_prob",
+      "RefitFamily.count_one",
+      "RefitFamily.count_sq",
+      "RefitFamily.miss_single",
+      "RefitFamily.miss_pair",
+      "RefitFamily.miss_desig",
+      "RefitFamily.miss_same",
+      "RefitFamily.miss_cross",
+      "RefitFamily.strict_nat",
+      "RefitFamily.same_num",
+      "RefitFamily.strict_same",
+      "RefitFamily.strict_cross",
+      "RefitFamily.list_strict",
+      "RefitFamily.frac_lt",
+      "RefitFamily.avg_arith",
+      "RefitFamily.uniform_coverage",
+      "RefitFamily.sing_arith",
+      "RefitFamily.sing_avg",
+      "RefitFamily.uniform_singleton",
+      "RefitFamily.pick_yes",
+      "RefitFamily.pick_no",
+      "RefitFamily.spot",
+      "RefitFamily.mk_state",
+      "RefitFamily.cast_add_eq",
+      "RefitFamily.cast_mul_eq",
+      "RefitFamily.cast_lt_eq",
+      "RefitFamily.cast_eq_eq",
+      "RefitFamily.cast_unit",
+      "RefitFamily.cast_two_n",
+      "RefitFamily.n_pos",
+      "RefitFamily.nat_scale",
+      "RefitFamily.nat_scale_cross",
+      "RefitFamily.square_split",
+      "RefitFamily.real_sum",
+      "RefitFamily.real_wsum",
+      "RefitFamily.real_three",
+      "RefitFamily.occ_ne",
+      "RefitFamily.no_double",
+      "RefitFamily.flipX_fix",
+      "RefitFamily.flipY_L",
+      "RefitFamily.orbit_key",
+      "RefitFamily.refit_orbit",
+      "RefitFamily.refit_L_count",
+      "RefitFamily.refit_L_avg",
+      "RefitFamily.frac_le",
+      "RefitFamily.le_frac",
+      "RefitFamily.frac_inj",
+      "RefitFamily.frac_mono",
+      "RefitFamily.unit_pos",
+      "RefitFamily.unit_le",
+      "RefitFamily.win_le_hit",
+      "RefitFamily.ask_le_cover",
+      "RefitFamily.ask_tight",
+      "RefitFamily.class_avg",
+      "RefitFamily.single_D",
+      "RefitFamily.list_cases",
+      "RefitFamily.full_R_cap",
+      "RefitFamily.full_tight",
+      "RefitFamily.refit_D_cap",
+      "RefitFamily.family_face_witness",
+      "RefitFamily.rate_arith",
+      "RefitFamily.family_restricted_lower",
+      "RefitFamily.half_mix",
+      "RefitFamily.six_mix",
+      "RefitFamily.sing_R_arith",
+      "RefitFamily.uniform_single_R",
+      "RefitFamily.single_R",
+      "RefitFamily.joint_arith",
+      "RefitFamily.family_joint_lower",
+      "RefitFamily.policy_nonneg",
+      "RefitFamily.policy_total",
+      "RefitFamily.le_to",
+      "RefitFamily.occ_total",
+      "RefitFamily.hit_total",
+      "RefitFamily.class_counts",
+      "RefitFamily.cast_four",
+      "RefitFamily.fin_const",
+      "RefitFamily.idx_collect",
+      "RefitFamily.mixW_nonneg",
+      "RefitFamily.mixW_atom",
+      "RefitFamily.mixW_sum",
+      "RefitFamily.mixW_total",
+      "RefitFamily.mix_shuffle",
+      "RefitFamily.mix_shuffle_full",
+      "RefitFamily.mixT_atom",
+      "RefitFamily.mixT_sum",
+      "RefitFamily.mixF_atom",
+      "RefitFamily.mixF_sum",
+      "RefitFamily.mix_mass",
+      "RefitFamily.mix_value",
+      "RefitFamily.mix_full",
+      "RefitFamily.mix_rate",
+      "RefitFamily.wu_pos",
+      "RefitFamily.wu_mul",
+      "RefitFamily.wu_ratio",
+      "RefitFamily.freeVal_units",
+      "RefitFamily.topVal_units",
+      "RefitFamily.target_units",
+      "RefitFamily.qR_mul",
+      "RefitFamily.qR_nonneg",
+      "RefitFamily.qR_le_one",
+      "RefitFamily.qR_half",
+      "RefitFamily.slack_nonneg",
+      "RefitFamily.face_norm",
+      "RefitFamily.joint_norm",
+      "RefitFamily.face_alg",
+      "RefitFamily.faceMix_value",
+      "RefitFamily.faceMix_full",
+      "RefitFamily.faceMix_rate",
+      "RefitFamily.free_reaches",
+      "RefitFamily.face_level",
+      "RefitFamily.faceMix_target",
+      "RefitFamily.jointMix_value",
+      "RefitFamily.jointMix_reaches",
+      "RefitFamily.jointMix_rate",
+      "RefitFamily.top_feasible",
+      "RefitFamily.mass_pt",
+      "RefitFamily.unpaid_of_zero",
+      "RefitFamily.half_sum",
+      "RefitFamily.six_sum",
+      "RefitFamily.half_cap",
+      "RefitFamily.six_dual",
+      "RefitFamily.act_free",
+      "RefitFamily.policy_dual",
+      "RefitFamily.atom_free",
+      "RefitFamily.game_full_upper",
+      "RefitFamily.full_opt",
+      "RefitFamily.game_free_upper",
+      "RefitFamily.game_joint_lower",
+      "RefitFamily.question_D",
+      "RefitFamily.redistribution_lower",
+      "RefitFamily.face_iff",
+      "RefitFamily.game_face_lower",
+      "RefitFamily.faceMix_onFace",
+      "RefitFamily.family_optima",
+      "RefitFamily.family_separation",
+      "RefitFamily.min_rates",
+      "RefitFamily.ratio_alg",
+      "RefitFamily.qR_half_ratio",
+      "RefitFamily.qR_ratio",
+      "RefitFamily.qR_tendsto",
+      "RefitFamily.qR_ratio_tendsto",
+      "RefitFamily.family_rate_limits",
+      "RefitFamily.family_law_policy",
+      "RefitFamily.family_randomness",
+      "RefitFamily.family_plan_randomness",
+      "RefitFamily.family_at_one"
+    ],
+    "axioms": {
+      "CalibrationDecision.law_apply": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.thinning": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.question_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.split_success": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.dual_bound": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.refit_witness_threshold": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.prod_weight_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.marg1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "CalibrationDecision.iid_purchase": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.success": [],
+      "RefitOnlyPrice.hit": [],
+      "RefitOnlyPrice.dec2": [],
+      "RefitOnlyPrice.bor_left": [],
+      "RefitOnlyPrice.bor_right": [],
+      "RefitOnlyPrice.success_le_hit": [],
+      "RefitOnlyPrice.hit_attained": [],
+      "RefitOnlyPrice.answer_identifies_endpoint": [],
+      "RefitOnlyPrice.refit_flip": [],
+      "RefitOnlyPrice.s1_table_consistency": [],
+      "RefitOnlyPrice.s1_unassisted_dual": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.s1_unassisted_primal": [],
+      "RefitOnlyPrice.s1_full_dual": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.s1_face": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.s1_joint_dual": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.s1_joint_primal": [],
+      "RefitOnlyPrice.s1_restricted_dual": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.s1_restricted_primal": [],
+      "RefitOnlyPrice.s1_restricted_half_impossible": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.mul_affine": [
+        "propext"
+      ],
+      "RefitOnlyPrice.affine_mul_s": [
+        "propext"
+      ],
+      "RefitOnlyPrice.affine_mul_affine": [
+        "propext"
+      ],
+      "RefitOnlyPrice.affine_mul_lin": [
+        "propext"
+      ],
+      "RefitOnlyPrice.fam_table": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.fam_XY_factors": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.fam_unassisted": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.fam_full_purchase": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.fam_D_bounds": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.fam_crossX_counts": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.fam_crossX_dual": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.fam_XY": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.fam_refit_bound": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.fam_targets": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.fam_joint_dual": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.fam_restricted_dual": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.fam_restricted_primal": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.fam_restricted_half_impossible": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.fam_ratio": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.fam_ratio_limit": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.fam_at_one": [],
+      "RefitOnlyPrice.bit": [],
+      "RefitOnlyPrice.bit_le_one": [],
+      "RefitOnlyPrice.bit_mono": [],
+      "RefitOnlyPrice.bit_reflect": [],
+      "RefitOnlyPrice.bit_eq_zero_of_not": [],
+      "RefitOnlyPrice.bit_not": [],
+      "RefitOnlyPrice.mem_head": [],
+      "RefitOnlyPrice.mem_tail": [],
+      "RefitOnlyPrice.mem_nil_elim": [],
+      "RefitOnlyPrice.mem_cons_inv": [
+        "propext"
+      ],
+      "RefitOnlyPrice.cnt": [],
+      "RefitOnlyPrice.cnt_mono": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.cnt_tight": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.success_count_le_hit": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.face_forces_success": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.total": [],
+      "RefitOnlyPrice.total_le": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.total_tight": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.total_add": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.lottery_tight": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.lottery_L_tight": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.single": [],
+      "RefitOnlyPrice.single_ne": [],
+      "RefitOnlyPrice.single_hit": [],
+      "RefitOnlyPrice.single_congr": [],
+      "RefitOnlyPrice.both": [],
+      "RefitOnlyPrice.both_length": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.refit_half": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.optimal_face_refit": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.refit_units": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.fam_face_refit": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.s1_face_refit": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.pt_mono": [],
+      "RefitWitness.pt_le": [],
+      "RefitWitness.pt_split": [],
+      "RefitWitness.pt_eq": [],
+      "RefitWitness.xor_cancel": [],
+      "RefitWitness.occ_key": [],
+      "RefitWitness.hit_key": [],
+      "RefitWitness.ask_hit": [],
+      "RefitWitness.occ_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.hit_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.counts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.idx_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.mixW_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.mixW_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.util_ask": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.occ_cast": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.mix_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.mix_full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.mix_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.joint_reaches": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.face_reaches": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.face_full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.full_feasible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.lst_ok": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.hst_ok": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.single_caps": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.pair_XX": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.pair_XY": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.pair_YY": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.lstX_hit": [],
+      "RefitWitness.lstX_end": [],
+      "RefitWitness.tot14": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.two_comm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.single_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.list_R": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.list_D": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.list_Y": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.list_tight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.cL_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.cH_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.cR_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.cD_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.cL_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.cH_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.cL_tight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.ask_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.asked_R": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.prior_avg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.card_L": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.card_H": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.prior_L": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.prior_H": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.prior_comb": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.prior_R": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.prior_D": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.natcap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.cap_cast": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.avg_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.support_dual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.weighted_tight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.full_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.face_onFace": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.face_support": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.lstY": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.refit_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.face_D": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.hitAt_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.hitAt_paid": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.joint_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.face_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.joint_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.face_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.refit_only_price_witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.face_exceeds_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.Policy.nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.Policy.total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.cast_back": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.universal_implementability_fails": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.lin_shuffle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.num_level": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.occ_key1": [],
+      "RefitWitness.occ_key2": [],
+      "RefitWitness.occ_key3": [],
+      "RefitWitness.tab_lx": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.tab_ly": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.tab_hx0": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.tab_hx1": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.tab_hx2": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.tab_hy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.pt_or": [],
+      "RefitWitness.or_miss": [],
+      "RefitWitness.and_miss": [],
+      "RefitWitness.flip_miss": [],
+      "RefitWitness.ypair_miss": [],
+      "RefitWitness.not_flip": [],
+      "RefitWitness.full_key": [],
+      "RefitWitness.end_key": [],
+      "RefitWitness.two_self": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.pair_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.pair_miss": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.tab_two": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.tab_three": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.tab_five": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.tab_35": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.tab_30": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.tab_33": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.tab_20": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.tab_24": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.tab_12": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.cL_rows": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.rowL": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.cL_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.rowH": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.rowL_none": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.rowH_none": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.rowH_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.rowH_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.cL_row": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.cH_row": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.lst_none": [],
+      "RefitWitness.hst_none": [],
+      "RefitWitness.hst_flip": [],
+      "RefitWitness.hst_yflip": [],
+      "RefitWitness.same_L": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.same_H": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.tab_near": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.cross_H": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.lxx_key": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.tab_xx_t": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.tab_xx_f": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.tab_xx": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.cross_L": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.lx_key": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.tab_lx10": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.cL_X": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.hx_key": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.tab_hx27": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.cH_X": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.ly_key": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.cL_Y": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.hy_key": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.tab_hy12": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.cH_Y": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.lxy_key": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.tab_lxy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.cL_XY": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.cH_XY": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.cH_sub": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.cH_YY": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.action_cond": [
+        "propext"
+      ],
+      "RefitWitness.if_as_cond": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.value_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.rate_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitOnlyPrice.fam_ratio_tendsto": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.free_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.free_reaches": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.free_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.unassisted_optimum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.law_weights": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.law_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.law_policy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.arbitrary_randomness_bounds": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitWitness.full_upper_any": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.rej_key": [],
+      "RefitFamily.rej_sq_key": [],
+      "RefitFamily.rej_prod": [],
+      "RefitFamily.rj_sq": [],
+      "RefitFamily.cov_key": [],
+      "RefitFamily.xor_twice": [],
+      "RefitFamily.xor_ff": [],
+      "RefitFamily.flip_eq": [],
+      "RefitFamily.rej_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.rej_sq_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.sw_left": [
+        "propext"
+      ],
+      "RefitFamily.sw_other": [
+        "propext"
+      ],
+      "RefitFamily.sw_sw": [
+        "propext"
+      ],
+      "RefitFamily.swapA_inv": [
+        "propext"
+      ],
+      "RefitFamily.flipA_inv": [],
+      "RefitFamily.relabel_twice": [
+        "Quot.sound"
+      ],
+      "RefitFamily.sum_keep": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.rej_swap": [],
+      "RefitFamily.num_swap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.occ_flip": [],
+      "RefitFamily.num_flip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.keep_swap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.keep_flip": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.regL": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.regH": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.below": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.thr_zero": [],
+      "RefitFamily.thr_one": [],
+      "RefitFamily.thr_two": [],
+      "RefitFamily.mk_has": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.nonempty_L": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.nonempty_H": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.const_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.split_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.pair_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.prod_swap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.prod_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.same_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.cross_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.fl_hit": [],
+      "RefitFamily.fl_miss": [],
+      "RefitFamily.rej_miss": [],
+      "RefitFamily.end_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.single_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.cross_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.arith_pair": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.arith_same": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.arith_cross": [
+        "propext"
+      ],
+      "RefitFamily.miss_comm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.cover_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.to_prob": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.count_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.count_sq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.miss_single": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.miss_pair": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.miss_desig": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.miss_same": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.miss_cross": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.strict_nat": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.same_num": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.strict_same": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.strict_cross": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.list_strict": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.frac_lt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.avg_arith": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.uniform_coverage": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.sing_arith": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.sing_avg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.uniform_singleton": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.pick_yes": [
+        "propext"
+      ],
+      "RefitFamily.pick_no": [
+        "propext"
+      ],
+      "RefitFamily.spot": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.mk_state": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.cast_add_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.cast_mul_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.cast_lt_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.cast_eq_eq": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.cast_unit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.cast_two_n": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.n_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.nat_scale": [
+        "propext"
+      ],
+      "RefitFamily.nat_scale_cross": [
+        "propext"
+      ],
+      "RefitFamily.square_split": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.real_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.real_wsum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.real_three": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.occ_ne": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.no_double": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.flipX_fix": [],
+      "RefitFamily.flipY_L": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.orbit_key": [
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.refit_orbit": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.refit_L_count": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.refit_L_avg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.frac_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.le_frac": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.frac_inj": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.frac_mono": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.unit_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.unit_le": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.win_le_hit": [],
+      "RefitFamily.ask_le_cover": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.ask_tight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.class_avg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.single_D": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.list_cases": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.full_R_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.full_tight": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.refit_D_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.family_face_witness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.rate_arith": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.family_restricted_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.half_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.six_mix": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.sing_R_arith": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.uniform_single_R": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.single_R": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.joint_arith": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.family_joint_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.policy_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.policy_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.le_to": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.occ_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.hit_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.class_counts": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.cast_four": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.fin_const": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.idx_collect": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.mixW_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.mixW_atom": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.mixW_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.mixW_total": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.mix_shuffle": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.mix_shuffle_full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.mixT_atom": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.mixT_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.mixF_atom": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.mixF_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.mix_mass": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.mix_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.mix_full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.mix_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.wu_pos": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.wu_mul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.wu_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.freeVal_units": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.topVal_units": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.target_units": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.qR_mul": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.qR_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.qR_le_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.qR_half": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.slack_nonneg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.face_norm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.joint_norm": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.face_alg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.faceMix_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.faceMix_full": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.faceMix_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.free_reaches": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.face_level": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.faceMix_target": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.jointMix_value": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.jointMix_reaches": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.jointMix_rate": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.top_feasible": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.mass_pt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.unpaid_of_zero": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.half_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.six_sum": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.half_cap": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.six_dual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.act_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.policy_dual": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.atom_free": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.game_full_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.full_opt": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.game_free_upper": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.game_joint_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.question_D": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.redistribution_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.face_iff": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.game_face_lower": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.faceMix_onFace": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.family_optima": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.family_separation": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.min_rates": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.ratio_alg": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.qR_half_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.qR_ratio": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.qR_tendsto": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.qR_ratio_tendsto": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.family_rate_limits": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.family_law_policy": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.family_randomness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.family_plan_randomness": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "RefitFamily.family_at_one": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ]
+    }
+  }
+}
