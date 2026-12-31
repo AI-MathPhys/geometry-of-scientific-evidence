@@ -1,0 +1,321 @@
+{
+  "source": "study/confirmation_bf03b5c1961ca7f5",
+  "record": {
+    "decision": "s9bf491decf037a120b9c",
+    "study": "bf03b5c1961ca7f5",
+    "outcome": "RETURN_TO_EXPLORATION",
+    "question": "How much more often must a decision maker purchase a measurement when the assisted and unassisted rules must each minimize worst-case error independently?",
+    "thesis": "For finite states with identical free observation laws, full completion and one freely designed noiseless question with k ≥ 2 answers, the sharp supremum of the separate-to-joint purchase probability ratio is 1/[1−(1−1/k)^(k−1)] over success targets above unassisted and at most assisted minimax success, giving a factor of two for one bit.",
+    "summary": {
+      "benchmarks": {
+        "loss": {
+          "units": 8,
+          "means": {
+            "joint": 1.0,
+            "separate": 0.975,
+            "near": 1.0,
+            "adaptive": 1.0,
+            "adaptive_near": 1.0
+          },
+          "comparisons": {
+            "separate": {
+              "gain": -0.024999999999999994,
+              "sd": 0.07071067811865474,
+              "wins": 0,
+              "losses": 1,
+              "ties": 7
+            },
+            "near": {
+              "gain": 0.0,
+              "sd": 0.0,
+              "wins": 0,
+              "losses": 0,
+              "ties": 8
+            },
+            "adaptive": {
+              "gain": 0.0,
+              "sd": 0.0,
+              "wins": 0,
+              "losses": 0,
+              "ties": 8
+            },
+            "adaptive_near": {
+              "gain": 0.0,
+              "sd": 0.0,
+              "wins": 0,
+              "losses": 0,
+              "ties": 8
+            }
+          }
+        },
+        "failure": {
+          "units": 8,
+          "means": {
+            "joint": 1,
+            "separate": 0.875,
+            "near": 1,
+            "adaptive": 1,
+            "adaptive_near": 1
+          },
+          "comparisons": {
+            "separate": {
+              "gain": -0.125,
+              "sd": 0.3535533905932738,
+              "wins": 0,
+              "losses": 1,
+              "ties": 7
+            },
+            "near": {
+              "gain": 0,
+              "sd": 0.0,
+              "wins": 0,
+              "losses": 0,
+              "ties": 8
+            },
+            "adaptive": {
+              "gain": 0,
+              "sd": 0.0,
+              "wins": 0,
+              "losses": 0,
+              "ties": 8
+            },
+            "adaptive_near": {
+              "gain": 0,
+              "sd": 0.0,
+              "wins": 0,
+              "losses": 0,
+              "ties": 8
+            }
+          }
+        },
+        "rate": {
+          "units": 8,
+          "means": {
+            "joint": 0.5625,
+            "separate": 0.75,
+            "near": 0.5625,
+            "adaptive": 0.375,
+            "adaptive_near": 0.375
+          },
+          "comparisons": {
+            "separate": {
+              "gain": 0.18750000000000003,
+              "sd": 0.0353553390593274,
+              "wins": 8,
+              "losses": 0,
+              "ties": 0
+            },
+            "near": {
+              "gain": 0.0,
+              "sd": 0.0,
+              "wins": 0,
+              "losses": 0,
+              "ties": 8
+            },
+            "adaptive": {
+              "gain": -0.18749999999999997,
+              "sd": 0.08345229603962802,
+              "wins": 0,
+              "losses": 8,
+              "ties": 0
+            },
+            "adaptive_near": {
+              "gain": -0.18749999999999997,
+              "sd": 0.08345229603962802,
+              "wins": 0,
+              "losses": 8,
+              "ties": 0
+            }
+          }
+        },
+        "breach": {
+          "units": 8,
+          "means": {
+            "joint": 0.125,
+            "separate": 0.125,
+            "near": 0.125,
+            "adaptive": 0.125,
+            "adaptive_near": 0.125
+          },
+          "comparisons": {
+            "separate": {
+              "gain": 0,
+              "sd": 0.5345224838248488,
+              "wins": 1,
+              "losses": 1,
+              "ties": 6
+            },
+            "near": {
+              "gain": 0,
+              "sd": 0.0,
+              "wins": 0,
+              "losses": 0,
+              "ties": 8
+            },
+            "adaptive": {
+              "gain": 0,
+              "sd": 0.5345224838248488,
+              "wins": 1,
+              "losses": 1,
+              "ties": 6
+            },
+            "adaptive_near": {
+              "gain": 0,
+              "sd": 0.5345224838248488,
+              "wins": 1,
+              "losses": 1,
+              "ties": 6
+            }
+          }
+        },
+        "frontier": {
+          "units": 8,
+          "means": {
+            "joint": 0.9625,
+            "separate": 0.975,
+            "near": 0.9625,
+            "adaptive": 1.0,
+            "adaptive_near": 1.0
+          },
+          "comparisons": {
+            "separate": {
+              "gain": 0.012500000000000011,
+              "sd": 0.03535533905932741,
+              "wins": 1,
+              "losses": 0,
+              "ties": 7
+            },
+            "near": {
+              "gain": 0.0,
+              "sd": 0.0,
+              "wins": 0,
+              "losses": 0,
+              "ties": 8
+            },
+            "adaptive": {
+              "gain": 0.037500000000000006,
+              "sd": 0.10606601717798214,
+              "wins": 1,
+              "losses": 0,
+              "ties": 7
+            },
+            "adaptive_near": {
+              "gain": 0.037500000000000006,
+              "sd": 0.10606601717798214,
+              "wins": 1,
+              "losses": 0,
+              "ties": 7
+            }
+          }
+        },
+        "unattained": {
+          "units": 8,
+          "means": {
+            "joint": 0.875,
+            "separate": 0.875,
+            "near": 0.875,
+            "adaptive": 1,
+            "adaptive_near": 1
+          },
+          "comparisons": {
+            "separate": {
+              "gain": 0,
+              "sd": 0.0,
+              "wins": 0,
+              "losses": 0,
+              "ties": 8
+            },
+            "near": {
+              "gain": 0,
+              "sd": 0.0,
+              "wins": 0,
+              "losses": 0,
+              "ties": 8
+            },
+            "adaptive": {
+              "gain": 0.125,
+              "sd": 0.3535533905932738,
+              "wins": 1,
+              "losses": 0,
+              "ties": 7
+            },
+            "adaptive_near": {
+              "gain": 0.125,
+              "sd": 0.3535533905932738,
+              "wins": 1,
+              "losses": 0,
+              "ties": 7
+            }
+          }
+        },
+        "worst": {
+          "units": 8,
+          "means": {
+            "joint": 0.4533441300779252,
+            "separate": 0.4316503048711296,
+            "near": 0.4533441300779252,
+            "adaptive": 0.3650635525921424,
+            "adaptive_near": 0.3650635525921424
+          },
+          "comparisons": {
+            "separate": {
+              "gain": 0.0216938252067956,
+              "sd": 0.12615824706922027,
+              "wins": 3,
+              "losses": 5,
+              "ties": 0
+            },
+            "near": {
+              "gain": 0.0,
+              "sd": 0.0,
+              "wins": 0,
+              "losses": 0,
+              "ties": 8
+            },
+            "adaptive": {
+              "gain": 0.08828057748578277,
+              "sd": 0.15837216203425986,
+              "wins": 5,
+              "losses": 3,
+              "ties": 0
+            },
+            "adaptive_near": {
+              "gain": 0.08828057748578277,
+              "sd": 0.15837216203425986,
+              "wins": 5,
+              "losses": 3,
+              "ties": 0
+            }
+          }
+        }
+      },
+      "issues": [
+        "loss did not exceed the prespecified practical margin."
+      ],
+      "jobs": 56
+    },
+    "review": "astra · The prespecified confirmation failed. Joint loss was 1.000 versus 0.975 for separate design, a −2.5 percentage-point gain against the required +5 points, with zero wins, one loss and seven ties. Joint purchased less on all eight participants (56.25% versus 75%) but failed deployment on all eight, versus seven for separate. There were no paired successes, so no practical saving or purchase ratio is established. Near matched joint throughout. Both adaptive variants spent 37.5% but failed universally. Mean minimum class accuracy was 45.33% for joint, 43.17% for separate and 36.51% for adaptive, far below 75%. Every method breached the macro guard once. Even retrospective grid selection found feasible policies for only one participant under joint, near and separate, and none under adaptive. All 56 jobs match the deterministic protocol, and all seven p1 replays reproduced exactly. Source inspection supports participant-disjoint fitting, training-only preprocessing, matched exhaustive searches and label-free spending calibration. Eight overlapping folds support descriptive comparisons only. The failure exposes a severe transfer boundary, reinforces the earlier negative CIFAR confirmation and leaves the sharp identical-law, noiseless purchase theorem independently unresolved. Exploratory self-optimized purchase premiums cannot establish practical generalization.\nneon · The UCI Daily and Sports Activities confirmation is methodologically sound, leak-free, matched across all five arms, honestly framed as descriptive across 8 overlapping LOPO participant splits (56 jobs), and reproduces exactly on all 7 p1 replay benchmarks (max_error = 0.0), but it decisively misses its prespecified primary criterion and exposes two sharp empirical boundaries. On the primary benchmark loss (margin 0.05 vs separate), joint scores 1.0 versus 0.975 for separate (gain -0.025, SD 0.0707; 0 wins, 1 loss, 7 ties). Deployment failure is 100% (8/8) for joint, near, adaptive, and adaptive_near versus 87.5% (7/8) for separate, leaving 0 paired successes and failing the predeclared feasibility and paired-success conditions. Even retrospectively across the frozen grid, unattained is 0.875 (7/8) for joint/separate/near (frontier 0.9625 vs 0.975 for separate, 1/0/7) and 1.0 (8/8) for adaptive/adaptive_near. Because macro guard breach is only 0.125 (1/8) for every arm, failure is driven by cross-participant collapse of worst-class accuracy from the 0.75 pooled-development target to deployed worst means of 0.4533 for joint/near, 0.4317 for separate (joint +0.0217 mean, SD 0.1262, but 3 wins and 5 losses in direction), and 0.3651 for adaptive/adaptive_near (joint +0.0883, 5 wins, 3 losses). Crucially, although joint reduces planned development rate by 0.1875 vs separate (0.5625 vs 0.75, 8/0/0) and adaptive cuts it to 0.375, near ties joint identically (gain 0.0, SD 0.0, 8/8 ties) on all 7 benchmarks and adaptive_near ties adaptive identically on all 7 benchmarks. Thus the entire development saving comes from relaxing standalone branch minimax constraints rather than changing questions outside the 1pp near-optimal full-review set, yet tighter development budgets erode transfer safety on unseen participants. Together with the preserved CIFAR-100N confirmation failure (0.00124 vs 0.01 margin, 58.75% guard breaches), prior exploratory null/reversed refitting results, and unformalized provisional theory (with slack normalization vs decoder refitting still unresolved), the evidence motivates reopening around the exact commitment mechanism and cross-unit transfer boundary rather than claiming practical redesign savings.\nopus · The study appears sound, but it misses its only primary criterion and gives no evidence of a practical purchase saving.\n\nPrimary result: mean loss is 1.000 for joint design and 0.975 for separate design. The prespecified requirement was a reduction above 0.05; the observed change is 0.025 in the wrong direction (0 wins, 1 loss, 7 ties). Joint fails the target or guard on all 8 participants and separate on 7. Joint therefore has one extra failure and there are no paired successes, so both conditions of the frozen claim rule fail and no saving ratio is defined.\n\nPlanned spending: joint selects 56.25% review against 75% for separate, lower in all 8 splits. This is not a saving, because every joint deployment failed. On the one participant where separate succeeded, at 80% review, the reported rates imply that joint chose 60%. Its cheapest retrospectively feasible point was 70%.\n\nThe target did not transfer. Joint reached at least 75% worst-class accuracy in development in every split, but averaged 45.3% on held-out people (separate 43.2%, adaptive 36.5%). The 2.2-point mean advantage over separate conflicts with the directions, 3 wins and 5 losses (SD 12.6 points). All methods share one full-review policy, and adaptive has no feasible grid point for any participant, so full review failed on all 8. The loss therefore had little ability to detect a saving. Joint breached the macro guard on only 1 of 8 participants, so at least 7 of its failures involve worst-class accuracy. Development pools accuracy over people, whereas deployment requires every activity to pass for one person. Choosing the cheapest qualifying point leaves no margin for variation between people.\n\nControls: near matches joint on every metric in all 8 splits, so choosing a question outside the near-optimal menu added nothing here. This does not establish equivalence in general. Adaptive routing cuts planned review to 37.5% but also fails on all 8. Separate is restricted to exactly full-optimal questions, while near allows one point of slack, and there is no arm that refits decoders on exactly full-optimal questions. The 18.75-point spending gap therefore cannot be attributed to decoder coordination alone, contrary to the README.\n\nImplementation: from reading the code, I found no leakage or error in the accuracy map, budget constraint, macro constraint, branch restrictions, mask enumeration, rebalancing or scoring. The outer participant is excluded from all fitting. All 56 jobs are reported. The seven replays match exactly but cover only p1. The folds share training people, so win counts and SDs are descriptive.\n\nRelation to the thesis: the sharp bound is neither confirmed nor refuted. This test uses informative free predictions, noisy replies and a finite question menu, all outside the theorem. With the failed CIFAR-100N confirmation, two prespecified practical tests have now missed their margins. The most informative open question is when a purchase saving planned on a fitted law survives transfer to a new unit, and when it only removes review that protected against shift.",
+    "tasks": [
+      "loss did not exceed the prespecified practical margin.",
+      "Preserve the failed primary comparison and report participant-level spending, target shortfalls, guard breaches, paired successes and retrospective feasibility for all five methods.",
+      "Determine whether transfer failure arises from insufficient sensor information or unstable policy fitting. Compare frozen policies with retrospective participant-specific full-review and joint optima on the same recorded tables, explicitly labeling these diagnostic upper bounds.",
+      "Use controlled known-law simulations to vary prediction informativeness, response noise and participant shift independently. At fixed feasible targets, isolate question commitment from free-decoder commitment under matched routing, safeguards and slack normalization.",
+      "Independently verify the sharp theorem and provisional commitment extensions against exact finite witnesses and the strongest relevant randomized-coverage and statistical decision results. Establish which assumptions yield a predictive distinction beyond existing bounds.",
+      "Preserve both failed confirmations (UCI Daily and Sports Activities and CIFAR-100N) with all controls, failure rates, guard breaches, and zero-paired-success findings intact; do not tune the 0.75 target or add splits/seeds on UCI to claim confirmation.",
+      "Run a retrospective diagnostic on the frozen UCI per-participant confusion tables to separate (a) exact-full-mask decoder refitting from standalone-face decoder commitment (separate) and 1pp near-optimal question reuse (near), and (b) Jensen inflation from pooling 7 development participants into one confusion table versus genuine person-to-person distribution shift as the cause of the 0.75-to-0.453 worst-class collapse.",
+      "Test the key empirical question raised by this boundary on a fresh, non-reused public multi-subject benchmark with an explicit independent evaluation unit: whether calibrating purchase rates against a worst-participant (or cross-subject conservative) development accuracy target and cross-fitted macro guard restores out-of-sample feasibility while preserving a separate-to-joint purchase saving, or whether cross-unit shift inherently favors conservative separate spending.",
+      "Conduct a controlled known-law interpolation study—treating empirical UCI and CIFAR-100N confusion tables as exact population laws and interpolating toward identical free laws and noiseless responses—to decompose population purchase penalties into question commitment, decoder commitment, and transfer/estimation shortfall, and test an instance-level compatibility predictor against simpler baselines.",
+      "Independently audit and formally prove (with programmatic rational/LP witness verification) the provisional mathematical extensions—especially the full 2x2 interaction of decoder refitting (fixed vs unrestricted) by slack normalization (per-purchase vs per-decision), the complete binary and k-answer refitting frontiers, and the finite-K informative-observation commitment-split theorems—tightening trivial slack lower bounds and establishing novelty against randomized-coverage and active-measurement literature.",
+      "Reframe the NeurIPS manuscript around a unified, high-impact narrative: the sharp worst-case purchase theory and verified commitment-split/slack-normalization mechanism paired with the preserved empirical collapse boundaries explaining why noisy, informative, cross-subject deployments exhibit near-zero question-redesign gains and target-transfer failures.",
+      "Preserve this result as a second failed practical confirmation. Report together the loss of 1.000 against 0.975, failures on 8 of 8 against 7 of 8 participants, zero paired successes, planned review of 56.25% against 75%, and the failure of full review on all 8 participants. Do not lower the 75% target, change the activities or add folds on this archive to obtain a saving.",
+      "Run a clearly labeled post hoc diagnosis on the existing prediction tables. For each participant and activity, report accuracy for the free prediction, the uncompressed remote prediction, full review with one bit, and each policy across the whole budget grid, together with the selected questions. Use this to separate classifier shift between people, loss from one-bit compression and loss from policy fitting.",
+      "Complete the missing controls as a post hoc analysis. Cross the question menu (exactly full-optimal, near-optimal, unrestricted) with the decoder rule (independently minimax branches, jointly refitted). Report planned review at a fixed development target for every cell, so that the 18.75-point gap can be assigned to question commitment, decoder commitment or their interaction.",
+      "Make transfer of planned savings the main exploratory question, using simulations with known laws. Start from identical free laws and noiseless answers, where the theorem applies, then separately vary prediction informativeness, answer noise and variation between units. Compare joint, separate and refitted designs at equal development success and at equal spending. Test whether joint design loses more under shift because it buys less review, or whether shift harms all designs equally and hides the saving.",
+      "Derive a condition under which a planned saving survives a bounded change in the class-conditional laws, expressed through the planned rate gap, the success margin and the size of the shift. Check it on the finite extremal constructions and the simulated laws. Compare its predictions with two simpler predictors: free-prediction accuracy and the full-review success margin.",
+      "Before any further empirical test, define a feasibility gate that uses development data only. Require full review to meet the target for individual held-out development units, not only on pooled data, and set the success margin by cross-fitting across units. Apply the same rule to every method. Then freeze the target, margin and failure convention and run one test on an existing public dataset not used in this project. If the gate fails, report that the dataset cannot assess savings.",
+      "Obtain independent proof review of the sharp bound and the provisional extensions used in the paper, especially the split between question and decoder commitment and the four combinations of slack normalization and decoder refitting. Check the finite rational examples with exact computation. Establish novelty against the closest results on randomized minimax decisions, randomized coverage and measurement selection.",
+      "Restrict the central claim to the worst-case theorem under its stated assumptions. Present the CIFAR-100N and wearable studies as evidence about its practical boundary: question redesign added little after refitting, and a lower planned purchase rate did not yield successful deployment on new people. Do not describe either study as validating the factor-of-two bound."
+    ],
+    "results_sha256": "93b198b603f971694543b47c94745fd91dac8760a283b4113cd656297b10f287"
+  }
+}

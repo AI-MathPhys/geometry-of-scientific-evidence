@@ -1,0 +1,39 @@
+{
+  "source": "screen/blog_engagement_queries/uci_304",
+  "record": {
+    "metrics": {
+      "gain_ar": 0.0,
+      "gain_j": 0.02515719697975194,
+      "mean_delta": -0.0051058786004569146,
+      "worst_a": 0.7198668365726769
+    },
+    "scope": "Early descriptive screen on one holdout. Positive gains favor A on worst-class error. Positive mean_delta increases error versus raw. No generalization claim.",
+    "budget": 0.5,
+    "guard_pass": true,
+    "sensitivity": {
+      "blocks": 185,
+      "draws": 500,
+      "valid_all_classes": 500,
+      "seed": 1719,
+      "p025_p975": {
+        "gain_ar": [
+          0.0,
+          0.0
+        ],
+        "gain_j": [
+          -0.030991443175540305,
+          0.07074975276836973
+        ],
+        "mean_delta": [
+          -0.05356457525975968,
+          0.04324687960827554
+        ],
+        "worst_a": [
+          0.6816746643237483,
+          0.7684216930932634
+        ]
+      },
+      "method": "Paired block resampling with fixed fits and batch rebalancing. Ranges omitted below 100 complete draws. Descriptive sensitivity only."
+    }
+  }
+}

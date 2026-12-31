@@ -1,0 +1,228 @@
+{
+  "source": "study/confirmation_5e4ff2097b55b30a",
+  "record": {
+    "decision": "s40116813464e0266ced4",
+    "study": "5e4ff2097b55b30a",
+    "outcome": "RETURN_TO_EXPLORATION",
+    "question": "How much more often must a decision maker purchase a measurement when the assisted and unassisted rules must each minimize worst-case error independently?",
+    "thesis": "Under identical free laws, independently minimax decisions can nearly double binary purchases and, at a different operating point, require 25 extra purchases per hundred cases.",
+    "summary": {
+      "benchmarks": {
+        "half_error": {
+          "units": 4,
+          "means": {
+            "joint": 0.32564133713375,
+            "full_refit": 0.326883212388,
+            "near_refit": 0.3259921635845,
+            "separate_refit": 0.326883212388,
+            "uniform": 0.34746418417924996,
+            "raw": 0.450255102041
+          },
+          "comparisons": {
+            "full_refit": {
+              "gain": 0.0012418752542500133,
+              "sd": 0.0015839430786466974,
+              "wins": 2,
+              "losses": 2,
+              "ties": 0
+            },
+            "near_refit": {
+              "gain": 0.0003508264507499914,
+              "sd": 0.00041212533727595684,
+              "wins": 2,
+              "losses": 0,
+              "ties": 2
+            },
+            "separate_refit": {
+              "gain": 0.0012418752542500133,
+              "sd": 0.0015839430786466974,
+              "wins": 2,
+              "losses": 2,
+              "ties": 0
+            },
+            "uniform": {
+              "gain": 0.021822847045499985,
+              "sd": 0.004921087407170702,
+              "wins": 4,
+              "losses": 0,
+              "ties": 0
+            },
+            "raw": {
+              "gain": 0.12461376490725,
+              "sd": 0.007889579046989038,
+              "wins": 4,
+              "losses": 0,
+              "ties": 0
+            }
+          }
+        },
+        "half_violations": {
+          "units": 4,
+          "means": {
+            "joint": 0.5875,
+            "full_refit": 0.575,
+            "near_refit": 0.575,
+            "separate_refit": 0.575,
+            "uniform": 0.6125,
+            "raw": 0.0
+          },
+          "comparisons": {
+            "full_refit": {
+              "gain": -0.012499999999999983,
+              "sd": 0.04787135538781684,
+              "wins": 1,
+              "losses": 2,
+              "ties": 1
+            },
+            "near_refit": {
+              "gain": -0.012499999999999983,
+              "sd": 0.024999999999999967,
+              "wins": 0,
+              "losses": 1,
+              "ties": 3
+            },
+            "separate_refit": {
+              "gain": -0.012499999999999983,
+              "sd": 0.04787135538781684,
+              "wins": 1,
+              "losses": 2,
+              "ties": 1
+            },
+            "uniform": {
+              "gain": 0.025000000000000022,
+              "sd": 0.11902380714238081,
+              "wins": 2,
+              "losses": 2,
+              "ties": 0
+            },
+            "raw": {
+              "gain": -0.5875,
+              "sd": 0.13149778198382914,
+              "wins": 0,
+              "losses": 4,
+              "ties": 0
+            }
+          }
+        },
+        "quarter_error": {
+          "units": 4,
+          "means": {
+            "joint": 0.34768835129125,
+            "full_refit": 0.34980719309975,
+            "near_refit": 0.3484004515775,
+            "separate_refit": 0.34980719309975,
+            "uniform": 0.375445599167,
+            "raw": 0.450255102041
+          },
+          "comparisons": {
+            "full_refit": {
+              "gain": 0.0021188418084999994,
+              "sd": 0.0023754679822462475,
+              "wins": 3,
+              "losses": 1,
+              "ties": 0
+            },
+            "near_refit": {
+              "gain": 0.0007121002862499892,
+              "sd": 0.0025123062936164777,
+              "wins": 2,
+              "losses": 2,
+              "ties": 0
+            },
+            "separate_refit": {
+              "gain": 0.0021188418084999994,
+              "sd": 0.0023754679822462475,
+              "wins": 3,
+              "losses": 1,
+              "ties": 0
+            },
+            "uniform": {
+              "gain": 0.02775724787575,
+              "sd": 0.00232268745988427,
+              "wins": 4,
+              "losses": 0,
+              "ties": 0
+            },
+            "raw": {
+              "gain": 0.10256675074975,
+              "sd": 0.006017567343558214,
+              "wins": 4,
+              "losses": 0,
+              "ties": 0
+            }
+          }
+        },
+        "quarter_violations": {
+          "units": 4,
+          "means": {
+            "joint": 0.6000000000000001,
+            "full_refit": 0.7,
+            "near_refit": 0.675,
+            "separate_refit": 0.7,
+            "uniform": 0.65,
+            "raw": 0.0
+          },
+          "comparisons": {
+            "full_refit": {
+              "gain": 0.09999999999999995,
+              "sd": 0.09128709291752767,
+              "wins": 3,
+              "losses": 0,
+              "ties": 1
+            },
+            "near_refit": {
+              "gain": 0.07499999999999998,
+              "sd": 0.0645497224367903,
+              "wins": 3,
+              "losses": 0,
+              "ties": 1
+            },
+            "separate_refit": {
+              "gain": 0.09999999999999995,
+              "sd": 0.09128709291752767,
+              "wins": 3,
+              "losses": 0,
+              "ties": 1
+            },
+            "uniform": {
+              "gain": 0.04999999999999996,
+              "sd": 0.04082482904638629,
+              "wins": 3,
+              "losses": 0,
+              "ties": 1
+            },
+            "raw": {
+              "gain": -0.6000000000000001,
+              "sd": 0.05773502691896256,
+              "wins": 0,
+              "losses": 4,
+              "ties": 0
+            }
+          }
+        }
+      },
+      "issues": [
+        "half_error did not exceed the prespecified practical margin."
+      ],
+      "jobs": 16
+    },
+    "review": "astra · The matched CIFAR-100N study missed its prespecified one-point criterion. At half review, joint design gained only 0.124 percentage points over full and separate refitting (two wins, two losses), 0.035 over near refitting, and 2.182 over uniform routing. At quarter review, corresponding gains were 0.212, 0.071 and 2.776 points. Joint guard breaches reached 58.75% and 60%, versus 57.5% and 70% for full refitting. All 16 jobs match the protocol, and all four original-split replays reproduced exactly. The implementation uses matched rows, exhaustive mask searches, common optimization constraints and unlabeled deployment calibration. The four overlapping splits with one registered seed support descriptive sensitivity only. Neither equivalence nor generalization follows. Exploratory subgroup gains and reversed transfer results remain consequential. The empirical evidence favors routing as the main source of improvement and leaves the worst-case purchase theorem empirically unvalidated. The provisional theory also confounds decoder refitting with slack normalization.\nneon · The consolidation study on CIFAR-100N is methodologically sound, leak-free, properly matched across LP controls and unlabeled deployment rebalancing, honestly framed as descriptive across four overlapping splits, and reproduces exactly (max_error 0.0 on all four original-split benchmarks), yet it decisively misses its prespecified primary criterion and exposes two major scientific boundaries. On the primary benchmark half_error, joint improves over full_refit (and identical separate_refit) by only 0.00124 mean worst-class error (SD 0.00158; 2 wins, 2 losses; -0.00003 loss on original) and over near_refit by 0.00035 (SD 0.00041; 2 wins, 0 losses, 2 ties), far below the preregistered 0.01 practical margin (though failing the margin does not establish equivalence). Secondary quarter_error shows the same pattern: joint gains 0.00212 over full_refit (SD 0.00238; 3/1/0) and 0.00071 over near_refit (SD 0.00251; 2/2/0). By contrast, ablating adaptive routing (uniform) degrades worst-class error by 0.02182 at half review (4/0/0) and 0.02776 at quarter review (4/0/0), confirming that adaptive routing rather than joint question redesign drives >90% of empirical worst-class gains—consistent with the exploratory and transfer failures across CIFAR-10N/10H (transfer -0.0043 vs refit, 0% compliance), Electricity (-0.0013), Air, and Wearable. Simultaneously, plug-in development macro-error safeguards fail severely out-of-sample: half_violations is 58.75% for joint (worse than 57.50% for all refit baselines; 1/2/1 vs full_refit) and quarter_violations is 60.0% for joint (vs 70.0% full_refit, 67.5% near_refit, 65.0% uniform). On the theoretical side, final_theory remains provisional/unformalized, and the opus audit refuted its claimed mechanism: the Theta(eta) vs Theta(sqrt(eta)) slack law is governed by slack normalization (per-purchase vs per-decision) rather than decoder refitting, while the lower bound 2-32*sqrt(eta) becomes trivial at eta=1/1024. Preserving this negative empirical comparison and reopening around the true theoretical mechanism and empirical collapse boundary offers a substantially stronger contribution.\nopus · The study is sound, but it misses its primary criterion and does not support the projected practical impact.\n\nPrimary result: at half review, joint question choice lowers mean worst-class error by 0.12 percentage points against full refit (0.3256 vs 0.3269). The prespecified margin was 1 point. Directions split 2 wins to 2 losses, and the original split is marginally negative (0.33590 vs 0.33588).\n\nSecondary results: at quarter review the gain over full refit is 0.21 points (3 wins, 1 loss). Near refit, which allows one point of slack in question eligibility, cuts the gain to 0.04 points at half review and 0.07 at quarter review (2-2). Joint design beats uniform routing by 2.18 and 2.78 points, 4-0 in each case. Full refit already beats uniform by 2.06 and 2.56 points, so adaptive routing with refitted decoders accounts for nearly all of the benefit. This agrees with the exploratory null, small and reversed redesign gains, which must stay visible.\n\nSafeguard failure: every active method exceeds the held-out macro-error limit in 57.5% to 70% of groups. Joint design is slightly worse than full refit at half review (58.75% vs 57.5%) and better at quarter review (60% vs 70%, 3 wins and 1 tie), but it still breaches in most groups. The development cap equals the evaluation limit with no margin for estimation error. The worst-class rankings therefore mostly compare policies that violate the safeguard.\n\nImplementation: from reading the code, I found no defect in the accuracy map, budget equality, macro constraint, mask enumeration, tie rule, spend adjustment or breach count. Images, budgets, tolerances and fallbacks are matched across active methods, and fitting uses no evaluation labels. All 16 jobs are reported. The four replayed jobs match exactly, but they cover only the original split.\n\nLimits on inference: the four splits reuse one explored archive and are not independent, so the win counts and standard deviations are descriptive. Missing the margin does not establish equivalence. Separate refit has the same mean error and breach rate as full refit at both budgets, so it adds no independent evidence.\n\nRelation to the thesis: this experiment neither confirms nor refutes the sharp purchase bound. It measures error at fixed budgets with informative predictions and a noisy recorded label. The theorem concerns purchases at a fixed target under identical free laws. The policy the thesis describes, independently minimax branches without refitting, is fitted internally but never scored. The Raman and Darcy claims are also outside this protocol. The open question is which measurable property of a problem makes question commitment costly after routing and decoders are refitted, and why that cost is nearly absent here.",
+    "tasks": [
+      "half_error did not exceed the prespecified practical margin.",
+      "Preserve the failed primary comparison and report both budgets, all refitted controls, routing ablations and guard breaches together.",
+      "Independently verify the four crossed theoretical variants combining decoder refitting with per-purchase versus per-decision slack. Determine whether normalization alone explains the linear versus square-root robustness distinction.",
+      "Investigate whether the minimum compulsory-review slack needed to reproduce a scarce-budget optimum predicts redesign gains after refitting. Test this diagnostic on existing independent archives or controlled synthetic instances with matched routing, spending and mean-error safeguards.",
+      "Establish novelty against the strongest relevant randomized-coverage and measurement-selection results before promoting the provisional mechanism as the central contribution.",
+      "Independently verify and formally prove the complete 2x2 slack-normalization (per-purchase vs per-decision) by decoder-refitting (fixed vs unrestricted) theorem under identical free laws—auditing opus's two crossed variants, tightening the R_eta leading constant beyond the current [2, 16*sqrt(2)] gap so the lower bound is nontrivial at practical tolerances (e.g., eta=0.01), and verifying exact rational/LP witnesses programmatically.",
+      "Design and run an offline diagnostic study—first on controllable synthetic instances interpolating from identical-law overlapping-acceptability constructions to informative noisy classification, then retrospectively on existing benchmarks—to measure the minimum per-purchase and per-decision full-review slack needed for a full-optimal question (and randomized question lottery) to match joint design, separating near-compatibility of the full-review face from deterministic-mask restrictions and finite-sample estimation noise.",
+      "Evaluate randomized question lotteries and finite-sample conservative macro-error safeguards (e.g., distribution-free upper confidence bounds on development macro error) on a fresh, non-reused public multi-class benchmark with an explicit independent evaluation unit, testing whether enforcing genuine held-out guard compliance (well below the observed 57.5%–70.0% breach rates) alters the routing vs question-redesign tradeoff.",
+      "Reframe the paper's central thesis and narrative to preserve the failed CIFAR-100N confirmation alongside the sharp theory: establish that worst-case commitment penalties survive unrestricted decoder refitting with robustness governed by slack normalization rather than refitting, while characterizing the precise empirical regime where adaptive routing and refitting absorb the redesign penalty and plug-in mean-error guards fail.",
+      "Record the half-review comparison as a failed practical confirmation: a 0.12-point gain against a 1-point margin, 2 wins and 2 losses, with safeguard breaches in 58.75% of groups for joint design and 57.5% for full refit. Restrict the headline to the worst-case theorem and attribute the observed benefit mainly to adaptive routing. Do not add seeds or splits of this archive to pursue the margin.",
+      "Find out why refitting suffices here, using a known-law simulation. Treat each CIFAR-100N group table as an exact population law, then vary prediction informativeness and answer noise separately, moving toward identical free laws and noiseless answers. At fixed worst-class targets, compute the minimum purchases for joint design, full refit, near refit and independently minimax branches without refitting. A penalty that stays near zero under the original laws indicates a structural cause. A clear population penalty that disappears on held-out data indicates estimation error. Present the results as properties of the simulated laws, not evidence of generalization.",
+      "Derive an instance-level upper bound on the purchase penalty after refitting, based on the high-value review mass that every near-optimal full-review question leaves unresolved. Test it on the finite extremal constructions and the simulated laws against two simpler predictors: free-prediction accuracy and the number of near-tied questions. If it predicts the penalty better, freeze the predictor and threshold, then run one prespecified test on an existing public dataset not used in this project.",
+      "Resolve the competing explanation for the approximate-optimality theory. Analyze all four combinations of slack measured per purchase or per decision, with and without decoder refitting. One audit finds that slack normalization, not refitting, determines whether the loss is linear or square-root. Remove the claim that refitting causes the square-root loss unless independent proof review overturns that audit, and keep all four results provisional until reviewed.",
+      "Before any further empirical comparison, repair how the mean-error safeguard transfers. Choose a tightened development cap by cross-fitting within development data only, apply the same rule to every method, and fix it before evaluation. Report breach rate and breach size beside worst-class error, and specify in advance how methods that fail the safeguard will be ranked."
+    ],
+    "results_sha256": "a0c135dc36123439cded10b9c4022ec1f2e494753c168152af0e38897a7c6ade"
+  }
+}

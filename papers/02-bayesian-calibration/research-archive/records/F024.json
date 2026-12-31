@@ -1,0 +1,71 @@
+{
+  "source": "application/validate_c8b621cba1177123",
+  "record": {
+    "source": "Registered primary table",
+    "prediction": "Expect the all-group mean redesign gain over N to remain below 0.01 at half review. Predict that development-flagged groups have mean gain and mean locked_gain of at least 0.01, mean control_gain at most zero, and mean locked_gain minus control_gain of at least 0.01. Predict positive enrichment over unflagged groups and at least 0.005 greater mean held-out gain than the size-matched development-gain-only selector. Expect little or reversed locked-router benefit without displacement. Quarter review is a prespecified secondary replication of the resource comparison, with no substitution for the half-review endpoint.",
+    "falsifier": "The general redesign claim fails if the all-group half-review mean gain against N or AR is below 0.01, mean A guard_excess is positive, or any matched resource check fails. Assess the conditional mechanism separately using only the frozen flags. With adequate group counts it fails if flagged mean gain or locked_gain is below 0.01, mean control_gain is positive, the mean locked-minus-uniform interaction is below 0.01, enrichment is nonpositive, the gain-only selector trails the diagnostic by less than 0.005, or flagged mean guard_excess is positive. Report group-level safeguard breaches even when the mean passes. A weak or reversed interaction is evidence against the proposed displacement explanation. An empty or sparse flag set is a failed diagnostic assay. Treat estimates sensitive to group deletion or comparable to sampling uncertainty as unresolved evidence for practical superiority. Neither a favorable secondary budget nor any newly discovered subgroup rescues a failed primary endpoint. This reused archive cannot provide confirmation.",
+    "metrics": {
+      "gain": 0.0,
+      "ar_gain": -3.4491017363047495e-05,
+      "full_gain": -3.4491017363047495e-05,
+      "routing_gain": 0.015025918560846795,
+      "guard_excess": 0.004335208576675123,
+      "budget_gap": 0.0,
+      "control_gain": 0.0,
+      "locked_gain": 0.0,
+      "gain_25": 0.000877669553119359,
+      "ar_gain_25": 0.0031051612095305604,
+      "full_gain_25": 0.0031051612095305604,
+      "routing_gain_25": 0.02521796288994995,
+      "guard_excess_25": 0.00333175925822071,
+      "guard_max": 0.006531564866267836,
+      "dev_gain": 0.0,
+      "noise95": 0.013018461882345614
+    },
+    "labels": {
+      "gain": "Half-review held-out worst-class error of N minus A, in proportions.",
+      "ar_gain": "Half-review held-out worst-class error of the original S-tied adaptive refit AR minus A.",
+      "full_gain": "Half-review held-out worst-class error of the full-access-optimal adaptive refit F minus A.",
+      "routing_gain": "Half-review held-out worst-class error of constant-rate joint J minus A.",
+      "guard_excess": "Half-review held-out macro error of A minus raw CLIP macro error minus 0.01.",
+      "budget_gap": "Actual half-review expected purchase proportion of A minus that of N after calibration.",
+      "control_gain": "Half-review held-out worst-class error of mask n minus mask a with both decoders refitted at uniform review.",
+      "locked_gain": "Half-review held-out worst-class error of mask n minus mask a with both decoders refitted at the identical rival router q_N.",
+      "gain_25": "Quarter-review held-out worst-class error of N minus A.",
+      "ar_gain_25": "Quarter-review held-out worst-class error of AR minus A.",
+      "full_gain_25": "Quarter-review held-out worst-class error of F minus A.",
+      "routing_gain_25": "Quarter-review held-out worst-class error of J minus A.",
+      "guard_excess_25": "Quarter-review held-out macro error of A minus raw CLIP macro error minus 0.01.",
+      "guard_max": "Largest held-out macro error minus raw macro error minus 0.01 across all evaluated arms, budgets and fixed-router controls.",
+      "dev_gain": "Frozen half-review development worst-class error of N minus A for the simpler gain-only selection comparison.",
+      "noise95": "Conditional paired resampling 95th percentile of the maximum absolute half-review contrast and safeguard deviation specified in checks, in error proportions."
+    },
+    "assessment": {
+      "astra": {
+        "finding": "Adaptive routing reduced mean worst-class error by 1.50 percentage points relative to uniform review. Yet all 20 groups showed exactly zero development and held-out redesign gain against the near-optimal refitted rival N, with zero budget gap. Both locked and uniform mask contrasts vanished. This establishes a useful empirical boundary on the reused archive: routing flexibility captured the observed benefit without requiring measurement redesign.",
+        "limitation": "The predicted-positive diagnostic failed to flag any group, leaving enrichment and displacement untested. The predicted-null stratum matched the zero-gain prediction, but 14 groups breached the macro safeguard. Quarter-review gain averaged only 0.088 percentage points, with reversals. Fixed-budget compression of noisy annotations cannot establish the theorem’s purchase ratio under noiseless questions and identical free observation laws."
+      },
+      "opus": {
+        "finding": "Near-optimal question reuse matched full redesign in all 20 groups at half review: gain and dev_gain are exactly 0, and ar_gain averages about 0. This is a useful boundary: on this archive, changing the question adds nothing once routing and decoders are refitted. Adaptive routing carries the descriptive benefit. routing_gain averages 0.0150 (14 of 20 groups positive) and routing_gain_25 averages 0.0252 (15 of 20), at matched expenditure (budget_gap 0).",
+        "limitation": "The displacement prediction was never tested. No group was flagged, so the zero locked_gain and control_gain are uninformative. The general redesign claim fails its own falsifier: gain is below 0.01 and mean guard_excess is 0.0043, with 14 of 20 groups breaching. The routing benefit is concentrated: without groups 8, 10 and 16 its mean falls to about 0.006. noise95 does not cover routing_gain. Most importantly, no metric measures the purchase ratio posed by the central question, and the archive is reused."
+      }
+    },
+    "scope": "Reused archive. Exploratory diagnostic development only.",
+    "contrast": {
+      "predicted_gain": {
+        "count": 0,
+        "mean_gain": null,
+        "safeguards_failed": 0,
+        "meaningful_gains": 0
+      },
+      "predicted_null": {
+        "count": 20,
+        "mean_gain": 0.0,
+        "safeguards_failed": 14,
+        "meaningful_gains": 0
+      },
+      "scope": "Descriptive only. Include failed safeguards. Empty strata cannot test enrichment."
+    },
+    "diagnostic": "Use only development records within each observed group. At B=0.5 let a be A's selected mask and n the strongest near-optimal refitted rival N's mask, with router q_N. Write p_y(m,h) for empirical frequencies conditional on true class y. Obtain nonnegative worst-class multipliers lambda_y summing to one and macro-cap multiplier mu from the optimal adaptive LP for n. Set w_y=lambda_y+mu/5. For mask b define V_m(b)=sum over bits z of max_y [w_y sum over h with b(h)=z of p_y(m,h)] minus max_y [w_y sum_h p_y(m,h)]. Let d_m=V_m(a)-V_m(n), D=sum_m q_N(m)d_m, U=0.5 sum_m d_m. D measures the candidate mask's advantage on the rival's actual review mixture, U on the uniform mixture with identical class weights. Freeze prediction 1 exactly when a differs from n, D>=0.01, U<=0 and D-U>=0.01, with at least 30 development observations per true class and at least 10 observations for every m having positive fitted review mass. Otherwise freeze 0. Use the deterministic solver dual with fixed variable ordering, verify dual feasibility and complementary slackness, and mark an unavailable or unstable certificate as 0 without excluding its group. Save D, U, support counts, dual residuals and the prediction. Independently freeze a gain-only comparator using the k largest development N-minus-A gains, where k is the number of positive diagnostic flags. Fractionally weight exact ties at the cutoff equally so the comparator has total weight k without using group identity."
+  }
+}

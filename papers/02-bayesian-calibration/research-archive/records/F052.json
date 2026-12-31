@@ -1,0 +1,48 @@
+{
+  "source": "study/python_eb3b94f3bef8916c",
+  "record": {
+    "name": "scarce_budget_rank_boundary",
+    "question": "Below the review-budget saturation threshold (B=0.25 versus paired B=0.50) under a split-calibrated macro accuracy guard, does joint binary-question and adaptive-routing design (A) outperform both fully refitted adaptive routing on separately optimal masks (AR) and constant-budget joint design (J) without exceeding the +0.01 macro-error ceiling, or does prediction-dependent routing preserve full-review mask rankings and subsume question redesign?",
+    "prediction": "Development-only prediction: lowering B to 0.25 breaks saturation (dev_b_star_ar > 0.25 and dev_sat_short_25 >= 0.01 in >=10 groups), while dev_headroom_25 tightly bounds dev_gap_ar_a_25 and flags candidate groups (dev_pred_adv=1). Evaluation prediction (exploratory): split calibration keeps mean macro_delta_a_25 <= 0.01; A beats J (mean gain_j_a_25 >= 0.01), whereas rank stability (high dev_rank_corr) limits redesign gains so mean gain_ar_a_25 stays < 0.01 overall, establishing a routing-subsumption boundary unless flagged groups sustain >= 0.01 held-out gain over AR and J.",
+    "falsifier": "Reverses the routing-subsumption boundary if held-out mean gain_ar_a_25 >= 0.01 and mean gain_j_a_25 >= 0.01 (overall or across >=3 dev_pred_adv=1 groups) with positive paired dose-response (gain_ar_a_25 > gain_ar_a_50 in most flagged groups) and mean macro_delta_a_25 <= 0.01. Conversely, reverses scarce-budget revival if dev_sat_short_25 >= 0.01 in >=10 groups yet mean gain_ar_a_25 < 0.01 (overall and in flagged groups), or gains require macro_delta_a_25 > 0.01. All cross-group summaries remain descriptive without assuming group independence.",
+    "metrics": {
+      "gain_ar_a_25": 0.005742823855266192,
+      "gain_j_a_25": 0.03954416873973584,
+      "gain_r_j_25": 0.006435686092634378,
+      "gain_ar_a_50": 0.0006658993851120287,
+      "worst_a_25": 0.34877901847761883,
+      "worst_raw": 0.4520408163265306,
+      "macro_delta_a_25": 0.007136657283792825,
+      "macro_viol_a_25": 0.0018196834933780486,
+      "macro_viol_ar_25": 0.0018814509915789832,
+      "dev_gap_ar_a_25": 0.0074203734208936264,
+      "dev_sat_short_25": 0.03701298523371172,
+      "dev_headroom_25": 0.03701298523371172,
+      "dev_b_star_ar": 0.6029354256174799,
+      "dev_rank_corr": 0.9389296510444389,
+      "dev_delta_cal": 0.0030766206601682985,
+      "dev_pred_adv": 0.15
+    },
+    "labels": {
+      "gain_ar_a_25": "Held-out worst-class error gain worst(AR_25)-worst(A_25) at B=0.25 (error proportion; positive favors A).",
+      "gain_j_a_25": "Held-out worst-class error gain worst(J_25)-worst(A_25) at B=0.25 (error proportion; positive favors A).",
+      "gain_r_j_25": "Held-out fixed-budget redesign gain worst(R_25)-worst(J_25) at B=0.25 (error proportion; positive favors J).",
+      "gain_ar_a_50": "Paired anchor worst-class gain worst(AR_50)-worst(A_50) at B=0.50 under matched delta_cal cap (error proportion; positive favors A).",
+      "worst_a_25": "Held-out worst-class expected 0-1 error of A_25 (error proportion).",
+      "worst_raw": "Held-out worst-class 0-1 error of zero-cost raw CLIP hat_y=m (error proportion).",
+      "macro_delta_a_25": "Held-out equal-class macro error change macro(A_25)-macro(raw) at B=0.25 (error proportion; <=0.01 passes guard).",
+      "macro_viol_a_25": "Held-out positive macro guard violation max(0, macro_delta_a_25-0.01) for A_25 (error proportion).",
+      "macro_viol_ar_25": "Held-out positive macro guard violation max(0, macro(AR_25)-macro(raw)-0.01) for AR_25 (error proportion).",
+      "dev_gap_ar_a_25": "Frozen development worst-class error gap t_dev(AR_25)-t_dev(A_25) at B=0.25 (error proportion).",
+      "dev_sat_short_25": "Frozen development paid-floor saturation shortfall t_dev(AR_25)-t_P** at B=0.25 (error proportion).",
+      "dev_headroom_25": "Frozen development tight knapsack headroom ceiling t_dev(AR_25)-max(t_P**,min_u L_u(0.25)) at B=0.25 (error proportion).",
+      "dev_b_star_ar": "Frozen development minimum review rate E[q(m)] for AR to reach paid floor t_P** under macro_cap (review proportion).",
+      "dev_rank_corr": "Frozen development Spearman rank correlation of V_u(0.25) with t_P*(u) across all 31 masks (unitless in [-1,1]).",
+      "dev_delta_cal": "Frozen development split-calibrated macro slack delta_cal in [0,0.01] applied to all policies (error proportion).",
+      "dev_pred_adv": "Frozen development binary indicator predicting >=0.01 joint advantage over AR and J at B=0.25 (0 or 1)."
+    },
+    "outcome": "INCONCLUSIVE",
+    "finding": "Lowering the budget to 0.25 broke saturation (dev_sat_short_25 >= 0.01 in 16 of 20 groups), and joint design beat constant-budget J by 0.040 on average. Against refitted adaptive routing (AR) the mean gain was 0.0057, below the 0.01 target, with four groups supplying 90% of it. The three development-flagged groups (0, 1, 12) held gains of 0.018, 0.031 and 0.033 over AR, exceeded their B=0.50 gains and stayed within the macro guard. The registered falsifier of universal routing subsumption therefore fires, at its minimum count. Question redesign looks conditional, not general.",
+    "limitation": "There are no intervals, and three flagged groups on a reused archive is the bare threshold. worst_raw values appear to imply about 245 held-out images per class, so flagged gains amount to a handful of images. Flagged development gaps shrank about 30% held out. Held-out macro harm exceeded 0.01 in 6 of 20 groups, two with delta_cal of 0, and A was worse than raw CLIP on worst-class error in groups 2 and 4. dev_headroom_25 equalled dev_sat_short_25 in every group, so the knapsack bound never tightened anything. dev_rank_corr did not separate flagged groups. No confidence-based deferral comparator exists."
+  }
+}

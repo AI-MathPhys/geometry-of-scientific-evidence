@@ -1,0 +1,48 @@
+{
+  "source": "application/comparison_9382b15effaa_air",
+  "record": {
+    "application": {
+      "domain": "environmental_monitoring",
+      "decision": "Remote station estimates a CO regime with an optional sensor threshold.",
+      "source": "UCI https://doi.org/10.24432/C59K5F"
+    },
+    "metrics": {
+      "gain_ar_25": 0.0,
+      "gain_j_25": -0.01306316578173955,
+      "worst_a_25": 0.41420337271741703,
+      "mean_delta_25": 0.012077921893981325,
+      "k_a_25": 3.0,
+      "k_ar_25": 3.0,
+      "k_j_25": 3.0,
+      "dev_gain_ar_25": 0.0,
+      "gain_ar_50": 0.0,
+      "gain_j_50": 0.011166784222406634,
+      "worst_a_50": 0.3768437529549021,
+      "mean_delta_50": 0.006584686687818947,
+      "k_a_50": 3.0,
+      "k_ar_50": 3.0,
+      "k_j_50": 3.0,
+      "dev_gain_ar_50": 0.0
+    },
+    "labels": {
+      "gain_ar_25": "worst AR - A",
+      "gain_j_25": "worst J - A",
+      "worst_a_25": "worst A",
+      "mean_delta_25": "overall A minus raw",
+      "k_a_25": "threshold A",
+      "k_ar_25": "threshold AR",
+      "k_j_25": "threshold J",
+      "dev_gain_ar_25": "dev worst AR minus A",
+      "gain_ar_50": "worst AR - A",
+      "gain_j_50": "worst J - A",
+      "worst_a_50": "worst A",
+      "mean_delta_50": "overall A minus raw",
+      "k_a_50": "threshold A",
+      "k_ar_50": "threshold AR",
+      "k_j_50": "threshold J",
+      "dev_gain_ar_50": "dev worst AR minus A"
+    },
+    "prediction": "At 25% purchases A improves worst-class error over both AR and J by at least .01 with mean error <= raw+.01 on at least two of three archives.",
+    "falsifier": "Fewer than two passing domains at quarter budget. Half is a sensitivity control."
+  }
+}

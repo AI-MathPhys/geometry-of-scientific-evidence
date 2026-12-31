@@ -1,0 +1,48 @@
+{
+  "source": "application/comparison_9382b15effaa_electricity",
+  "record": {
+    "application": {
+      "domain": "energy_forecasting",
+      "decision": "Forecast a load band with a day lag and an optional recent smart-meter threshold.",
+      "source": "UCI https://doi.org/10.24432/C58K54"
+    },
+    "metrics": {
+      "gain_ar_25": 0.0,
+      "gain_j_25": 0.007906894712989943,
+      "worst_a_25": 0.4808621829357337,
+      "mean_delta_25": -0.01618546209290328,
+      "k_a_25": 3.0,
+      "k_ar_25": 3.0,
+      "k_j_25": 3.0,
+      "dev_gain_ar_25": 0.0,
+      "gain_ar_50": 0.0,
+      "gain_j_50": 0.012622275071314415,
+      "worst_a_50": 0.45997608194067063,
+      "mean_delta_50": -0.0313109167854152,
+      "k_a_50": 3.0,
+      "k_ar_50": 3.0,
+      "k_j_50": 3.0,
+      "dev_gain_ar_50": 0.0
+    },
+    "labels": {
+      "gain_ar_25": "worst AR - A",
+      "gain_j_25": "worst J - A",
+      "worst_a_25": "worst A",
+      "mean_delta_25": "overall A minus raw",
+      "k_a_25": "threshold A",
+      "k_ar_25": "threshold AR",
+      "k_j_25": "threshold J",
+      "dev_gain_ar_25": "dev worst AR minus A",
+      "gain_ar_50": "worst AR - A",
+      "gain_j_50": "worst J - A",
+      "worst_a_50": "worst A",
+      "mean_delta_50": "overall A minus raw",
+      "k_a_50": "threshold A",
+      "k_ar_50": "threshold AR",
+      "k_j_50": "threshold J",
+      "dev_gain_ar_50": "dev worst AR minus A"
+    },
+    "prediction": "At 25% purchases A improves worst-class error over both AR and J by at least .01 with mean error <= raw+.01 on at least two of three archives.",
+    "falsifier": "Fewer than two passing domains at quarter budget. Half is a sensitivity control."
+  }
+}

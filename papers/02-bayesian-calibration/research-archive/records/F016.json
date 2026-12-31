@@ -1,0 +1,58 @@
+{
+  "source": "application/industrial",
+  "record": {
+    "source": "Condition monitoring of hydraulic systems. UCI Machine Learning Repository. https://doi.org/10.24432/C5CW21",
+    "prediction": "Development prediction (frozen before scoring): D beats resource-matched AR-state by at least 0.01 in held-out worst-class error iff dev class-CMI heterogeneity >= 0.10, rotated purchase mass >= 0.10, and dev block-CV gain >= 0.01 (diag_pred=1). Evaluation expectation: on these 8 pre-thresholded bits, we expect either a structural tie or overfitting reversal showing per-state full-access choice suffices, or else a positive gain tracking label-free block switch exposure (diag_rho>0).",
+    "falsifier": "Exploratory scarce-budget measurement-design advantage is refuted if ANY holds: gain_ar_matched < 0.01 (1 pp), paired whole-block bootstrap 95% lower bound ci_lo_matched <= 0, mean_delta > 0.01, headroom < 0.02, or checks_ok < 1. The diagnostic prediction reverses if diag_pred = 1 with gain_ar_matched < 0.01, if diag_pred = 0 with gain_ar_matched >= 0.01 and ci_lo_matched > 0, or if diag_rot >= 0.10 with diag_rho <= 0. Limited held-out blocks may yield unresolved precision.",
+    "metrics": {
+      "gain_ar_state": 1.1102230246251565e-16,
+      "gain_ar_matched": 1.1102230246251565e-16,
+      "gain_ar_glob": -0.022591095721643528,
+      "gain_j_glob": 0.07797759339241894,
+      "worst_d": 0.7381495176024945,
+      "mean_delta": 0.016391258756665306,
+      "headroom": 0.39459989063428424,
+      "spend_d": 0.15782664941852054,
+      "spend_diff": 4.163336342344337e-16,
+      "ci_lo_matched": -7.771561172376096e-16,
+      "jk_se_matched": 4.225446275558988e-16,
+      "diag_het": 0.06885278954934979,
+      "diag_rot": 0.0,
+      "diag_pred": 0.0,
+      "diag_rho": 0.0,
+      "checks_ok": 1.0
+    },
+    "labels": {
+      "gain_ar_state": "Pooled eval worst-class error of nominal ar_state minus d at B=0.25 (proportion; positive favors d)",
+      "gain_ar_matched": "Pooled eval worst-class error of label-free budget-matched ar_state minus d (proportion; positive favors d)",
+      "gain_ar_glob": "Pooled eval worst-class error of global-bit ar_glob minus d at B=0.25 (proportion; positive favors d)",
+      "gain_j_glob": "Pooled eval worst-class error of constant-rate j_glob minus d at B=0.25 (proportion; positive favors d)",
+      "worst_d": "Pooled eval worst-class expected 0-1 error of d (proportion in [0, 1])",
+      "mean_delta": "Eval cycle-weighted mean expected error of d minus raw_action (proportion; falsifier guard <= 0.01)",
+      "headroom": "Pooled eval worst-class error of r0 (B=0) minus full (B=1.0) (proportion; tests EPS1 saturation)",
+      "spend_d": "Realized eval mean purchase rate of d (proportion in [0, 1]; target 0.25)",
+      "spend_diff": "Realized eval mean purchase rate of d minus nominal ar_state (proportion; audits budget shift)",
+      "ci_lo_matched": "Paired whole-block bootstrap 5th percentile (one-sided 95% lower bound) of gain_ar_matched (proportion)",
+      "jk_se_matched": "Delete-one-block jackknife standard error of gain_ar_matched across eval blocks (proportion)",
+      "diag_het": "Dev-only normalized predicted-class CMI heterogeneity across paid bits (unitless in [0, 1])",
+      "diag_rot": "Dev-only fraction of d purchase mass allocated outside S_full(m) (unitless in [0, 1])",
+      "diag_pred": "Frozen dev binary prediction of >=0.01 gain_ar_matched (1.0 if predicted, else 0.0)",
+      "diag_rho": "Spearman rank correlation across complete eval blocks between mean s_dev(m) and block W(ar_state)-W(d) (unitless in [-1, 1])",
+      "checks_ok": "Validity indicator: 1.0 if all LP solves, constraints, nesting, and mechanism controls pass; else 0.0"
+    },
+    "assessment": {
+      "astra": {
+        "finding": "Despite 39.46 percentage points of full-access headroom, unrestricted design tied fully refitted state-adaptive routing and lost 2.26 points to global-bit adaptive routing. The 7.80-point gain over constant-rate purchasing therefore supports routing, not question redesign. Zero rotation correctly predicted no advantage, establishing a useful negative boundary.",
+        "limitation": "The design advantage failed, while the negative diagnostic prediction survived. Mean error increased 1.64 points, exceeding the guard. Realized purchasing was 15.78% against a nominal 25%. Operating-condition holdouts cannot establish machine-level transfer. This archive provides no positive test of the proposed mechanism."
+      },
+      "neon": {
+        "finding": "On UCI 447 (industrial_checks_ok=1.0, industrial_headroom=0.395), offline exploratory results cleanly separate routing from question redesign. All 7.80 pp improvement over constant-rate querying (industrial_gain_j_glob=0.0780) stems from adaptive routing; changing the question beyond full-access-optimal per-state bits yields zero rotation (industrial_diag_rot=0.0) and zero held-out gain (industrial_gain_ar_matched=1.1e-16, industrial_ci_lo_matched=-7.8e-16). Notably, the frozen development diagnostic (industrial_diag_het=0.0689, industrial_diag_pred=0.0) correctly predicted this null boundary. Worse, per-state bit selection reversed against single-global-bit adaptive routing (industrial_gain_ar_glob=-0.0226), demonstrating a concrete empirical regime where simpler routing beats flexible measurement selection under operating-condition shift.",
+        "limitation": "Evidence comes from a single offline dataset with proxy unit costs where the diagnostic never activated (industrial_diag_pred=0.0, industrial_diag_rho=0.0), leaving the core claim—that scarce-budget question design ever beats refitted full-access routing on archived data—untested in a positive regime. Furthermore, disjoint operating-condition blocks caused severe transfer failures: realized purchase rate dropped from 0.25 to 0.158 (industrial_spend_d=0.1578), mean error violated the +1 pp guard (industrial_mean_delta=0.0164), worst-class error remained 0.738 (industrial_worst_d=0.7381), and state-specific selection lost 2.26 pp to ar_glob. Restricting design to 8 fixed pre-thresholded channel summaries may also suppress true measurement-design leverage."
+      },
+      "fable": {
+        "finding": "The evidence supports routing, not question design. industrial_gain_j_glob=0.078 shows state-dependent purchasing beats constant-rate buying, with ample industrial_headroom=0.395. The frozen diagnostic (industrial_diag_pred=0, industrial_diag_rot=0.0, industrial_diag_het=0.069) anticipated the structural tie industrial_gain_ar_matched≈1e-16. This is a candidate boundary: when the scarce-budget optimum stays inside full-access supports, design adds nothing over refitted adaptive routing.",
+        "limitation": "The design-advantage prediction failed: industrial_gain_ar_matched<0.01, industrial_ci_lo_matched<=0, and industrial_mean_delta=0.0164 breaches the 0.01 guard. Because d coincides with ar_state, the diagnostic is confirmed only on its trivial negative side, and industrial_diag_rho=0.0 is uninformative. The simpler ar_glob beats d by 2.3 pp (industrial_gain_ar_glob=-0.0226), suggesting per-state selection overfits. industrial_worst_d=0.738 is near four-class chance and industrial_spend_d=0.158 undershoots 0.25. One dataset with eight pre-thresholded bits never tests threshold design."
+      }
+    }
+  }
+}

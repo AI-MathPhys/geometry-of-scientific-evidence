@@ -1,0 +1,8 @@
+{
+  "source": "additional/prior_criterion",
+  "record": {
+    "source": "8d8dba572225da56b8d371f19bec9cda3690f0b9 paper/main.tex prop:joint",
+    "finding": "The joint value equals the mixture of standalone worst risks iff a common maximizing state distribution exists. A strict inequality need not imply a gain over separate design.",
+    "scope": "Earlier interior purchase rates, list game."
+  }
+}

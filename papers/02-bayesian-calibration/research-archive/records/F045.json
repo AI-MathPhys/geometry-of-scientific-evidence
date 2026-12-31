@@ -1,0 +1,48 @@
+{
+  "source": "study/python_2eeafad6abc47496",
+  "record": {
+    "name": "elec_asym_5pp_frontier",
+    "question": "Under asymmetric household load-band loss penalizing under-forecasting twice as heavily as over-forecasting, can joint prediction-dependent selection of one smart-meter threshold bit beat adaptive routing and decoder refitting over all tied full-review-optimal threshold distributions even when the rival receives five additional review percentage points, without raising mean 0-1 error over yesterday's prediction?",
+    "prediction": "On 2008-09 development data, exact frontier search freezes the budget B* in [0,0.95] maximizing rival worst-band asymmetric loss at B*+0.05 minus joint loss at B*, predicting either a strict positive development gap that transfers to 2010 with positive 4-week simultaneous lower bound, five-point saving, and non-positive mean 0-1 error change versus raw, or a certified non-positive frontier maximum (with exact max saving S_max) bounding redesign value across all budgets. All 2010 results are exploratory.",
+    "falsifier": "A development maximum dev_max_gap_5pp<=1e-6 certifies no strict five-point saving anywhere on [0,0.95] (quantified by exact dev_max_saving). Otherwise, superiority requires tie-robust 4-week simultaneous lower bound gain_cr5_c_lo>0, exact rebalanced 0.05 rate saving, and mean_err_delta_c<=0 (with mean_err_delta_hi<=0 for statistical no-harm); gain_cr5_c_hi<=0 reverses superiority, an interval spanning zero leaves transfer unresolved, and macro_viol_c or causal unrebalanced drift (gain_cr5_c_frozen, rate_save_frozen) are reported separately without netting.",
+    "metrics": {
+      "dev_b_star": 0.95,
+      "dev_max_gap_5pp": -0.0018208010179970868,
+      "dev_max_saving": 0.002080910745175024,
+      "dev_gap_eq": 7.891315459046533e-05,
+      "worst_c": 0.14299574189178352,
+      "worst_raw": 0.22189695550351288,
+      "gain_cr5_c": -0.0012835321068137007,
+      "gain_cr5_c_lo": -0.05591412045045786,
+      "gain_cr5_c_hi": 1.4522579226735038e-05,
+      "gain_cr_eq_c": 0.00017771097877827824,
+      "gain_cf_eq_c": 0.0003945251760746338,
+      "gain_cr5_c_frozen": -0.0013489506035335996,
+      "mean_err_delta_c": -0.08125042804434146,
+      "mean_err_delta_hi": -0.05292022679248705,
+      "macro_viol_c": 0.0,
+      "rate_save_frozen": 0.054049989832690715
+    },
+    "labels": {
+      "dev_b_star": "Frozen development budget B* in [0,0.95] maximizing 5pp handicap gap (expected query rate)",
+      "dev_max_gap_5pp": "Exact development max_{B in [0,0.95]} [f_CR(B+0.05)-f_C(B)] certifying 5pp savings (asymmetric loss units; positive favors C)",
+      "dev_max_saving": "Exact development max horizontal review saving max_tau [B_CR(tau)-B_C(tau)] over [0,1] (expected query rate)",
+      "dev_gap_eq": "Development equal-budget question gap f_CR(B*)-f_C(B*) before 5pp handicap (asymmetric loss units; positive favors C)",
+      "worst_c": "Held-out rebalanced worst-band expected asymmetric loss of joint policy C(B*) (asymmetric loss units in [0,1])",
+      "worst_raw": "Held-out worst-band expected asymmetric loss of yesterday's prediction raw (asymmetric loss units in [0,1])",
+      "gain_cr5_c": "Held-out rebalanced worst-band loss reduction W(CR_plus5)-W(C) despite 5pp rival handicap (asymmetric loss units; positive favors C)",
+      "gain_cr5_c_lo": "Tie-robust 95% simultaneous 4-week moving-block lower bound on gain_cr5_c (asymmetric loss units)",
+      "gain_cr5_c_hi": "Tie-robust 95% simultaneous 4-week moving-block upper bound on gain_cr5_c (asymmetric loss units)",
+      "gain_cr_eq_c": "Held-out rebalanced equal-budget gain W(CR_eq)-W(C) isolating threshold redesign at B* (asymmetric loss units; positive favors C)",
+      "gain_cf_eq_c": "Held-out rebalanced routing gain W(CF_eq)-W(C) isolating adaptive routing at B* (asymmetric loss units; positive favors C)",
+      "gain_cr5_c_frozen": "Held-out causal unrebalanced gain W_frozen(CR_plus5)-W_frozen(C) without offline m-frequency rebalancing (asymmetric loss units; positive favors C)",
+      "mean_err_delta_c": "Held-out rebalanced prevalence-weighted mean 0-1 error of C(B*) minus raw (error proportion; <=0 means no sacrifice)",
+      "mean_err_delta_hi": "Simultaneous 95% 4-week moving-block upper bound on mean_err_delta_c (error proportion)",
+      "macro_viol_c": "Held-out excess equal-band macro 0-1 error max(0,H_eval(C)-H_eval(raw)-0.01) reported separately (error proportion)",
+      "rate_save_frozen": "Held-out causal unrebalanced review-rate saving r_frozen(CR_plus5)-r_frozen(C) exposing m-drift (expected query rate)"
+    },
+    "outcome": "REFUTED",
+    "finding": "Joint question selection did not beat adaptive routing with refitting. The development frontier gap is negative at every budget (dev_max_gap_5pp=-0.0018), so the registered falsifier fires: no five-point review saving exists, and the largest equal-loss saving is 0.21 review points (dev_max_saving). On 2010 data the handicapped rival is slightly better (gain_cr5_c=-0.0013) and equal-budget redesign is worth 0.0002 (gain_cr_eq_c). Mean accuracy was not sacrificed (mean_err_delta_hi=-0.053). Asymmetric loss does not rescue superiority; only the prediction's negative branch held.",
+    "limitation": "The certificate is exact only for plug-in 2008-09 frequencies of one household, three bands and four nested thresholds. It carries no sampling uncertainty and says nothing about non-nested questions. Because the maximum is negative, B*=0.95 is a corner where the rival gets full review, so gain_cr_eq_c and gain_cf_eq_c barely probe redesign or routing at scarce budgets. gain_cr5_c_hi=1.5e-5 is marginally positive, so held-out reversal is not formally established. The either/or prediction could not fail as registered."
+  }
+}

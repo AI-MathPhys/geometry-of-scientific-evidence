@@ -1,0 +1,8 @@
+{
+  "source": "additional/cifar_tie",
+  "record": {
+    "source": "783ea1df5593f321dff37090f3afc103fb4a7e09 paper/main.tex Table 1 and verification/cifar-confirmation/results.json",
+    "finding": "Full and separate refits gave the same aggregate scores in all 16 jobs.",
+    "scope": "Post-fit audit, not policy equivalence. Separate refit drops the branch constraints."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "source": "application/validate_7045624a8ec17bf3",
+  "record": {
+    "source": "Registered primary table",
+    "prediction": "Before scoring, expect the unconditional redesign gain over N to remain below 0.01. If both primary strata exist, predict a higher proportion of budget-matched, guard-compliant gains of at least 0.01 in D>0.01 groups than in D<=0.01 groups, and a positive difference in their mean signed gains. Predict that continuous D ranks practical successes better than development gain alone, raw free error and the negative near-mask count. Greater review-induced composition change should accompany larger incompatibility, although it may also occur when several masks remain adequate. Predict that W identifies a selection effect more often than D identifies an intrinsic redesign effect. Small D and little change in mistake composition are the predicted failure region for redesign. An empty flagged stratum leaves enrichment unresolved.",
+    "falsifier": "With both primary strata represented, the predicted enrichment fails if the flagged practical-success rate is no higher than the unflagged rate or if the flagged-minus-unflagged mean signed gain is nonpositive. The additional predictive-value claim fails if continuous D does not outperform the strongest available simpler ranking by practical-success concordance. The identical binary development-gain rule cannot establish incremental value. The secondary selection prediction fails if mean control_gain is no larger in the W>0.01 stratum, or if guard failures prevent a defensible matched comparison. An empty stratum, constant outcomes, unsupported pilot or uncertainty too broad to distinguish the practical threshold is inconclusive for the affected claim. A positive routing contrast with negligible or negative redesign gain supports the routing explanation. Report every failed safeguard and reversal. No result on this archive constitutes independent confirmation.",
+    "metrics": {
+      "gain": -0.0019941991440887317,
+      "guard_excess": -0.0002885338359982934,
+      "near_guard_excess": -0.0005639758957235993,
+      "budget_gap": 0.0,
+      "control_gain": -0.00028430269945338844,
+      "neutral_guard_excess": -0.0006425013688393849,
+      "dev_d": 0.0017891210558810878,
+      "dev_w": 0.008673799906585875,
+      "dev_gain": 0.0004560518403790459,
+      "dev_raw": 0.21808163265306119,
+      "dev_near_count": 4.6,
+      "gain_full": -0.001075387632666802,
+      "gain_ar": -0.001075387632666802,
+      "gain_j": 0.01665204647081391,
+      "aux_guard_excess": 0.0001628269385323358,
+      "paired_radius": 0.09226579008557229
+    },
+    "labels": {
+      "gain": "Evaluation worst-class error of N minus that of A, signed proportion.",
+      "guard_excess": "Evaluation macro error of A minus raw CLIP macro error minus 0.01.",
+      "near_guard_excess": "Evaluation macro error of N minus raw CLIP macro error minus 0.01.",
+      "budget_gap": "Actual evaluation expected purchase rate of A minus that of N after unlabeled calibration.",
+      "control_gain": "Evaluation worst-class error of the uniform eligible-policy mixture U minus that of N.",
+      "neutral_guard_excess": "Evaluation macro error of U minus raw CLIP macro error minus 0.01.",
+      "dev_d": "Frozen minimum development full-review slack D among masks within 0.005 of the global adaptive minimum.",
+      "dev_w": "Frozen maximum development adaptive error over E minus H*.",
+      "dev_gain": "Frozen minimum development adaptive error over E minus H*.",
+      "dev_raw": "Development macro error of the unmodified free CLIP prediction.",
+      "dev_near_count": "Number of deterministic masks within 0.01 of the development full-review optimum.",
+      "gain_full": "Evaluation worst-class error of the favorably selected exact full-review-optimal adaptive refit minus that of A.",
+      "gain_ar": "Evaluation worst-class error of the registered separate-mask adaptive refit AR minus that of A.",
+      "gain_j": "Evaluation worst-class error of the best constant-half joint policy J minus that of A.",
+      "aux_guard_excess": "Maximum evaluation macro error among exact full refit, AR and J minus raw CLIP macro error minus 0.01.",
+      "paired_radius": "Group-specific 95th percentile of the paired bootstrap maximum absolute centered error contrast, in error proportions, for the prespecified primary and neutral comparisons and guards."
+    },
+    "assessment": {
+      "astra": {
+        "finding": "The routing explanation gained support. Mean gain_j was 0.01665 against constant review, while gain against fully adaptive near-optimal refitting was −0.00199 with zero budget_gap throughout. The sole flagged group reversed its development advantage, yielding −0.03988 despite passing safeguards. All 19 unflagged groups tied. Neither stratum produced a practical success. The predicted enrichment failed, and success-ranking concordance is undefined.",
+        "limitation": "Nine groups breached primary, neutral and auxiliary guards. The positive W-stratum control_gain difference of 0.00368 is compromised by guard failures in three of five flagged groups. Mean paired_radius was 0.09227, dwarfing the practical threshold. The reused archive cannot establish a general boundary. Informative free predictions and compressed noisy labels fall outside the sharp theorem’s assumptions, and fixed-budget comparisons do not establish excess purchases at matched error."
+      },
+      "opus": {
+        "finding": "The evidence supports a boundary, not a redesign benefit. In 19 of 20 superclasses dev_gain was zero: the best half-review question already lay within 0.01 of full-review optimality, so A and N coincided and gain was exactly zero. Targeted review shows more promise. gain_j averages 0.0167, and five groups reach 0.01 while passing both guard_excess and aux_guard_excess, although six groups reverse. Keeping a near-optimal question menu and optimizing routing may therefore suffice, which would simplify measurement design if it holds on independent data.",
+        "limitation": "The registered enrichment prediction failed. The only group flagged by dev_d had dev_gain 0.0091 but realized gain -0.0399. No group achieved a compliant 0.01 gain, so success rankings are undefined. guard_excess was positive in nine groups. Among the five dev_w>0.01 groups, the three positive control_gain values all came with guard failures, and both compliant groups reversed. paired_radius averages 0.092, so group-level 0.01 effects cannot be resolved. Most importantly, spending was fixed at one half (budget_gap is zero), so the purchase-rate inflation posed by the scientific question was never measured."
+      }
+    },
+    "scope": "Reused archive. Exploratory diagnostic development only.",
+    "contrast": {
+      "predicted_gain": {
+        "count": 1,
+        "mean_gain": -0.03988398288177464,
+        "safeguards_failed": 0,
+        "meaningful_gains": 0
+      },
+      "predicted_null": {
+        "count": 19,
+        "mean_gain": 0.0,
+        "safeguards_failed": 9,
+        "meaningful_gains": 0
+      },
+      "scope": "Descriptive only. Include failed safeguards. Empty strata cannot test enrichment."
+    },
+    "diagnostic": "Within each development group enumerate masks 1 through 31 in numeric order, using bit h for h=0,...,4 and assigning h=5 to answer zero. Compute F_m and H_m with the common buffered macro guard. Define E={m:F_m<=F*+0.01}, G_dev=min_{m in E}H_m-H*, D=min_{m:H_m<=H*+0.005}(F_m-F*), and W=max_{m in E}H_m-H*. Freeze predictions[str(g)]=int(D>0.01), with comparisons resolved using a fixed 1e-8 numerical tolerance. Retain D continuously, W, G_dev, raw development macro error and |E|. The secondary fragility flag is int(W>0.01). Also compute a development-only composition diagnostic C. Among raw CLIP mistakes y!=m_free, tabulate the distribution of unordered true/predicted class pairs under constant-half review and under the fully refitted best near-mask router, weighting each record by its purchase probability and its inverse development class count. Normalize each histogram and take half their L1 distance. Store C, both histograms and the reviewed mistake mass in fitted state. If either mass vanishes set C=0 and mark the diagnostic unsupported. Compare C with D, W and held-out gain using the frozen group records. The main flag is unchanged by C. The exact fitted-set identity D>0.01 iff G_dev>0.005 precludes any claim that this binary flag adds predictive information beyond that identical gain indicator. Only continuous ranking can distinguish these diagnostics. Keep the original cutoff even if every flag is zero."
+  }
+}

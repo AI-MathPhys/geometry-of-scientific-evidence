@@ -1,0 +1,32 @@
+{
+  "source": "study/registered_0bbdf33c38c421d5",
+  "record": {
+    "name": "reverse-transfer",
+    "question": "Under frozen N-to-H transfer at expected half review and the development macro-error ceiling, adaptive refitting over separately optimal questions will practically subsume joint question selection, yielding a simultaneous 95% upper bound for the worst-class error difference between the adaptive refit and the joint adaptive policy strictly below one percentage point. The joint adaptive policy will also remain within one percentage point of raw CLIP mean error, confirming a feasible negative boundary where routing rather than joint question choice carries the gain.",
+    "prediction": "Under frozen N-to-H transfer at expected half review and the development macro-error ceiling, adaptive refitting over separately optimal questions will practically subsume joint question selection, yielding a simultaneous 95% upper bound for the worst-class error difference between the adaptive refit and the joint adaptive policy strictly below one percentage point. The joint adaptive policy will also remain within one percentage point of raw CLIP mean error, confirming a feasible negative boundary where routing rather than joint question choice carries the gain.",
+    "falsifier": "Routing subsumption is falsified if the worst-class error advantage of the joint adaptive policy over the adaptive separate-question refit reaches at least one percentage point with a simultaneous 95% lower bound strictly above zero while satisfying the one-percentage-point mean-error guard, reopening joint question design as a lead for independent confirmation. If the joint policy breaches the mean-error guard or the simultaneous interval straddles the one-percentage-point threshold without clearing either decision branch, the boundary remains unresolved rather than confirmed.",
+    "metrics": {
+      "reverse_adaptive": 0.0,
+      "reverse_adaptive_lo": -0.027277017351753783,
+      "reverse_adaptive_hi": 0.027277017351753783,
+      "reverse_fixed": 0.0,
+      "reverse_fixed_lo": -0.027277017351753783,
+      "reverse_fixed_hi": 0.027277017351753783,
+      "reverse_mean_change": -0.0037103068380158716,
+      "reverse_pass": 1
+    },
+    "labels": {
+      "reverse_adaptive": "N to H worst error AR minus A",
+      "reverse_adaptive_lo": "Simultaneous lower limit AR minus A",
+      "reverse_adaptive_hi": "Simultaneous upper limit AR minus A",
+      "reverse_fixed": "N to H worst error R minus J",
+      "reverse_fixed_lo": "Simultaneous lower limit R minus J",
+      "reverse_fixed_hi": "Simultaneous upper limit R minus J",
+      "reverse_mean_change": "A mean error minus raw CLIP on H",
+      "reverse_pass": "One if A within 1pp of raw mean error or better"
+    },
+    "outcome": "INCONCLUSIVE",
+    "finding": "Unresolved under the protocol's own rule. Fitted once on 50,000 CIFAR-10N images, joint and separate selection chose the same question (mask 192) and the same adaptive rule, so AR minus A and R minus J are zero by identity, not by measurement. The simultaneous upper limit is 2.73 points, above the one-point threshold, so subsumption is not confirmed, and the falsifier did not fire. The mean-error guard passed pointwise (A is 0.37 points below raw CLIP). Descriptively, A's worst-class error is 14.0% against 17.3% for constant-half J. No instrument-selection reversal appeared.",
+    "limitation": "The test could not succeed: even identical policies give a 2.73-point band, so a sub-one-point bound was unreachable on 10,000 H images with this projection. One fit with no mask-selection resampling cannot show whether the mask coincidence is stable or an accident of this archive, decoding and queue normalization. The guard is pointwise, the images are reused, and the band ignores training and research selection. The 3.3-point routing gain has no interval. A confidence-based deferral baseline is still missing. The theory and provenance objections listed as addressed are untouched."
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "source": "application/rental_demand_queries",
+  "record": {
+    "source": "Bike Sharing. UCI Machine Learning Repository. https://doi.org/10.24432/C5W894",
+    "prediction": "On 2011 rolling validation, guarded state-adaptive design D should beat lottery J where state preferences diverge, while beating refitted routing AR only modestly in minimax-coupled periods. On 2012 evaluation, we predict a negative boundary: correlated channels and +60% growth saturating frozen 2011 thresholds will keep gain_ar below 0.01 or span zero in 95% intervals, while budget equalization shrinks gain_j. Reversing this negative prediction requires passing every exploratory threshold below cleanly.",
+    "falsifier": "Falsify the scarce-budget design claim if on 2012 evaluation any fails: gain_ar<0.01, gain_j<0.01, gain_ar_lo<=0, gain_j_lo<=0, flag_diff_ar<=0, flag_diff_j<=0, flag_diff_lo<=0, mean_delta_d>0.01, or buy_d>0.51 with gain_j_thin<0.01. Conversely, our negative-boundary prediction is reversed if all thresholds pass simultaneously and gain_within>0 indicates cross-channel switching rather than within-channel threshold tuning. Missing evidence (raw hour timestamps, untouched multi-city/domain holdouts, and operational costs) precludes confirmatory or deployment claims regardless of outcome.",
+    "metrics": {
+      "gain_ar": -1.1102230246251565e-16,
+      "gain_ar_lo": -1.6653345369377348e-16,
+      "gain_j": 0.061323849833147315,
+      "gain_j_lo": 0.04590782010051341,
+      "flag_diff_ar": 0.0,
+      "flag_diff_j": 0.36902663512154743,
+      "flag_diff_lo": -1.6653345369377348e-16,
+      "mean_delta_d": 0.0014658373560212934,
+      "worst_d": 0.4127565790408594,
+      "gain_frc": -6.661338147750939e-16,
+      "gain_gcia": 0.0640044016050269,
+      "gain_within": -2.7755575615628914e-16,
+      "gain_j_thin": 0.061323849833147315,
+      "buy_d": 0.39611208148914384,
+      "underpred_d": 0.2694131046361424,
+      "drift_q_span": 2.220446049250313e-16
+    },
+    "labels": {
+      "gain_ar": "W(AR)-W(D) worst-class gain (fraction)",
+      "gain_ar_lo": "4-week 95% low, gain_ar (fraction)",
+      "gain_j": "W(J)-W(D) worst-class gain (fraction)",
+      "gain_j_lo": "4-week 95% low, gain_j (fraction)",
+      "flag_diff_ar": "Flagged minus unflagged gain_ar (fraction)",
+      "flag_diff_j": "Flagged minus unflagged gain_j (fraction)",
+      "flag_diff_lo": "Min 4-week 95% low, flag_diff (fraction)",
+      "mean_delta_d": "Overall err(D)-err(PRIOR) delta (fraction)",
+      "worst_d": "Worst-class error W(D) (fraction)",
+      "gain_frc": "W(FRC)-W(D) FRC gain (fraction)",
+      "gain_gcia": "W(GCIA)-W(D) greedy-CMI gain (fraction)",
+      "gain_within": "W(D_within)-W(D) cross-channel gain (fraction)",
+      "gain_j_thin": "Budget-matched W(J)-W(D_thin) gain (fraction)",
+      "buy_d": "Eval expected purchases, D (bits/hour)",
+      "underpred_d": "Eval underprediction P(a<y), D (fraction)",
+      "drift_q_span": "Quarterly gain_ar range (fraction)"
+    },
+    "assessment": {
+      "astra": {
+        "finding": "The 2012 holdout supports a meaningful negative boundary. Adaptive design beats the optimized lottery by 6.13 percentage points while satisfying the mean-error guard, yet matches fully refitted adaptive routing and within-channel design to numerical precision. Routing explains the observed advantage without requiring different questions. The predicted lottery-gain shrinkage failed because purchases averaged only 0.396, leaving thinning inactive.",
+        "limitation": "The development diagnostic failed to identify periods benefiting from redesign over routing. One city and one temporal holdout cannot establish whether correlated channels, threshold saturation or shared optimal questions explain the null. No supplied theorem establishes general equivalence. Proxy costs and unequal realized purchase rates further limit interpretation."
+      },
+      "neon": {
+        "finding": "On 2012 offline bike-sharing evaluation (proxy costs), gains stem solely from state-adaptive routing, not changing the purchased question. Guarded design D beats lottery J (rental_demand_queries_gain_j=0.0613, rental_demand_queries_gain_j_lo=0.0459; rental_demand_queries_flag_diff_j=0.3690) and greedy CMI (rental_demand_queries_gain_gcia=0.0640) within the mean-error guard (rental_demand_queries_mean_delta_d=0.0015). Conversely, question redesign yields machine-zero gain over refitted full-access routing (rental_demand_queries_gain_ar=-1.1e-16, rental_demand_queries_flag_diff_ar=0.0), frozen full-access decoders (rental_demand_queries_gain_frc=-6.7e-16), and within-channel queries (rental_demand_queries_gain_within=-2.8e-16) across all quarters (rental_demand_queries_drift_q_span=2.2e-16), confirming a negative boundary on correlated threshold bits.",
+        "limitation": "One single-city exploratory dataset with correlated rental quintiles cannot identify when scarce-budget question redesign beats refitted routing AR. Because 2011 out-of-fold gain over AR is unreported, machine-zero eval gaps (rental_demand_queries_gain_ar=-1.1e-16, rental_demand_queries_gain_ar_lo=-1.7e-16, rental_demand_queries_flag_diff_lo=-1.7e-16) conflate optimization-time policy equivalence with 2012 transfer failure. Moreover, the prediction that budget equalization would shrink rental_demand_queries_gain_j failed: 2012 demand shift caused D to underspend its 0.5 budget (rental_demand_queries_buy_d=0.3961; rental_demand_queries_gain_j_thin=0.0613 unchanged) alongside high underprediction (rental_demand_queries_underpred_d=0.2694) and worst-class error (rental_demand_queries_worst_d=0.4128) on saturated 2011 thresholds."
+      },
+      "fable": {
+        "finding": "The gain comes from routing, not from changing the question. On the 2012 holdout D beats the state-independent lottery (gain_j 0.061, gain_j_lo 0.046) and greedy CMI (gain_gcia 0.064). It equals refitted routing, frozen decoders and within-channel restriction to machine precision (gain_ar, gain_frc, gain_within, drift_q_span all ~0). The design claim is falsified through gain_ar, gain_ar_lo, flag_diff_ar and flag_diff_lo, so the predicted negative boundary held. The sub-prediction that budget equalization shrinks gain_j failed: gain_j_thin equals gain_j.",
+        "limitation": "The null looks degenerate, not like a measured boundary. buy_d is 0.396, below the 0.5 cap, so scarcity never bound on evaluation and D_thin was a no-op. The exact zeros suggest D and AR coincide as policies, plausibly because the promotion rule lets AR absorb any bit D uses; no off-Q* purchase mass is reported to check this. Evidence is one city, one evaluation year, correlated registered and casual channels, and proxy unit costs. mean_delta_d 0.0015 and worst_d 0.413 show little absolute benefit over the prior."
+      }
+    }
+  }
+}

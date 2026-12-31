@@ -1,0 +1,46 @@
+{
+  "source": "study/registered_f4886bb67ce2c991",
+  "record": {
+    "name": "adaptive-review",
+    "question": "Under an expected half-review budget and a development macro-error ceiling of raw CLIP plus one percentage point, jointly optimizing the binary question, decoders, and prediction-dependent review probability will reduce held-out worst-class error by at least one percentage point against both constant-half joint design and adaptive refitting on separately chosen masks. Both positive worst-class margins will persist across within-N splits, H-to-N transfer, and internal H refits while keeping held-out macro error within one percentage point of raw CLIP in a clear majority of refits.",
+    "prediction": "Under an expected half-review budget and a development macro-error ceiling of raw CLIP plus one percentage point, jointly optimizing the binary question, decoders, and prediction-dependent review probability will reduce held-out worst-class error by at least one percentage point against both constant-half joint design and adaptive refitting on separately chosen masks. Both positive worst-class margins will persist across within-N splits, H-to-N transfer, and internal H refits while keeping held-out macro error within one percentage point of raw CLIP in a clear majority of refits.",
+    "falsifier": "If adaptive refitting on separately chosen questions comes within one percentage point of joint adaptive design while outperforming constant-half review, prediction-dependent routing subsumes joint question selection and the sharp separation must be scoped to constant-review or uninformative-signal regimes. If joint adaptive design fails to reach a one-percentage-point worst-class gain over both rivals or routinely violates the held-out macro-error guard across splits and refits, the practical claim is falsified and the work must be reframed as a worst-class-versus-average-error tradeoff or theory with a negative empirical boundary.",
+    "metrics": {
+      "internal_versus_fixed": 0.031104829172008134,
+      "internal_versus_refit": 0.0020330816040453805,
+      "internal_compliance": 0.87,
+      "internal_robust": 0.025,
+      "internal_mean_change": 0.005971479288785073,
+      "transfer_versus_fixed": -0.01711148065915053,
+      "transfer_versus_refit": -0.004287045509769615,
+      "transfer_compliance": 0.0,
+      "transfer_robust": 0.0,
+      "transfer_mean_change": 0.03686105085984939,
+      "within_versus_fixed": 0.031834507816184535,
+      "within_versus_refit": 5.1468958030798094e-05,
+      "within_compliance": 0.35,
+      "within_robust": 0.0,
+      "within_mean_change": 0.010210318378793323
+    },
+    "labels": {
+      "internal_versus_fixed": "internal Average worst error J minus A (positive favors A)",
+      "internal_versus_refit": "internal Average worst error AR minus A (positive favors A)",
+      "internal_compliance": "internal Fraction A within 1pp of raw mean or better at evaluation",
+      "internal_robust": "internal Fraction A passes and gains >=1pp on both J and AR",
+      "internal_mean_change": "internal Average macro error A minus raw",
+      "transfer_versus_fixed": "transfer Average worst error J minus A (positive favors A)",
+      "transfer_versus_refit": "transfer Average worst error AR minus A (positive favors A)",
+      "transfer_compliance": "transfer Fraction A within 1pp of raw mean or better at evaluation",
+      "transfer_robust": "transfer Fraction A passes and gains >=1pp on both J and AR",
+      "transfer_mean_change": "transfer Average macro error A minus raw",
+      "within_versus_fixed": "within Average worst error J minus A (positive favors A)",
+      "within_versus_refit": "within Average worst error AR minus A (positive favors A)",
+      "within_compliance": "within Fraction A within 1pp of raw mean or better at evaluation",
+      "within_robust": "within Fraction A passes and gains >=1pp on both J and AR",
+      "within_mean_change": "within Average macro error A minus raw"
+    },
+    "outcome": "REFUTED",
+    "finding": "The registered falsifier fired. Prediction-dependent review beats constant-half joint design by about 3.1 points of worst-class error in-distribution (internal 0.031, within 0.032). But adaptive refitting on separately chosen masks matches full joint adaptive design to within 0.2 and 0.005 points, far under the one-point margin. Routing, not joint question choice, carries the gain. Under H-to-N transfer the adaptive policy loses to constant-half joint by 1.7 points, raises macro error 3.7 points above raw CLIP and never passes the guard. Both gains plus the guard held in 2.5%, 0% and 0% of refits.",
+    "limitation": "This is exploration on reused CIFAR observations with one free signal. The ranges are refit spreads on shared test sets, not confidence intervals. The cap binds only on development, so within-N compliance is just 35%. The transfer failure confounds annotation shift, tail overfitting and histogram rebalancing. No policy passes the guard on N, so transfer rankings compare infeasible policies. Mask selection is unstable, with 43 distinct masks for A. A confidence-based deferral baseline is still missing. The theory and provenance objections are untouched by this study."
+  }
+}

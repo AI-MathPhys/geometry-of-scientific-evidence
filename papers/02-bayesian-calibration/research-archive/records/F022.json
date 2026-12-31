@@ -1,0 +1,71 @@
+{
+  "source": "application/validate_90fe952ff4436a37",
+  "record": {
+    "source": "Registered primary table",
+    "prediction": "The all-group mean gain over the adaptive near-optimal rival will remain below 0.01. The riskier prediction is that at least three groups will be flagged, their mean gain will reach 0.01, their mean locked_gain will reach 0.01, and their mean gain will exceed that of the equal-count development-gain selector by at least 0.005. The matched uniform-routing effect will be smaller. In unflagged groups the mean redesign gain will remain below 0.01, and the mean free-decoder release gain will exceed the mean redesign gain. These predictions concern this reused archive and can fail independently. A null free-decoder intervention would weaken the proposed empirical explanation of the earlier routing gains.",
+    "falsifier": "The practical redesign prediction fails if the flagged mean gain is below 0.01, the flagged mean locked_gain is below 0.01, or the equal-count development-gain selector matches or beats the diagnostic within 0.005. The routing-composition explanation fails if the flagged mean locked_gain minus control_gain is below 0.005 or control_gain itself reaches 0.01. The decoder-commitment prediction fails if mean free_gain does not exceed mean gain in unflagged groups. Fewer than three flagged groups, fewer than three unflagged groups, identical selector membership, or invalid full-study fits leave the corresponding discrimination test unresolved and preclude an enrichment claim. Any absolute spending mismatch above 0.005 invalidates the affected resource comparison. Require nonpositive mean guard_excess and rival_guard in the claimed population, report every individual breach and withhold a claim of groupwise safeguard compliance if any breach occurs. Apply the same safeguards to mechanism interventions. A point estimate meeting the margin with an uncertainty band spanning the margin remains unresolved for a reliable practical benefit. Neither a failed diagnostic nor a favorable subgroup may trigger replacement of the primary endpoint, budget, rival or group selection.",
+    "metrics": {
+      "gain": 0.0,
+      "guard_excess": 0.004335208576675116,
+      "budget_gap": 0.0,
+      "control_gain": -0.019529770799537046,
+      "locked_gain": -0.03532248168485012,
+      "free_gain": 0.0027983297867702735,
+      "ar_gain": -3.4491017363189044e-05,
+      "full_gain": -3.4491017363189044e-05,
+      "routing_gain": 0.015025918560846657,
+      "rival_guard": 0.004335208576675116,
+      "ar_guard": 0.00406110777884042,
+      "full_guard": 0.00406110777884042,
+      "other_guard": 0.00638942300983005,
+      "diagnostic_flag": 0.15,
+      "dev_gain": 0.0,
+      "valid": 1.0
+    },
+    "labels": {
+      "gain": "Held-out worst-class error W_R minus W_A, in proportions. Positive favors joint redesign over the strongest adaptive near-optimal question rival.",
+      "guard_excess": "Held-out macro error of A minus raw CLIP macro error minus 0.01.",
+      "budget_gap": "Actual evaluation mean purchase probability of A minus that of R, after unlabeled recalibration.",
+      "control_gain": "Held-out worst error of the constant-half refit with r minus that of the constant-half refit with d_star.",
+      "locked_gain": "Held-out W_R minus W_L with identical recalibrated q_r and fully refitted decoders.",
+      "free_gain": "Held-out W_C minus W_R with the same mask and routing. Positive measures the cost of constraining the counterfactual free decoder.",
+      "ar_gain": "Held-out W_AR minus W_A over the original separate-selection mask face.",
+      "full_gain": "Held-out W_F minus W_A over all exact full-review-optimal masks.",
+      "routing_gain": "Held-out W_J minus W_A at matched half review.",
+      "rival_guard": "Held-out macro error of R minus raw CLIP macro error minus 0.01.",
+      "ar_guard": "Held-out macro error of AR minus raw CLIP macro error minus 0.01.",
+      "full_guard": "Held-out macro error of F minus raw CLIP macro error minus 0.01.",
+      "other_guard": "Largest held-out macro error among J, C, L and both constant-half control policies minus raw CLIP macro error minus 0.01.",
+      "diagnostic_flag": "The immutable integer development prediction from state.predictions for this group.",
+      "dev_gain": "Frozen development W_R minus W_A used by the equal-count gain-only selector. Zero for an unsupported raw-fallback pilot.",
+      "valid": "One if development support, solver checks, complete evaluation class coverage and all-arm spending checks pass, otherwise zero. A zero is retained and prevents a complete-study claim."
+    },
+    "assessment": {
+      "astra": {
+        "finding": "The adaptive near-optimal rival matched unrestricted redesign in all 20 groups at identical spending. Mean routing_gain was 0.0150. Unflagged free_gain averaged 0.00279 versus zero redesign gain, directionally supporting a small conditional decoder cost. This establishes a useful descriptive boundary on the reused archive.",
+        "limitation": "The three flagged groups had zero gain, mean locked_gain of −0.1128 and control_gain of −0.0722, reversing the routing-composition prediction. Both selectors achieved zero gain. Both primary safeguards failed in 14 groups, including every flagged group. Uncertainty cannot resolve the practical margin. Fixed-budget noisy-label results establish neither a purchase premium nor the perfect-reply conjecture."
+      },
+      "opus": {
+        "finding": "Redesigning the paid bit added nothing. gain and dev_gain are zero in all 20 tasks, so a question within one point of full-review optimality, jointly refitted, already attains the development optimum at half review. The all-group null held. The risky prediction failed: the three flagged tasks have zero gain and mean locked_gain near -0.113, so the dual-weight diagnostic selected worse questions. Targeting matters more (routing_gain 0.0150, positive in 14 of 20 tasks), although one task contributes 0.093. This suggests a useful boundary: refit routing and decisions before redesigning the measurement.",
+        "limitation": "The headline purchase premium is not measured here. No metric gives purchase rates at matched error, and arm C constrains only the free rule. Mean free_gain is just 0.0028, is negative in four tasks, and beats gain only because gain is identically zero. Mean guard_excess and rival_guard are both 0.0043, with breaches in 14 tasks. With 245 images per class, the prespecified band is roughly ±0.29 for worst-error differences and cannot resolve 0.01. The archive is reused, only one budget is tested, and coarsened recorded labels are not binary answers."
+      }
+    },
+    "scope": "Reused archive. Exploratory diagnostic development only.",
+    "contrast": {
+      "predicted_gain": {
+        "count": 3,
+        "mean_gain": 0.0,
+        "safeguards_failed": 3,
+        "meaningful_gains": 0
+      },
+      "predicted_null": {
+        "count": 17,
+        "mean_gain": 0.0,
+        "safeguards_failed": 11,
+        "meaningful_gains": 0
+      },
+      "scope": "Descriptive only. Include failed safeguards. Empty strata cannot test enrichment."
+    },
+    "diagnostic": "Use development rows only. Write P_y(m,h) for the empirical conditional distribution given y. Let r be the selected strongest adaptive rival mask, q_r its fitted review probabilities, and lambda_y and mu the nonnegative dual multipliers of its five class-error constraints and its macro-error cap, respectively, normalized so sum_y lambda_y=1. Obtain them from the original unperturbed minimax LP with a fixed solver configuration and verify dual feasibility, complementary slackness and objective agreement within 1e-7. Put w_y=lambda_y+mu/5. For every mask d define v_d(m)=sum_b max_y [w_y sum_{h:d(h)=b} P_y(m,h)] - max_y [w_y sum_h P_y(m,h)]. This is the weighted correct-classification value of observing the bit beyond m. For a routing vector q define V_d(q)=sum_m q(m)v_d(m). Let F01 contain every mask whose capped full-review worst error is within 0.01 of the optimum. Define H(q)=max_d V_d(q)-max_{d in F01} V_d(q). Freeze D=H(q_r)-H((0.5,0.5,0.5,0.5,0.5)). The flag is 1 exactly when H(q_r)>=0.01 and D>=0.01 and the development support and dual checks pass. Otherwise it is 0. Freeze the maximizing unrestricted mask d_star at q_r using ascending mask ID for ties. The constant-rate subtraction removes a pre-existing advantage unrelated to changing review composition. These are supporting-weight scores, not estimates of the actual minimax gain. Retain D, both H values, the weights, d_star and the flag in fitted state. Freeze the simpler comparator by selecting the same number of groups with largest development rival-minus-A worst-error gains, breaking ties by a prespecified seeded permutation independent of outcomes. Group IDs serve only for indexing and reproducible tie resolution."
+  }
+}

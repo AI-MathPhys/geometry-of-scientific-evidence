@@ -1,0 +1,8 @@
+{
+  "source": "additional/diagnostic",
+  "record": {
+    "source": "783ea1df5593f321dff37090f3afc103fb4a7e09 paper/main.tex eq:test",
+    "finding": "Necessary and sufficient weighted feasibility test and LP for a fixed inherited lottery.",
+    "scope": "Current perfect replies, classwise floor, fixed rate."
+  }
+}

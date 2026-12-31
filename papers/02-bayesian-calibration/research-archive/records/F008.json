@@ -1,0 +1,8 @@
+{
+  "source": "additional/separate_design",
+  "record": {
+    "source": "8d8dba572225da56b8d371f19bec9cda3690f0b9 paper/main.tex thm:sharp and app:absolute",
+    "finding": "Sharp price ratio 1/(1-(1-1/k)^(k-1)) for separate design. Sharp absolute saving 1/4 at t=3/4 with joint rate 1/2 as a limit.",
+    "scope": "Earlier acceptable-set model. Distinguish from question-only refitting."
+  }
+}

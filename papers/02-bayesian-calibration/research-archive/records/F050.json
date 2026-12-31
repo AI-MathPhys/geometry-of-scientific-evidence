@@ -1,0 +1,48 @@
+{
+  "source": "study/python_a21a9e10abd778a0",
+  "record": {
+    "name": "wearable_shared_commit",
+    "question": "Across the full continuous query-budget frontier B in [0,1] on UCI HAR walking activities, can one shared full-review-optimal conditional gyroscope threshold distribution w(k|m) with budget-specific thinning and decoder refits stay within 0.01 worst-activity error of budget-specific joint design, while outperforming constant-rate review and respecting the raw accelerometer mean-error +0.01 cap?",
+    "prediction": "Development prediction (frozen before evaluation): on nine development participants, one shared full-review-optimal distribution S will achieve continuum worst-activity regret dev_regret_s < 0.01 against unrestricted C, with negligible commitment excess over budget-specific CR and unrestricted shared SU, while dev_regret_pt checks whether the frontier bends >= 0.01 and dev_jk_hw forecasts 9-subject resolution. Evaluation hypothesis: on nine unseen participants, S stays within 0.01 regret and respects the +0.01 mean cap, though nine subjects may leave equivalence bands wide.",
+    "falsifier": "Shared-policy sufficiency requires assay sensitivity (dev_regret_pt >= 0.01), dev_regret_s < 0.01, simultaneous held-out eval_regret_s_hi < 0.01 and eval_regret_adv_hi < 0.01, and no mean-cap breach (eval_mean_s <= 0.01, eval_mean_hi <= 0.01). Reversal (commitment cost): eval_regret_s_lo > 0.01 alongside negligible budget-specific refit regret (eval_regret_cr < 0.0025); compare eval_regret_su to attribute conflict to full-review optimality versus sharing. If dev_regret_pt < 0.01, declare the frontier too flat; if intervals span 0.01 or mean cap fails, leave transfer unresolved.",
+    "metrics": {
+      "dev_regret_pt": 0.007091292885278152,
+      "dev_regret_s": 0.00012670488608729186,
+      "dev_regret_cr": 0.00012670488608734765,
+      "dev_regret_su": 7.38966312464626e-05,
+      "dev_offsupp": 0.1440539894927838,
+      "dev_jk_hw": 0.008124111234287197,
+      "eval_regret_s": 0.002603493900500631,
+      "eval_regret_s_lo": 0.0,
+      "eval_regret_s_hi": 0.09274135761853408,
+      "eval_regret_adv_hi": 0.09274133976139201,
+      "eval_regret_cr": 0.002603493900500631,
+      "eval_regret_su": 0.002603493900500631,
+      "eval_regret_cf": 0.015613238513147776,
+      "eval_mean_s": 0.008764888509158783,
+      "eval_mean_hi": 0.03311052355168227,
+      "eval_rate_drift": 0.016143326788481294
+    },
+    "labels": {
+      "dev_regret_pt": "Dev max proportional-thinning chord gap over P_C (error proportion, assay gate >=0.01)",
+      "dev_regret_s": "Exact continuum dev max worst-activity regret of shared full-review S over C (error proportion)",
+      "dev_regret_cr": "Dev max worst-activity regret of budget-specific full-review CR over C on P_C (error proportion)",
+      "dev_regret_su": "Exact continuum dev max worst-activity regret of unrestricted shared SU over C (error proportion)",
+      "dev_offsupp": "Dev max over E (b>0) of C_adv query fraction outside supp(w_S) (proportion)",
+      "dev_jk_hw": "Dev delete-one-participant jackknife 95% half-width forecast for S-vs-C max regret (error proportion)",
+      "eval_regret_s": "Eval max over E of W(S,b)-W(C,b) under matched rebalancing (error proportion, >0 favors C)",
+      "eval_regret_s_lo": "Eval max over E of simultaneous 95% bootstrap lower bound for W(S,b)-W(C,b) (error proportion)",
+      "eval_regret_s_hi": "Eval max over E of simultaneous 95% bootstrap upper bound for W(S,b)-W(C,b) (error proportion)",
+      "eval_regret_adv_hi": "Eval max over E of simultaneous 95% upper bound for W(S,b)-W(C_adv,b) (error proportion)",
+      "eval_regret_cr": "Eval max over E of W(CR,b)-W(C,b) under matched rebalancing (error proportion)",
+      "eval_regret_su": "Eval max over E of W(SU,b)-W(C,b) under matched rebalancing (error proportion)",
+      "eval_regret_cf": "Eval max over E of W(CF,b)-W(C,b) under matched rebalancing (error proportion, >0 favors routing)",
+      "eval_mean_s": "Eval max over E of mean-error excess M(S,b)-M(raw) (error proportion, cap <=0.01)",
+      "eval_mean_hi": "Eval max over E of simultaneous 95% upper bound for M(S,b)-M(raw) (error proportion)",
+      "eval_rate_drift": "Eval max over E of causal unrebalanced query-rate drift |r_frozen(S,b)-b| (rate proportion)"
+    },
+    "outcome": "INCONCLUSIVE",
+    "finding": "The registered assay gate failed: dev_regret_pt is 0.0071, below 0.01, so the frontier is too flat to test commitment. One shared design matched joint design on development (dev_regret_s 0.0001). Held-out S, CR and SU regrets are identical at 0.0026, so joint question choice shows no advantage over refitting. Routing beat constant-rate review by 1.56pp, but only as a point estimate with no interval.",
+    "limitation": "Nine evaluation participants cannot resolve 1pp. eval_regret_s_hi is 0.093, about eleven times the dev_jk_hw forecast, and eval_mean_hi of 0.033 leaves the mean cap unverified. Identical S, CR and SU regrets, possibly from tie-copying, mean commitment, full-review optimality and sharing cannot be told apart. dev_offsupp of 0.144 with near-zero regret shows the threshold choice is not identified. There is one group and one sensor pair."
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "source": "screen/traffic/uci_492",
+  "record": {
+    "metrics": {
+      "gain_ar": 0.0,
+      "gain_j": 0.012360722572884064,
+      "mean_delta": -0.00546691192323584,
+      "worst_a": 0.1448969591373684
+    },
+    "scope": "Early descriptive screen on one holdout. Positive gains favor A on worst-class error. Positive mean_delta increases error versus raw. No generalization claim.",
+    "budget": 0.5,
+    "guard_pass": true,
+    "sensitivity": {
+      "blocks": 38,
+      "draws": 500,
+      "valid_all_classes": 500,
+      "seed": 1719,
+      "p025_p975": {
+        "gain_ar": [
+          0.0,
+          0.0
+        ],
+        "gain_j": [
+          0.00924227687616917,
+          0.018901770943973155
+        ],
+        "mean_delta": [
+          -0.010621817871916572,
+          -0.0006736763996752224
+        ],
+        "worst_a": [
+          0.13349729760799342,
+          0.16675206681842183
+        ]
+      },
+      "method": "Paired block resampling with fixed fits and batch rebalancing. Ranges omitted below 100 complete draws. Descriptive sensitivity only."
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "source": "application/blog_engagement_queries",
+  "record": {
+    "source": "BlogFeedback. UCI Machine Learning Repository. https://doi.org/10.24432/C58S3F",
+    "prediction": "Development-only prediction is frozen before evaluation: if 5-fold block-CV dev_pred_gain >= 0.005, dev_window >= 0.01, and conflict_mass >= 0.05, predict exploratory eval gain_ars >= 0.01 with positive block CI, gain_perm >= 0.5*gain_ars, and conf_rho > 0 (fresh/quiet states favoring bit1/bit6, older/surge states bit2-bit5). Given single_bit_screen's null against AR and overlapping comment-count bits, we expect the negative boundary: small dev_pred_gain and routing sufficiency, establishing dev conflict metrics as a practical boundary certificate.",
+    "falsifier": "Reject scarcity-design advantage if ANY hold: gain_min < 0.01; gain_min_lo95 <= 0 or gain_ars_lo95 <= 0; mean_delta_d > 0.01; spend_gap_max > 0.01; gain_ars_fix <= 0; conf_rho <= 0; gain_perm < 0.5*gain_ars; or dev_pred_gain < 0.005. Conversely, the expected routing-sufficiency boundary is reversed if dev_pred_gain >= 0.005 and eval passes every criterion above with gain_no6 >= 0.01. Call equivalence only if gain_ars_hi95 < 0.01; if intervals span 0 and 0.01 or g_eff_min < 30, label inconclusive.",
+    "metrics": {
+      "worst_d": 0.6822870550098149,
+      "worst_raw_plus": 0.9885055834853405,
+      "gain_ars": 0.005301299868176956,
+      "gain_ars_lo95": 0.001019812131392067,
+      "gain_ars_hi95": 0.008502693438975962,
+      "gain_min": -0.018895472679151037,
+      "gain_min_lo95": -0.05442717582099413,
+      "gain_ars_fix": 0.005301299868176956,
+      "mean_delta_d": -0.02398906659079214,
+      "spend_gap_max": 0.15642996788562946,
+      "gain_perm": 0.03991669775888096,
+      "gain_no6": 0.005301299868176956,
+      "conf_rho": 0.9982758620689656,
+      "dev_pred_gain": -0.0018376563727390272,
+      "g_eff_min": 9.469480847978982,
+      "audit_flags": 0.0
+    },
+    "labels": {
+      "worst_d": "Eval worst-class error of joint state-conditional design D (error rate, 0 to 1, lower better).",
+      "worst_raw_plus": "Eval worst-class error of B=0 minimax-refitted decoder RAW+ isolating class rebalancing (error rate, 0 to 1).",
+      "gain_ars": "Primary eval worst-class error reduction worst(AR_S) minus worst(D) isolating scarcity channel rotation (rate points, positive favors D).",
+      "gain_ars_lo95": "Lower 95% paired blog-block bootstrap percentile bound for gain_ars (rate points, >0 required).",
+      "gain_ars_hi95": "Upper 95% paired blog-block bootstrap percentile bound for gain_ars; <0.01 indicates practical equivalence (rate points).",
+      "gain_min": "Minimum eval worst-class gain of D across AR_S, AR_near, AR_G, L_adapt, L_const, J_const, A*, and CR (rate points).",
+      "gain_min_lo95": "Simultaneous intersection-union 95% paired block-bootstrap lower bound for gain_min across all rivals (rate points).",
+      "gain_ars_fix": "Eval error reduction AR_S minus D on dev-selected worst class alone, checking max-operator non-regularity (rate points).",
+      "mean_delta_d": "Eval overall mean error of D minus supplied raw_action error (rate points, guard <= 0.01).",
+      "spend_gap_max": "Maximum eval purchase-rate excess spend(D) minus spend(rival) across rivals (purchase fraction, resource match <= 0.01).",
+      "gain_perm": "Eval worst-class error of age-permuted channel ablation D_perm minus worst(D) at matched purchase rates (rate points).",
+      "gain_no6": "Eval worst-class error reduction AR_S_no6 minus D_no6 after dropping bit6 trackback/fallback channel (rate points).",
+      "conf_rho": "Spearman rank correlation across eval states between dev dual-weighted conflict score and eval dual-weighted gain (unitless, -1 to 1).",
+      "dev_pred_gain": "Frozen dev 5-fold CV gain worst(AR_S) minus worst(D) recorded before evaluation (rate points).",
+      "g_eff_min": "Minimum per-class Kish effective eval blog-block count measuring cluster statistical resolution (effective blocks).",
+      "audit_flags": "Count of integrity breaches across dev/eval block overlap, LP failures, dev nesting >1e-6, or constraint violations (integer count, 0 clean)."
+    },
+    "assessment": {
+      "astra": {
+        "finding": "Changing questions improves worst-class error over fully refitted AR_S by 0.0053, with an upper confidence bound of 0.0085. The permutation penalty of 0.0399 and conflict correlation of 0.998 suggest meaningful state-specific question selection. The anticipated small development gain materialized, but its sign reversed on evaluation.",
+        "limitation": "The one-point advantage criterion failed. D loses 0.0189 to the strongest observed rival, whose identity is unreported. Maximum excess spending reaches 0.1564, and only 9.47 effective blog blocks support the weakest class. These prevent a convincing routing-sufficiency boundary despite the narrow nominal interval. LP nesting guarantees no corresponding transfer advantage."
+      },
+      "neon": {
+        "finding": "One-bit querying cuts worst-class error from 0.9885 (blog_engagement_queries_worst_raw_plus) to 0.6823 (blog_engagement_queries_worst_d), and state-matched channel routing matters strongly (blog_engagement_queries_gain_perm=0.0399). However, separating question redesign from adaptive routing shows no practical scarcity-design advantage: D beats AR_S by only 0.0053 (blog_engagement_queries_gain_ars, 95% CI [0.0010, 0.0085] via blog_engagement_queries_gain_ars_lo95/blog_engagement_queries_gain_ars_hi95, unchanged without bit6 at blog_engagement_queries_gain_no6=0.0053) and reverses out-of-sample against the strongest rival by -0.0189 (blog_engagement_queries_gain_min, IUT bound blog_engagement_queries_gain_min_lo95=-0.0544), consistent with negative CV forecast blog_engagement_queries_dev_pred_gain=-0.0018.",
+        "limitation": "This single exploratory proxy-cost study cannot certify even a negative boundary due to severe transfer and power failures. Despite clean pipeline checks (blog_engagement_queries_audit_flags=0), dev-to-eval state shift inflated realized spend mismatch to 0.1564 (blog_engagement_queries_spend_gap_max > 0.01 falsifier), confounding the tiny 0.0053 AR_S margin while D still lost to a rival by 0.0189. Meanwhile, cluster effective sample size collapsed to blog_engagement_queries_g_eff_min=9.47 (<30), making equivalence inconclusive under the study's own falsifier, and collinear comment-count bits prevent separating true cross-mechanism conflict from redundant thresholds."
+      },
+      "fable": {
+        "finding": "Purchasing matters (worst_raw_plus 0.989 vs worst_d 0.682), but changing the question adds little beyond routing: gain_ars is 0.0053, CI [0.0010, 0.0085], below the 0.01 threshold. gain_perm 0.040 shows state-channel matching matters, yet AR_S already exploits it, so this supports routing, not scarcity design. The scarcity-advantage prediction failed on gain_min, gain_min_lo95, spend_gap_max and dev_pred_gain. Routing sufficiency is the likelier reading and would be a useful boundary if resolved.",
+        "limitation": "Nothing is resolved: g_eff_min 9.5 (<30) forces the inconclusive label, so neither equivalence nor the dev boundary certificate is established. D lost to an unnamed nested rival (gain_min -0.019, lo95 -0.054) while spending up to 0.156 more, so its in-sample LP advantage did not transfer and arms are not resource-matched. dev_pred_gain (-0.0018) has the opposite sign to eval gain_ars. gain_no6 equals gain_ars exactly, so bit6 looks unused and the channels are effectively one comment-count source. conf_rho 0.998 is probably tie-driven. One dataset."
+      }
+    }
+  }
+}

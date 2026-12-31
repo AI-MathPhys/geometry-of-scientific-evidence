@@ -1,0 +1,71 @@
+{
+  "source": "application/validate_1d7d8d3aa00af6db",
+  "record": {
+    "source": "Registered primary table",
+    "prediction": "Across the complete archive, expect mean gain below 0.01, consistent with earlier failures. Prospectively predict at least three flagged and three unflagged groups. Flagged groups should average at least 0.01 gain against F-refit, exceed unflagged mean gain by at least 0.01, satisfy the control prediction and outperform an equally sized selection based only on development gain. Unflagged groups should average less than 0.01 gain. Predict no practically useful redesign when full-review-optimal masks remain well aligned with the reweighted confusions. Zero or negative gains in high-shift groups would challenge the mechanism even if routing substantially improves over J.",
+    "falsifier": "The positive composition prediction fails if there are fewer than three flagged groups or fewer than three unflagged groups, flagged mean gain is below 0.01, flagged-minus-unflagged gain is below 0.01, unflagged mean gain reaches 0.01, flagged absolute mean control_gain reaches 0.01, or flagged mean gain-control_gain is below 0.01. Insufficient strata indicate a failed diagnostic assay rather than a theorem refutation. The incremental predictive claim fails if the frozen flag does not outperform the matched-count development-gain selection, with identical selections recorded as unidentifiable. Practical superiority requires every flagged A and primary rival policy to meet the 0.01 macro-harm allowance and every comparison to meet the 0.005 spending tolerance. Report all other policy violations separately, and withhold any corresponding guarded comparison that fails. Never remove violating groups from the summaries. A threshold crossing that disappears after deleting one superclass is fragile and cannot support a robust positive interpretation. An overall gain of at least 0.01 rejects the predicted aggregate null. A null or reversal despite sufficient high-shift cases is evidence against this diagnostic, without establishing universal refitting sufficiency. No result on this archive constitutes independent confirmation.",
+    "metrics": {
+      "gain": -0.00014585947418719326,
+      "guard_excess": 0.004353926545326841,
+      "budget_gap": -2.7755575615628915e-18,
+      "control_gain": 0.0035097526916120837,
+      "gain_ar": -0.00014585947418719326,
+      "gain_j": 0.01489771380676036,
+      "guard_f": 0.004088924850591756,
+      "guard_ar": 0.004088924850591756,
+      "guard_j": 0.00279500576447288,
+      "guard_f0": 0.002993992932925477,
+      "spend_range": 2.4980018054066023e-17,
+      "dev_gain": 0.002852475049743464,
+      "shift": -0.004642156271699045,
+      "gain_sd": 0.0018522108487500082,
+      "interaction_sd": 0.004385718414980468,
+      "guard_sd": 0.006017912020733918
+    },
+    "labels": {
+      "gain": "Evaluation worst-class error of F-refit minus A, positive favors redesign.",
+      "guard_excess": "Evaluation macro error of A minus raw CLIP macro error minus 0.01.",
+      "budget_gap": "Actual evaluation expected purchase rate of A minus F-refit.",
+      "control_gain": "Evaluation worst-class error of F0 minus J.",
+      "gain_ar": "Evaluation worst-class error of prescribed AR minus A.",
+      "gain_j": "Evaluation worst-class error of constant-half J minus A.",
+      "guard_f": "Evaluation macro error of F-refit minus raw macro error minus 0.01.",
+      "guard_ar": "Evaluation macro error of AR minus raw macro error minus 0.01.",
+      "guard_j": "Evaluation macro error of J minus raw macro error minus 0.01.",
+      "guard_f0": "Evaluation macro error of F0 minus raw macro error minus 0.01.",
+      "spend_range": "Maximum minus minimum of actual expected purchase rates of A, F-refit, AR, J, F0 and the target 0.5.",
+      "dev_gain": "Frozen development worst-class error of F-refit minus A.",
+      "shift": "Frozen development increase in normalized pairwise bit distinguishability regret under reference adaptive routing, set to zero for unsupported pilots.",
+      "gain_sd": "Paired conditional bootstrap standard deviation of gain in error proportions.",
+      "interaction_sd": "Paired conditional bootstrap standard deviation of gain minus control_gain in error proportions.",
+      "guard_sd": "Paired conditional bootstrap standard deviation of guard_excess in error proportions."
+    },
+    "assessment": {
+      "astra": {
+        "finding": "The aggregate null held. Mean gain was −0.00015 against F-refit, with 15 of 20 exact error ties, despite gain_j of 0.01490 and negligible spending discrepancies. Unflagged mean gain was −0.00181. Group 0 reversed from dev_gain of 0.01835 to gain of −0.03694. These results establish a useful descriptive boundary for redesign on this archive.",
+        "limitation": "Only one group was flagged, also the highest dev_gain group, leaving incremental prediction unidentified. Its gain of 0.03139 accompanied control_gain of 0.01267 and failed both macro safeguards. Fourteen groups failed the primary safeguards. The composition prediction therefore failed. This reused archive measures fixed-budget error under noisy label compression and cannot establish the proposed purchase ratio or resolve the unproved theoretical witness."
+      },
+      "opus": {
+        "finding": "The clearest result is a boundary. Mean gain is -0.00015, and dev_gain is zero in 15 of 20 superclasses, so full-review-optimal masks with refitted decoders already suffice there, even before held-out noise. The predicted null held on average: 19 unflagged groups had mean gain -0.0018. Adaptive routing carries the visible benefit, with mean gain_j 0.0149 at matched spending (budget_gap about zero). This suggests decoder refitting and review targeting matter more than redesigning the binary question on this archive.",
+        "limitation": "The positive prediction failed. Only group 1 was flagged, against a required three. Its gain of 0.031 came with guard_excess 0.018 and control_gain 0.0127, breaching both the macro-error guard and the fixed-rate control. It also has the largest dev_gain, so the shift flag adds no identifiable information. Group 0 reversed from dev_gain 0.018 to gain -0.037. A broke the guard in 14 groups, and group 8 alone supplies about 31% of total gain_j. The archive is reused, and no metric measures the purchase ratio posed in the question."
+      }
+    },
+    "scope": "Reused archive. Exploratory diagnostic development only.",
+    "contrast": {
+      "predicted_gain": {
+        "count": 1,
+        "mean_gain": 0.031390311806581694,
+        "safeguards_failed": 1,
+        "meaningful_gains": 0
+      },
+      "predicted_null": {
+        "count": 19,
+        "mean_gain": -0.0018056579626487136,
+        "safeguards_failed": 13,
+        "meaningful_gains": 0
+      },
+      "scope": "Descriptive only. Include failed safeguards. Empty strata cannot test enrichment."
+    },
+    "diagnostic": "For each development group, estimate the class-balanced joint mass p(i,m)=n(i,m)/(5 n(i)) and p(m)=sum_i p(i,m). Fit an auxiliary adaptive half-review capped minimax LP with access to all six recorded h outcomes when paid, yielding q_star(m). This routing reference uses no binary-mask selection. For each unordered pair i<j define a_ij(m)=p(i,m)p(j,m)/p(m), with zero contribution when p(m)=0. For r equal to q_star or the constant 0.5, normalize sum_m r(m)a_ij(m) across pairs to obtain W_r(i,j). These weights represent competing classes within free-prediction bins, normalized to remove total ambiguity volume. Estimate P(h|i) from development counts pooled over m with additive 0.5 smoothing per human outcome. For each allowed mask b compute d_b(i,j)=abs(P(h in b|i)-P(h in b|j)) and U_r(b)=sum_{i<j} W_r(i,j)d_b(i,j). Let F be all globally optimal standalone full-review masks under the development cap. Define R_r=max_b U_r(b)-max_{b in F} U_r(b) and shift=R_q_star-R_0.5. Freeze prediction 1 exactly when shift>=0.05, all five classes have at least 25 development examples, and both weight normalizers are positive. Otherwise freeze 0. The cutoff corresponds to five percentage points of additional weighted bit distinguishability regret, or 0.025 balanced pairwise discrimination accuracy. It is a prospective heuristic, not a calibrated error bound. Use no evaluation records, evaluation frequencies or group identities in this flag."
+  }
+}

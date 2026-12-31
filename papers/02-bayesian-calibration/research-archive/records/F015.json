@@ -1,0 +1,58 @@
+{
+  "source": "application/heterogeneous",
+  "record": {
+    "source": "Air Quality. UCI Machine Learning Repository. https://doi.org/10.24432/C59K5F",
+    "prediction": "Development: strong PT08.S2-S5 collinearity keeps forward-chaining CV CR_acc-C below 0.01 and lottery_cap_075 near or below 1, though L-C at B=0.75 may be modestly positive from skipping confident extreme m states. Evaluation: summer-to-winter covariate shift and sensor collinearity erode routing gains, yielding eval_gain_cr_075 < 0.01, eval_gain_l_100 < 0.01, eval_gain_l_const_075 < 0.01, and 95% weekly block-bootstrap lower bounds <= 0 (or budget drift inflating nominal L-C), establishing lottery or routing sufficiency as the uci_360 empirical boundary.",
+    "falsifier": "Reverses the predicted lottery/routing-sufficiency boundary if dev_gate_pass == 1 (in-sample and forward-CV L-C >= 0.01 and CR_acc-C >= 0.01 under the +0.01 guard) AND exploratory evaluation yields eval_gain_l_075 >= 0.01, eval_gain_lmatch_075 >= 0.01, eval_gain_cr_075 >= 0.01, eval_gain_g_075 >= 0.01, strictly positive 95% weekly block-bootstrap lower bounds (eval_gain_l_075_lo > 0 and eval_gain_cr_075_lo > 0), eval_mean_delta_075 <= 0.01, and positive channel-choice gain (eval_gain_l_const_075 > 0 or eval_gain_l_100 >= 0.01). Otherwise report sufficiency or insufficient resolution.",
+    "metrics": {
+      "dev_gate_pass": 0.0,
+      "dev_cv_gain_l_075": 0.08526764204875886,
+      "dev_cv_gain_cr_075": 0.016039414605063473,
+      "lottery_cap_075": 2.686837291940168,
+      "eval_worst_c_075": 0.5095533050954725,
+      "eval_gain_l_075": -0.15809352870859095,
+      "eval_gain_l_075_lo": -0.2422742211264544,
+      "eval_gain_lmatch_075": -0.16241845359766183,
+      "eval_gain_cr_075": -0.09025079413158027,
+      "eval_gain_cr_075_lo": -0.11114650826317796,
+      "eval_gain_cr_wc_075": 0.0,
+      "eval_gain_g_075": -0.09003861749994785,
+      "eval_gain_l_const_075": -0.030029189641657072,
+      "eval_gain_l_100": -0.09977427137927458,
+      "eval_mean_delta_075": 0.06215124075421858,
+      "eval_spend_c_075": 0.7843316381735075
+    },
+    "labels": {
+      "dev_gate_pass": "Dev gate pass flag (0/1)",
+      "dev_cv_gain_l_075": "Dev CV L-C gain (rate)",
+      "dev_cv_gain_cr_075": "Dev CV CR_acc-C gain (rate)",
+      "lottery_cap_075": "Min sum_j max_m pi_C (ratio)",
+      "eval_worst_c_075": "Eval C worst-class error (rate)",
+      "eval_gain_l_075": "Eval L-C gain, B=0.75 (rate)",
+      "eval_gain_l_075_lo": "95% boot lower, L-C (rate)",
+      "eval_gain_lmatch_075": "Spend-matched L-C gain (rate)",
+      "eval_gain_cr_075": "Eval CR_acc-C gain, B=0.75 (rate)",
+      "eval_gain_cr_075_lo": "95% boot lower, CR_acc-C (rate)",
+      "eval_gain_cr_wc_075": "Eval CR_wc-C gain, B=0.75 (rate)",
+      "eval_gain_g_075": "Eval G_refit-C gain, B=0.75 (rate)",
+      "eval_gain_l_const_075": "Eval L-C_const gain, B=0.75 (rate)",
+      "eval_gain_l_100": "Eval L-C gain, B=1.0 (rate)",
+      "eval_mean_delta_075": "Eval C-raw mean error (rate)",
+      "eval_spend_c_075": "Eval C spend (bits/row)"
+    },
+    "assessment": {
+      "astra": {
+        "finding": "The predicted development sufficiency failed. Lottery capacity reached 2.687 and forward-validation gain over accuracy-optimal routing reached 0.016. Neither transferred. The spend-matched lottery, accuracy-optimal routing and refitted greedy acquisition beat C by 0.162, 0.090 and 0.090 respectively. Worst-class-optimal routing tied C. This establishes a useful counterexample to treating development capacity binding as evidence of transferable measurement-design value.",
+        "limitation": "The development gate failed, evaluation spending reached 0.784 against 0.75, and mean error deteriorated by 0.062 against a 0.01 guard. Fixed full-access-selected thresholds primarily test channel selection. Restricting routing to one full-access solution's support does not cover every optimal question. One exploratory temporal reversal establishes neither general lottery sufficiency nor an independent archived-data advantage."
+      },
+      "neon": {
+        "finding": "Two development predictions failed: heterogeneous_lottery_cap_075 reached 2.687 (>1) with positive dev CV gains (heterogeneous_dev_cv_gain_l_075=0.085; heterogeneous_dev_cv_gain_cr_075=0.016), showing lottery capacity binds in-distribution. Separating routing from question redesign, however, heterogeneous_eval_gain_cr_wc_075=0.0 shows zero scarce-budget redesign benefit over full-access worst-class questions, while routing gains collapsed on embargoed transfer (heterogeneous_eval_gain_l_075=-0.158, heterogeneous_eval_gain_lmatch_075=-0.162, heterogeneous_eval_gain_cr_075=-0.090, heterogeneous_eval_gain_g_075=-0.090). This matters empirically because proxy-cost minimax gains seen in development failed to transfer on this offline exploratory archive.",
+        "limitation": "Evidence rests on one nonstationary seasonal-shift archive failing heterogeneous_dev_gate_pass=0.0 under severe covariate drift (heterogeneous_eval_spend_c_075=0.784>0.75, heterogeneous_eval_worst_c_075=0.510) and breaching the +0.01 guard (heterogeneous_eval_mean_delta_075=0.062). Because C also trails L at full access (heterogeneous_eval_gain_l_100=-0.100) and constant rate (heterogeneous_eval_gain_l_const_075=-0.030) with negative bootstrap bounds (heterogeneous_eval_gain_l_075_lo=-0.242; heterogeneous_eval_gain_cr_075_lo=-0.111), LP overfitting and seasonal drift confound genuine scarce-budget sufficiency. Moreover, choosing among four fixed accuracy-thresholded bits never tests true scarce-budget 1-bit measurement redesign, and costs are offline proxies."
+      },
+      "fable": {
+        "finding": "Development certified a binding lottery capacity (heterogeneous_lottery_cap_075=2.69) with CV gains (heterogeneous_dev_cv_gain_l_075=0.085, heterogeneous_dev_cv_gain_cr_075=0.016), so the collinearity prediction failed. None of it transferred to evaluation weeks: C lost to the lottery (heterogeneous_eval_gain_l_075=-0.158, heterogeneous_eval_gain_lmatch_075=-0.162), to routing and greedy VOI (heterogeneous_eval_gain_cr_075 and heterogeneous_eval_gain_g_075, about -0.090 each), and breached the mean guard (heterogeneous_eval_mean_delta_075=0.062). The sufficiency prediction held and was exceeded. The constructed advantage reversed on archived data, which is a transfer warning, not a design win.",
+        "limitation": "One exploratory archive with heterogeneous_dev_gate_pass=0, so evaluation is ungated and the two-of-three-archive boundary rule is unmet. Summer-to-winter drift with development-fit tertiles and quintiles confounds shift with overfitting of the 161-variable LP. Which gate clause failed is unreported. Only lower bootstrap bounds are given, so the reversal's significance is unverified. heterogeneous_eval_gain_cr_wc_075=0.0 is probably a vacuous restriction. heterogeneous_eval_gain_l_const_075=-0.030 versus heterogeneous_eval_gain_l_100=-0.100 leave channel-choice and rate-routing losses unseparated. Costs are proxies."
+      }
+    }
+  }
+}

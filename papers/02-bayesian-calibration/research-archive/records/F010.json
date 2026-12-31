@@ -1,0 +1,8 @@
+{
+  "source": "additional/wearable_mask",
+  "record": {
+    "source": "783ea1df5593f321dff37090f3afc103fb4a7e09 paper/main.tex Table 4 and verification/wearable_transfer/curves.csv",
+    "finding": "Both fitted design strategies use mask 9 for every held-out person at their selected rates and full access. No paired successes.",
+    "scope": "Post-fit audit of existing curves, no additional data or matched savings."
+  }
+}

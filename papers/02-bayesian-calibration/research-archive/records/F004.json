@@ -1,0 +1,8 @@
+{
+  "source": "additional/inherited_lottery",
+  "record": {
+    "source": "783ea1df5593f321dff37090f3afc103fb4a7e09 paper/main.tex thm:ties",
+    "finding": "Two equally full-review optimal lotteries require 4/(n+6) versus 1/2 purchases. Worst ratio at most K-1.",
+    "scope": "Current theorem 3. Bad optimum uses dominated slack. No assertion for Pareto efficient choices."
+  }
+}

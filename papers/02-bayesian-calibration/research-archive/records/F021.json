@@ -1,0 +1,71 @@
+{
+  "source": "application/validate_7bdfabfa9bfdfbf9",
+  "record": {
+    "source": "Registered primary table",
+    "prediction": "Across all groups expect the strongest-refit gain to remain below 0.01. In development-flagged groups predict mean gain of at least 0.01, at least 0.01 greater than in unflagged groups, mean locked_gain of at least 0.01, and mean control_gain at most zero. Predict that the flagged mean gain exceeds the equally sized development-gain-only selection by at least 0.005. These predictions concern held-out worst-class error at half review. The quarter-budget comparison is a fixed secondary replication of the previously weak result and cannot rescue a failed half-budget prediction.",
+    "falsifier": "The conditional practical claim fails if the flagged mean gain over R or AR is below 0.01, flagged-minus-unflagged gain is below 0.01, or the diagnostic fails to improve on gain-only selection by 0.005. The composition mechanism fails its directional test if flagged mean locked_gain is below 0.01 or mean control_gain is positive. A flagged A guard breach or any matched-cost violation prevents a safeguarded superiority claim. Report every rival and control guard breach without removing affected groups. Insufficient flag support, material sensitivity to deleting one group, or uncertainty spanning the practical threshold leaves generalization unresolved. A null or reversal is informative even if routing improves substantially. Neither quarter-budget success nor a favorable evaluation subgroup can replace a failed primary endpoint.",
+    "metrics": {
+      "gain": 0.0,
+      "guard_excess": 0.004430208084581579,
+      "budget_gap": 0.0,
+      "control_gain": 0.0,
+      "locked_gain": 0.0,
+      "gain_ar": -1.3625574767872629e-05,
+      "gain_full": -1.3625574767872629e-05,
+      "gain_j": 0.015031546298104303,
+      "rival_guard_excess": 0.004430208084581579,
+      "other_guard_excess": 0.006919395017854863,
+      "cost_max": 5.551115123125783e-17,
+      "dev_gain": 0.0,
+      "dev_mix": 0.0,
+      "paired_sd": 0.0,
+      "quarter_gain": 0.0008776695531193535,
+      "quarter_guard_excess": 0.003331561801874329
+    },
+    "labels": {
+      "gain": "Half-budget held-out worst-class error of R minus A.",
+      "guard_excess": "Half-budget held-out macro error of A minus raw CLIP macro error minus 0.01.",
+      "budget_gap": "Actual half-budget purchase probability of A minus that of R.",
+      "control_gain": "Worst-class error of mask r minus mask a with both decoders refitted at the common complementary route v.",
+      "locked_gain": "Worst-class error of mask r minus mask a with both decoders refitted at the common route u.",
+      "gain_ar": "Half-budget worst-class error of historical S-based AR minus A.",
+      "gain_full": "Half-budget worst-class error of fully refitted exact full-access optimum F minus A.",
+      "gain_j": "Half-budget worst-class error of constant-rate joint J minus adaptive A.",
+      "rival_guard_excess": "Half-budget macro error of R minus raw CLIP macro error minus 0.01.",
+      "other_guard_excess": "Maximum macro error excess over raw CLIP plus 0.01 among half-budget AR, F, J, all four locked-route policies and quarter-budget R.",
+      "cost_max": "Maximum absolute deviation from prescribed purchase probability or absolute within-comparison purchase difference across all reported policies and budgets.",
+      "dev_gain": "Frozen development half-budget worst-class error of R minus A, used for the equal-size gain-only selector.",
+      "dev_mix": "Frozen development D(u) minus D(v), in proportions of reviewed free errors.",
+      "paired_sd": "Conditional standard deviation of gain over 499 paired evaluation resamples with policies frozen.",
+      "quarter_gain": "Quarter-budget held-out worst-class error of R minus A.",
+      "quarter_guard_excess": "Quarter-budget held-out macro error of A minus raw CLIP macro error minus 0.01."
+    },
+    "assessment": {
+      "astra": {
+        "finding": "The predicted overall null held. At matched half-review cost, gain over near-optimal refitting R was exactly zero in all 20 groups, despite mean gain_j of 0.0150. Mean gain_ar and gain_full were slightly negative. This establishes a useful descriptive boundary on the reused archive: adaptive routing improved average worst-class performance, while unrestricted question redesign added nothing over R.",
+        "limitation": "The diagnostic flagged no groups, leaving conditional enrichment and the reversal mechanism untested. Both locked_gain and control_gain were uniformly zero. A and R breached the macro guard in 15 groups despite negligible cost discrepancies. Quarter_gain averaged only 0.00088. The theorem assumes identical free observation laws and noiseless questions, so these noisy archived labels cannot establish its purchase ratio or independent external relevance."
+      },
+      "opus": {
+        "finding": "The clearest support is a boundary. gain and dev_gain are zero in all 20 superclasses, so a 0.01 near-optimal full-access shortlist already attains the half-budget adaptive optimum in development. Even the exact full-access optimum matches on average (gain_full -0.000014), differing in only five groups. Adaptive routing carries the visible benefit, with mean gain_j 0.0150. This suggests that questions can be chosen for full access and then refitted, without budget-specific redesign, on this archive. It narrows the practical reach of any constructed redesign advantage.",
+        "limitation": "The reversal mechanism was never tested. dev_mix is zero everywhere and no group was flagged, so the predicted flagged gain and locked_gain of at least 0.01 are unsupported, not refuted. Zero paired_sd reflects coinciding policies, not equivalence. gain_ar hides reversals of -0.034 and +0.031. gain_j is negative in six groups and falls to about 0.011 without group 8. guard_excess is positive in 15 of 20 groups, so routing gains are not safeguarded. The archive is reused, and no metric measures the purchase multiplier the question asks about."
+      }
+    },
+    "scope": "Reused archive. Exploratory diagnostic development only.",
+    "contrast": {
+      "predicted_gain": {
+        "count": 0,
+        "mean_gain": null,
+        "safeguards_failed": 0,
+        "meaningful_gains": 0
+      },
+      "predicted_null": {
+        "count": 20,
+        "mean_gain": 0.0,
+        "safeguards_failed": 15,
+        "meaningful_gains": 0
+      },
+      "scope": "Descriptive only. Include failed safeguards. Empty strata cannot test enrichment."
+    },
+    "diagnostic": "Fit every policy using development records only. Let a and r be the half-budget A and near-refitted R masks, and let u(m)=(q_A(m)+q_R(m))/2. Define v(m)=1-u(m). Both have development purchase probability 0.5 under the balanced empirical law. For w=u,v define D(w)=sum_i p_i w(m_i) 1[y_i!=m_i,h_i=y_i] (1[b_a(h_i)!=b_a(m_i)]-1[b_r(h_i)!=b_r(m_i)]) / sum_i p_i w(m_i) 1[y_i!=m_i], where p_i gives each represented class equal total weight and b is mask membership. Set D=0 for an empty denominator. Define mix=D(u)-D(v). Freeze prediction 1 exactly when a!=r, D(u)>=0.025, D(v)<=-0.025, and each allocation has at least 10 effective free-error observations using squared sum of weights divided by sum of squared weights on free errors. Otherwise predict 0. This requires a five-percentage-point reversal among reviewed errors. Freeze every mask, route, decoder, diagnostic and prediction before score. No group identity enters the diagnostic."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "source": "application/validate_08ecc6cf9077e132",
+  "record": {
+    "source": "Registered primary table",
+    "prediction": "The pooled redesign advantage will remain below 0.01. The risky conditional prediction is that at least three groups will be flagged, at least three will be unflagged, and flagged groups will average at least 0.01 improvement over both AR and F_AR and at least 0.01 improvement with F_AR's queue held fixed. Their mean gain over F_AR will exceed the unflagged mean by at least 0.01 and the equal-coverage development-gain selector's mean by at least 0.005. Unflagged mean gain will be below 0.01. Uniform review will remove or reverse the locked-mask advantage. The practical prediction additionally requires the prespecified error and cost safeguards. Sparse flags, zero effects, negative effects and guard failures are informative outcomes.",
+    "falsifier": "The prospective composition prediction fails if fewer than three groups are flagged or unflagged, if flagged mean gain or gain_ar or locked_gain is below 0.01, if flagged minus unflagged gain is below 0.01, if the equal-coverage gain-only selector trails the structural selector by less than 0.005, if unflagged mean gain reaches 0.01, if flagged mean control_gain is positive, or if flagged mean locked_gain minus control_gain is below 0.01. Insufficient support is an assay failure and supplies no evidence of absence. A flagged primary guard or budget failure defeats the safeguarded practical claim, and failure of a locked or control safeguard prevents a safeguarded mechanism claim. A pooled gain of at least 0.01 contradicts the predicted pooled boundary. Report which predictions fail individually. A favorable point estimate with unresolved uncertainty remains exploratory. Do not change thresholds, endpoints, masks, budgets or groups after scoring. No outcome on this reused archive confirms or refutes the universal slack theorem.",
+    "metrics": {
+      "gain": -0.00014585947418710443,
+      "gain_ar": -0.00014585947418710443,
+      "guard_excess": 0.0043539265453268776,
+      "budget_gap": 8.326672684688674e-18,
+      "control_gain": 0.0006159347473667032,
+      "locked_gain": 0.0014901747749901883,
+      "routing_gain": 0.014897713806760337,
+      "guard_ar": 0.004088924850591783,
+      "guard_f": 0.004088924850591783,
+      "guard_locked": 0.004027033782037429,
+      "guard_j": 0.0027950057644728996,
+      "guard_control": 0.0030215206154586647,
+      "cost_error": 1.9428902930940238e-17,
+      "dev_gain": 0.002852475049743458,
+      "dev_shift": 7.33141411027316e-05,
+      "gain_radius": 0.0035865846040599217
+    },
+    "labels": {
+      "gain": "W_eval(F_AR)-W_eval(A), the improvement over the broadest exact full-access-optimal adaptive refit.",
+      "gain_ar": "W_eval(AR)-W_eval(A), preserving the registered S-selected adaptive comparison.",
+      "guard_excess": "E_eval(A)-E_eval(raw)-0.01.",
+      "budget_gap": "Actual expected evaluation purchase rate of A minus that of F_AR.",
+      "control_gain": "W_eval(f at constant half)-W_eval(l at constant half), with both decoders refitted on development for each fixed mask.",
+      "locked_gain": "W_eval(F_AR)-W_eval(L) at identical adjusted incumbent purchase probabilities.",
+      "routing_gain": "W_eval(J)-W_eval(A).",
+      "guard_ar": "E_eval(AR)-E_eval(raw)-0.01.",
+      "guard_f": "E_eval(F_AR)-E_eval(raw)-0.01.",
+      "guard_locked": "E_eval(L)-E_eval(raw)-0.01.",
+      "guard_j": "E_eval(J)-E_eval(raw)-0.01.",
+      "guard_control": "Maximum of the two constant-half fixed-mask evaluation macro errors minus E_eval(raw)-0.01.",
+      "cost_error": "Maximum over all evaluated policies of absolute expected purchase-rate deviation from 0.50 and maximum pairwise absolute purchase-rate difference.",
+      "dev_gain": "Frozen W_dev(F_AR)-W_dev(A), used for the equal-coverage gain-only selector.",
+      "dev_shift": "Frozen signed discrimination reversal score T in balanced accuracy proportions per reviewed case.",
+      "gain_radius": "Conditional paired evaluation resampling 95th percentile of the absolute deviation of gain from its observed value."
+    },
+    "assessment": {
+      "astra": {
+        "finding": "The pooled null prediction held. Mean gain against F_AR was −0.000146, with exact equality in 15 of 20 groups, despite routing_gain of 0.01490 and negligible cost_error. Even the three largest locked_gain values average below 0.01. This establishes a useful descriptive boundary on partition redesign at half review in this archive.",
+        "limitation": "The reversal prediction failed with zero flags, leaving enrichment and selector superiority untestable. Fourteen groups breached safeguards. The strongest positive redesign result retained substantial control_gain under uniform review. These reused observations cannot establish external relevance or the universal slack theorem. Adaptive fixed-budget comparisons also leave the original question of excess purchase frequency unanswered."
+      },
+      "opus": {
+        "finding": "With adaptive routing at half review, committing to a full-access-optimal partition costs essentially nothing here. Mean gain is -0.00015, and gain is exactly zero in 15 of 20 tasks. Adaptive routing itself beats the best uniform half-review design by 0.0149 on average (routing_gain), and the committed rival F_AR captures the same benefit. This limits the practical reach of the constructed worst-case advantage on this archive. The predictions that pooled and unflagged gains would stay below 0.01 held.",
+        "limitation": "The prediction of at least three flagged groups failed: none reached 0.01, and the largest dev_shift (0.0073, group 6) accompanied zero gain. Enrichment and mechanism are therefore untested, not refuted. Group 1's gain of 0.031 had dev_shift 0.0008, persisted partly under uniform review (control_gain 0.018) and breached its guard. Group 0 reversed to -0.037 despite dev_gain 0.018. guard_excess was positive in 14 of 20 tasks. The archive is reused, and fixing spending at 0.5 never measures the question's purchase-rate ratio."
+      }
+    },
+    "scope": "Reused archive. Exploratory diagnostic development only.",
+    "contrast": {
+      "predicted_gain": {
+        "count": 0,
+        "mean_gain": null,
+        "safeguards_failed": 0,
+        "meaningful_gains": 0
+      },
+      "predicted_null": {
+        "count": 20,
+        "mean_gain": -0.00014585947418710443,
+        "safeguards_failed": 14,
+        "meaningful_gains": 0
+      },
+      "scope": "Descriptive only. Include failed safeguards. Empty strata cannot test enrichment."
+    },
+    "diagnostic": "Compute separately within each development group. Let p(y,m,h) be empirical frequencies, p_m their m marginal and a_ym=P(y|m). Let F be all masks attaining the global capped paid-only minimax optimum within 1e-8, before the S mixture tie restriction. Fit the strongest full-access commitment rival F_AR defined below and obtain its q_F(m). For mask b let r_ym(b)=[n(y,m,h in b)+5 P_dev(h in b|m)]/[n(y,m)+5]. This fixed five-observation shrinkage is used only for the diagnostic. For any review vector v define D(v,b)=sum_m v_m p_m sum_{y<z} a_ym a_zm |r_ym(b)-r_zm(b)| / sum_m v_m p_m. This is the expected excess balanced discrimination accuracy of the bit for two independently drawn competing labels at the same reviewed prediction, counting identical labels as zero. Compute G(v,b)=D(v,b)-max_{f in F}D(v,f). Freeze T=max_{b outside F} min(G(q_F,b),-G(0.5,b)), using T=0 if there is no outside mask. Thus a positive score requires the same alternative mask to lose to the best full-access mask under uniform review and win under the incumbent queue. Flag 1 exactly when T>=0.01, every fine class has at least 20 development observations and at least two prediction strata each have at least 20 observations. Otherwise flag 0. Omit empty strata from sums. Store the maximizing mask, both discrimination margins, reviewed and uniform competing-pair weights, and the flag before scoring. No evaluation labels, evaluation frequencies, historical group winners or group identities enter the flag. The diagnostic is a surrogate for worst-class improvement whose predictive validity is at risk."
+  }
+}

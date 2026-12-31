@@ -1,0 +1,48 @@
+{
+  "source": "study/python_8dcffc5b1f621636",
+  "record": {
+    "name": "recorded_purchase_premium",
+    "question": "At identical worst-class success, does separately optimizing free and purchased decisions require at least 10% more one-bit reviews than joint optimization? Does that premium survive refitting both decoders over every full-access-optimal mask lottery?",
+    "prediction": "Predict median separate-to-joint purchase ratios of at least 1.10 in both laws at the middle target, but refitted ratios below 1.05 in at least one. Freeze the development classification of groups with separate ratios at least 1.10 and refitted ratios below 1.05. Examine whether that pattern recurs on the evaluation law without changing thresholds or selecting groups for the headline.",
+    "falsifier": "A middle-target median S/J below 1.10 in either table reverses the headline prediction. Attribute a material premium to instrument selection only if both R/J medians also reach 1.10. Both R01/J medians reaching 1.10 reverse the predicted practical sufficiency of refitting. Flag a pooled median crossing the headline threshold as sensitivity to empirical resolution. Outer targets cannot rescue failure. Positive macro error changes preclude claims of unchanged accuracy.",
+    "metrics": {
+      "joint_mid_dev": 0.3524873472080581,
+      "joint_mid_eval": 0.3069419478942445,
+      "ratio_sj_mid_dev": 1.5005089939266465,
+      "ratio_sj_mid_eval": 1.8278375091220647,
+      "median_sj_min": 1.374401519065707,
+      "ratio_slack_mid_dev": 1.3550505902021048,
+      "ratio_slack_mid_eval": 1.6045063635552608,
+      "ratio_refit_mid_dev": 1.1448680111153589,
+      "ratio_refit_mid_eval": 1.2763327762285752,
+      "ratio_refslack_mid_dev": 1.0126986413225312,
+      "ratio_refslack_mid_eval": 1.0188016369680197,
+      "ratio_sj_quarter_min": 1.6089895214152818,
+      "ratio_sj_threequarter_min": 1.2776051998324462,
+      "ratio_sj_mid_pool": 1.6130664400196142,
+      "range_min": 0.13045119597675703,
+      "macro_delta_joint_max": 0.009999985783354112
+    },
+    "labels": {
+      "joint_mid_dev": "Development middle J, expected purchases per decision.",
+      "joint_mid_eval": "Evaluation middle J, expected purchases per decision.",
+      "ratio_sj_mid_dev": "Development middle S/J, dimensionless, larger favors joint design.",
+      "ratio_sj_mid_eval": "Evaluation middle S/J, dimensionless, larger favors joint design.",
+      "median_sj_min": "Smaller of the two across-group middle S/J medians, repeated identically so the host mean preserves the headline.",
+      "ratio_slack_mid_dev": "Development middle S01/J, dimensionless.",
+      "ratio_slack_mid_eval": "Evaluation middle S01/J, dimensionless.",
+      "ratio_refit_mid_dev": "Development middle R/J, dimensionless, isolating full-access lottery restrictions.",
+      "ratio_refit_mid_eval": "Evaluation middle R/J, dimensionless, isolating full-access lottery restrictions.",
+      "ratio_refslack_mid_dev": "Development middle R01/J, dimensionless, strongest refitted rival.",
+      "ratio_refslack_mid_eval": "Evaluation middle R01/J, dimensionless, strongest refitted rival.",
+      "ratio_sj_quarter_min": "Smaller within-group S/J across the two laws at the quarter target, dimensionless.",
+      "ratio_sj_threequarter_min": "Smaller within-group S/J across the two laws at the three-quarter target, dimensionless.",
+      "ratio_sj_mid_pool": "Middle S/J after pooling both count tables, dimensionless empirical-resolution sensitivity.",
+      "range_min": "Smaller within-group P-F across laws, success probability units. Values below 0.0001 identify affected pairs.",
+      "macro_delta_joint_max": "Larger within-group middle J macro error minus raw CLIP macro error across laws, probability units. Positive indicates accuracy loss."
+    },
+    "outcome": "REFUTED",
+    "finding": "The registered conjunction fails on its second clause. Separate design did cost more (smaller median S/J 1.37), but exact refitting brought neither median below 1.05. From the paired records, median R/J is about 1.12 in development and 1.20 in evaluation. None of the four development groups showing the predicted pattern repeated it. Under constant-rate review, insisting on exactly full-access-optimal questions therefore carries a purchase premium. One point of slack nearly removes it (mean R01/J 1.013 and 1.019, medians about 1.00), so a practical benefit from choosing a different question is not shown.",
+    "limitation": "Review was constant-rate, so the main question about prediction-dependent review remains untested. S equals its 0.5 ceiling in all 40 group-law cases, so S/J only restates the curvature of the joint frontier. In every group the larger joint macro loss reaches the one-point cap, precluding a claim of unchanged accuracy. Each table was optimized on itself, giving no transfer evidence. Pooling was checked only for S/J, leaving the exact R/J premium exposed to sparse frequencies. The groups are related and come from one reused archive."
+  }
+}

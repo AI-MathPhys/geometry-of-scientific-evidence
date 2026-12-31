@@ -1,0 +1,8 @@
+{
+  "source": "additional/sequential_rule",
+  "record": {
+    "source": "8d8dba572225da56b8d371f19bec9cda3690f0b9 paper/main.tex prop:cs",
+    "finding": "Time-uniform control of incorrect endorsement under sequential sampling.",
+    "scope": "Earlier independent Gaussian streams, known noise and valid bias bounds."
+  }
+}

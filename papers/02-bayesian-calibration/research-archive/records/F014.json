@@ -1,0 +1,48 @@
+{
+  "source": "application/comparison_9382b15effaa_wearable",
+  "record": {
+    "application": {
+      "domain": "wearable_sensing",
+      "decision": "Activity recognizer can request a gyroscope bit in addition to accelerometry.",
+      "source": "UCI https://doi.org/10.24432/C54S4K"
+    },
+    "metrics": {
+      "gain_ar_25": 0.0,
+      "gain_j_25": 0.005385958458311441,
+      "worst_a_25": 0.1302344912150439,
+      "mean_delta_25": 0.00032713804955897263,
+      "k_a_25": 4.0,
+      "k_ar_25": 4.0,
+      "k_j_25": 4.0,
+      "dev_gain_ar_25": 0.0,
+      "gain_ar_50": 0.0,
+      "gain_j_50": 0.004522037279167529,
+      "worst_a_50": 0.12691822819360254,
+      "mean_delta_50": -0.0032779699058474304,
+      "k_a_50": 4.0,
+      "k_ar_50": 4.0,
+      "k_j_50": 4.0,
+      "dev_gain_ar_50": 0.0
+    },
+    "labels": {
+      "gain_ar_25": "worst AR - A",
+      "gain_j_25": "worst J - A",
+      "worst_a_25": "worst A",
+      "mean_delta_25": "overall A minus raw",
+      "k_a_25": "threshold A",
+      "k_ar_25": "threshold AR",
+      "k_j_25": "threshold J",
+      "dev_gain_ar_25": "dev worst AR minus A",
+      "gain_ar_50": "worst AR - A",
+      "gain_j_50": "worst J - A",
+      "worst_a_50": "worst A",
+      "mean_delta_50": "overall A minus raw",
+      "k_a_50": "threshold A",
+      "k_ar_50": "threshold AR",
+      "k_j_50": "threshold J",
+      "dev_gain_ar_50": "dev worst AR minus A"
+    },
+    "prediction": "At 25% purchases A improves worst-class error over both AR and J by at least .01 with mean error <= raw+.01 on at least two of three archives.",
+    "falsifier": "Fewer than two passing domains at quarter budget. Half is a sensitivity control."
+  }
+}

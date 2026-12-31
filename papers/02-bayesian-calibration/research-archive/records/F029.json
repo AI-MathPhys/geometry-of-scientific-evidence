@@ -1,0 +1,4 @@
+{
+  "source": "inherited/forecast",
+  "record": "rule,n,truth,count,sufficient,necessary,uncertain\nbound,4,1,7726,5190,7,2529\nbound,4,-1,4274,16,1906,2352\nignore,4,1,7726,7726,0,0\nignore,4,-1,4274,4274,0,0\nbound,25,1,7726,6685,7,1034\nbound,25,-1,4274,5,3215,1054\nignore,25,1,7726,7726,0,0\nignore,25,-1,4274,4274,0,0\nbound,100,1,7726,7172,5,549\nbound,100,-1,4274,2,3738,534\nignore,100,1,7726,7726,0,0\nignore,100,-1,4274,4274,0,0\n"
+}

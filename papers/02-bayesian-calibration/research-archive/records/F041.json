@@ -1,0 +1,39 @@
+{
+  "source": "screen/rental_demand_queries/uci_275",
+  "record": {
+    "metrics": {
+      "gain_ar": 0.0,
+      "gain_j": -0.00804628040473615,
+      "mean_delta": 0.0393215025142683,
+      "worst_a": 0.48452487075406364
+    },
+    "scope": "Early descriptive screen on one holdout. Positive gains favor A on worst-class error. Positive mean_delta increases error versus raw. No generalization claim.",
+    "budget": 0.5,
+    "guard_pass": false,
+    "sensitivity": {
+      "blocks": 53,
+      "draws": 500,
+      "valid_all_classes": 500,
+      "seed": 1719,
+      "p025_p975": {
+        "gain_ar": [
+          0.0,
+          0.0
+        ],
+        "gain_j": [
+          -0.038209464702689995,
+          0.01796548382505564
+        ],
+        "mean_delta": [
+          0.03150056055875161,
+          0.04889603856417779
+        ],
+        "worst_a": [
+          0.45394186223353045,
+          0.5262043501870204
+        ]
+      },
+      "method": "Paired block resampling with fixed fits and batch rebalancing. Ranges omitted below 100 complete draws. Descriptive sensitivity only."
+    }
+  }
+}

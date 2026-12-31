@@ -1,0 +1,48 @@
+{
+  "source": "study/python_d899cf74a976c609",
+  "record": {
+    "name": "air_budget_tie_incompatibility",
+    "question": "On UCI Air Quality, do distinct query budgets require incompatible conditional threshold menus among equally optimal full-review menus, even when budget-specific favorable tie selection (CR) matches unrestricted joint design (C)? Isolating minimax regret of one shared full-review-optimal menu (S) against budget-specific CR tests whether budget-dependent tie selection genuinely improves held-out worst-regime CO error over adaptive routing without exceeding the one-point prevalence-weighted mean-error guard.",
+    "prediction": "On development hours (through Oct 24, 2004), full-review tie incompatibility will either fail the 0.01 gate—certifying a narrow/singleton optimal polytope or compatible ties—or pass with dev_regret_s_cr >= 0.01 and dev_cr_c_gap_wit <= 0.0025 at a minimal conflicting witness set. Separately on embargoed evaluation hours (Nov 1, 2004 onward), temporal drift and limited weekly-block resolution will prevent sustaining >=0.01 held-out S-minus-CR regret with simultaneous 95% lower bound > 0 and CR mean harm <= 0.01.",
+    "falsifier": "Development gate requires dev_regret_s_cr >= 0.01 and dev_cr_c_gap_wit <= 0.0025; failing either rejects pure cross-budget tie incompatibility on air (certifying flatness, singleton/compatible ties, or intrinsic redesign cost). Passing development requires held-out eval_regret_s_cr >= 0.01, simultaneous 95% weekly-block lower bound eval_regret_s_cr_lo > 0, and eval_mean_delta_cr <= 0.01. An upper bound eval_regret_s_cr_hi < 0.01 or mean harm > 0.01 defeats practical transfer; intervals spanning 0 and 0.01 leave transfer unresolved. Exploratory archive reuse precludes confirmatory generalization.",
+    "metrics": {
+      "dev_regret_s_cr": 6.107486941683182e-06,
+      "dev_cr_c_gap_wit": 3.0900361125407727e-07,
+      "dev_curv_cr": 0.028746577940802653,
+      "dev_menu_width": 1.0,
+      "dev_regret_s_eps": 0.0004451093152839149,
+      "dev_gate_pass": 0.0,
+      "eval_regret_s_cr": 1.2772674667926864e-07,
+      "eval_regret_s_cr_lo": -0.016286823593380823,
+      "eval_regret_s_cr_hi": 1.9250798314193255e-05,
+      "eval_regret_frozen": 1.2513007435766e-07,
+      "eval_cr_c_gap_wit": 0.0,
+      "eval_regret_su_cr": -3.943174648468606e-07,
+      "eval_regret_pt_cr": 0.046156972270374075,
+      "eval_regret_cf_cr": 0.02533145392328201,
+      "eval_mean_delta_cr": 0.016369813313283965,
+      "eval_rate_drift": 0.056305969651055054
+    },
+    "labels": {
+      "dev_regret_s_cr": "Continuum development minimax worst-regime regret sup_B[f_S(B)-f_CR(B)] over [0,1] (error proportion; >=0, positive favors budget-specific CR)",
+      "dev_cr_c_gap_wit": "Maximum development f_CR(b)-f_C(b) across witness budgets W_eval (error proportion; intrinsic redesign cost)",
+      "dev_curv_cr": "Maximum development chord gap (1-b)f_CR(0)+b*f_CR(1)-f_CR(b) over P_CR (error proportion; zero-LP upper bound on regret)",
+      "dev_menu_width": "Maximum coordinate width max_{m,k}(max w_{m,k}-min w_{m,k}) across full-review-optimal polytope W* (probability mass; 0 indicates singleton W*)",
+      "dev_regret_s_eps": "Development minimax S-minus-CR regret under relaxed t_100*+0.0025 full-review tie band (error proportion; sensitivity to finite-sample ties)",
+      "dev_gate_pass": "Frozen development gate indicator: 1.0 if dev_regret_s_cr>=0.01 and dev_cr_c_gap_wit<=0.0025, else 0.0 (binary)",
+      "eval_regret_s_cr": "Held-out rate-rebalanced maximum W_eval(S(b))-W_eval(CR(b)) across W_eval (error proportion; positive favors budget-specific CR)",
+      "eval_regret_s_cr_lo": "Simultaneous 95% weekly moving-block bootstrap lower bound on eval_regret_s_cr via max-min projection (error proportion)",
+      "eval_regret_s_cr_hi": "Simultaneous 95% weekly moving-block bootstrap upper bound on eval_regret_s_cr via max-min projection (error proportion)",
+      "eval_regret_frozen": "Held-out causal unrebalanced maximum W_eval(S_frozen(b))-W_eval(CR_frozen(b)) across W_eval (error proportion; positive favors CR)",
+      "eval_cr_c_gap_wit": "Held-out rate-rebalanced maximum W_eval(CR(b))-W_eval(C(b)) across W_eval (error proportion; positive favors unrestricted C)",
+      "eval_regret_su_cr": "Held-out rate-rebalanced maximum W_eval(SU(b))-W_eval(CR(b)) across W_eval (error proportion; price of full-review optimality)",
+      "eval_regret_pt_cr": "Held-out rate-rebalanced maximum W_eval(PT(b))-W_eval(CR(b)) across W_eval (error proportion; proportional thinning vs CR)",
+      "eval_regret_cf_cr": "Held-out rate-rebalanced maximum W_eval(CF(b))-W_eval(CR(b)) across W_eval (error proportion; constant-rate joint review vs CR)",
+      "eval_mean_delta_cr": "Held-out rate-rebalanced maximum prevalence-weighted mean-error change M_eval(CR(b))-M_eval(raw) across W_eval (error proportion; guard <=0.01)",
+      "eval_rate_drift": "Held-out causal maximum achieved query-rate drift |r_frozen(policy,b)-b| across S, CR and W_eval (query rate proportion)"
+    },
+    "outcome": "REFUTED",
+    "finding": "Budget-specific tie selection adds nothing on air, so the tie-incompatibility hypothesis is refuted and the predicted negative branch held. The development gate failed: one shared full-review-optimal menu matched budget-specific CR across the whole budget continuum (dev_regret_s_cr 6e-6). The optimal face is wide (dev_menu_width 1.0) and the frontier bends (dev_curv_cr 0.029), so the assay was sensitive, unlike wearable. Held out, S minus CR is 1e-7 with upper bound 2e-5. Routing carries the value: proportional thinning and constant-rate review lose 4.6 and 2.5 points to CR. CR breached the mean guard (eval_mean_delta_cr 0.016).",
+    "limitation": "The development prediction was either/or and could not fail. Witness budgets were selected from solver-scale regret and are unreported. dev_cr_c_gap_wit of 3e-7 does not match the earlier quarter-budget CR-to-C gap (0.2 points development, 1.57 held out), so that gain is neither retested nor explained. eval_cr_c_gap_wit of exactly zero probably reflects tie-copying. The band conditions on fixed fits, and its lower limit is -1.6 points. The thinning and constant-rate contrasts have no intervals. One station, four nested thresholds, seasonal shift, 5.6-point rate drift (eval_rate_drift) and reused evaluation weeks limit scope."
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "source": "additional/purchase_floor",
+  "record": {
+    "source": "8d8dba572225da56b8d371f19bec9cda3690f0b9 paper/main.tex thm:purchase",
+    "finding": "A common purchase rate must exceed or equal [gamma-delta/rho]_+ and can attain this floor with an affordable perfect reference.",
+    "scope": "Earlier manuscript, indistinguishable states with completion requirement and error ceiling."
+  }
+}

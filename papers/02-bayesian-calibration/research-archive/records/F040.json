@@ -1,0 +1,39 @@
+{
+  "source": "screen/industrial/uci_447",
+  "record": {
+    "metrics": {
+      "gain_ar": 0.0,
+      "gain_j": 0.0766257630369328,
+      "mean_delta": 0.014562028245429293,
+      "worst_a": 0.6979886678256358
+    },
+    "scope": "Early descriptive screen on one holdout. Positive gains favor A on worst-class error. Positive mean_delta increases error versus raw. No generalization claim.",
+    "budget": 0.25,
+    "guard_pass": false,
+    "sensitivity": {
+      "blocks": 13,
+      "draws": 500,
+      "valid_all_classes": 500,
+      "seed": 1719,
+      "p025_p975": {
+        "gain_ar": [
+          0.0,
+          0.0
+        ],
+        "gain_j": [
+          -0.04638831765383736,
+          0.12931985808189828
+        ],
+        "mean_delta": [
+          -0.03716369557407057,
+          0.06308395379748075
+        ],
+        "worst_a": [
+          0.6531173460435792,
+          0.9074757464948312
+        ]
+      },
+      "method": "Paired block resampling with fixed fits and batch rebalancing. Ranges omitted below 100 complete draws. Descriptive sensitivity only."
+    }
+  }
+}

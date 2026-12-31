@@ -1,0 +1,48 @@
+{
+  "source": "study/python_43c291acc9b4e285",
+  "record": {
+    "name": "cond_lottery_boundary",
+    "question": "On all 20 within-superclass CIFAR-100N tasks at review budgets 0.125 and 0.375, can prediction-conditioned randomized binary questions outperform an independent question lottery with adaptive routing, optimal static masks, and paid-optimal adaptive refits on held-out worst-class error without violating a 1pp per-group macro-error guard specifically when development review masses cross the exact lottery-implementability boundary D>1?",
+    "prediction": "Development-only prediction: crossing groups satisfy D<=1+1e-5 at B=0.125 (often guaranteed structurally when B<=dev_min_p) and D>1+1e-5 at B=0.375, predicting exact lottery equivalence at 0.125 and strict separation at 0.375. Held-out evaluation tests whether conditional policy C retains >=0.01 mean worst-class gains over all rivals within +0.01 macro change per crossing group, or whether 245/class estimation variance collapses conditional gains into a useful routing-or-lottery boundary.",
+    "falsifier": "Require >=3 of 20 groups with dev_d_125<=1+1e-5 and dev_d_375>1+1e-5. Fewer crossings leave empirical prevalence unresolved (or confirm structural lottery sufficiency if D_375<=1 nearly everywhere). Among crossings, conditional design fails if unweighted mean gain_l_c_375, gain_a_c_375, or gain_ar_c_375 falls below 0.01, mean gain_l_c_375 fails to exceed mean gain_l_c_125, or any crossing group has macro_delta_c_375>0.01 or macro_delta_c_125>0.01. Report all 20 paired records and failures without claiming cross-group independence.",
+    "metrics": {
+      "gain_l_c_375": 0.004176434263225535,
+      "gain_a_c_375": 0.008064354855611836,
+      "gain_ar_c_375": 0.009234047905319513,
+      "gain_l_c_125": 0.0,
+      "worst_c_375": 0.3315849895299876,
+      "worst_raw": 0.4520408163265306,
+      "macro_delta_c_375": 0.0037621794243340666,
+      "macro_delta_c_125": 0.0025553911940142896,
+      "macro_delta_l_375": 0.003689527527203132,
+      "dev_d_125": 0.48909148437732475,
+      "dev_d_375": 1.4322881921342097,
+      "dev_cross": 0.9,
+      "dev_gap_l_c_375": 0.003214369730705958,
+      "dev_min_p": 0.12832653061224492,
+      "dev_delta_cal": 0.0011182735371728875,
+      "se_gain_l_c_375": 0.004289423247983046
+    },
+    "labels": {
+      "gain_l_c_375": "Held-out worst-class error of independent lottery L minus conditional C at B=0.375 (error proportion; positive favors C)",
+      "gain_a_c_375": "Held-out worst-class error of optimal static mask A minus conditional C at B=0.375 (error proportion; positive favors C)",
+      "gain_ar_c_375": "Held-out worst-class error of paid-optimal refit AR minus conditional C at B=0.375 (error proportion; positive favors C)",
+      "gain_l_c_125": "Held-out worst-class error of independent lottery L minus conditional C at B=0.125 (error proportion; positive favors C)",
+      "worst_c_375": "Held-out worst-class error of conditional policy C at B=0.375 (error proportion)",
+      "worst_raw": "Held-out worst-class error of zero-cost raw CLIP baseline (error proportion)",
+      "macro_delta_c_375": "Held-out macro error of conditional policy C minus raw CLIP at B=0.375 (error proportion; guard <=0.01)",
+      "macro_delta_c_125": "Held-out macro error of conditional policy C minus raw CLIP at B=0.125 (error proportion; guard <=0.01)",
+      "macro_delta_l_375": "Held-out macro error of independent lottery L minus raw CLIP at B=0.375 (error proportion; rival guard)",
+      "dev_d_125": "Development minimum implementability index D=sum_u max_m x(m,u) for C at B=0.125 (dimensionless; <=1 iff lottery-feasible)",
+      "dev_d_375": "Development minimum implementability index D=sum_u max_m x(m,u) for C at B=0.375 (dimensionless; >1 iff conditional-only)",
+      "dev_cross": "Development crossing indicator I(dev_d_125<=1+1e-5 and dev_d_375>1+1e-5) (0/1 indicator; mean is crossing fraction)",
+      "dev_gap_l_c_375": "Development minimax worst-class error gap t_dev(L)-t_dev(C) at B=0.375 (error proportion; predicts held-out gain)",
+      "dev_min_p": "Minimum positive development prediction frequency min_m p_dev(m) (proportion; B<=dev_min_p structurally guarantees D<=1)",
+      "dev_delta_cal": "Shared split-calibrated development macro-error allowance delta_cal applied to all policies and budgets (error proportion)",
+      "se_gain_l_c_375": "Maximum across classes of held-out paired image-level standard error of l_L minus l_C at B=0.375 (error proportion)"
+    },
+    "outcome": "REFUTED",
+    "finding": "The structural boundary held: 18 of 20 groups cross (mean D 0.49 at B=0.125, 1.43 at 0.375), and the lottery equals conditional design exactly at 0.125. The practical claim failed. Across crossing groups, the mean held-out gain is 0.0046 over the lottery (15 positive, 3 negative), 0.0090 over the static mask and 0.0103 over the refit; two of three miss 1pp. The macro guard broke in five crossing groups at 0.375 (up to +2.4pp) and two at 0.125. Conditioning questions on predictions is real but small here, so the objections stand.",
+    "limitation": "Per-group lottery gains are about one paired standard error (mean 0.0043), with no simultaneous interval and a single split. C and L use different evaluation rebalancing rules, which could produce a 0.5pp difference. Held-out gains exceed near-zero development gaps in groups 1 and 11, a noise signature. The lottery breaks the guard in the same groups, so the split-calibrated cap (mostly zero) does not transfer for any policy. The free signal is a 5-way argmax without confidence, so confidence-based deferral remains untested."
+  }
+}

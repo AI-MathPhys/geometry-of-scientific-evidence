@@ -1,0 +1,48 @@
+{
+  "source": "study/python_7865340d3fcb56a7",
+  "record": {
+    "name": "paid_cond_refit_boundary",
+    "question": "On all 20 CIFAR-100N superclass tasks at review budgets 0.75 and 0.375, does joint prediction-conditioned binary-question design (C) improve held-out worst-class error over adaptive refitting of full-review-optimal prediction-conditioned questions (CR), independent lotteries (L), prediction verification (PV), and constant-rate conditional design (CF) without breaching the +0.01 macro-error guard, and does frozen development minimum full-review regret predict held-out CR-C gains?",
+    "prediction": "We predict a useful negative refitting boundary at B=0.75: on development data, most groups will saturate (dev_bstar_cr<=0.75), yielding near-zero dev_regret_75 and small dev_regret_375. On evaluation, mean gain_cr_c_75 will fall below 0.01 (near zero), with positive but shrinking gain_cr_c_375 correlated with dev_regret_375, while gain_l_c_75 increases over 0.375 and PV/CF trail C where conditional routing matters.",
+    "falsifier": "Practical superiority of C at B=0.75 is defeated if across the 20 groups any primary mean held-out worst-class gain (CR, L, PV, or CF) is below 0.01, mean delta_l_c_75_375<=0 (lottery gain fails to rise from 0.375), or any group breaches macro_delta_c_75>0.01 (mean macro_viol_c_75>0). Conversely, all four means >=0.01, rising lottery gain, zero guard breaches, and positive dev_regret-to-gain rank correlation reverse our negative boundary prediction.",
+    "metrics": {
+      "gain_cr_c_75": 0.0013981150590940176,
+      "gain_l_c_75": 0.00857228458490376,
+      "gain_pv_c_75": 0.09447636395959472,
+      "gain_cf_c_75": 0.010338553353110671,
+      "gain_cr_c_375": 1.7103867102477577e-05,
+      "delta_l_c_75_375": 0.004676808118404193,
+      "worst_c_75": 0.3120176361820427,
+      "worst_c_100": 0.3100779157669685,
+      "macro_delta_c_75": 0.0033426264537945475,
+      "macro_viol_c_75": 0.3,
+      "dev_regret_75": 0.0010770511358935988,
+      "dev_regret_375": 0.002701314694158781,
+      "dev_bstar_cr": 0.8731562544982829,
+      "dev_delta_cal": 0.00017236052165607888,
+      "se_gain_cr_c_75": 0.002916291862198969,
+      "se_gain_l_c_75": 0.012012800076611981
+    },
+    "labels": {
+      "gain_cr_c_75": "Eval W(CR)-W(C) at 0.75 (err)",
+      "gain_l_c_75": "Eval W(L)-W(C) at 0.75 (err)",
+      "gain_pv_c_75": "Eval W(PV)-W(C) at 0.75 (err)",
+      "gain_cf_c_75": "Eval W(CF)-W(C) at 0.75 (err)",
+      "gain_cr_c_375": "Eval W(CR)-W(C) at 0.375 (err)",
+      "delta_l_c_75_375": "Eval gain_l_c_75 minus gain_l_c_375 (err)",
+      "worst_c_75": "Eval worst error C_75 (err)",
+      "worst_c_100": "Eval worst error C_100 (err)",
+      "macro_delta_c_75": "Eval M(C_75)-M(raw) change (err)",
+      "macro_viol_c_75": "Indicator macro_delta_c_75>0.01 (0/1)",
+      "dev_regret_75": "Dev min paid regret 0.75 (err)",
+      "dev_regret_375": "Dev min paid regret 0.375 (err)",
+      "dev_bstar_cr": "Dev CR saturation budget (rate)",
+      "dev_delta_cal": "Dev calibrated macro allowance (err)",
+      "se_gain_cr_c_75": "Paired boot SE gain_cr_c_75 (err)",
+      "se_gain_l_c_75": "Paired boot SE gain_l_c_75 (err)"
+    },
+    "outcome": "REFUTED",
+    "finding": "Practical superiority of joint design is refuted under the registered falsifier. At 0.75 review, C beats fully refitted conditional questions by only 0.0014 worst-class error (mean paired SE 0.0029; 11 groups positive, 6 negative), beats the lottery by 0.0086, below the 0.01 bar, and breaches the macro guard in 6 of 20 groups. Only prediction verification clearly trails (0.094); constant-rate barely clears (0.0103). The negative-boundary prediction held on the headline but not its mechanism: only 2 of 20 groups saturate by 0.75 (mean dev_bstar_cr 0.873), and the 0.375 gain is zero, not positive.",
+    "limitation": "Why refitting suffices is unexplained: CR matches C without saturation, so its tied full-review face may be permissive enough to nearly reproduce C by construction. Held-out noise rivals the effects: dev_delta_cal is zero in 19 groups yet six breach +0.01, and C_75 beats C_100 in five groups. Dev regret is a weak predictor (my hand-computed rank correlation from the paired records is roughly 0.5 at 0.75 and 0.1 at 0.375). SEs ignore refit variability, groups are not independent, the archive is reused, and confidence-based deferral remains untested."
+  }
+}

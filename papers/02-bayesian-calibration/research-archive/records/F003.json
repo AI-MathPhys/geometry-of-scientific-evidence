@@ -1,0 +1,8 @@
+{
+  "source": "additional/imperfect_reference",
+  "record": {
+    "source": "8d8dba572225da56b8d371f19bec9cda3690f0b9 paper/main.tex prop:signal",
+    "finding": "An LP characterizes the price of one imperfect reference.",
+    "scope": "Earlier finite model, signal law given."
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "source": "application/validate_afcb8e6c7c06ab58",
+  "record": {
+    "source": "Occupancy Detection. UCI Machine Learning Repository. https://doi.org/10.24432/C5X01N",
+    "prediction": "Freeze predictions[str(group)]=0 for every observed development group, where 0 predicts W_R-W_J<=0.01 and 1 predicts a gain exceeding 0.01. The primary prediction is the null even if the structural diagnostic fires. Expect little redesign benefit when the full-access face admits the scarce-purchase allocation, or the same question dominates unresolved states. The most plausible exception is substantial residual concentration with incompatible sensor preferences and a restrictive full-access face. Temporal changes in occupancy schedules or sensor-response laws can reverse the gain. The single room supplies one prospective prediction and cannot validate enrichment or establish superiority of either diagnostic.",
+    "falsifier": "The registered null prediction fails if gain>0.01. Require gain-gain_radius>0.01, safety_upper<=0, valid development support, successful LP checks and verified fresh provenance before interpreting the exception as credible evidence for redesign. A positive point gain with excess spending, mean-error harm, inadequate temporal support or an interval crossing 0.01 is unresolved as evidence of practical superiority. A valid gain+gain_radius<=0.01 supports the practical null. A negative gain is adverse transfer and must be reported. If structural_flag=1 but the upper gain limit is at most 0.01, the proposed diagnostic fails on this prospective case. A material gain with structural_flag=0 challenges its necessity. Uniform-review improvement alone supports targeting. A duplicate-question discrepancy exceeding 1e-7 invalidates the implementation. No outcome changes the endpoint, purchase cap, margin, flags or eligibility rules. A credible positive result motivates a separate study of informative-law purchase ratios and supplies no proof of the proposed construction.",
+    "metrics": {
+      "gain": -3.3306690738754696e-16,
+      "guard_excess": -0.008352419477398043,
+      "budget_gap": 5.9674487573602164e-15,
+      "control_gain": -0.004831748645454131,
+      "worst_joint": 0.08523630969094308,
+      "cost_joint": 0.19926424430454076,
+      "mean_budget_gap": -5.2735593669694936e-15,
+      "rival_guard_excess": -0.008352419477398126,
+      "free_gain": -0.005929108232419836,
+      "free_guard_excess": -0.0013022640582984035,
+      "fixed_gain": 0.00531028945567491,
+      "fixed_cost": 0.19926424430454076,
+      "fixed_guard_excess": 0.018668857118346635,
+      "random_guard_excess": 0.003555653721456444,
+      "gain_radius": 3.3306690738754696e-16,
+      "safety_upper": 2.0
+    },
+    "labels": {
+      "gain": "W_R-W_J on evaluation rows. Positive favors joint question redesign.",
+      "guard_excess": "M_J-M_raw-0.01. Positive violates the mean-error guard.",
+      "budget_gap": "C_J-C_R using actual evaluation worst-class purchase proportions.",
+      "control_gain": "W_U-W_J. Positive measures the benefit of adaptive targeting with unrestricted question design.",
+      "worst_joint": "W_J, the larger evaluation class-conditional error proportion.",
+      "cost_joint": "C_J, the larger evaluation class-conditional purchase proportion. Recover C_R as cost_joint-budget_gap.",
+      "mean_budget_gap": "Evaluation population-average purchase probability of J minus that of R, including ignored purchases.",
+      "rival_guard_excess": "M_R-M_raw-0.01.",
+      "free_gain": "W_F-W_J. F has zero purchase cost.",
+      "free_guard_excess": "M_F-M_raw-0.01.",
+      "fixed_gain": "W_S-W_J for the development-selected single fixed question.",
+      "fixed_cost": "C_S, the actual worst-class purchase proportion of S.",
+      "fixed_guard_excess": "M_S-M_raw-0.01.",
+      "random_guard_excess": "M_U-M_raw-0.01. U purchases at exactly 0.20 in every state.",
+      "gain_radius": "Paired temporal uncertainty radius in error proportions, with the specified sparse-support fallback.",
+      "safety_upper": "Simultaneous upper sensitivity limit for the largest primary guard, cap or spending-match violation. A value of 2 marks insufficient support for inference."
+    },
+    "assessment": {
+      "astra": {
+        "finding": "The registered null prediction survived descriptively. Joint redesign tied the strongest fully refitted rival at matched spending, with both mean-error guards satisfied. The anticipated targeting advantage reversed (control_gain = -0.00483), although uniform purchasing violated its guard. More consequentially, the guard-compliant free decoder outperformed joint purchasing (free_gain = -0.00593).",
+        "limitation": "safety_upper = 2 marks insufficient temporal support, so the negligible gain_radius cannot establish practical equivalence. Missing structural diagnostics prevent assessment of the mechanism prediction. One room with unverified temporal separation and archive independence cannot establish an external boundary. Fixed-budget error comparisons also leave the theorem's purchase-frequency ratio untested."
+      },
+      "opus": {
+        "finding": "The registered null matches the point estimate. gain is numerically zero, with budget_gap also zero and guard_excess and rival_guard_excess equal and negative. Joint design therefore gave no measured advantage over the fully refitted full-access-face rival at matched spending (cost_joint 0.199). This matters because it favors the strongest alternative explanation: a flexible optimal question face can absorb scarce-purchase needs, so informative free states need not make question redesign useful. The fixed-question policy was worse by fixed_gain 0.0053 and violated its mean-error guard.",
+        "limitation": "The null is weakly diagnostic. Paid sensing did not improve held-out worst-class error: free_gain is -0.0059 at zero purchase cost, with the free guard satisfied. The expected targeting benefit also failed to appear, since control_gain is -0.0048, although uniform purchasing breached its guard (random_guard_excess 0.0036). safety_upper=2 prohibits inference, and the tiny gain_radius reflects near-identical policy performance, not precision. One room contributes one group. Structural flags are not reported, so the mechanism is untested. Fixed-cost error also does not measure the purchase ratio posed by the question."
+      }
+    },
+    "scope": "Public transfer, new archive in this campaign. Check source overlap.",
+    "contrast": {
+      "predicted_gain": {
+        "count": 0,
+        "mean_gain": null,
+        "safeguards_failed": 0,
+        "meaningful_gains": 0
+      },
+      "predicted_null": {
+        "count": 1,
+        "mean_gain": -3.3306690738754696e-16,
+        "safeguards_failed": 0,
+        "meaningful_gains": 0
+      },
+      "scope": "Descriptive only. Include failed safeguards. Empty strata cannot test enrichment."
+    },
+    "diagnostic": "Within each development group estimate p_y(m,q,b)=P(m,bit_q=b|y) by empirical counts and p_y(m) by summation. Define s_m=(p_0(m)+p_1(m))/2. Fit the guarded free-only minimax decoder F. Define e_m=sum_y p_y(m)P(F is wrong|m,y)/2 and a_m=e_m/sum_j e_j. Record V=0.5 sum_m |p_1(m)-p_0(m)| and T=0.5 sum_m |a_m-s_m|. For each question calculate local balanced-error reduction L_mq=[min(p_0(m),p_1(m))-sum_b min(p_0(m,q,b),p_1(m,q,b))]/(2s_m) where s_m>0. Record the maximizing sets and their variation across states. Let X be the entire guarded joint-optimal face at 0.20 and H the entire guarded full-access-optimal question face. Compute D=min over x in X,w in H of sum_m max(a_m-s_m,0) sum_q max(x_mq-w_mq,0), using auxiliary nonnegative LP variables. Here x_mq is the unconditional probability of purchasing q given m. This measures incompatible purchases specifically in states enriched for unresolved cases, allowing favorable ties on both faces. Freeze structural_flag=1 iff V>=0.10, T>=0.10, D>=0.01 and at least two supported states have disjoint sets of locally maximizing questions with positive local reductions. Otherwise set it to 0. Require at least 20 development observations per class and 20 observations in each state used for the disjoint-maximizer check. Set the flag to 0 and mark it unavailable if class support is insufficient or total free error is zero. Separately freeze gain_only_flag=1 iff development W_R-W_J>0.01. Preserve both flags, all diagnostic values and the local gain table in fitted state. Compare their prospective correctness descriptively against the same held-out endpoint. Neither flag selects evaluation rows or overrides the registered null prediction."
+  }
+}

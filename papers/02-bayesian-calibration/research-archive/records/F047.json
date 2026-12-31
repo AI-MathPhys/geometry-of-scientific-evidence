@@ -1,0 +1,48 @@
+{
+  "source": "study/python_6de8463c81ee167a",
+  "record": {
+    "name": "cifar100n_mask_boundary",
+    "question": "Across twenty 5-class CIFAR-100N superclasses under expected half-review and a raw CLIP + 0.01 development macro cap, does jointly choosing a 1-bit human-label mask with prediction-dependent review (A) reduce held-out worst-class error below both adaptive refitting on separately chosen masks (AR) and constant-half joint design (J) without worsening macro error, and can a frozen development diagnostic predict when mask choice matters versus collapses to routing sufficiency?",
+    "prediction": "Development forecast (frozen pre-evaluation): exact bounds give 0 <= dev_gap_ar_a <= dev_sat_short; tasks with dev_pred_adv = 1 (dev_gap_ar_a >= 0.01, dev_gap_j_a >= 0.01, SNR >= 1.0) predict separation. Held-out prediction: adaptive routing will produce mean gain_j_a >= 0.01, while routing sufficiency and 31-mask optimism keep 20-task mean gain_ar_a < 0.01, collapsing near zero when dev_sat_short is small or dev_route_comp absorbs mask penalties, with any positive gain_ar_a concentrated in dev_pred_adv = 1.",
+    "falsifier": "Routing subsumption reverses if 20-task mean gain_ar_a >= 0.01 and gain_j_a >= 0.01 with descriptive simultaneous 95% lower bounds > 0 and mean macro_delta_a <= 0.01, or if >=0.01 gain_ar_a appears where dev_pred_adv = 0 or dev_sat_short < 0.005. The diagnostic fails if dev_pred_adv = 1 tasks average gain_ar_a <= 0.005 or fail to beat dev_pred_adv = 0; routing fails if mean gain_j_a < 0.01 or mean macro_delta_a > 0.01.",
+    "metrics": {
+      "gain_ar_a": -8.8766191561096e-05,
+      "gain_j_a": 0.015042998884100748,
+      "gain_s_a": 0.03115689879602971,
+      "gain_aj_a": 4.224312127927843e-05,
+      "gain_r_j": 0.0035096718305336672,
+      "worst_a": 0.3358932988367066,
+      "worst_raw": 0.4520408163265306,
+      "worst_full_a": 0.30387790081489524,
+      "macro_delta_a": 0.014397296201852209,
+      "macro_viol_a": 0.005790706078332072,
+      "macro_viol_ar": 0.005794500195617373,
+      "macro_viol_j": 0.004238881901702607,
+      "dev_gap_ar_a": 0.0028524750497434734,
+      "dev_sat_short": 0.007130254401033221,
+      "dev_route_comp": 0.0010105883581949,
+      "dev_pred_adv": 0.1
+    },
+    "labels": {
+      "gain_ar_a": "Held-out worst-class error reduction of A over AR (worst_AR - worst_A, error proportion; positive favors A).",
+      "gain_j_a": "Held-out worst-class error reduction of A over J (worst_J - worst_A, error proportion; positive favors A).",
+      "gain_s_a": "Held-out worst-class error reduction of A over S (worst_S - worst_A, error proportion; positive favors A).",
+      "gain_aj_a": "Held-out worst-class error reduction of A over AJ (worst_AJ - worst_A, error proportion; positive favors A, isolates mask gain).",
+      "gain_r_j": "Held-out worst-class error reduction of J over R (worst_R - worst_J, error proportion; positive favors J, constant-half mask control).",
+      "worst_a": "Held-out worst-class expected 0-1 error of adaptive joint policy A (proportion in [0, 1]).",
+      "worst_raw": "Held-out worst-class expected 0-1 error of zero-cost raw CLIP argmax (proportion in [0, 1]).",
+      "worst_full_a": "Held-out worst-class expected 0-1 error of uncompressed 6-label adaptive control Full_A (proportion in [0, 1]).",
+      "macro_delta_a": "Held-out macro error change of A minus raw CLIP (macro_A - macro_raw, error proportion; negative improves accuracy).",
+      "macro_viol_a": "Nonnegative held-out macro-guard violation of A (max(0, macro_A - macro_raw - 0.01), error proportion).",
+      "macro_viol_ar": "Nonnegative held-out macro-guard violation of AR (max(0, macro_AR - macro_raw - 0.01), error proportion).",
+      "macro_viol_j": "Nonnegative held-out macro-guard violation of J (max(0, macro_J - macro_raw - 0.01), error proportion).",
+      "dev_gap_ar_a": "Frozen development mask-divergence gap t_dev(AR) - t_dev(A) (error proportion >= 0).",
+      "dev_sat_short": "Frozen development routing-sufficiency shortfall t_dev(AR) - min_u t_P*(u) (error proportion >= 0; upper-bounds dev_gap_ar_a).",
+      "dev_route_comp": "Frozen development routing compensation F_dev - dev_gap_ar_a (error proportion >= 0; fixed-q_A mask penalty repaired by rerouting).",
+      "dev_pred_adv": "Frozen development indicator (0 or 1) that dev_gap_ar_a >= 0.01, dev_gap_j_a >= 0.01, and dev_snr >= 1.0 (group mean is predicted-separation rate)."
+    },
+    "outcome": "REFUTED",
+    "finding": "Joint mask choice adds nothing beyond adaptive refitting on separately chosen masks: mean gain_ar_a is -0.00009, exactly zero in 15 of 20 tasks, and gain_aj_a is 0.00004. The 0.015 gain_j_a comes from routing, is negative in 6 tasks, and costs accuracy: macro_delta_a averages 0.0144, is positive in all 20 tasks and exceeds the 0.01 cap in 15. The frozen diagnostic failed its falsifier: the two dev_pred_adv=1 tasks gave -0.036 and +0.031. The registered collapse prediction held, but the joint-design claim did not.",
+    "limitation": "Headroom was small: dev_sat_short averages 0.007 and exceeds 0.01 in only 3 tasks, so the refutation covers only 5-class, 1-bit, prediction-only routing. In 15 tasks the separately chosen mask was already development-optimal for A. Compression costs far more than mask choice recovers (worst_a 0.336 versus worst_full_a 0.304). Development macro caps do not transfer, so every adaptive policy is under-constrained on held-out data. Confidence-based deferral remains untested. The tasks share one CLIP model and annotator pool, so no interval is licensed."
+  }
+}
