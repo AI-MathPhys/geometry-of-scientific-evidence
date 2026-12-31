@@ -1,5 +1,19 @@
 {
   "programme": "Bayesian Experimental Design for Scientific Decisions",
+  "unified_candidate": {
+    "title": "The Cost of Reusing Questions Under Selective Measurement",
+    "status": "research_candidate",
+    "human_review": "pending",
+    "directory": "candidates/unified-9f48b28390fc2433",
+    "main_pages": 10,
+    "reference_pages": 1,
+    "supplementary_pages": 195,
+    "sha256": {
+      "main.pdf": "25ec137ea28f96d18f2aff174023540e5e1ae0a3526ab853b463778d934a8aa8",
+      "main.tex": "bcef644abf1330ec97ebc690a83f28087422dff7476a9a7312201ebb6a1dd7b4",
+      "neurips_2026.sty": "44e434a8686f64e7f79ab7c2cbf6eeb3d47576bed75b6bb1f60ee1ea47140cf2"
+    }
+  },
   "manuscript": {
     "id": "BED-002",
     "title": "One Bit, Two Decisions — The Cost of Committing to a Decision Rule",

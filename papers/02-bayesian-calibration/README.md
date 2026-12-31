@@ -1,4 +1,14 @@
-# One Bit, Two Decisions
+# The Cost of Reusing Questions Under Selective Measurement
+
+**BED-002 · Unified research draft** · [PDF](candidates/unified-9f48b28390fc2433/main.pdf) · [LaTeX](candidates/unified-9f48b28390fc2433/main.tex) · [NeurIPS style](candidates/unified-9f48b28390fc2433/neurips_2026.sty)
+
+When a system can afford to ask a question only occasionally, can it reuse the question it would ask with unlimited access? The paper separates the cost of retaining a question from the cost of retaining decision rules. Two systems with identical accuracy curves can pay different prices for reuse. The image and activity studies leave savings at matched accuracy unresolved.
+
+The main paper occupies pages 1–10 and the references appear on page 11. The supplement covers related work on pages 12–15, theory and proofs on pages 16–160, empirical results on pages 161–190 and reproducibility on pages 191–206. Run `pdflatex -no-shell-escape main.tex` three times in the candidate directory. All figures and references are embedded in the source.
+
+This candidate awaits human review. The earlier review and verification files below apply to the earlier manuscript. The [provenance record](provenance.json) identifies both versions.
+
+## Earlier manuscript · One Bit, Two Decisions
 
 *The Cost of Committing to a Decision Rule*
 

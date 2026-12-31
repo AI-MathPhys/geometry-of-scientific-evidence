@@ -2,6 +2,9 @@
 paper/main.tex text eol=lf
 paper/neurips_2026.sty text eol=lf
 paper/*.zip binary
+candidates/*/main.tex -text
+candidates/*/neurips_2026.sty -text
+candidates/*/layout.json text eol=lf
 verification/wearable_transfer/tables.json -text
 verification/wearable_transfer/*.csv -text whitespace=cr-at-eol
 verification/wearable_transfer/*.py text eol=lf

@@ -1,0 +1,17 @@
+{
+  "main_pages": 10,
+  "main_min": 9,
+  "main_limit": 10,
+  "theory_pages": null,
+  "review_theory_scope": false,
+  "displays": {},
+  "oversized": [],
+  "section_pages": {},
+  "starts": {
+    "abstract": 1
+  },
+  "errors": [],
+  "supp_end": null,
+  "main_figures": 3,
+  "in_range": true
+}
