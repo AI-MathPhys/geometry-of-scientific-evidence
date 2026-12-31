@@ -1,6 +1,6 @@
 # BED-002 automated scientific review
 
-**Update.** The [mixed-team review and transfer study](mixed.md) cover the current paper. The remainder of this page records the earlier Codex-only assessment and its original scope.
+**Historical record.** Read the [final scientific review of One Bit, Two Decisions](final-review.md) for the current manuscript. The [mixed-team review and transfer study](mixed.md) and the Codex-only assessment below concern earlier drafts.
 
 [Paper](../paper/main.pdf) · [Research responses](responses.md) · [Comparison with prior work](literature.md) · [Machine-readable rounds](rounds.json) · [Evidence and checks](../verification/README.md)
 

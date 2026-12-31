@@ -2,14 +2,14 @@
   "programme": "Bayesian Experimental Design for Scientific Decisions",
   "manuscript": {
     "id": "BED-002",
-    "title": "Learn What Matters — When Does Calibration Require a Reference?",
+    "title": "One Bit, Two Decisions — The Cost of Committing to a Decision Rule",
     "version": null,
     "authors": null,
     "venue_candidate": "ICLR / NeurIPS",
     "status": "research_candidate",
     "byline_note": "The working byline preserves the prior author. Confirmation of authorship and approval of the new work are pending."
   },
-  "question": "Can the available measurements settle the choice, and at what cost?",
+  "question": "How often must a classifier purchase a bit when it inherits the question or must preserve standalone branch performance?",
   "inputs": [
     {
       "role": "proposal",
@@ -40,15 +40,14 @@
   ],
   "orchestrator": {
     "repository": "https://github.com/AI-MathPhys/paper-writer-orchestrator",
+    "commit": "a00a87486489a3a71fe1195c6696eaa4a6407f04",
     "profile": "machine-learning",
-    "commit": "c4c8eb6f3424c70cd92d2454b628b714937c607c",
     "mode": "live",
-    "cycle": "import",
-    "verdict": "PIVOT_TO_RESEARCH",
-    "reviewed_pdf_sha256": "4a13cb8747c1e48508ca30da5f4f9cbe734084ef3764896588c269b2caaa6088",
-    "record": "review/mixed.json",
-    "followup_pdf_sha256": "92904897cb39106a0eedd946e5f2f8fa43c0a5b5c7dd4849a700fa78de96b614",
-    "followup": "Focused manuscript reassessment after transfer and fixed-rate proof. No submission authorization."
+    "cycle": "imported LaTeX section draft and review",
+    "verdict": "CONSOLIDATED",
+    "confirmation_verdict": "RETURN_TO_EXPLORATION",
+    "record": "review/commitment-split.md",
+    "review_scope": "Drafting reviews followed by a three-model final scientific assessment of the pinned candidate. Human review pending."
   },
   "models": [
     {
@@ -60,179 +59,94 @@
     {
       "key": "astra",
       "configured_id": "gpt-6.3-astra",
+      "effort": "high",
       "reported_version": null,
-      "harness": "Codex CLI"
+      "harness": "codex"
+    },
+    {
+      "key": "astra-math",
+      "configured_id": "gpt-6.3-astra",
+      "effort": "xhigh",
+      "reported_version": null,
+      "harness": "codex"
+    },
+    {
+      "key": "astra-max",
+      "configured_id": "gpt-6.3-astra",
+      "effort": "max",
+      "reported_version": null,
+      "harness": "codex"
     },
     {
       "key": "neon",
       "configured_id": "gemini-4-neon",
+      "effort": "high",
       "reported_version": null,
-      "harness": "Antigravity CLI"
+      "harness": "agy"
     },
     {
-      "key": "fable",
-      "configured_id": "claude-fable-5-2",
+      "key": "opus",
+      "configured_id": "claude-opus-5-6",
+      "effort": "xhigh",
       "reported_version": null,
-      "harness": "Claude Code"
+      "harness": "claude"
     }
   ],
   "contributions": [
     {
-      "component": "study_design",
+      "component": "draft",
       "model": "astra",
-      "task": "ML intake, consolidation plan and story critique",
-      "evidence": [
-        "review/report.md"
-      ]
-    },
-    {
-      "component": "investigation",
-      "model": "host",
-      "task": "Source reconciliation, literature comparison, state overlap and instrument reversal",
-      "evidence": [
-        "review/literature.md",
-        "paper/main.tex"
-      ]
-    },
-    {
-      "component": "implementation",
-      "model": "host",
-      "task": "Replays, shifted-data analyses, certificates, stability tests and fresh simulations",
-      "evidence": [
-        "verification/README.md"
-      ]
-    },
-    {
-      "component": "preparation",
-      "model": "host",
-      "task": "AI-generated candidate text and revision using the prior human-authored project as input",
+      "task": "Section drafting and section-level reviews",
       "evidence": [
         "paper/main.tex"
       ]
     },
     {
-      "component": "preparation",
-      "model": "astra",
-      "task": "Visual plan, figure production at max effort and individual rendered figure critiques",
-      "evidence": [
-        "paper/main.pdf",
-        "review/responses.md"
-      ]
-    },
-    {
-      "component": "scientific_review",
-      "model": "astra",
-      "task": "Blind reader, section feedback, original and candidate scientific assessments and chair decision",
-      "evidence": [
-        "review/rounds.json",
-        "review/report.md"
-      ]
-    },
-    {
-      "component": "formalization",
-      "model": "host",
-      "task": "Limited rational inequalities checked in Lean",
-      "evidence": [
-        "lean/Purchase.lean"
-      ]
-    },
-    {
-      "component": "implementation",
-      "model": "host",
-      "task": "CLIP GPU inference on both archives, locked LP design, paired resampling, transfer and development stability checks",
-      "evidence": [
-        "verification/cifar/README.md"
-      ]
-    },
-    {
-      "component": "implementation",
-      "model": "neon",
-      "task": "Independent LP formulation for all 511 masks and matched refits",
-      "evidence": [
-        "verification/cifar/neon.py",
-        "verification/cifar/run/audit.json"
-      ]
-    },
-    {
-      "component": "investigation",
-      "model": "astra",
-      "task": "Sharpness constructions and review of purchase bounds",
-      "evidence": [
-        "paper/main.tex",
-        "review/mixed.json"
-      ]
-    },
-    {
-      "component": "investigation",
-      "model": "host",
-      "task": "General response-alphabet extension, finite-rate refinement, proof integration and exact incidence checks",
-      "evidence": [
-        "verification/absolute.py",
-        "paper/main.tex"
-      ]
-    },
-    {
-      "component": "preparation",
-      "model": "neon",
-      "task": "CIFAR-10H prose proposal and scientific context",
+      "component": "figures",
+      "model": "astra-max",
+      "task": "Produce vector figures",
       "evidence": [
         "paper/main.tex"
-      ]
-    },
-    {
-      "component": "preparation",
-      "model": "astra",
-      "task": "CIFAR-10H prose proposal and comparator interpretation",
-      "evidence": [
-        "paper/main.tex"
-      ]
-    },
-    {
-      "component": "preparation",
-      "model": "host",
-      "task": "Manuscript revision and assembly of transfer evidence, uncertainty, proofs and layout",
-      "evidence": [
-        "paper/main.tex"
-      ]
-    },
-    {
-      "component": "formalization",
-      "model": "fable",
-      "task": "Rational arithmetic for the binary purchase ratio",
-      "evidence": [
-        "lean/FactorTwo.lean"
-      ]
-    },
-    {
-      "component": "formalization",
-      "model": "host",
-      "task": "Fixed-rate arithmetic and local Lean checks",
-      "evidence": [
-        "lean/FixedRate.lean"
       ]
     },
     {
       "component": "review",
       "model": "astra",
-      "task": "Independent planning, scientific review, risk assessment, chair vote, transfer check and revised-paper assessment",
+      "task": "Scientific assessment and layout",
       "evidence": [
-        "review/mixed.json"
+        "review/commitment-reviews.json"
       ]
     },
     {
       "component": "review",
       "model": "neon",
-      "task": "Independent planning, scientific review, risk assessment, chair vote, transfer check and revised-paper assessment",
+      "task": "Independent scientific assessment",
       "evidence": [
-        "review/mixed.json"
+        "review/commitment-reviews.json"
       ]
     },
     {
       "component": "review",
-      "model": "fable",
-      "task": "Independent planning, scientific review, risk assessment, chair vote, transfer check and revised-paper assessment",
+      "model": "opus",
+      "task": "Scientific and mathematical assessment",
       "evidence": [
-        "review/mixed.json"
+        "review/commitment-reviews.json"
+      ]
+    },
+    {
+      "component": "review",
+      "model": "astra-math",
+      "task": "Check the inherited lottery and weighted test",
+      "evidence": [
+        "review/commitment-reviews.json"
+      ]
+    },
+    {
+      "component": "synthesis",
+      "model": "host",
+      "task": "Integrate the literature, construct the inherited-lottery example, derive diagnostic, verify numerics, edit and compile",
+      "evidence": [
+        "paper/main.tex"
       ]
     }
   ],
@@ -242,14 +156,23 @@
   },
   "review": {
     "automated": {
-      "report": "review/report.md",
-      "responses": "review/responses.md",
-      "model_overlap": "Three signed-in model families. Separate sessions, shared evidence, overlapping writing and reviewing roles. Earlier Codex-only review retained in rounds.json.",
+      "report": "review/final-review.md",
+      "pdf": "review/final-review.pdf",
+      "responses": "review/final-review.json",
+      "date": "2026-12-30",
+      "tiers": {
+        "astra": "STRONG_ACCEPTANCE",
+        "neon": "ACCEPTANCE",
+        "opus": "ACCEPTANCE"
+      },
+      "spotlight_votes": 0,
+      "oral_votes": 0,
+      "manuscript_pdf_sha256": "6aabbbce71d400f8c0fe3a058642af2023457e7083c6f72e493838d4b06e041b",
       "open_issues": [
-        "Retraining and question-selection uncertainty",
-        "Worst-class versus macro-error constraint and prediction-dependent budgets",
-        "External validation beyond CIFAR and a single zero-shot classifier",
-        "Independent priority check, partial formalization, and inherited global RMSE drift"
+        "Does the cost gap persist among undominated full-review optima?",
+        "No measured purchase saving at matched quality on unseen participants",
+        "Partial formalization",
+        "Human priority and scope review pending"
       ]
     },
     "human": {
@@ -262,32 +185,41 @@
       "source_commit": null,
       "pdf_sha256": null,
       "record": "review/human.md"
+    },
+    "draft": {
+      "report": "review/commitment-split.md",
+      "responses": "review/commitment-reviews.json",
+      "open_issues": [
+        "Partial formalization",
+        "No matched-success purchase saving in transfer",
+        "Human priority and scope review pending"
+      ]
     }
   },
   "verification": {
-    "record": "verification/README.md",
+    "record": "verification/commitment-evidence.md",
     "lean": {
       "status": "partial",
       "toolchain": "leanprover/lean4:v4.36.0",
+      "file": "lean/CommitmentSplit.lean",
       "coverage": [
-        "Purchase.lower",
-        "Purchase.attainable",
-        "Purchase.triangle",
-        "Purchase.four",
-        "Purchase.binary_floor",
-        "Purchase.separate_floor",
-        "Purchase.ranking",
-        "FactorTwo.factor_two",
-        "FixedRate.quarter",
-        "FixedRate.exact_separate",
-        "FixedRate.relaxed_floor"
+        "CommitmentSplit.two_pairs",
+        "CommitmentSplit.decode_pair",
+        "CommitmentSplit.reuse_mixture",
+        "CommitmentSplit.slack_mixture",
+        "CommitmentSplit.free_floor",
+        "CommitmentSplit.half_purchase",
+        "CommitmentSplit.noisy_example",
+        "CommitmentSplit.noisy_cost",
+        "CommitmentSplit.decoder_cost",
+        "CommitmentSplit.label_bound",
+        "CommitmentSplit.joint_certificate",
+        "CommitmentSplit.lower_order",
+        "CommitmentSplit.noise_repair",
+        "CommitmentSplit.inherited_lottery",
+        "CommitmentSplit.inherited_floor"
       ],
-      "file": "lean/Purchase.lean",
-      "limits": "Rational implications only. The minimax reductions, sharpness constructions and empirical claims are not fully formalized.",
-      "extra_files": [
-        "lean/FactorTwo.lean",
-        "lean/FixedRate.lean"
-      ]
+      "limits": "Pair construction and scalar implications only. Full policy reductions remain analytic."
     }
   },
   "release": {
@@ -299,8 +231,8 @@
   },
   "candidate": {
     "sha256": {
-      "paper/main.tex": "fe4eefef73bfe9fc81e2c50ff345d320af406f35ddee7746e0d88dda2f6804d0",
-      "paper/main.pdf": "92904897cb39106a0eedd946e5f2f8fa43c0a5b5c7dd4849a700fa78de96b614",
+      "paper/main.tex": "f1aa5dfbfcd09b61ccf0748e87187e9e04d70c8be94c4789e9c59f3cfd4aeac5",
+      "paper/main.pdf": "6aabbbce71d400f8c0fe3a058642af2023457e7083c6f72e493838d4b06e041b",
       "paper/neurips_2026.sty": "44e434a8686f64e7f79ab7c2cbf6eeb3d47576bed75b6bb1f60ee1ea47140cf2"
     },
     "statements": "Placeholders pending human input"
@@ -308,11 +240,14 @@
   "previous_orchestrator": {
     "repository": "https://github.com/AI-MathPhys/paper-writer-orchestrator",
     "profile": "machine-learning",
-    "commit": "85f1a5a75856108b7fc3dc04158016f1234bd378",
-    "mode": "codex-only",
+    "commit": "c4c8eb6f3424c70cd92d2454b628b714937c607c",
+    "mode": "live",
     "cycle": "import",
     "verdict": "PIVOT_TO_RESEARCH",
-    "reviewed_pdf_sha256": "b60e406b5ef25f52a6a6109015b0fbe65d25ed3ffd389f41995380a5d1f08ccb",
-    "record": "review/rounds.json"
-  }
+    "reviewed_pdf_sha256": "4a13cb8747c1e48508ca30da5f4f9cbe734084ef3764896588c269b2caaa6088",
+    "record": "review/mixed.json",
+    "followup_pdf_sha256": "92904897cb39106a0eedd946e5f2f8fa43c0a5b5c7dd4849a700fa78de96b614",
+    "followup": "Focused manuscript reassessment after transfer and fixed-rate proof. No submission authorization."
+  },
+  "prior_candidate_commit": "8d8dba572225da56b8d371f19bec9cda3690f0b9"
 }

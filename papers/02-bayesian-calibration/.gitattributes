@@ -1,0 +1,11 @@
+# Preserve the manuscript digests and byte-pinned input across platforms.
+paper/main.tex text eol=lf
+paper/neurips_2026.sty text eol=lf
+paper/*.zip binary
+verification/wearable_transfer/tables.json -text
+verification/wearable_transfer/*.csv -text whitespace=cr-at-eol
+verification/wearable_transfer/*.py text eol=lf
+verification/cifar-confirmation/**/*.py text eol=lf
+verification/cifar-confirmation/**/*.json text eol=lf
+verification/check_inherited.py text eol=lf
+verification/check_commitment_split.py text eol=lf

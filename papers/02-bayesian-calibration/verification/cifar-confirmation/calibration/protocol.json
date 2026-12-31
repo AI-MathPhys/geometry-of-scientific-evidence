@@ -1,0 +1,64 @@
+{
+  "method": "joint",
+  "baselines": [
+    "full_refit",
+    "near_refit",
+    "separate_refit"
+  ],
+  "ablations": [
+    "uniform",
+    "raw"
+  ],
+  "ablation_reason": "Uniform removes routing adaptivity. Raw removes both review and decoding and spends no budget.",
+  "seeds": [
+    251230
+  ],
+  "splits": [
+    "original",
+    "reverse",
+    "resplit_a",
+    "resplit_b"
+  ],
+  "unit": "split",
+  "inference": "descriptive",
+  "rationale": "These are overlapping sensitivity splits of a previously explored archive. The 20 groups have equal weight within each split. No independent replication, statistical significance, equivalence, or fresh holdout claim follows.",
+  "controls": "Match image rows, prediction frequencies, development macro error threshold, LP tolerances and fallback. Full refit optimizes routing and both decoders over all full-review-optimal masks. Near refit widens eligibility by one percentage point. Separate refit restricts eligibility to the best standalone-face mixture. The preregistered practical margin is one percentage point against full refit at half review. Report guard breaches alongside error even when gains are positive. Raw is a zero-cost reference only.",
+  "benchmarks": {
+    "half_error": {
+      "task": "Question selection at half review",
+      "dataset": "CIFAR-100N",
+      "source": "Balanced deduplicated within-superclass archive",
+      "metric": "mean worst-class error",
+      "direction": "lower",
+      "target": "full_refit",
+      "margin": 0.01
+    },
+    "half_violations": {
+      "task": "Safety at half review",
+      "dataset": "CIFAR-100N",
+      "source": "Balanced deduplicated within-superclass archive",
+      "metric": "fraction of groups exceeding raw macro error by over 0.01",
+      "direction": "lower",
+      "target": "",
+      "margin": 0
+    },
+    "quarter_error": {
+      "task": "Question selection at quarter review",
+      "dataset": "CIFAR-100N",
+      "source": "Balanced deduplicated within-superclass archive",
+      "metric": "mean worst-class error",
+      "direction": "lower",
+      "target": "",
+      "margin": 0
+    },
+    "quarter_violations": {
+      "task": "Safety at quarter review",
+      "dataset": "CIFAR-100N",
+      "source": "Balanced deduplicated within-superclass archive",
+      "metric": "fraction of groups exceeding raw macro error by over 0.01",
+      "direction": "lower",
+      "target": "",
+      "margin": 0
+    }
+  }
+}

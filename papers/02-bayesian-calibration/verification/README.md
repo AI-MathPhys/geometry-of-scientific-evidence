@@ -1,6 +1,10 @@
 # Verification for BED-002
 
-[Manuscript](../paper/main.pdf) · [Automated review](../review/report.md) · [Response log](../review/responses.md)
+[Current manuscript evidence and reproduction](commitment-evidence.md) · [Final review](../review/final-review.md)
+
+## Earlier calibration candidate
+
+[Automated review](../review/report.md) · [Response log](../review/responses.md)
 
 The [CIFAR study](cifar/README.md) provides the new locked comparison, independent replay, transfer and exploratory checks. Run `python -B absolute.py` for the fixed-target construction. From `../lean` check `FactorTwo.lean` and `FixedRate.lean` with the same Lean toolchain as `Purchase.lean`. They verify rational implications conditional on the mathematical hypotheses. The general sharpness proofs are in the manuscript.
 

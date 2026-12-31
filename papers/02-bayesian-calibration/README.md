@@ -1,29 +1,20 @@
-# Learn What Matters
+# One Bit, Two Decisions
 
-*When Does Calibration Require a Reference?*
+*The Cost of Committing to a Decision Rule*
 
 [Paper index](../README.md) · **BED-002** · [Programme, p. 6](../../draft_notes/Research_Programme.pdf#page=6) · [LaTeX passage](../../draft_notes/Research_Programme.tex#L260-L282) · [Closest comparison](../../draft_notes/Research_Programme.tex#L159-L161)
 
-**Can the available measurements settle the choice, and at what cost?**
+**BED-002 · NeurIPS research candidate** · [PDF](paper/main.pdf) · [LaTeX](paper/main.tex) · [Source package](paper/one-bit-two-decisions.zip) · [Evidence and reproduction](verification/commitment-evidence.md)
 
-## Current research candidate
+[Final scientific review](review/final-review.md) · [Review PDF](review/final-review.pdf) · [Individual reviews](review/final-review.json) · [Drafting history](review/commitment-split.md)
 
-**New application evidence.** [Air monitoring, household demand and wearable sensing](verification/domains/README.md) test whether a smaller acquisition budget changes which bit to request. On all three archives, refitting when to query the full-access threshold reproduced the joint policy at both budgets. [A fourth CIFAR-100N study](verification/cifar100/README.md#does-a-question-designed-for-full-access-need-to-change) found a 0.14 percentage-point gain over refitting when the question could depend on the prediction at 75% review. These exploratory results are outside the manuscript.
+A binary question can support two different decision rules. With perfect replies a suitable full-review question distribution can be reused at the optimal purchase rate. An equally good full-review distribution can require far more purchases after refitting. The paper identifies when a specific distribution can meet a proposed budget and shows how standalone performance constraints can prevent the branches from compensating for each other's errors.
 
-[Read the PDF](paper/main.pdf) · [Single-file LaTeX](paper/main.tex) · [NeurIPS style](paper/neurips_2026.sty) · [Review findings](review/report.md) · [Research responses](review/responses.md) · [Reproduction and evidence](verification/README.md)
+The manuscript has nine main pages, a page of references and ten supplementary pages. Its image and sensor studies do not establish a purchase saving at matched quality. Mathematical verification is partial and [human review](review/human.md) is pending. This is an unreleased draft. Compile main.tex twice with pdfLaTeX in the paper directory. The figures and bibliography are embedded.
 
-Joint design can save up to one purchase in four when a freely chosen noiseless question has limited answers. A one-bit image study tests a related question with noisy responses. Its first comparison was inconclusive. A frozen transfer to 50,000 further images reduced worst-class error, with an important cost in mean accuracy.
+## Earlier calibration investigation
 
-**Ongoing research outside the manuscript.** The [CIFAR-100N study](verification/cifar100/README.md) separates the value of choosing which images to review from the value of redesigning the question. A proposed diagnostic selected promising CIFAR tasks but flagged [none on ImageNet-16H](verification/imagenet16h/README.md). A [finite example](verification/routing/README.md) shows when the distinction matters. With just three possible human responses, the best question can [change repeatedly as the budget varies](verification/routing/triangle.md).
-
-**Research remains open.** [Adaptive review across 220 refits](verification/cifar/adaptive/README.md) · [Mixed-model findings](review/mixed.md) · [Frozen experiments](verification/cifar/README.md) · [Exact example](verification/absolute.py). The candidate has ten pages of main text, one reference page and thirteen supplementary pages. It has no release number. Human review and publication statements remain pending.
-
-| Item | Plan |
-| --- | --- |
-| Initial task | Reproduce and audit calibration. The paired 60-world replay is complete. |
-| Candidate venue | **ICLR / NeurIPS**. The candidate uses the NeurIPS preprint layout. The earlier manuscript used ICLR. |
-| Human manuscript review | [Pending for the next version](review/human.md) |
-| Writing and records | [Generation guide](../../PUBLICATION_GUIDE.md) · [Provenance](provenance.json) · [Templates](../../templates/) |
+The [previous candidate](https://github.com/AI-MathPhys/bayesian-experimental-design/tree/8d8dba572225da56b8d371f19bec9cda3690f0b9/papers/02-bayesian-calibration) and the following original proposal document the starting point. The new evidence and scope are described in the [consolidation note](review/consolidation.md).
 
 ## Original proposed abstract
 

@@ -1,0 +1,94 @@
+{
+  "method": "joint",
+  "baselines": [
+    "separate",
+    "near"
+  ],
+  "ablations": [
+    "adaptive",
+    "adaptive_near"
+  ],
+  "ablation_reason": "Permit routing by the free prediction with and without a near-optimal question menu.",
+  "seeds": [
+    0
+  ],
+  "splits": [
+    "p1",
+    "p2",
+    "p3",
+    "p4",
+    "p5",
+    "p6",
+    "p7",
+    "p8"
+  ],
+  "unit": "split",
+  "inference": "descriptive",
+  "rationale": "Leave one person out in each split. Overlapping training sets and dependent windows. Eight participant-level contrasts only. Treat feasibility and spending separately.",
+  "controls": "Fixed 75% minimum class accuracy, maximum one point loss in macro accuracy. See frontier/README.md for the predeclared failure penalty and mandatory paired-success check. No practical saving without joint feasibility and lower paired spending. The model here uses a finite, noisy sensor menu. The earlier CIFAR failure remains in the evidence.",
+  "benchmarks": {
+    "loss": {
+      "task": "Transfer of one-bit remote activity measurement",
+      "dataset": "Daily and Sports Activities",
+      "source": "UCI 256, nested participant holdouts",
+      "metric": "full-budget loss on failure, otherwise frozen deployment fraction",
+      "direction": "lower",
+      "target": "separate",
+      "margin": 0.05
+    },
+    "failure": {
+      "task": "Transfer of one-bit remote activity measurement",
+      "dataset": "Daily and Sports Activities",
+      "source": "UCI 256, nested participant holdouts",
+      "metric": "fraction failing target or guard at deployment",
+      "direction": "lower",
+      "target": "",
+      "margin": 0
+    },
+    "rate": {
+      "task": "Transfer of one-bit remote activity measurement",
+      "dataset": "Daily and Sports Activities",
+      "source": "UCI 256, nested participant holdouts",
+      "metric": "actual planned purchase fraction",
+      "direction": "lower",
+      "target": "",
+      "margin": 0
+    },
+    "breach": {
+      "task": "Transfer of one-bit remote activity measurement",
+      "dataset": "Daily and Sports Activities",
+      "source": "UCI 256, nested participant holdouts",
+      "metric": "macro guard breach fraction",
+      "direction": "lower",
+      "target": "",
+      "margin": 0
+    },
+    "frontier": {
+      "task": "Transfer of one-bit remote activity measurement",
+      "dataset": "Daily and Sports Activities",
+      "source": "UCI 256, nested participant holdouts",
+      "metric": "retrospective frozen grid minimum with one on failure",
+      "direction": "lower",
+      "target": "",
+      "margin": 0
+    },
+    "unattained": {
+      "task": "Transfer of one-bit remote activity measurement",
+      "dataset": "Daily and Sports Activities",
+      "source": "UCI 256, nested participant holdouts",
+      "metric": "fraction with no eligible point anywhere on the frozen grid",
+      "direction": "lower",
+      "target": "",
+      "margin": 0
+    },
+    "worst": {
+      "task": "Transfer of one-bit remote activity measurement",
+      "dataset": "Daily and Sports Activities",
+      "source": "UCI 256, nested participant holdouts",
+      "metric": "deployed minimum class accuracy",
+      "direction": "higher",
+      "target": "",
+      "margin": 0
+    }
+  }
+}

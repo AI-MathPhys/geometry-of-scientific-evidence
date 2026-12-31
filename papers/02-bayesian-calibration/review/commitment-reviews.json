@@ -1,0 +1,439 @@
+{
+  "panel-astra": {
+    "key": "338d7ff24e87ea81f4e401c04ae7b8fa8a1b9fe98ad9f897fb85ec4ba4f47af6",
+    "role": "empirical",
+    "model": "astra",
+    "reply": {
+      "verdict": "Scientifically coherent and suitable for the milestone, subject to targeted reproducibility and reporting corrections. The commitment split is well motivated, the stated bounds and worked examples are internally consistent on review, and the principal adverse results are reported candidly. No material mathematical contradiction identified. This is not formal proof certification.",
+      "blockers": [
+        "Appendix, Three threshold studies, Phone motion. The training and policy-fitting participant IDs are unspecified, and the feature description omits the precise statistics, quantiles, spectral-energy calculation and signal channels. The reported phone comparison cannot be independently reconstructed from these instructions. Specify the participant assignments and exact feature transformations."
+      ],
+      "edits": [
+        "Appendix, Policy fitting. Distinguish explicitly between the wearable Separate comparator and the theoretical S₀. The empirical comparator additionally imposes branch-specific macro safeguards, restricts questions to deterministic shared masks and searches a discrete budget grid. Its contrast with Joint cannot identify the isolated cost of standalone minimax floors.",
+        "Appendix, Policy fitting. Clarify whether standalone minimax values are computed subject to their respective macro safeguards. Specify the exact standalone optimization and subsequent tie-selection programs. This distinction can change feasibility and the selected policies.",
+        "Experiments, Lower request rates miss the target on unseen participants. Report the two adaptive arms already described in the appendix. Both averaged 37.50% requests, 36.51% worst-class accuracy, zero passes, one macro violation and loss 1.000. Their omission leaves the most severe spending-versus-quality deterioration unreported.",
+        "Experiments, The same threshold works at both budgets. Restore the complete prespecified criterion requiring success in at least two of three applications. The reported zero successes correctly imply failure of that criterion.",
+        "Appendix, Three threshold studies, Fitting and uncertainty. Specify calendar-week boundaries, treatment of partial weeks, handling of bootstrap samples missing a class, and threshold tie-breaking. These choices affect numerical reproduction of the intervals and exact policy-agreement claim.",
+        "Discussion, paragraph on positive noise. Clarify that the unresolved fixed-noise question concerns genuinely persistent reply errors. A fixed positive upper bound alone admits the noiseless construction and therefore already permits divergence."
+      ],
+      "takeaway": "The central contribution survives scrutiny. Under perfect replies, a compatible compulsory-optimal lottery exists after refitting, while approximate standalone branch optimality can impose a growing purchase penalty. The empirical studies address narrower restricted-policy questions. CIFAR's 0.124-point gain, frequent safeguard breaches, identical fitted threshold policies, adverse air result and wearable loss contrast of −0.025 all support the manuscript's restrained interpretation. Zero paired wearable passes leave matched-quality savings unidentified."
+    }
+  },
+  "panel-neon": {
+    "key": "338d7ff24e87ea81f4e401c04ae7b8fa8a1b9fe98ad9f897fb85ec4ba4f47af6",
+    "role": "empirical",
+    "model": "neon",
+    "reply": {
+      "verdict": "Sound scientific framing of the commitment split (question reuse vs. branch-floor optimality) with mostly candid negative-result reporting, but revisions are required before submission. Inspection of the theorem statements, toy constructions, and tables found no numerical discrepancies against supplied evidence (without certifying formal proofs), but identified three material defects: omitted adaptive arms in the wearable study, reproducibility gaps in the threshold appendix, and understated comparator-to-model mismatches.",
+      "blockers": [
+        "Omitted adaptive arms (Section 3.4, Figure 2, Appendix C.4-C.5): Appendix C.4 defines five activity policies—explicitly including Adaptive and Adaptive near-optimal ('All five methods shared the endpoint policies')—yet Section 3.4, Figure 2, and Appendix C.5 never report either adaptive arm. Evidence shows both achieved 37.50% requests, 36.51% mean worst-class accuracy (below Joint's 45.33% and Separate's 43.17%), 0/8 passes, 1/8 macro breaches, and 1.000 loss.",
+        "Threshold-study reproducibility gaps (Appendix C.6, Table 2): 'Phone motion' lists features only vaguely ('levels, variation, first differences, quantiles and spectral energy') without raw UCI HAR signals, exact formulas, quantile levels, spectral bands, or feature count. 'Fitting and uncertainty' omits solver, tolerances, and threshold tie-breaking for the two-stage LP. Table 2's 'Threshold index' (3, 4) is undefined, and quantile interpolation methods (plus Household cut points) are missing.",
+        "Understated comparator-to-model gaps (Sections 1, 3.2-3.4, Table 1): Theorem 1 relies on observation-dependent randomized lotteries over all binary maps (noted in Appendix A.2), yet Sections 3.2-3.4 never state that every empirical study restricts policies to one deterministic question shared across all free predictions. Moreover, CIFAR-100N's 'Separate refit' drops standalone floors before deployment (matching 'Full refit' identically in Table 1), and threshold studies lack any branch-floor arm, leaving branch floors tested only in Section 3.4—where Separate adds per-branch macro safeguards at eta=0 and 7/8 folds fail everywhere."
+      ],
+      "edits": [
+        "Section 3.4, Figure 2, Appendix C.5: Report all five activity policies defined in Appendix C.4 (including Adaptive and Adaptive near-optimal, plus mean worst-class accuracies) in a compact table to fix the internal contradiction and disclose the adaptive accuracy drop.",
+        "Appendix C.6 and Section 3.3: Specify exact Phone motion signals, feature formulas, and count; define Table 2's 'Threshold index'; document solver, tolerances, tie-breaking, quantile rules, and Household cut points; cite Table 2 in Section 3.3 and report the 50% Household (+1.26) and Phone (+0.45, 95% CI [-0.23, 1.86]) results.",
+        "Sections 1 ('Our contribution'), 3.2-3.4: Clarify in Section 1 that Theorem 1's noisy bound relaxes eligibility to y-e (not exact compulsory optima) and requires observation-dependent randomized lotteries over all binary questions. State in Sections 3.2-3.4 that empirical questions are deterministic and shared across M, that Sections 3.2-3.3 minimize error at fixed budgets with adaptive routing (unlike Section 2's fixed-target constant-rate model), and that Section 3.4's Separate adds per-branch macro safeguards.",
+        "Section 3.2, Table 1, Appendix B.3: Clarify that '47 of 80 vs. 46' breaches in Section 3.2 refers to 50% review (noting 60%-70% at 25%), align 'mean-error' (Table 1) with 'macro-error' (Section 3.2), and use primed notation (S_eta', R') for noisy-reply quantities in Appendix B.3."
+      ],
+      "takeaway": "The commitment-split framing and candor on failed empirical criteria are strong; resolving the omitted wearable adaptive arms, threshold reproducibility gaps, and main-text comparator-to-model disclosures will make the draft internally consistent and scientifically rigorous."
+    }
+  },
+  "panel-opus": {
+    "key": "338d7ff24e87ea81f4e401c04ae7b8fa8a1b9fe98ad9f897fb85ec4ba4f47af6",
+    "role": "empirical",
+    "model": "opus",
+    "reply": {
+      "verdict": "The framing is sound and no blocking error was found. The paper separates two commitments: retaining a question lottery (R) and retaining standalone branch performance (S_η). I rechecked the algebra by hand, which is not a formal proof certification. The check covered the coloring and mixing argument, both upper bounds in Theorem 2, the lower-bound construction, the six-label values (1/7, 3/19), the three-label values (1/5, 180/899) and the vanishing-noise extension. All are consistent. Reported image, threshold and participant results match the supplied summaries; I did not recompute bootstrap ranges or fits. Adverse results are mostly stated plainly, but one tested arm is missing, one Discussion claim exceeds its support, and the main text understates how the experiments differ from the ideal model.",
+      "blockers": [],
+      "edits": [
+        "Appendix, 'Policy fitting' and 'Tests' (activity study): the text says five methods were run, including adaptive counterparts of joint and near refit, but never reports the adaptive outcomes. Add them: both adaptive arms averaged 37.50% requests and 36.51% mean worst-class accuracy, passed 0/8, breached the macro safeguard 1/8 and had loss 1.000. This is an adverse result, since the lowest spending came with the lowest mean worst-class accuracy. Add one sentence to the main transfer section too.",
+        "Discussion, paragraph 3, 'noisy replies can make a compulsory question costly to reuse, particularly when the target leaves little margin': this is not shown. Theorem 1 gives only an upper bound that loosens as the margin shrinks, and the sole strict example has R/J = 900/899, about 0.11%. Suggested: 'With noisy replies, exact reuse can fail, and our guarantee weakens as the margin below compulsory performance shrinks. Whether the cost can be large remains open.'",
+        "Section 3.2, 'The deterministic questions, adaptive routing and macro safeguard also distinguish full refit from R': add the most consequential difference. Each fitted policy used one question shared across all free predictions, whereas the coloring proof chooses a question separately at each m. This appears only in the appendix. State it in the main text for the image, threshold and activity studies, so that the small redesign gains are not read as a test of Theorem 1.",
+        "Section 3.4, 'Separate design kept each decoder on its standalone minimax optimum': state that this is a restricted-menu analogue of zero-tolerance floors, not S_η. It also imposes the macro safeguard on each branch separately. The 56.25% versus 75% request gap therefore cannot be attributed to minimax branch floors alone.",
+        "Abstract, last sentence, 'lower spending came with missed targets': this may suggest that the higher-spending policy met them. Suggested: 'On unseen participants, joint design requested fewer answers but met the target for none of eight people, against one of eight for separate design, leaving savings at matched quality unresolved.'",
+        "Abstract, 'redesigning the question offered little beyond refitting': qualify with 'within restricted question menus'. The image study establishes neither equivalence nor a reliable gain, as Section 3.2 correctly says.",
+        "Section 3.3 heading, 'The same threshold works at both budgets': 'works' conflicts with the results. No application met the quarter-budget criterion, and adaptive routing increased worst-class error by 1.31 points in air monitoring. Use 'The same threshold is selected at both budgets'.",
+        "Introduction, paragraph 4, 'Routing determines whom to ask' and 'the choice of whom to consult': the model has a single reply source, and routing decides which cases are queried. Use 'Routing determines which cases to query' and describe learning to defer as choosing when to consult an expert, as the appendix already does.",
+        "Discussion, 'The growing theoretical separation with positive noise': this result has not been introduced in the main text. Cite the appendix subsection 'When the reply can be wrong' and state that its error bound is 1/(4n), where n = K−2."
+      ],
+      "takeaway": "The theory supports a clear message: with perfect replies and observation-dependent questions, some optimal full-review lottery can be reused at no extra cost, while near-optimal branch floors can multiply the purchase rate. The experiments do not test that worst-case separation and do not show a saving at matched quality. Reporting the adaptive activity arms, correcting the noisy-reuse claim and stating the shared-question restriction in the main text are the priority corrections. None requires new experiments or changes to the theorems."
+    }
+  },
+  "proof-review": {
+    "key": "49dbb65cdb6dd677bdccad32219280b41e0fcdad1260af1d2a434ae10e7b2601",
+    "role": "theory",
+    "model": "opus",
+    "reply": {
+      "verdict": "CORRECT. I found no mathematical errors in either theorem, the proofs, or the examples. I re-derived everything by hand. Theorem 1: the two-coloring keeps every decision that was correct when H=i, the losses are at most e and je, lambda is correct and lies in [0,1) when y-t>e, and the rate j+(1-j)lambda gives exactly (y-t)/(y-t-(1-j)e). Theorem 2 upper bound: y-x>=(1-x)/(K-1), j>=(t-x)/(1-x), the floor checks, and b=j/(j+(1-j)eta)<=j/eta all hold. Theorem 2 lower bound: the emission probabilities sum to 1, x=1/2-(p-1/n)/4, y=1/2+1/n, and j=(p-1/n)/(1+p+1/n). With p=5/n+4eta<=7/16, S_eta=1/2 exactly and S_eta/J=(1+6/n+4eta)/(8(eta+1/n)). This gives constant 1/24, which is stronger than the stated 1/32, and the leftover ranges have min{K,1/eta}<=32. Six-label example: x=7/16, A floor 27/64, c<=29/64, paid B ceiling 3/4, z=11/32, S_eta=3/19 (A then attains 39/76>=1/2), J=1/7, ratio 21/19. Noisy large-n example: p=6/n, j=5/(n+7), J'<=4j/3, y'>=1/2+3/(4n), R/J'<=3/2, S_eta/J'>=3/(8j). Three-label example: x=1/2, y=7/9, J=1/5, D=2/9 attained by (17/30,19/90,2/9), eligibility ceiling 49/180, minimum separating mass 1/45 attained by (53/75,61/225,1/45), paid B+C sum at most 2-1/900, R=180/899 attained with B=C=3/5 and A=8/13, R_T=1/5, R/J=900/899.",
+      "errors": [],
+      "fixes": [
+        {
+          "required": false,
+          "type": "wording",
+          "location": "Section 2, opening paragraph: 'We compare the cost of retaining its question distribution'",
+          "issue": "'Its' refers to a policy that maximizes worst-state success. R is instead minimized over all lotteries that support compulsory success at least y-e, and the manuscript itself notes that an arbitrary optimizer's lottery need not work. The formal definition and proofs are unaffected.",
+          "replacement": "We compare the cost of retaining a question distribution that supports compulsory success within e of the optimum with the cost of requiring each deployed decision rule to retain nearly its best standalone performance."
+        },
+        {
+          "required": false,
+          "type": "clarification",
+          "location": "Theorem 2 lower bound, sentence beginning 'Choose 1/n<p<=1/2'",
+          "issue": "This range is empty for n<=2, so the construction needs n>=3. The proof is unaffected because it uses the construction only for n>=16, and the six-label example has n=4.",
+          "replacement": "For n>=3, choose 1/n<p<=1/2."
+        },
+        {
+          "required": false,
+          "type": "clarification",
+          "location": "Three-label example, after the value of D is attained",
+          "issue": "The values of x and y are never stated, so the reader must infer that x<t<=y and that the reuse theorem applies.",
+          "replacement": "Add: Here x=1/2 and y=7/9, so y-t=8/45>e=1/20, and the reuse bound is 40/31."
+        }
+      ]
+    }
+  },
+  "ties-opus": {
+    "key": "68f04c034123493cd0f9021e76b33589e86474a46f11d0ff3838961233485301",
+    "role": "math-comparison",
+    "model": "opus",
+    "reply": {
+      "verdict": "CORRECT: no mathematical errors found, minor wording fixes only. Re-derived by hand. (1) Ties theorem: p=5/n gives x=1/2-1/n, y=1/2+1/n, J=(4/n)/(1+6/n)=4/(n+6). rho=7/(n-5) is at most 1 for n>=12, and (1-p)(1+rho)/2=(n+2)/(2n)=y. Each of the 2n overlaps has mass p/(2n) in both group averages, so the paid sum is at most y+(y-p)+p=2y. The free sum is at most 1-p/2+1/(2n)=2x. Hence 1<=1-2/n+4b/n, so b>=1/2, and mixing attains it. (2) The K-1 bound holds for every compulsory optimum. (3) Diagnostic: necessity, sufficiency and the linear program are correct. Half weight per group gives F=x and G=y for pi^-, exactly the stated obstruction. (4) Reuse theorem: the coloring argument, lambda, the final ratio, and the e=0, t=y endpoint are correct. (5) Decoder commitment: both upper bounds, pz=3/(2n), S=1/2 and the constants 24 and 32 are correct. (6) Matched noise: 4j/3, 3/2 and 3/(8j) are correct. (7) Exact examples: 3/19, 1/7, 21/19, 2/9, 49/180, 1/45, 180/899 and 900/899 are correct. (8) The compactness extension is sound. The Lean file and exact checker were not inspected.",
+      "issues": [
+        {
+          "severity": "minor",
+          "location": "Proof of ties theorem, last two sentences",
+          "detail": "The K-1 bound needs two facts, but only 'the label bound' is cited. The lower bound on J is left implicit."
+        },
+        {
+          "severity": "minor",
+          "location": "Definition of pi^-",
+          "detail": "'Ignore the bit at revealing symbols' describes the decoder, not the question, so the lottery is not fully specified there. This does not affect the bound."
+        },
+        {
+          "severity": "wording",
+          "location": "Main text, 'correct almost every A error'",
+          "detail": "Under pi^+ the paid rule has A success exactly 1, so it corrects every A error."
+        },
+        {
+          "severity": "wording",
+          "location": "Sentence before eq. (test)",
+          "detail": "'A fixed question' should be 'a fixed lottery', since pi is randomized and depends on the observation."
+        },
+        {
+          "severity": "optional",
+          "location": "After eq. (test)",
+          "detail": "The text does not say that feasibility is monotone in b. This holds because G_pi(w)>=F(w) for every w, so a violating weighting also excludes every smaller budget."
+        }
+      ],
+      "fixes": [
+        "End the proof with: 'Some state has free success at most x, so (1-J)x+J>=t and J>=(t-x)/(1-x). The label bound gives y-x>=(1-x)/(K-1). Hence J(pi)/J<=(1-x)/(y-x)<=K-1.'",
+        "Write: 'Ask a constant question at revealing symbols and on every overlap.'",
+        "Replace 'almost every A error' with 'every A error'.",
+        "Replace 'A fixed question can meet' with 'A fixed lottery pi can meet'.",
+        "Optionally add: 'Since G_pi(w)>=F(w), a weighting that rules out rate b also rules out every smaller rate.'"
+      ]
+    }
+  },
+  "ties-astra-math": {
+    "key": "68f04c034123493cd0f9021e76b33589e86474a46f11d0ff3838961233485301",
+    "role": "math-comparison",
+    "model": "astra-math",
+    "reply": {
+      "verdict": {
+        "status": "PASS",
+        "scope": "Inherited-lottery theorem, universal ratio bound, weighted diagnostic and linear-program formulation.",
+        "construction": "With p=5/n, the free group-success sum is at most 1−2/n, attained with balanced overlap probability z=3/10. Thus x=1/2−1/n. The paid B ceiling is y=1/2+1/n. For π⁺ the paid group sum is 1+y, giving J≥4/(n+6). Equality holds with z=(n+10)/(10(n+2)), which is feasible throughout n≥16.",
+        "inherited_lottery": "For π⁻, ρ=7/(n−5) lies in (0,7/11]. The common A contribution is exactly (1−p)(1+ρ)/2=y. Each overlap has group-average mass p/(2n) on either side, so its constant bit permits total overlap contribution at most p after summation. The paid group sum is therefore at most y+(y−p)+p=2y. Consequently 1≤1−2/n+4b/n forces b≥1/2. Balanced mixing attains equality. The resulting ratio is (n+6)/8.",
+        "universal_bound": "Standalone mixing gives J(π)≤(t−x)/(y−x). Independently, J≥(t−x)/(1−x), and uniformly augmenting a free guess by a different label gives y−x≥(1−x)/(K−1). Division proves the claimed bound, including t=y. All denominators are positive under x<t≤y.",
+        "diagnostic": "The weighted objective is the support function of the attainable success polytope. Strict separation from the target orthant produces nonnegative, normalizable coefficients. Equal group weights recover F=x and Gπ⁻=y exactly. The LP mass constraints correctly preserve the question lottery before the answer is observed.",
+        "assumptions_and_endpoints": "The arguments hold for finite observations and labels, perfect replies, unrestricted binary questions including constants, independent purchasing, and freely randomized decoders. Zero weights, empty answer cells, b=0 and b=1 are handled correctly. No missing factors, powers or endpoint exceptions were found."
+      },
+      "issues": [],
+      "fixes": []
+    }
+  },
+  "supplement-review": {
+    "key": "4c77db5ea8c407b5ecf99c31817a6ac6dad78d22fd0d1d4f4af81e2314429d7e",
+    "role": "section",
+    "model": "astra",
+    "reply": {
+      "edits": [
+        {
+          "location": "When a compulsory optimum loses useful distinctions",
+          "edit": "State the missing ties theorem, define J(π), and resolve the references to thm:ties and thm:cost so the proofs are independently readable."
+        },
+        {
+          "location": "Why the weighted diagnostic suffices",
+          "edit": "Supply the missing criterion eq:test and define d_i(m), G_π(w), and the admissible weights. Explicitly restrict the answer-cell argument to perfect replies."
+        },
+        {
+          "location": "Reproducibility introduction",
+          "edit": "Explain how the three threshold studies complement the two primary studies and which theoretical predictions each comparison investigates."
+        },
+        {
+          "location": "Preprocessing",
+          "edit": "Identify the exact CLIP implementation, checkpoint, inference precision, and recorded human-label field. Provide input checksums and retained image indices."
+        },
+        {
+          "location": "Policy fitting",
+          "edit": "Specify how nonunique optimal decoder and routing solutions are selected. Question-level tie-breaking alone cannot guarantee identical evaluation predictions. Release fitted policy arrays."
+        },
+        {
+          "location": "Tests",
+          "edit": "Report image results for every comparator and budget, including absolute errors and split-level differences. Define the primary gain's direction explicitly."
+        },
+        {
+          "location": "Three threshold studies",
+          "edit": "Specify the overall-error constraint and allowance, household and phone bin boundaries, quantile conventions, ridge objective scaling, and bootstrap random generator."
+        },
+        {
+          "location": "Availability and references",
+          "edit": "Replace all three placeholders with completed disclosures. Provide versioned code, environment specifications, dataset access instructions, reproduction commands, and a bibliography resolving every citation."
+        }
+      ]
+    }
+  },
+  "visual-1": {
+    "verdict": "Minor revision",
+    "assessment": "No visible label collisions. Panels are well aligned and readable, although the decision labels are small. The shared binary distinction is mathematically consistent. However, “Is the reply B?” is circular, and the figure illustrates overlapping candidate pairs while the introduction emphasizes pairs that can change both labels.",
+    "edits": [
+      "Replace “Is the reply B?” with “Is the true label B?”",
+      "Add a caption explaining that the same binary question supports both decision rules.",
+      "Consider using four labels and two disjoint candidate pairs to match the introductory example.",
+      "Slightly enlarge the candidate-pair and Yes/No labels for print legibility."
+    ]
+  },
+  "visual-5": {
+    "verdict": "Minor revisions recommended. No clear label collisions. The plotted coordinates, purchase rates and accompanying text are numerically consistent.",
+    "edits": [
+      "Enlarge axis ticks, coordinate annotations and bar captions for print legibility.",
+      "Increase separation between the joint and floor optimum markers in panel (a) using distinct marker shapes and offset leader lines.",
+      "Clarify that the dashed vertical line represents Group A’s free accuracy floor.",
+      "Replace “Deployed target 50%” with “Target accuracy 50% per group” to distinguish accuracy from purchase rate.",
+      "Define “Reuse” and “Branch floors” explicitly in the caption, including the 1/64 tolerance.",
+      "Clarify that the branch floors constrain individual states and that panel (a) displays group averages."
+    ]
+  },
+  "visual-8": {
+    "verdict": "Minor revision",
+    "findings": [
+      "No obvious label collisions. Both panels and the shared legend are aligned.",
+      "Small tick labels, markers and thin connecting lines reduce print legibility.",
+      "Requested bits (%) lacks an explicit denominator.",
+      "The 75% threshold is visible, but the macro-accuracy safeguard cannot be independently verified from the figure.",
+      "The plotted comparisons support the caption and discussion."
+    ],
+    "edits": [
+      "Enlarge tick labels and markers, and darken connecting lines.",
+      "Rename panel (a) to 'Proportion of cases requesting a bit' if accurate.",
+      "Label the dashed line '75% floor' directly.",
+      "Annotate safeguard outcomes or reference the corresponding table.",
+      "Add slight vertical padding below zero to prevent marker clipping in panel (b)."
+    ]
+  },
+  "section_feedback": {
+    "abstract": {
+      "target": "abstract",
+      "verdict": "REVISE",
+      "takeaway": "Under idealized review conditions, a suitable full-review question policy can remain optimal after decision rules are refitted, whereas constraining those rules can substantially increase the required review rate, with practical savings still unresolved.",
+      "flow": {
+        "assessment": "The transition from “different candidate pairs for different decision rules” to “both decision rules are refitted” leaves the reader to infer which two rules govern occasional review. The subsequent contrast between theoretical costs and inconclusive empirical savings is clear.",
+        "improvement": "Introduce the decision rules for reviewed and unreviewed cases before explaining how a question can serve different rules. Then state the assumptions and the existence result separately, preserving the qualification that only a suitable optimal question policy is guaranteed to work."
+      },
+      "edits": [
+        {
+          "location": "“A single yes/no question can distinguish different candidate pairs” through “both decision rules are refitted.”",
+          "problem": "The central result depends on distinguishing the rules used with and without a purchased reply. Neither is explicitly identified, and the reference to different candidate pairs could suggest that both rules use the reply. The same passage introduces several assumptions and the question lottery without explaining the latter.",
+          "action": "Make the distinction explicit and unpack the result. For example, “Occasional review requires separate decision rules for cases with and without a paid reply. Different rules can use the same yes/no reply to distinguish different pairs of classes. Suppose replies are perfect, any question can be chosen after the initial observation, and review occurs independently at a constant rate. Then at least one randomized question policy optimal for universal review also achieves the lowest feasible review rate when both decision rules are refitted.”"
+        }
+      ]
+    },
+    "discussion": {
+      "target": "discussion",
+      "verdict": "REVISE",
+      "takeaway": "A suitable compulsory question lottery can preserve joint optimality under ideal conditions, whereas requiring each decision branch to perform well independently can raise purchase costs, and the empirical comparisons do not establish savings at comparable quality.",
+      "flow": {
+        "assessment": "The transition from “which errors the paid decoder can correct” to “getting this assessment wrong” connects the theoretical distinction to deployment, but it asks the reader to infer that faulty calibration caused the wearable failure. The comparison establishes a failure to transfer the target without identifying its cause.",
+        "improvement": "Introduce the wearable comparison as a test of whether the selected policies meet the target on new participants. Then explain why the lack of paired successes prevents a cost comparison. This prepares the reader for the narrower empirical interpretation in the final paragraph."
+      },
+      "edits": [
+        {
+          "location": "“with perfect replies and independent purchases”",
+          "problem": "The summary of the existence result leaves implicit that the question can depend on the free observation and that the purchase probability is constant. These conditions delimit the reuse guarantee and matter when interpreting the subsequent applications.",
+          "action": "Write “With perfect replies, questions chosen after the free observation, and a constant independent purchase rate, some optimal compulsory question lottery can also serve the joint optimum.” Preserve the following qualification about arbitrary optima."
+        },
+        {
+          "location": "“The wearable comparison shows the consequence of getting this assessment wrong.”",
+          "problem": "The wording attributes the deployment failure to an incorrect assessment of how the branches combine. The supplied evidence establishes failed transfer but does not distinguish miscalibration from participant differences or limitations of the available policies.",
+          "action": "Replace the sentence and clarify the interpretation that follows. For example, “The wearable comparison illustrates the difficulty of transferring a target to new participants. Charging full loss on failure prevents a low purchase rate from counting as a success when the policy misses the target. Because no participant met the target under both policies, the comparison cannot establish a saving at that accuracy.”"
+        }
+      ]
+    },
+    "finding-1": {
+      "target": "finding-1",
+      "verdict": "REVISE",
+      "takeaway": "The finite examples show that a free decision floor can raise the purchase rate even when questions can be reused, while noisy replies can make question reuse itself costly despite decoder refitting.",
+      "flow": {
+        "assessment": "The transition from “This asymmetry” to the joint rule explains why favoring B reduces purchases. The transition from “the joint optimum needs only the first pair” to “Compulsory performance” leaves the reader to infer why the chosen tolerance rules out that strategy.",
+        "improvement": "Explain that the joint target permits A to rely on its revealing symbol, whereas the compulsory floor requires greater success on A. Then explain why changing the decoder for the C question alone cannot meet that floor while preserving sufficient success on B."
+      },
+      "edits": [
+        {
+          "location": "“Compulsory performance within $e$ of $y$, however, requires placing at least $1/45$ of the question probability on separating A from B.”",
+          "problem": "The lower bound depends on the chosen tolerance. The passage gives neither its value nor the reason that mixing the two decoders for the C question becomes insufficient. A reader could interpret the strict reuse cost as holding for arbitrary $e$.",
+          "action": "State the verified value of $e$ or the equivalent compulsory floor alongside this comparison. Explain that assigning more negative replies to A reduces success on B, and that at the chosen floor no mixture of these decoders suffices. Then give the required probability of separating A from B and its consequence for reuse."
+        },
+        {
+          "location": "“Drawing a pair uniformly and asking which candidate is correct” and “on just one third of the cross-group symbols”",
+          "problem": "At the common B symbol, the true label can lie outside the sampled pair, so the wording leaves the binary question undefined in that case. The later phrase also suggests a deterministic subset of cross-group symbols rather than a randomized decision.",
+          "action": "Specify the question and decoder explicitly. For example, “At the common B symbol, draw a pair uniformly, ask whether the reply equals the first candidate, and return the second candidate on a negative answer.” Describe the existing A-choice fraction as a probability conditional on each cross-group symbol."
+        }
+      ]
+    },
+    "finding-2": {
+      "target": "finding-2",
+      "verdict": "REVISE",
+      "takeaway": "On CIFAR-100N, the observed advantage of joint design over full refit fell below the prespecified margin, and frequent safeguard breaches prevented a conclusion about gains at comparable quality.",
+      "flow": {
+        "assessment": "The transition from “relative to uniform routing” to “Against full refit” establishes the central contrast, but readers only learn in the final sentence why the larger difference cannot be attributed to question choice. The heading encourages a stronger interpretation than the comparison supports.",
+        "improvement": "Explain what changes between the comparators immediately before reporting their results. Preserve the progression from the small full-refit gap to split sensitivity and safeguard breaches, which explains why the finding establishes neither equivalence nor a reliable gain."
+      },
+      "edits": [
+        {
+          "location": "“Refitting routing and decisions removes most of the apparent advantage on images” and “The uniform comparison in particular leaves open how much routing alone can explain.”",
+          "problem": "The heading attributes the smaller gap to refitting routing and decisions. The comparators also differ in how they select questions, and the supplied results do not isolate the contribution of decoder refitting. The final qualification comes too late to prevent this interpretation.",
+          "action": "Replace the heading with “Joint design falls short of the prespecified improvement margin against full refit on CIFAR-100N”. Move the qualification before the numerical comparison and make the distinction explicit. For example, “Uniform routing allows the question to be optimized but fixes whom to ask at random. Full refit allows adaptive routing but restricts the question to a compulsory-review optimum. The difference between these comparisons cannot isolate the effect of decoder refitting.”"
+        }
+      ]
+    },
+    "finding-3": {
+      "target": "finding-3",
+      "verdict": "REVISE",
+      "takeaway": "Reusing the full-access threshold with refitting matched joint design at both tested budgets, while the benefit of adaptive routing varied by application and reversed sign in air monitoring.",
+      "flow": {
+        "assessment": "The transition from “This exact agreement” to “At quarter budget” leaves the reader to infer which comparator defines the reported gains and why agreement already rules out meeting the stated criterion.",
+        "improvement": "Separate the threshold comparison from the routing comparison. Explain the consequence of the exact tie first, then introduce uniform routing as the reference for the remaining results. Preserve the closing transition from fixed-budget performance to budget selection."
+      },
+      "edits": [
+        {
+          "location": "“This exact agreement identifies the source of any difference from uniform routing within these fitted policies.”",
+          "problem": "Agreement between joint design and threshold reuse establishes that joint threshold selection offered no advantage here. It does not establish whether the comparison with uniform routing holds the decision rule fixed or includes changes from refitting it.",
+          "action": "State how the uniform-routing decision rule was fitted and which constraints were shared. If the decision rules also changed, describe the contrast as the effect of allowing adaptive routing with refitting. Introduce the numerical results with “Relative to uniform routing, adaptive routing …”"
+        },
+        {
+          "location": "“None of the three applications met the quarter-budget criterion”",
+          "problem": "The placement makes the failed criterion sound like a consequence of the modest or adverse routing gains. Exact agreement with the refitted full-access policy already precludes a positive gain over both comparators, regardless of performance against uniform routing.",
+          "action": "Move the criterion immediately after the agreement result and make the implication explicit. “Because joint design tied full-access threshold reuse with refitting, it could not meet the required gain over both comparators in any application.” Retain the registered gain threshold and overall-error allowance when defining the criterion."
+        },
+        {
+          "location": "“a one-point development allowance on overall error”",
+          "problem": "The reference for the development allowance is implicit. The later comparison with the free predictor also leaves unclear whether the reported increase represents a held-out breach of the same safeguard or a separate evaluation comparison.",
+          "action": "Name the reference policy for the development constraint and state whether the success criterion reapplies that allowance on held-out data. If the free predictor is the reference in both cases, explicitly identify the air-monitoring result as exceeding the allowance on evaluation data."
+        }
+      ]
+    },
+    "finding-4": {
+      "target": "finding-4",
+      "verdict": "PASS",
+      "takeaway": "Joint design selected lower request rates for every held-out participant, but the absence of paired deployment successes prevents estimating savings at the required accuracy.",
+      "flow": {
+        "assessment": "The transition from “the cost ratio is undefined” to “On participant 2” moves from the failed savings comparison to a useful diagnostic. The reader has to infer that the retrospective grid check distinguishes a poorly selected rate from a lack of any feasible policy on the frozen grid.",
+        "improvement": "Introduce the final paragraph with “We then checked retrospectively whether any rate on each frozen grid would have met the deployment criteria.” Preserve the participant-level contrast and the closing limitation on generalization."
+      },
+      "edits": []
+    },
+    "introduction": {
+      "target": "introduction",
+      "verdict": "REVISE",
+      "takeaway": "With perfect replies, a suitably chosen optimal compulsory-review question lottery can support the joint optimum after decoder refitting, while requiring each branch to remain near its standalone optimum can substantially increase the required purchase rate.",
+      "flow": {
+        "assessment": "The opening example makes the distinction between a question and a decoder concrete. The transition from “a single binary partition” to “a lottery over questions” leaves the reader to infer what is shared across decision problems and what may vary with the free observation.",
+        "improvement": "Introduce the lottery when stating the research gap, then preserve the transition to the two constrained policies. This connects the illustrative shared question to the precise object covered by the existence result."
+      },
+      "edits": [
+        {
+          "location": "We seek a single binary partition of the possible replies that can serve two decision problems",
+          "problem": "This formulation suggests that a single deterministic partition must serve both problems. The subsequent comparison allows randomized question selection conditional on the free observation, and the stated guarantee concerns a suitable lottery.",
+          "action": "Replace the sentence with “We seek a lottery over binary questions, conditional on the free observation, that supports optimal decisions under both compulsory and occasional review.”"
+        },
+        {
+          "location": "Our contribution. — “the worst purchase penalty from imposing branch floors grows”",
+          "problem": "The growth claim concerns a ratio of purchase rates. The undefined word “penalty” also permits an additive interpretation, which cannot exhibit the stated unbounded growth because purchase probabilities are bounded.",
+          "action": "Retain the stated target and scaling, but replace “the worst purchase penalty from imposing branch floors” with “the worst-case ratio of the minimum purchase rate under branch floors to the unrestricted minimum purchase rate”."
+        }
+      ]
+    },
+    "methods": {
+      "target": "methods",
+      "verdict": "REVISE",
+      "takeaway": "With perfect replies and independent purchase, a suitable compulsory question lottery can support the joint optimum, whereas requiring both branches to remain approximately optimal in isolation can substantially increase the purchase rate.",
+      "flow": {
+        "assessment": "The transition from “The same question may occur with different pairs of decisions” to the two-coloring construction makes the reuse result intuitive. The transition from “The separation comes from the geometry” to the lower-bound construction is less clear because the reader must infer which constraints hold for every policy and which describe attainable boundary points.",
+        "improvement": "Introduce the parameter regime before the lower-bound construction, distinguish the feasible inequality from its attainable boundary, and identify the paid ceilings as bounds on group averages. This makes the effect of the free floor follow directly."
+      },
+      "edits": [
+        {
+          "location": "“The construction selects a compatible compulsory optimum.”",
+          "problem": "This statement is unqualified after an argument that guarantees only eligibility under noise. The modified compulsory rule need not retain standalone optimality when replies are noisy.",
+          "action": "Write “With perfect replies, the construction selects a compulsory optimum compatible with the joint optimum. An arbitrary compulsory optimum chosen separately need not have this property.” Keep the noisy guarantee explicitly limited to eligibility."
+        },
+        {
+          "location": "“For the lower bound, group the labels into two of type $A$ and $n=K-2$ of type $B$.”",
+          "problem": "The construction initially appears to cover the theorem’s entire parameter range. For $K=3$, the stated attainable paid ceiling $1/2+1/n$ exceeds unit success. The qualification about large $n$ and small $\\eta$ comes too late.",
+          "action": "Move the large-$n$, small-$\\eta$ qualification to the opening of the construction. Indicate where the remaining parameter regimes are handled, after verifying their coverage in the extended proof."
+        },
+        {
+          "location": "“Shared observations create a tradeoff between group-average free successes $a$ and $c$ along $a+c=2x$.”",
+          "problem": "The subsequent lower bound requires an inequality valid for every free rule. Describing an attainable face alone leaves that implication unstated. The paid ceilings also need to be identified as group-average bounds because an individual label can receive preferential treatment.",
+          "action": "State that every free rule satisfies $a+c\\le 2x$ and describe the attainable portion of the equality boundary. Identify the paid ceilings as simultaneous bounds on group-average success. Replace “must then be used half the time” with “must then be used at least half the time” to distinguish necessity from attainment."
+        }
+      ]
+    },
+    "outlook": {
+      "target": "outlook",
+      "verdict": "PASS",
+      "takeaway": "A prospective study could test for savings at comparable quality, while a theoretical criterion could guide the choice of a reusable question lottery before the purchase budget is known.",
+      "flow": {
+        "assessment": "The transition from “paired successes” to “A complementary theoretical problem” moves from testing savings to selecting a reusable lottery. The reader has to infer that both proposals concern what can safely be fixed before deployment.",
+        "improvement": "Make that connection explicit by opening the second paragraph with “A related design problem is which full-access question lottery to commit to before the purchase budget is known.” Then explain how a criterion for refitting both decision rules under a restricted measurement menu could distinguish tied compulsory solutions."
+      },
+      "edits": []
+    },
+    "reproducibility": {
+      "target": "reproducibility",
+      "verdict": "REVISE",
+      "takeaway": "The retrospective studies show little benefit from changing the image question after refitting and no paired wearable successes from which to estimate savings at comparable quality.",
+      "flow": {
+        "assessment": "The transition from “Both studies simulated requests retrospectively” to “Data sources” makes clear what each request reveals. The transition from “The archived image split” to the resplitting procedure assumes the reader can reconstruct the archive and its original assignments.",
+        "improvement": "Explain how the image cohort, frozen predictions and original assignments were obtained before describing the reversal and resplits. Preserve the progression from development fitting to batch adjustment and held-out scoring because it distinguishes policy selection from evaluation."
+      },
+      "edits": [
+        {
+          "location": "Data sources, “49,000 deduplicated images” and “the frozen zero-shot CLIP prediction”",
+          "problem": "The image cohort and free predictions are inputs to every policy comparison. This passage does not identify how duplicates were defined and removed, how the retained images were matched to human labels, or which CLIP configuration produced the predictions. Input digest checks alone do not explain how to reconstruct these inputs.",
+          "action": "Identify the source cohort, exclusion and duplicate-retention rules, label-matching procedure and provenance of the frozen predictions. Specify the CLIP checkpoint, image preprocessing, class prompts and superclass restriction procedure, or point to a verified description of the archived inputs. Distinguish inherited processing from checks performed for this study."
+        },
+        {
+          "location": "Preprocessing, “The archived image split” and “the protocol seed”",
+          "problem": "Balanced class counts do not determine the original assignments. The resplit recipe also leaves the protocol seed and initial image order within each stratum unspecified. Different assignments could change the reported split-level wins and losses.",
+          "action": "Give the original assignment rule or identify a reproducible source for the assignments. Supply the verified protocol seed and the ordering of image identifiers within each stratum before permutation. Clarify whether each resplit starts from that same ordering."
+        },
+        {
+          "location": "Policy fitting, “finally the smallest mask index”",
+          "problem": "The tie rule depends on a mask index whose encoding is undefined. The image convention fixes the outside category, but the activity convention does not specify which representative of each complementary pair is retained. Implementations can therefore select different tied questions with different held-out performance.",
+          "action": "Define the reply-to-bit ordering, the representative retained for each activity partition and the integer ordering used to break ties in both studies. Verify these conventions against the implementation used for evaluation."
+        }
+      ]
+    },
+    "theory": {
+      "target": "theory",
+      "verdict": "PASS",
+      "takeaway": "With perfect replies, a suitable compulsory question lottery preserves the optimal purchase rate, while requiring near-optimal standalone decisions can substantially increase that rate, and reply noise can make fixed reuse more costly than thinning.",
+      "flow": {
+        "assessment": "The transition from “The coupling constructs a suitable compulsory lottery” to “limiting that allocation” clearly motivates the second theorem by distinguishing reuse of questions from restrictions on decisions. The later transition at “A three-label example isolates a different effect of noise” leaves the reader to infer which effect the example will isolate until the final calculation.",
+        "improvement": "Preserve the bridge between the theorems. Introduce the final example more explicitly with “The next example shows how reply noise can make fixed reuse more costly than thinning, even when both deployed decoders can be refitted.” This gives the eligibility calculation a clear purpose."
+      },
+      "edits": []
+    }
+  }
+}
