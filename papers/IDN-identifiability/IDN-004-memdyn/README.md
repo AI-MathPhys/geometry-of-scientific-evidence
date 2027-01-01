@@ -1,5 +1,7 @@
 # GSE-IDN-004 · MemDyn
 
+**Verification** · [Human-verified](https://doi.org/10.5281/zenodo.25553088) for the linked preprint. Later edits have a separate review record.
+
 [**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · References in `main.tex` · [Build instructions](../../../tools/README.md#editing-a-manuscript)
 
 [**Read the PDF**](paper/main.pdf) · [IDN series](../) · [All papers](../../) · [Source document](https://github.com/AI-MathPhys/MemDyn/blob/514ff419c58018c9862cde6e39a63e25869184ab/manuscript/MemDyn_manuscript.pdf) · [Project](https://github.com/AI-MathPhys/MemDyn/tree/514ff419c58018c9862cde6e39a63e25869184ab) · [Zenodo record](https://doi.org/10.5281/zenodo.25553088)

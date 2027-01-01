@@ -1,5 +1,7 @@
 # When Is Graph Context Worth Acquiring?
 
+**Verification** · Unverified
+
 **GSE-OBS-002 · Proposed study**
 
 [Probabilistic representations and measurement](../) · [Catalogue](../../README.md) · [Shared tests](../../../programme/Evaluation.md) · [Provenance](provenance.json) · [Human review](review/human.md)

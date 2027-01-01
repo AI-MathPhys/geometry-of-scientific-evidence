@@ -1,5 +1,7 @@
 # Discover What Matters
 
+**Verification** · Unverified
+
 [**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../tools/README.md#editing-a-manuscript)
 
 *Decision-Directed Mechanism Discovery in M-Open Worlds*

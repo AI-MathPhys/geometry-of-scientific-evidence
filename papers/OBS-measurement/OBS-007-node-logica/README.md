@@ -1,5 +1,7 @@
 # GSE-OBS-007 · Node-LogiCA
 
+**Verification** · Unverified
+
 [**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../tools/README.md#editing-a-manuscript)
 
 [**Read the PDF**](paper/main.pdf) · [OBS series](../) · [All papers](../../) · [Source document](https://github.com/AI-SysBio/Node-LogiCA/blob/8df72e9aede20d07f223345a08085d5f3a7dd126/manuscript/Node_LogiCA_manuscript.pdf) · [Project](https://github.com/AI-SysBio/Node-LogiCA/tree/8df72e9aede20d07f223345a08085d5f3a7dd126)

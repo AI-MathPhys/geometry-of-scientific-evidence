@@ -1,5 +1,7 @@
 # Which Conditional Errors Change the Next Experiment?
 
+**Verification** · Unverified
+
 **GSE-FND-001 · Proposed study**
 
 [Operational foundations of scientific evidence](../) · [Catalogue](../../README.md) · [Shared tests](../../../programme/Evaluation.md) · [Provenance](provenance.json) · [Human review](review/human.md)
@@ -99,8 +101,10 @@ In the example the marginal constraints leave one degree of freedom. Measuring t
 
 ## Related studies and evidence
 
+[GSE-FND-003](../FND-003-predictive-distinctions/) asks which predictive differences a measurement budget can reveal when the laws are known. Here the audit must first learn which law can be trusted.
+
 [GSE-OBS-001](../../OBS-measurement/OBS-001-reference-data/) · [GSE-COH-001](../../COH-consistency/COH-001-sparse-audits/) · [BED-001](../../BED-experimental-design/BED-001-dag-cert/)
 
-[LogiCA · GSE-OBS-003](../../OBS-measurement/OBS-003-logica/) · [POMA · GSE-OBS-004](../../OBS-measurement/OBS-004-poma/) · [Hodge-MLM · GSE-COH-004](../../COH-consistency/COH-004-hodge-mlm/) · [Calibrated-LogiCA · GSE-OBS-006](../../OBS-measurement/OBS-006-calibrated-logica/) · [Grand Tensor Theory · GSE-FND-002](../FND-002-grand-tensor-theory/) · [Thermal chamber](https://github.com/AI-MathPhys/thermal-chamber-bench/tree/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7)
+[LogiCA · GSE-OBS-003](../../OBS-measurement/OBS-003-logica/) · [POMA · GSE-OBS-004](../../OBS-measurement/OBS-004-poma/) · [Hodge-MLM · GSE-COH-004](../../COH-consistency/COH-004-hodge-mlm/) · [Calibrated-LogiCA · GSE-OBS-006](../../OBS-measurement/OBS-006-calibrated-logica/) · [Grand Tensor Theory](https://github.com/AI-MathPhys/grand-tensor-theory) · [Thermal chamber](https://github.com/AI-MathPhys/thermal-chamber-bench/tree/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7)
 
 [Reproduction instructions](verification/README.md) cover the finite example. The broader research claims remain open. See the [source map](../../../SOURCES.md) for prior work.

@@ -2,7 +2,7 @@
 
 [Programme](../README.md) · [Research catalogue](../papers/) · [Source map](../SOURCES.md) · [Registry](../registry.json)
 
-Find the manuscripts and proposals in the [six research series](../papers/). Each paper ID below opens the local copy and its publication history. The source links identify the project revisions used in the research plans. The thermal chamber is shared infrastructure. Some repositories require private access.
+Find the manuscripts and proposals in the [six research series](../papers/). Each paper ID below opens the local copy and its publication history. The source links identify the project revisions used in the research plans. Grand Tensor Theory provides the predictive framework. The thermal chamber is shared infrastructure. Some repositories require private access.
 
 ## LogiCA and its variants
 
@@ -134,8 +134,8 @@ The shared simulator has priced instruments and an archive format. Distinguish b
 
 ### Grand Tensor Theory
 
-[GSE-FND-002](../papers/FND-foundations/FND-002-grand-tensor-theory/) · [PDF](../papers/FND-foundations/FND-002-grand-tensor-theory/paper/main.pdf) · [AI-MathPhys/grand-tensor-theory](https://github.com/AI-MathPhys/grand-tensor-theory) · Public · [Source b14174b](https://github.com/AI-MathPhys/grand-tensor-theory/tree/b14174beb8a816555fc8d4aa868ce5ef07882686)
+[AI-MathPhys/grand-tensor-theory](https://github.com/AI-MathPhys/grand-tensor-theory) · Public · [Source b14174b](https://github.com/AI-MathPhys/grand-tensor-theory/tree/b14174beb8a816555fc8d4aa868ce5ef07882686)
 
-Predictive equivalence, record storage and the two-window intervention example supply tests for the programme’s operational definitions.
+The [definition of predictive equivalence](https://github.com/AI-MathPhys/grand-tensor-theory/tree/b14174beb8a816555fc8d4aa868ce5ef07882686#which-differences-between-histories-matter) and the [two-window intervention example](https://github.com/AI-MathPhys/grand-tensor-theory/tree/b14174beb8a816555fc8d4aa868ce5ef07882686/papers/OPR-operational-reconstruction/OPR-010-intervention-rankings/) provide background for the foundations series. The monograph remains a reference in its own programme.
 
-[GSE-FND-001](../papers/FND-foundations/FND-001-conditional-errors/)
+[GSE-FND-001](../papers/FND-foundations/FND-001-conditional-errors/) · [GSE-FND-003](../papers/FND-foundations/FND-003-predictive-distinctions/)

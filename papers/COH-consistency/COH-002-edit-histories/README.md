@@ -1,5 +1,7 @@
 # When Do Different Edit Histories Describe the Same Evidence?
 
+**Verification** · Unverified
+
 **GSE-COH-002 · Proposed study**
 
 [Geometry and consistency of conditional predictions](../) · [Catalogue](../../README.md) · [Shared tests](../../../programme/Evaluation.md) · [Provenance](provenance.json) · [Human review](review/human.md)

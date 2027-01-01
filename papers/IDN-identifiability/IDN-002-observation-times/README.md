@@ -1,5 +1,7 @@
 # Which Observation Times Preserve the Value of an Intervention?
 
+**Verification** · Unverified
+
 **GSE-IDN-002 · Proposed study**
 
 [Identifiability, mechanisms and interventions](../) · [Catalogue](../../README.md) · [Shared tests](../../../programme/Evaluation.md) · [Provenance](provenance.json) · [Human review](review/human.md)

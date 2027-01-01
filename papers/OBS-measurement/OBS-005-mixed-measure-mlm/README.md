@@ -1,5 +1,7 @@
 # GSE-OBS-005 · Mixed-Measure MLM
 
+**Verification** · Unverified
+
 [**Read the proposal**](paper/proposal.md) · [OBS series](../) · [All papers](../../) · [Source document](https://github.com/AI-MathPhys/mixed-measure-mlm/blob/089649ca72247a749e059b39f64a8687e29c2d7f/docs/RESEARCH_PROPOSAL.md) · [Project](https://github.com/AI-MathPhys/mixed-measure-mlm/tree/089649ca72247a749e059b39f64a8687e29c2d7f)
 
 ## Measure-Invariant Masked Probabilistic Modeling for Heterogeneous Discrete–Continuous Scientific Data

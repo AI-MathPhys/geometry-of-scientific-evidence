@@ -1,0 +1,152 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,microtype,fancyhdr}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={From Grand Tensor Theory to Scientific Evidence}]{hyperref}
+\definecolor{ink}{HTML}{14354A}
+\definecolor{sea}{HTML}{006E69}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{sea}GSE-FND-003 \quad / \quad FOUNDATIONS}
+\fancyhead[R]{\small\sffamily\color{ink}The Geometry of Scientific Evidence}
+\fancyfoot[L]{\small\sffamily\color{sea}Working draft \quad / \quad Human review pending}
+\fancyfoot[R]{\small\sffamily\color{ink}\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\sectiontitle}[1]{\par\vspace{5pt}{\color{ink}\sffamily\large\bfseries #1\par}\nopagebreak}
+\newcommand{\pageheading}[1]{{\color{ink}\LARGE\bfseries #1\par}\vspace{5pt}}
+\newcommand{\contrast}{\Delta_B}
+\newcommand{\fixed}{\mathrm{fix}}
+\newcommand{\adaptive}{\mathrm{ad}}
+\raggedbottom
+\begin{document}
+
+{\color{ink}\huge\bfseries From Grand Tensor Theory to\\[3pt]Scientific Evidence\par}
+{\color{sea}\large\itshape Which predictive distinctions survive a measurement budget?\par}
+\vspace{6pt}
+\textbf{Abstract.}
+Two laboratory histories can imply different laws for future records and still agree on the value difference between every affordable pair of experiments. We study this gap for binary decisions with a common law of sensor readings. For each pair of histories, if an adaptive comparison changes, some panel fixed in advance also detects a change at the same budget. The size of the disagreement behaves differently. In a family with a hidden choice of sensor, the largest discrepancy under fixed panels tends to zero while an adaptive experiment retains a discrepancy of one. We give a four-sensor example and identify when the discrepancy determines the regret of discarding history.
+
+\sectiontitle{1 \quad What would a scientist lose by merging two histories?}
+
+A technician can keep a machine's entire service history or record only the setting needed to interpret its sensors. Suppose a stamp printed after the next trial reveals the service depot. The stamp makes the two histories distinguishable even if the depot has no bearing on the prediction the technician must make before the trial ends.
+
+The operational starting point of Grand Tensor Theory (GTT) is the family of future record laws $G_h(\cdot\mid e)$ for a history $h$ and an allowed experiment $e$ \cite{gtt}. In a finite model, predictive equivalence means equality of these laws for every $e$. To turn a prediction into evidence for a choice, specify what can be measured, what must be decided, and what the outcomes are worth.
+
+For a fixed question and budget $B$, let $\Pi_B$ be a common finite set of plans. Each plan specifies any measurements, the terminal action and a stopping rule. With net payoff $u_\pi$ on its terminal record $z$, write
+\[
+ V_h(\pi)=\sum_z u_\pi(z)G_h(z\mid\pi),\qquad
+ d_h(\pi)=V_h(\pi)-V_h(\pi_0)
+\]
+for a common reference plan $\pi_0$. The evidence needed for all comparisons is the vector $d_h$. It determines both the ordering of plans and the loss from taking a particular action. A single optimal value need not determine either.
+
+\textbf{Two directions.} If the payoff maps agree across histories, predictive equivalence implies equality of $d_h$. Conversely, suppose every experiment can be paired with every event payment $\mathbf 1_A(z)$ and a cost-matched zero-payment reference. Each comparison then recovers $G_h(A\mid e)$. This converse requires a sufficiently rich family of questions. The following pages restrict the scientist to a single prediction task.
+
+\newpage
+\pageheading{2 \quad What a measurement budget preserves}
+
+Let $X=(X_1,\ldots,X_n)$ be a finite vector of readings. The histories $h$ and $h'$ give $X$ the same law $\mu$. They may disagree about a terminal label $Y\in\{-1,+1\}$ given $X$. Readings reveal coordinates of a pre-existing vector without changing the label. The scientist can inspect up to $B$ coordinates, then predict $Y$. A correct prediction pays one. A common cost function may charge for the sequence of queries and readings, independently of the final prediction.
+
+A fixed design chooses the panel before seeing the readings. An adaptive design chooses each next coordinate as a function of previous readings and can stop early. Both classes include every sign prediction on their terminal observations. Write $T$ for a measurement tree and $L_T$ for its terminal observation, including which queries were made. Set
+\[
+ D(x)=\E_h[Y\mid X=x]-\E_{h'}[Y\mid X=x].
+\]
+For either design class define its largest change in the value of a comparison by
+\[
+ \contrast=\max_{\pi,\rho\in\Pi_B}
+ \big|(V_h(\pi)-V_h(\rho))-(V_{h'}(\pi)-V_{h'}(\rho))\big|.
+\]
+
+\sectiontitle{The comparison formula}
+
+\textbf{Proposition 1.} For each of the two design classes,
+\[
+ \boxed{\displaystyle \contrast=\max_T\E_\mu\left|\E_\mu[D(X)\mid L_T]\right|.}
+\]
+In particular, $\Delta_B^{\adaptive}=0$ if and only if $\Delta_B^{\fixed}=0$.
+
+\textit{Proof.}
+The rule $a(L_T)\in\{-1,+1\}$ earns $(1+aY)/2$ before costs. A fixed tree has the same distribution of costs under both histories. Its change in value is therefore
+\[
+ V_h(T,a)-V_{h'}(T,a)=\tfrac12 \E_\mu\!\left[a(L_T)\E_\mu[D\mid L_T]\right].
+\]
+Choose the sign of the conditional mean on each leaf, breaking zero ties arbitrarily. Negating every sign gives the opposite change. The range across all plans is twice the largest absolute change, which proves the formula. Independent randomization mixes deterministic plan values and cannot enlarge this range.
+
+If every fixed panel of size at most $B$ gives zero, then $\E_\mu[D\mid X_S]=0$ almost surely for every such coordinate set $S$. Each positive-probability leaf of a deterministic adaptive tree fixes exactly the readings on its path. Its event is a cell of one of these panels, so its conditional mean is also zero. Fixed panels are available to the adaptive scientist, which proves the converse. \hfill$\square$
+
+\textbf{Interpretation.} The zero test ranges over \emph{all} allowed panels. It gives no guarantee that a single arbitrarily chosen panel suffices. A small positive tolerance leads to a different question.
+
+\newpage
+\pageheading{3 \quad A switch and four readings}
+
+Take four independent fair signs $R,S,X_-,X_+$. The switch $S$ tells the scientist which of the last two readings to use. The orientation $R$ tells the scientist whether to reverse that reading. In history $h_b$, with $b\in\{-1,+1\}$,
+\[
+ \Pr_{h_b}(Y=b R X_S\mid R,S,X_-,X_+)=\tfrac34 .
+\]
+The other sign has probability $1/4$. Thus $D=R X_S$ when comparing $h_+$ to $h_-$. A separate depot stamp revealed after prediction can distinguish two copies of $h_+$ without changing any plan value. This is one way the GTT predictive state can remain finer than the comparison record at every budget.
+
+\sectiontitle{Where adaptation first matters}
+
+One reading leaves the conditional mean of $D$ zero. With two readings, observing $R$ and $X_-$ gives $R X_-/2$. No two-reading leaf can have a larger absolute mean. A three-reading adaptive plan first reads $R$ and $S$, then takes $X_S$. This determines $D$.
+
+A fixed panel of three omitting $R$ has zero signal. With $R,S$ and one candidate reading, it sees the relevant candidate half the time. With $R$ and both candidates, the mean is $R(X_-+X_+)/2$, whose absolute value averages to $1/2$. These cases exhaust the possibilities up to symmetry.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+& \multicolumn{2}{c}{Comparison discrepancy} & \multicolumn{2}{c}{Regret after merging}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Budget $B$ & Fixed & Adaptive & Fixed & Adaptive\\
+\midrule
+0 or 1 & 0 & 0 & 0 & 0\\
+2 & $1/2$ & $1/2$ & $1/8$ & $1/8$\\
+3 & $1/2$ & $1$ & $1/8$ & $1/4$\\
+4 & $1$ & $1$ & $1/4$ & $1/4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\sectiontitle{What does a mistaken merge cost?}
+
+Here queries are free up to the cap. For either design class and either known history the best accuracy is $1/2+\contrast/4$, since the two conditional label means are $D/2$ and $-D/2$. Once the history is discarded, one common plan must serve both histories. Every common plan averages exactly $1/2$ accuracy across the two, and a constant prediction attains $1/2$ in each. The smallest worst-case regret is consequently $\contrast/4$.
+
+At budget three, both histories assign the best adaptive plan a value of $3/4$. Their optimal predictions are opposite on every fully informative leaf. Keeping only the best value loses a quarter of a point in worst-case accuracy.
+
+\newpage
+\pageheading{4 \quad How large can the gap become?}
+
+Replace the switch by $k\geq 1$ independent fair bits encoding a uniform address $S$ in $\{1,\ldots,m\}$, with $m=2^k$. There are $m$ independent fair readings $X_i$, independent of the address and the fair orientation $R$. Keep the same rule for $Y$ and allow $B=k+2$ readings.
+
+\textbf{Proposition 2.} In this family,
+\[
+ \Delta^{\adaptive}_{k+2}=1,\qquad
+ \frac{k+1-\lceil\log_2(k+1)\rceil}{2^k}
+ \ \leq\ \Delta^{\fixed}_{k+2}\ \leq\ \frac{k+1}{2^k}.
+\]
+\textit{Proof.} Reading $R$, the address and the indicated coordinate recovers $D$, whose magnitude is one. A fixed panel omitting $R$ gives zero. Otherwise, suppose it reads $s$ address bits and $r\leq k+1-s$ candidates. The address bits partition the candidates into $2^s$ equally sized groups. Write $A_j$ for the selected candidates in group $j$. Averaging over the unobserved address bits and then over groups gives
+\[
+ \E_\mu|\E_\mu[D\mid L_{\rm panel}]|
+ =\frac1m\sum_{j=1}^{2^s}\E\left|\sum_{i\in A_j}X_i\right|
+ \leq\frac{r}{m}.
+\]
+Choose $s=\lceil\log_2(k+1)\rceil$ and put one candidate in each of $k+1-s$ distinct groups. Each occupied group contributes one, proving the lower bound. \hfill$\square$
+
+\sectiontitle{Scope and next test}
+
+This analysis takes the predictive laws as given. In the tradition of comparing experiments by their consequences for decisions \cite{blackwell}, we specify the question before compressing a record. Work on decisional states studies when a payoff leads to the same decision \cite{brodu}. Here we preserve all value differences and use a bounded decision tree \cite{trees} to model access. The example concerns which sensor may be read next. It makes no claim about the memory cost of answering a later query.
+
+The common reading law is essential to the cost cancellation. If histories also change instrument availability or prices, retain those costs in the comparison. The regret identity further uses opposite conditional means and free queries. A next test is to bound the cost of merging under small changes of the reading law.
+
+{\small\setlength{\parskip}{1pt}
+\renewcommand{\refname}{\normalsize\color{ink}\sffamily References}
+\bibliographystyle{unsrt}
+\bibliography{references}
+}
+
+{\footnotesize\color{sea}\textbf{Draft status.} Codex prepared this mathematical draft and its finite checks. Authorship, novelty and independent human verification remain open.}
+\end{document}

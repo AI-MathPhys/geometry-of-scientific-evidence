@@ -1,5 +1,7 @@
 # GSE-COH-006 · Diff-LogiCA
 
+**Verification** · Unverified
+
 [**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../tools/README.md#editing-a-manuscript)
 
 [**Read the PDF**](paper/main.pdf) · [COH series](../) · [All papers](../../) · [Source document](https://github.com/Aurelien-Pelissier/logica-diff-latex/blob/a7abe8709931eb364f98eda7cabad17c1c171e2c/main.pdf) · [Project](https://github.com/AI-SysBio/Diff-LogiCA/tree/51764fe172c759db9bfc39b896f303d5047e9990)

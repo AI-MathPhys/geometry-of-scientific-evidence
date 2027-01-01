@@ -12,11 +12,11 @@ The programme asks what must survive when observations become a model and a mode
 
 ## Research programme
 
-[All 30 papers and proposals](papers/) · 16 works with [editable LaTeX projects](tools/README.md#editing-a-manuscript) and PDFs, plus 14 proposals. Each work has one permanent ID, including earlier publications.
+[All 30 papers and proposals](papers/) · 16 manuscripts with [editable LaTeX projects](tools/README.md#editing-a-manuscript) and PDFs, plus 14 proposals. Each work has one permanent ID, including earlier publications.
 
 | Series | Research area | Existing foundations |
 | --- | --- | --- |
-| [**FND**](papers/FND-foundations/) | Operational foundations of scientific evidence | [GSE-FND-002](papers/FND-foundations/FND-002-grand-tensor-theory/) · Grand Tensor Theory<br>[Decision theory and information theory](programme/Foundations.md) |
+| [**FND**](papers/FND-foundations/) | Operational foundations of scientific evidence | [Grand Tensor Theory](https://github.com/AI-MathPhys/grand-tensor-theory)<br>[GSE-FND-003](papers/FND-foundations/FND-003-predictive-distinctions/) · From prediction to scientific evidence<br>[Decision theory and information theory](programme/Foundations.md) |
 | [**OBS**](papers/OBS-measurement/) | Probabilistic representations and measurement | [GSE-OBS-003](papers/OBS-measurement/OBS-003-logica/) · LogiCA<br>[GSE-OBS-004](papers/OBS-measurement/OBS-004-poma/) · POMA<br>[GSE-OBS-005](papers/OBS-measurement/OBS-005-mixed-measure-mlm/) · Mixed-Measure MLM<br>[GSE-OBS-006](papers/OBS-measurement/OBS-006-calibrated-logica/) · Calibrated-LogiCA<br>[GSE-OBS-007](papers/OBS-measurement/OBS-007-node-logica/) · Node-LogiCA |
 | [**COH**](papers/COH-consistency/) | Geometry and consistency of conditional predictions | [GSE-COH-004](papers/COH-consistency/COH-004-hodge-mlm/) · Hodge-MLM<br>[GSE-COH-005](papers/COH-consistency/COH-005-logica-indel/) · LogiCA-Indel<br>[GSE-COH-006](papers/COH-consistency/COH-006-diff-logica/) · Diff-LogiCA |
 | [**IDN**](papers/IDN-identifiability/) | Identifiability, mechanisms and interventions | [GSE-IDN-003](papers/IDN-identifiability/IDN-003-causal-tin/) · Causal-TIN<br>[GSE-IDN-004](papers/IDN-identifiability/IDN-004-memdyn/) · MemDyn<br>[GSE-IDN-006](papers/IDN-identifiability/IDN-006-differentiable-renewal-networks/) · Differentiable Renewal Networks<br>[GSE-IDN-007](papers/IDN-identifiability/IDN-007-clockcert/) · ClockCert |
@@ -41,7 +41,7 @@ All three probability models are internally consistent. The first and third even
 
 ## From predictive histories to scientific decisions
 
-[Grand Tensor Theory](papers/FND-foundations/FND-002-grand-tensor-theory/) groups histories by what future experiments can distinguish. Here we ask which of those distinctions matter for a question $q$, given the evidence $h$ and budget $B$. A plan $\pi$ can include a measurement, a response to its outcome and a stopping decision. Write $V_m(\pi)$ for the expected net value of that plan in world $m$.
+[Grand Tensor Theory](https://github.com/AI-MathPhys/grand-tensor-theory) groups histories by what future experiments can distinguish. Here we ask which of those distinctions matter for a question $q$, given the evidence $h$ and budget $B$. A plan $\pi$ can include a measurement, a response to its outcome and a stopping decision. Write $V_m(\pi)$ for the expected net value of that plan in world $m$.
 
 Pick one feasible reference plan $\pi_0$. Each world still consistent with the evidence supplies one vector of comparisons. Together they form the set
 
@@ -52,6 +52,8 @@ $$
 $$
 
 A tie between two plans defines a boundary in this space. If the possible comparisons all lie on one side of it, a scientist may know which plan is better while remaining uncertain about both outcomes. The [foundations note](programme/Foundations.md) explains when preserving comparisons recovers the predictive equivalence of the Grand Tensor and when a smaller record suffices.
+
+In [From Grand Tensor Theory to Scientific Evidence](papers/FND-foundations/FND-003-predictive-distinctions/), a switch tells a scientist which sensor to read next. With three readings the choice of sensor doubles the largest change in a comparison relative to a fixed panel. The [exact calculation](papers/FND-foundations/FND-003-predictive-distinctions/verification/) checks all five budgets.
 
 **Open objective.** Find the least costly record that preserves the relevant comparisons across a family of future questions. Determine which gaps can be closed by querying a model, which require independent measurements and which cannot be resolved with the available interventions.
 
@@ -64,6 +66,19 @@ A tie between two plans defines a boundary in this space. If the possible compar
 **When do forecasts hide mechanisms?** [Causal-TIN](papers/IDN-identifiability/IDN-003-causal-tin/) separates predictive dependence from intervention response. [MemDyn](papers/IDN-identifiability/IDN-004-memdyn/) studies how memory and interaction strength can lead to similar observations. [Differentiable Renewal Networks](papers/IDN-identifiability/IDN-006-differentiable-renewal-networks/) distinguishes preserving a trajectory from preserving its parameter sensitivity. [The observation-time study](papers/IDN-identifiability/IDN-002-observation-times/) asks which of those distinctions a decision requires.
 
 **What is worth measuring again?** [Phenotype-LogiCA](papers/TRN-transfer/TRN-002-phenotype-logica/) and [AbRank](papers/TRN-transfer/TRN-003-abrank/) motivate tests across changed objectives and measurement formats. [GSE-TRN-001](papers/TRN-transfer/TRN-001-ranking-transfer/) investigates what the old ranking still determines. [BED-005](papers/BED-experimental-design/BED-005-cert-memory/) asks how much later verification a stored record saves. [BED-006](papers/BED-experimental-design/BED-006-objective-discovery/) asks which new question repays its cost.
+
+## Human-verified preprints
+
+The programme maintainer designates the six linked preprints as **Human-verified**. The label applies to the deposit shown here. All other [catalogue entries](papers/) are **Unverified**. Review of a later draft is recorded separately.
+
+| Paper ID | Work | Preprint | Verification |
+| --- | --- | --- | --- |
+| [GSE-OBS-003](papers/OBS-measurement/OBS-003-logica/) | LogiCA | [arXiv 2606.18703v2](https://arxiv.org/abs/2606.18703v2) | [Human-verified](https://arxiv.org/abs/2606.18703v2) |
+| [GSE-OBS-004](papers/OBS-measurement/OBS-004-poma/) | POMA | [arXiv 2611.40569v2](https://arxiv.org/abs/2611.40569v2) | [Human-verified](https://arxiv.org/abs/2611.40569v2) |
+| [GSE-IDN-004](papers/IDN-identifiability/IDN-004-memdyn/) | MemDyn | [Zenodo 25553088](https://doi.org/10.5281/zenodo.25553088) | [Human-verified](https://doi.org/10.5281/zenodo.25553088) |
+| [GSE-IDN-006](papers/IDN-identifiability/IDN-006-differentiable-renewal-networks/) | Differentiable Renewal Networks | [arXiv 2612.16195v1](https://arxiv.org/abs/2612.16195v1) | [Human-verified](https://arxiv.org/abs/2612.16195v1) |
+| [BED-001](papers/BED-experimental-design/BED-001-dag-cert/) | DAG-Cert | [arXiv 2612.02877v1](https://arxiv.org/abs/2612.02877v1) | [Human-verified](https://arxiv.org/abs/2612.02877v1) |
+| [GSE-TRN-003](papers/TRN-transfer/TRN-003-abrank/) | AbRank | [Zenodo 25510667](https://doi.org/10.5281/zenodo.25510667) | [Human-verified](https://doi.org/10.5281/zenodo.25510667) |
 
 ## Research and verification
 

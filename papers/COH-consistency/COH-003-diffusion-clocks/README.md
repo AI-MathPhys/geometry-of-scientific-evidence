@@ -1,5 +1,7 @@
 # What Does the Diffusion Clock Tell the Decision Maker?
 
+**Verification** · Unverified
+
 **GSE-COH-003 · Proposed study**
 
 [Geometry and consistency of conditional predictions](../) · [Catalogue](../../README.md) · [Shared tests](../../../programme/Evaluation.md) · [Provenance](provenance.json) · [Human review](review/human.md)

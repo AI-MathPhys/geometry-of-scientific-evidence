@@ -1,5 +1,7 @@
 # Objective Discovery
 
+**Verification** · Unverified
+
 *Predicting the Value of a Scientific Question* · proposed subtitle
 
 [BED series](../) · [All studies](../../README.md) · **BED-006** · [Programme, p. 10](../../../draft_notes/Research_Programme.pdf#page=10) · [LaTeX passage](../../../draft_notes/Research_Programme.tex#L359-L378) · [Closest comparison](../../../draft_notes/Research_Programme.tex#L175-L177)

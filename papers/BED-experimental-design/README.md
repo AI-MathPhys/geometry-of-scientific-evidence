@@ -14,14 +14,14 @@ Each paper has its own folder in this series. [BED-005](BED-005-cert-memory/) an
 
 Each ID belongs to one study across revisions. Open a title for the scope, abstract, reference comparisons, linked evidence and questions for the human reviewer. Candidate venues are planning suggestions. PDFs open here. Some code and LaTeX repositories require private access.
 
-| Project | Suggested venue | First task | Starting material | Human review for the next version |
-| --- | --- | --- | --- | --- |
-| [BED-001 · Certify the Decision, Not the Outcome](BED-001-dag-cert/) | ICLR (possible revision) | Reproduce the preprint results | [arXiv:2612.02877v1](https://arxiv.org/abs/2612.02877v1) · [Working PDF](BED-001-dag-cert/paper/main.pdf) · [LaTeX](BED-001-dag-cert/paper/tex/main.tex) · [Code](https://github.com/AI-MathPhys/dag-cert/tree/4ad9933337e2e5cfbd36c0c409bff8edc76a751b) | [Pending](BED-001-dag-cert/review/human.md) |
-| [BED-002 · The Cost of Reusing Questions Under Selective Measurement](BED-002-bayesian-calibration/) | NeurIPS / ICLR | Evaluate the unified theory and its empirical limits | [PDF](BED-002-bayesian-calibration/candidates/unified-9f48b28390fc2433/main.pdf) · [LaTeX](BED-002-bayesian-calibration/paper/tex/main.tex) · [Research archive](BED-002-bayesian-calibration/research-archive/) | [Pending](BED-002-bayesian-calibration/review/unified-human.md) |
-| [BED-003 · Discover What Matters](BED-003-discovery-cert/) | ICML | Audit the working manuscript | [PDF](BED-003-discovery-cert/paper/main.pdf) · [LaTeX](BED-003-discovery-cert/paper/tex/main.tex) · [Code](https://github.com/AI-MathPhys/discovery-cert/tree/ea9c10e513759b7e5d63c13951c8b24877b3b85b) | [Pending](BED-003-discovery-cert/review/human.md) |
-| [BED-004 · Certify the Policy, Not the Trajectory](BED-004-policy-cert/) | ICML | Audit the working manuscript | [PDF](BED-004-policy-cert/paper/main.pdf) · [LaTeX](BED-004-policy-cert/paper/tex/main.tex) · [Code](https://github.com/AI-MathPhys/policy-cert/tree/263e12f07279b4ac96b4a80ff1730c92abeb421e) | [Pending](BED-004-policy-cert/review/human.md) |
-| [BED-005 · Remember What Matters](BED-005-cert-memory/) | NeurIPS | Plan the archive study | [Proposal, p. 9](../../draft_notes/Research_Programme.pdf#page=9) | [Pending](BED-005-cert-memory/review/human.md) |
-| [BED-006 · Objective Discovery](BED-006-objective-discovery/) | ICLR | Design a held-out evaluation | [Proposal, p. 10](../../draft_notes/Research_Programme.pdf#page=10) | [Pending](BED-006-objective-discovery/review/human.md) |
+| Project | Suggested venue | First task | Starting material | Human review for the next version | Verification |
+| --- | --- | --- | --- | --- | --- |
+| [BED-001 · Certify the Decision, Not the Outcome](BED-001-dag-cert/) | ICLR (possible revision) | Reproduce the preprint results | [arXiv:2612.02877v1](https://arxiv.org/abs/2612.02877v1) · [Working PDF](BED-001-dag-cert/paper/main.pdf) · [LaTeX](BED-001-dag-cert/paper/tex/main.tex) · [Code](https://github.com/AI-MathPhys/dag-cert/tree/4ad9933337e2e5cfbd36c0c409bff8edc76a751b) | [Pending](BED-001-dag-cert/review/human.md) | [Human-verified](https://arxiv.org/abs/2612.02877v1) |
+| [BED-002 · The Cost of Reusing Questions Under Selective Measurement](BED-002-bayesian-calibration/) | NeurIPS / ICLR | Evaluate the unified theory and its empirical limits | [PDF](BED-002-bayesian-calibration/candidates/unified-9f48b28390fc2433/main.pdf) · [LaTeX](BED-002-bayesian-calibration/paper/tex/main.tex) · [Research archive](BED-002-bayesian-calibration/research-archive/) | [Pending](BED-002-bayesian-calibration/review/unified-human.md) | Unverified |
+| [BED-003 · Discover What Matters](BED-003-discovery-cert/) | ICML | Audit the working manuscript | [PDF](BED-003-discovery-cert/paper/main.pdf) · [LaTeX](BED-003-discovery-cert/paper/tex/main.tex) · [Code](https://github.com/AI-MathPhys/discovery-cert/tree/ea9c10e513759b7e5d63c13951c8b24877b3b85b) | [Pending](BED-003-discovery-cert/review/human.md) | Unverified |
+| [BED-004 · Certify the Policy, Not the Trajectory](BED-004-policy-cert/) | ICML | Audit the working manuscript | [PDF](BED-004-policy-cert/paper/main.pdf) · [LaTeX](BED-004-policy-cert/paper/tex/main.tex) · [Code](https://github.com/AI-MathPhys/policy-cert/tree/263e12f07279b4ac96b4a80ff1730c92abeb421e) | [Pending](BED-004-policy-cert/review/human.md) | Unverified |
+| [BED-005 · Remember What Matters](BED-005-cert-memory/) | NeurIPS | Plan the archive study | [Proposal, p. 9](../../draft_notes/Research_Programme.pdf#page=9) | [Pending](BED-005-cert-memory/review/human.md) | Unverified |
+| [BED-006 · Objective Discovery](BED-006-objective-discovery/) | ICLR | Design a held-out evaluation | [Proposal, p. 10](../../draft_notes/Research_Programme.pdf#page=10) | [Pending](BED-006-objective-discovery/review/human.md) | Unverified |
 
 ## Using the records
 
@@ -31,9 +31,9 @@ Use [Paper 3's discovery archive](https://github.com/AI-MathPhys/discovery-cert/
 
 ## Links across the programme
 
-| Paper ID | Work | Read | Status |
-| --- | --- | --- | --- |
-| [GSE-IDN-007](../IDN-identifiability/IDN-007-clockcert/) | ClockCert: Anytime-Valid Certification and Non-Markovian Bridge Design for Discrete Diffusion | [PDF](../IDN-identifiability/IDN-007-clockcert/paper/main.pdf) · [LaTeX](../IDN-identifiability/IDN-007-clockcert/paper/tex/main.tex) | Manuscript |
+| Paper ID | Work | Read | Status | Verification |
+| --- | --- | --- | --- | --- |
+| [GSE-IDN-007](../IDN-identifiability/IDN-007-clockcert/) | ClockCert: Anytime-Valid Certification and Non-Markovian Bridge Design for Discrete Diffusion | [PDF](../IDN-identifiability/IDN-007-clockcert/paper/main.pdf) · [LaTeX](../IDN-identifiability/IDN-007-clockcert/paper/tex/main.tex) | Manuscript | Unverified |
 
 ClockCert asks when a certificate remains valid if the observer chooses when to stop. Compare the history available to the observer with the history available to the policy in BED-004.
 

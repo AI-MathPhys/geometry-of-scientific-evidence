@@ -8,13 +8,13 @@ A warning light and a failure report are stored in separate lists. Recovering th
 
 **Starting test.** Reproduce the three-world audit. Then add a predictor with a large inconsistency on an irrelevant variable and a coherent predictor with an error near the decision boundary. Compare the cost of checking the two policies independently.
 
-**Boundary with [Grand Tensor Theory](FND-002-grand-tensor-theory/).** GTT compares all allowed future records. Here the scientist declares a question, prices and feasible actions. Its [network example](https://github.com/AI-MathPhys/grand-tensor-theory/tree/b14174beb8a816555fc8d4aa868ce5ef07882686/papers/OPR-operational-reconstruction/OPR-010-intervention-rankings/) provides an external test. Keep credit for that example with its original project.
+**From prediction to evidence.** [Grand Tensor Theory](https://github.com/AI-MathPhys/grand-tensor-theory) supplies the definition of predictive equivalence. [GSE-FND-003](FND-003-predictive-distinctions/) studies which distinctions still change the comparison between two affordable plans. Its four-sensor example separates choosing a panel in advance from choosing the next measurement after observing a result.
 
-## Manuscripts and proposals
+## Papers and proposals
 
-| Paper ID | Work | Read | Status |
-| --- | --- | --- | --- |
-| [GSE-FND-002](FND-002-grand-tensor-theory/) | **Grand Tensor Theory** · The Renewal Grand Tensor | [PDF](FND-002-grand-tensor-theory/paper/main.pdf) · [LaTeX](FND-002-grand-tensor-theory/paper/tex/main.tex) | Monograph V163 |
-| [GSE-FND-001](FND-001-conditional-errors/) | Which Conditional Errors Change the Next Experiment? | [Plan](FND-001-conditional-errors/) · [Example](FND-001-conditional-errors/verification/) | Proposal |
+| Paper ID | Work | Read | Status | Verification |
+| --- | --- | --- | --- | --- |
+| [GSE-FND-001](FND-001-conditional-errors/) | Which Conditional Errors Change the Next Experiment? | [Plan](FND-001-conditional-errors/) · [Example](FND-001-conditional-errors/verification/) | Proposal | Unverified |
+| [GSE-FND-003](FND-003-predictive-distinctions/) | From Grand Tensor Theory to Scientific Evidence | [PDF](FND-003-predictive-distinctions/paper/main.pdf) · [LaTeX](FND-003-predictive-distinctions/paper/tex/main.tex) · [Example](FND-003-predictive-distinctions/verification/) | Working draft | Unverified |
 
 Open a paper ID for the research question, sources and version history. A pending review concerns the next revision.

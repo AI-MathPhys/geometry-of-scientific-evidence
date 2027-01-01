@@ -1,5 +1,7 @@
 # When Can an Old Ranking Answer a New Question?
 
+**Verification** · Unverified
+
 **GSE-TRN-001 · Proposed study**
 
 [Evidence transfer, memory and scientific discovery](../) · [Catalogue](../../README.md) · [Shared tests](../../../programme/Evaluation.md) · [Provenance](provenance.json) · [Human review](review/human.md)

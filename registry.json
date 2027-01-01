@@ -43,22 +43,24 @@
         "calibrated-logica",
         "grand-tensor-theory",
         "thermal-chamber-bench"
-      ]
+      ],
+      "verification": "unverified"
     },
     {
-      "id": "GSE-FND-002",
+      "id": "GSE-FND-003",
       "series": "FND",
-      "name": "Grand Tensor Theory",
-      "title": "The Renewal Grand Tensor",
-      "path": "papers/FND-foundations/FND-002-grand-tensor-theory",
-      "status": "Monograph V163",
+      "name": "Grand Tensor Theory and scientific evidence",
+      "title": "From Grand Tensor Theory to Scientific Evidence",
+      "path": "papers/FND-foundations/FND-003-predictive-distinctions",
+      "status": "Working draft",
       "human_review": "pending",
-      "provenance": "papers/FND-foundations/FND-002-grand-tensor-theory/provenance.json",
+      "provenance": "papers/FND-foundations/FND-003-predictive-distinctions/provenance.json",
       "companions": [
         "grand-tensor-theory"
       ],
       "document": "paper/main.pdf",
-      "latex": "paper/tex/main.tex"
+      "latex": "paper/tex/main.tex",
+      "verification": "unverified"
     },
     {
       "id": "GSE-OBS-001",
@@ -74,7 +76,8 @@
         "calibrated-logica",
         "mixed-measure-mlm",
         "POMA"
-      ]
+      ],
+      "verification": "unverified"
     },
     {
       "id": "GSE-OBS-002",
@@ -89,7 +92,8 @@
         "Node-LogiCA",
         "LogiCA",
         "POMA"
-      ]
+      ],
+      "verification": "unverified"
     },
     {
       "id": "GSE-OBS-003",
@@ -105,7 +109,10 @@
       ],
       "reference_url": "https://arxiv.org/abs/2606.18703",
       "document": "paper/main.pdf",
-      "latex": "paper/tex/main.tex"
+      "latex": "paper/tex/main.tex",
+      "verification": "human-verified",
+      "preprint_url": "https://arxiv.org/abs/2606.18703v2",
+      "verification_scope": "Linked preprint only, as designated by the programme maintainer."
     },
     {
       "id": "GSE-OBS-004",
@@ -121,7 +128,10 @@
       ],
       "reference_url": "https://arxiv.org/abs/2611.40569",
       "document": "paper/main.pdf",
-      "latex": "paper/tex/main.tex"
+      "latex": "paper/tex/main.tex",
+      "verification": "human-verified",
+      "preprint_url": "https://arxiv.org/abs/2611.40569v2",
+      "verification_scope": "Linked preprint only, as designated by the programme maintainer."
     },
     {
       "id": "GSE-OBS-005",
@@ -135,7 +145,8 @@
       "companions": [
         "mixed-measure-mlm"
       ],
-      "document": "paper/proposal.md"
+      "document": "paper/proposal.md",
+      "verification": "unverified"
     },
     {
       "id": "GSE-OBS-006",
@@ -149,7 +160,8 @@
       "companions": [
         "calibrated-logica"
       ],
-      "document": "paper/proposal.md"
+      "document": "paper/proposal.md",
+      "verification": "unverified"
     },
     {
       "id": "GSE-OBS-007",
@@ -164,7 +176,8 @@
         "Node-LogiCA"
       ],
       "document": "paper/main.pdf",
-      "latex": "paper/tex/main.tex"
+      "latex": "paper/tex/main.tex",
+      "verification": "unverified"
     },
     {
       "id": "GSE-COH-001",
@@ -179,7 +192,8 @@
         "hodge-mlm",
         "LogiCA",
         "calibrated-logica"
-      ]
+      ],
+      "verification": "unverified"
     },
     {
       "id": "GSE-COH-002",
@@ -194,7 +208,8 @@
         "LogiCA-Indel",
         "hodge-mlm",
         "LogiCA"
-      ]
+      ],
+      "verification": "unverified"
     },
     {
       "id": "GSE-COH-003",
@@ -210,7 +225,8 @@
         "non-markov-diffusion",
         "POMA",
         "hodge-mlm"
-      ]
+      ],
+      "verification": "unverified"
     },
     {
       "id": "GSE-COH-004",
@@ -225,7 +241,8 @@
         "hodge-mlm"
       ],
       "document": "paper/main.pdf",
-      "latex": "paper/tex/main.tex"
+      "latex": "paper/tex/main.tex",
+      "verification": "unverified"
     },
     {
       "id": "GSE-COH-005",
@@ -240,7 +257,8 @@
         "LogiCA-Indel"
       ],
       "document": "paper/main.pdf",
-      "latex": "paper/tex/main.tex"
+      "latex": "paper/tex/main.tex",
+      "verification": "unverified"
     },
     {
       "id": "GSE-COH-006",
@@ -255,7 +273,8 @@
         "Diff-LogiCA"
       ],
       "document": "paper/main.pdf",
-      "latex": "paper/tex/main.tex"
+      "latex": "paper/tex/main.tex",
+      "verification": "unverified"
     },
     {
       "id": "GSE-IDN-001",
@@ -269,7 +288,8 @@
       "companions": [
         "causal-tin",
         "MemDyn"
-      ]
+      ],
+      "verification": "unverified"
     },
     {
       "id": "GSE-IDN-002",
@@ -284,7 +304,8 @@
         "MemDyn",
         "diff-renewal-network",
         "non-markov-diffusion"
-      ]
+      ],
+      "verification": "unverified"
     },
     {
       "id": "GSE-IDN-003",
@@ -298,7 +319,8 @@
       "companions": [
         "causal-tin"
       ],
-      "document": "paper/proposal.md"
+      "document": "paper/proposal.md",
+      "verification": "unverified"
     },
     {
       "id": "GSE-IDN-004",
@@ -314,7 +336,10 @@
       ],
       "reference_url": "https://doi.org/10.5281/zenodo.25553088",
       "document": "paper/main.pdf",
-      "latex": "paper/tex/main.tex"
+      "latex": "paper/tex/main.tex",
+      "verification": "human-verified",
+      "preprint_url": "https://doi.org/10.5281/zenodo.25553088",
+      "verification_scope": "Linked preprint only, as designated by the programme maintainer."
     },
     {
       "id": "GSE-IDN-006",
@@ -330,7 +355,10 @@
       ],
       "reference_url": "https://arxiv.org/abs/2612.16195",
       "document": "paper/main.pdf",
-      "latex": "paper/tex/main.tex"
+      "latex": "paper/tex/main.tex",
+      "verification": "human-verified",
+      "preprint_url": "https://arxiv.org/abs/2612.16195v1",
+      "verification_scope": "Linked preprint only, as designated by the programme maintainer."
     },
     {
       "id": "GSE-IDN-007",
@@ -349,7 +377,8 @@
         "BED"
       ],
       "document": "paper/main.pdf",
-      "latex": "paper/tex/main.tex"
+      "latex": "paper/tex/main.tex",
+      "verification": "unverified"
     },
     {
       "id": "BED-001",
@@ -357,11 +386,14 @@
       "name": "DAG-Cert",
       "title": "Certify the Decision, Not the Outcome",
       "path": "papers/BED-experimental-design/BED-001-dag-cert",
-      "status": "Preprint and code",
+      "status": "Preprint",
       "human_review": "pending",
       "provenance": "papers/BED-experimental-design/BED-001-dag-cert/provenance.json",
       "document": "paper/main.pdf",
-      "latex": "paper/tex/main.tex"
+      "latex": "paper/tex/main.tex",
+      "verification": "human-verified",
+      "preprint_url": "https://arxiv.org/abs/2612.02877v1",
+      "verification_scope": "Linked preprint only, as designated by the programme maintainer."
     },
     {
       "id": "BED-002",
@@ -376,7 +408,8 @@
       "question": "When can a full-access question be reused under selective measurement?",
       "human_record": "review/unified-human.md",
       "document": "candidates/unified-9f48b28390fc2433/main.pdf",
-      "latex": "paper/tex/main.tex"
+      "latex": "paper/tex/main.tex",
+      "verification": "unverified"
     },
     {
       "id": "BED-003",
@@ -388,7 +421,8 @@
       "human_review": "pending",
       "provenance": "papers/BED-experimental-design/BED-003-discovery-cert/provenance.json",
       "document": "paper/main.pdf",
-      "latex": "paper/tex/main.tex"
+      "latex": "paper/tex/main.tex",
+      "verification": "unverified"
     },
     {
       "id": "BED-004",
@@ -400,7 +434,8 @@
       "human_review": "pending",
       "provenance": "papers/BED-experimental-design/BED-004-policy-cert/provenance.json",
       "document": "paper/main.pdf",
-      "latex": "paper/tex/main.tex"
+      "latex": "paper/tex/main.tex",
+      "verification": "unverified"
     },
     {
       "id": "BED-005",
@@ -413,7 +448,8 @@
       "provenance": "papers/BED-experimental-design/BED-005-cert-memory/provenance.json",
       "also_in": [
         "TRN"
-      ]
+      ],
+      "verification": "unverified"
     },
     {
       "id": "BED-006",
@@ -426,7 +462,8 @@
       "provenance": "papers/BED-experimental-design/BED-006-objective-discovery/provenance.json",
       "also_in": [
         "TRN"
-      ]
+      ],
+      "verification": "unverified"
     },
     {
       "id": "GSE-TRN-001",
@@ -442,7 +479,8 @@
         "LogiCA-Indel",
         "AbRank",
         "POMA"
-      ]
+      ],
+      "verification": "unverified"
     },
     {
       "id": "GSE-TRN-002",
@@ -457,7 +495,8 @@
         "Phenotype-LogiCA"
       ],
       "document": "paper/main.pdf",
-      "latex": "paper/tex/main.tex"
+      "latex": "paper/tex/main.tex",
+      "verification": "unverified"
     },
     {
       "id": "GSE-TRN-003",
@@ -465,7 +504,7 @@
       "name": "AbRank",
       "title": "AbRank: A Benchmark for Generalizable Antibody–Antigen Binding Prediction",
       "path": "papers/TRN-transfer/TRN-003-abrank",
-      "status": "Benchmark manuscript",
+      "status": "Preprint",
       "human_review": "pending",
       "provenance": "papers/TRN-transfer/TRN-003-abrank/provenance.json",
       "companions": [
@@ -473,7 +512,10 @@
       ],
       "reference_url": "https://doi.org/10.5281/zenodo.25510667",
       "document": "paper/main.pdf",
-      "latex": "paper/tex/main.tex"
+      "latex": "paper/tex/main.tex",
+      "verification": "human-verified",
+      "preprint_url": "https://doi.org/10.5281/zenodo.25510667",
+      "verification_scope": "Linked preprint only, as designated by the programme maintainer."
     }
   ],
   "companions": [
@@ -685,12 +727,12 @@
       "manuscript": null,
       "studies": [
         "GSE-FND-001",
-        "GSE-FND-002"
-      ],
-      "paper_id": "GSE-FND-002"
+        "GSE-FND-003"
+      ]
     }
   ],
   "retired_ids": [
+    "GSE-FND-002",
     "GSE-IDN-005"
   ]
 }

@@ -1,5 +1,7 @@
 # What Can a Sparse Audit of Conditional Predictions Certify?
 
+**Verification** · Unverified
+
 **GSE-COH-001 · Proposed study**
 
 [Geometry and consistency of conditional predictions](../) · [Catalogue](../../README.md) · [Shared tests](../../../programme/Evaluation.md) · [Provenance](provenance.json) · [Human review](review/human.md)

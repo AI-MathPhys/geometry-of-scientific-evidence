@@ -1,5 +1,7 @@
 # The Cost of Reusing Questions Under Selective Measurement
 
+**Verification** · Unverified
+
 [**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · References in `main.tex` · [Build instructions](../../../tools/README.md#editing-a-manuscript)
 
 The editable copy starts from the unified candidate. The earlier manuscript below has its own source.

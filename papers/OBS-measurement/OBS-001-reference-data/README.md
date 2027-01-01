@@ -1,5 +1,7 @@
 # How Much Reference Data Makes an Aligned Score Portable?
 
+**Verification** · Unverified
+
 **GSE-OBS-001 · Proposed study**
 
 [Probabilistic representations and measurement](../) · [Catalogue](../../README.md) · [Shared tests](../../../programme/Evaluation.md) · [Provenance](provenance.json) · [Human review](review/human.md)

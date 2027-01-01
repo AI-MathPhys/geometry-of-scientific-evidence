@@ -12,17 +12,17 @@ When the measurement protocol changes, a rank reversal can be meaningful. [Pheno
 
 ## Manuscripts and proposals
 
-| Paper ID | Work | Read | Status |
-| --- | --- | --- | --- |
-| [GSE-TRN-002](TRN-002-phenotype-logica/) | Phenotype-LogiCA: Spatially Grounded Counterfactual-Contrastive Conditioning for Phenotype-Selective Variant Prediction | [PDF](TRN-002-phenotype-logica/paper/main.pdf) · [LaTeX](TRN-002-phenotype-logica/paper/tex/main.tex) | Anonymous draft |
-| [GSE-TRN-003](TRN-003-abrank/) | AbRank: A Benchmark for Generalizable Antibody–Antigen Binding Prediction | [PDF](TRN-003-abrank/paper/main.pdf) · [LaTeX](TRN-003-abrank/paper/tex/main.tex) | Benchmark manuscript · [Zenodo](https://doi.org/10.5281/zenodo.25510667) |
-| [GSE-TRN-001](TRN-001-ranking-transfer/) | When Can an Old Ranking Answer a New Question? | [Plan](TRN-001-ranking-transfer/) | Proposal |
+| Paper ID | Work | Read | Status | Verification |
+| --- | --- | --- | --- | --- |
+| [GSE-TRN-002](TRN-002-phenotype-logica/) | Phenotype-LogiCA: Spatially Grounded Counterfactual-Contrastive Conditioning for Phenotype-Selective Variant Prediction | [PDF](TRN-002-phenotype-logica/paper/main.pdf) · [LaTeX](TRN-002-phenotype-logica/paper/tex/main.tex) | Anonymous draft | Unverified |
+| [GSE-TRN-003](TRN-003-abrank/) | AbRank: A Benchmark for Generalizable Antibody–Antigen Binding Prediction | [PDF](TRN-003-abrank/paper/main.pdf) · [LaTeX](TRN-003-abrank/paper/tex/main.tex) | Preprint | [Human-verified](https://doi.org/10.5281/zenodo.25510667) |
+| [GSE-TRN-001](TRN-001-ranking-transfer/) | When Can an Old Ranking Answer a New Question? | [Plan](TRN-001-ranking-transfer/) | Proposal | Unverified |
 
 ## Related papers in other series
 
-| Paper ID | Work | Read | Status |
-| --- | --- | --- | --- |
-| [BED-005](../BED-experimental-design/BED-005-cert-memory/) | Remember What Matters | [Proposal, p. 9](../../draft_notes/Research_Programme.pdf#page=9) | Proposal |
-| [BED-006](../BED-experimental-design/BED-006-objective-discovery/) | Objective Discovery | [Proposal, p. 10](../../draft_notes/Research_Programme.pdf#page=10) | Proposal |
+| Paper ID | Work | Read | Status | Verification |
+| --- | --- | --- | --- | --- |
+| [BED-005](../BED-experimental-design/BED-005-cert-memory/) | Remember What Matters | [Proposal, p. 9](../../draft_notes/Research_Programme.pdf#page=9) | Proposal | Unverified |
+| [BED-006](../BED-experimental-design/BED-006-objective-discovery/) | Objective Discovery | [Proposal, p. 10](../../draft_notes/Research_Programme.pdf#page=10) | Proposal | Unverified |
 
 Open a paper ID for the research question, sources and version history. A pending review concerns the next revision.

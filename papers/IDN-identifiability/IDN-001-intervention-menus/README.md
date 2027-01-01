@@ -1,5 +1,7 @@
 # Which Interventions Distinguish Otherwise Equivalent Explanations?
 
+**Verification** · Unverified
+
 **GSE-IDN-001 · Proposed study**
 
 [Identifiability, mechanisms and interventions](../) · [Catalogue](../../README.md) · [Shared tests](../../../programme/Evaluation.md) · [Provenance](provenance.json) · [Human review](review/human.md)

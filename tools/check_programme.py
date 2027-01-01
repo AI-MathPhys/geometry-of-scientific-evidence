@@ -30,6 +30,27 @@ def check_links(doc):
             require(unquote(url.fragment) in anchors, f"{doc.name}: missing heading {target}")
 
 
+def check_verification(row, index, listing, brief, home):
+    sid = row["id"]
+    url = row.get("preprint_url")
+    require(bool(url) == (row["status"] == "Preprint"), f"Preprint status mismatch for {sid}")
+    expected = "human-verified" if url else "unverified"
+    require(row.get("verification") == expected, f"Invalid verification for {sid}")
+    label = f"[Human-verified]({url})" if url else "Unverified"
+    if url:
+        require(urlsplit(url).scheme == "https" and row.get("verification_scope"),
+                f"Missing preprint URL or scope for {sid}")
+    for page, listed in ((index, True), (listing, True), (home, bool(url))):
+        lines = [line for line in page.splitlines()
+                 if line.startswith((f"| [{sid}]", f"| [{sid} ·"))]
+        if not listed:
+            require(not lines, f"Unverified paper in preprint list: {sid}")
+        else:
+            require(len(lines) == 1 and lines[0].endswith(f"| {label} |"),
+                    f"Missing verification label for {sid}")
+    require(f"**Verification** · {label}" in brief, f"Missing verification in {sid} brief")
+
+
 def main():
     registry, projects = catalogue()
     require(not set(registry.get("retired_ids", [])) & projects.keys(),
@@ -42,6 +63,7 @@ def main():
             {local(row["path"]) for row in projects.values()},
             "Every paper folder needs one registered ID")
     index = (ROOT / "papers/README.md").read_text(encoding="utf-8")
+    home = (ROOT / "README.md").read_text(encoding="utf-8")
     records = {p for p in (ROOT / "papers").rglob("provenance.json")}
     require(records == {local(row["provenance"]) for row in projects.values()},
             "Registry and study provenance files disagree")
@@ -73,6 +95,8 @@ def main():
                 and folder.name.startswith(sid.removeprefix(prefix) + "-"),
                 f"Incorrect ID or series path for {sid}")
         listing = local("README.md", series).read_text(encoding="utf-8")
+        brief = notes[0].read_text(encoding="utf-8")
+        check_verification(row, index, listing, brief, home)
         require(f"[{sid}]({folder.relative_to(papers).as_posix()}/)" in index
                 and f"]({folder.name}/)" in listing, f"Missing catalogue link for {sid}")
         if "document" in row:
@@ -98,7 +122,7 @@ def main():
             require(f"[{sid}](../{folder.relative_to(papers).as_posix()}/)" in cross,
                     f"Missing {sid} in {other}")
         require(sid in listing and row["title"] in listing and sid in index
-                and row["title"] in index and row["title"] in notes[0].read_text(encoding="utf-8"),
+                and row["title"] in index and row["title"] in brief,
                 f"Missing ID or title for {sid}")
         review = record["review"]["human"]
         local(row.get("human_record", review["record"]), folder)
@@ -118,10 +142,13 @@ def main():
     for doc in docs:
         check_links(doc)
     ET.parse(ROOT / "assets/price-of-evidence.svg")
-    for sid, name in (("GSE-FND-001", "paired_records.py"), ("GSE-COH-003", "clock_value.py")):
+    for sid, name in (("GSE-FND-001", "paired_records.py"), ("GSE-FND-003", "panels.py"),
+                      ("GSE-COH-003", "clock_value.py")):
         example = ROOT / projects[sid]["path"] / "verification" / name
         subprocess.run([sys.executable, "-I", str(example)], check=True)
+    verified = sum(row["verification"] == "human-verified" for row in projects.values())
     print(f"Checked {len(registry['series'])} series, {len(projects)} studies, "
+          f"{verified} human-verified preprints, "
           f"{len(companions)} companions and {len(docs)} documents.")
 
 

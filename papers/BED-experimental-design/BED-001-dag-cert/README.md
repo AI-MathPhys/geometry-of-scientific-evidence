@@ -1,5 +1,7 @@
 # Certify the Decision, Not the Outcome
 
+**Verification** · [Human-verified](https://arxiv.org/abs/2612.02877v1) for the linked preprint. Later edits have a separate review record.
+
 [**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · References in `main.tex` · [Build instructions](../../../tools/README.md#editing-a-manuscript)
 
 *Bayesian Experimental Design on Search Graphs*

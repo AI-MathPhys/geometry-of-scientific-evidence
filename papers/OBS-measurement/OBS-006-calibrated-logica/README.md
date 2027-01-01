@@ -1,5 +1,7 @@
 # GSE-OBS-006 · Calibrated-LogiCA
 
+**Verification** · Unverified
+
 [**Read the proposal**](paper/proposal.md) · [OBS series](../) · [All papers](../../) · [Source document](https://github.com/AI-MathPhys/calibrated-logica/blob/42d6886d031f619f80017f445f536b738fc53441/docs/RESEARCH_PROPOSAL.md) · [Project](https://github.com/AI-MathPhys/calibrated-logica/tree/42d6886d031f619f80017f445f536b738fc53441)
 
 ## Calibration-Preserving Logit-Space Contrastive Alignment under Long-Tailed Imbalance and Positive-Unlabeled Mismatches

@@ -193,17 +193,18 @@ def build():
     p.para("The zero lines mark ties with skipping. The diagonal marks a tie between the "
            "two paid plans. A higher price shifts every point down and to the left.")
 
-    p.heading("The connection to Grand Tensor Theory")
+    p.heading("GSE-FND-003   /   From prediction to scientific evidence")
     p.para("Grand Tensor Theory compares histories by their observable futures. Pay one unit "
            "if a specified event occurs and zero otherwise. Against a zero-payoff reference "
            "at no cost, the expected difference equals the event probability. Preserving "
            "every such comparison recovers predictive equivalence for the same experiment "
-           "menu. Which restricted questions allow a smaller record?")
+           "menu. A four-sensor example shows how adapting the next measurement "
+           "changes the cost of forgetting a distinction between histories.")
     p.heading("The first investigation")
     p.para("Compare checks guided by internal inconsistency with checks guided by the gap "
            "between the leading plans. Hold the validation rule fixed. A coherent error "
            "near the decision boundary can be more costly than a large inconsistency elsewhere.")
-    p.end("Read the mathematical framework", "programme/Foundations.md")
+    p.end("Read the new foundations draft", p.projects["GSE-FND-003"]["path"])
 
     p.begin("03   /   Measurement and coherence", "What do the predictions mean?",
             "An extra observation is useful only to the extent that it can change a decision "
@@ -310,7 +311,7 @@ def build():
            "split. Report missing outcomes and label retrospective evidence explicitly.")
     p.heading("Status and review")
     p.para("One ID follows each work across versions and series. Earlier papers "
-           "retain their authorship and release history. The two finite "
+           "retain their authorship and release history. The three finite "
            "examples are illustrations. New empirical and theoretical claims require "
            "study-specific evidence and human review before release.")
     p.para("AI-assisted programme draft prepared with Codex. The repository records "
@@ -319,12 +320,14 @@ def build():
     p.end("Read the source map and prior work", "SOURCES.md")
 
     p.begin("07   /   Catalogue", "Papers by research series",
-            "Select an ID for the record, a title for the text or TeX for the editable source. "
-            "BED-005 and BED-006 also appear in the transfer series.")
-    source_x = RIGHT - 142
-    for x, label in [(LEFT, "PAPER ID"), (LEFT + 102, "WORK"), (source_x, "SOURCE")]:
+            "Select an ID for the record, a title for the text or TeX for the source. "
+            "Human-verified applies only to the linked public preprint.")
+    source_x = LEFT + 297
+    status_x = source_x + 34
+    for x, label in [(LEFT, "PAPER ID"), (LEFT + 83, "WORK"),
+                     (source_x, "TEX"), (status_x, "STATUS")]:
         p.label(x, p.y, label, 9, SOFT, "Helvetica-Bold")
-    p.label(RIGHT, p.y, "STATUS", 9, SOFT, "Helvetica-Bold", True)
+    p.label(RIGHT, p.y, "VERIFICATION", 9, SOFT, "Helvetica-Bold", True)
     group = None
     for key, row in p.projects.items():
         if row["series"] != group:
@@ -333,13 +336,18 @@ def build():
             p.rule(p.y)
         p.y += 17
         p.label(LEFT, p.y, key, 9.3, TEAL, "Helvetica-Bold")
-        p.label(LEFT + 102, p.y, row["name"], 10.4, INK)
-        p.label(RIGHT, p.y, row["status"], 9.3, SOFT, right=True)
+        p.label(LEFT + 83, p.y, row["name"], 9.4, INK)
+        p.label(status_x, p.y, row["status"], 9, SOFT)
+        verified = row["verification"] == "human-verified"
+        p.label(RIGHT, p.y, "Human-verified" if verified else "Unverified", 9,
+                TEAL if verified else SOFT, "Helvetica-Bold" if verified else "Helvetica", True)
+        if verified:
+            p.pdf.linkURL(row["preprint_url"], (RIGHT-74, H-p.y-3, RIGHT, H-p.y+11))
         url = BASE + row["path"]
-        p.pdf.linkURL(url, (LEFT, H-p.y-3, LEFT+98, H-p.y+11))
+        p.pdf.linkURL(url, (LEFT, H-p.y-3, LEFT+80, H-p.y+11))
         if row.get("document"):
             url = url.replace("/tree/", "/blob/") + "/" + row["document"]
-        p.pdf.linkURL(url, (LEFT+98, H-p.y-3, source_x-5, H-p.y+11))
+        p.pdf.linkURL(url, (LEFT+80, H-p.y-3, source_x-5, H-p.y+11))
         if row.get("latex"):
             p.label(source_x, p.y, "TeX", 9.3, TEAL, "Helvetica-Bold")
             tex = BASE.replace("/tree/", "/blob/") + row["path"] + "/" + row["latex"]

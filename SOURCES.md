@@ -6,9 +6,13 @@ This programme draws on the repository listings of [AI-MathPhys](https://github.
 
 ## Local manuscripts
 
-The [catalogue](papers/) assigns an ID to each work and links directly to the text. Each imported PDF matches the file at the commit in the paper’s `provenance.json`. The three Markdown proposals preserve the original text with whitespace normalized. The Calibrated-LogiCA link to preliminary results points back to the source revision. Each record gives the original and local file hashes.
+The [catalogue](papers/) assigns an ID to each paper or proposal and links directly to the text. Each imported PDF matches the file at the commit in the paper’s `provenance.json`. The three Markdown proposals preserve the original text with whitespace normalized. The Calibrated-LogiCA link to preliminary results points back to the source revision. Each record gives the original and local file hashes.
 
-[Diff-LogiCA](papers/COH-consistency/COH-006-diff-logica/) has separate manuscript and implementation repositories. The [GTT monograph](papers/FND-foundations/FND-002-grand-tensor-theory/) records the source of V163 separately from the programme revision used in the founding survey. References to earlier commits use the paths at those commits.
+[Diff-LogiCA](papers/COH-consistency/COH-006-diff-logica/) has separate manuscript and implementation repositories. [Grand Tensor Theory](https://github.com/AI-MathPhys/grand-tensor-theory) is a separate research programme. Its monograph is background material. [GSE-FND-003](papers/FND-foundations/FND-003-predictive-distinctions/) is a new working draft on the relation between predictive equivalence and scientific evidence. References to earlier commits use the paths at those commits.
+
+## Verification of preprints
+
+The [six preprint records](README.md#human-verified-preprints) link to the specific arXiv versions and Zenodo deposits designated by the maintainer. MemDyn and AbRank each have a Zenodo preprint DOI. Software archives, datasets and working PDFs alone do not establish preprint status. The review records in the paper folders apply to the next revision.
 
 ## Editable editions
 

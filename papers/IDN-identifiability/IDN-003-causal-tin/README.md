@@ -1,5 +1,7 @@
 # GSE-IDN-003 · Causal-TIN
 
+**Verification** · Unverified
+
 [**Read the proposal**](paper/proposal.md) · [IDN series](../) · [All papers](../../) · [Source document](https://github.com/AI-MathPhys/causal-tin/blob/d79b511c79b29cab9504f61cf357b72e94c20f39/docs/RESEARCH_PROPOSAL.md) · [Project](https://github.com/AI-MathPhys/causal-tin/tree/d79b511c79b29cab9504f61cf357b72e94c20f39)
 
 ## Identifiable Sample-Specific Token Interaction Networks: Separating Self-Leakage, Markov Blankets, and Interventional Graphs in Masked Decoders

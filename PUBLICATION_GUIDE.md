@@ -6,7 +6,13 @@ Every paper uses the same process. [Paper Writer Orchestrator](https://github.co
 
 ## Paper folders
 
-Assign every paper, monograph and proposal a unique ID in the [registry](registry.json), including previously released work. Use `GSE-<series>-NNN`, or `BED-NNN` within BED. Keep one folder per ID under `papers/<series>/`. Use the same ID for later versions and for links from other series. Preserve original publication identifiers and authorship. The next revision has its own review record.
+Assign every paper and paper proposal a unique ID in the [registry](registry.json), including previously released work. Use `GSE-<series>-NNN`, or `BED-NNN` within BED. Keep one folder per ID under `papers/<series>/`. Use the same ID for later versions and for links from other series. Preserve original publication identifiers and authorship. The next revision has its own review record.
+
+Background material, including the [Grand Tensor Theory](https://github.com/AI-MathPhys/grand-tensor-theory) monograph, belongs in the [source index](companions/) without a paper ID or publication record.
+
+### Preprint verification
+
+The maintainer designates papers with a published preprint as **Human-verified** for that deposit only. Record the exact version or DOI in `preprint_url`, set `verification` to `human-verified` and state the scope in `verification_scope`. Link the label to the deposit in the catalogue, series and paper page. Use `unverified` for every other entry. A code or dataset deposit does not qualify. This catalogue designation makes no claim about peer review or subsequent changes. Keep `human_review` and the reviewer’s own report tied to the revision they cover.
 
 Use the [paper catalogue](papers/) to find a local text and the [source index](companions/) to find its original project. A new proposal should identify a distinct contribution, a close comparison and a failure case.
 

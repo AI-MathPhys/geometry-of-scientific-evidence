@@ -1,5 +1,7 @@
 # Remember What Matters
 
+**Verification** · Unverified
+
 *Evidence Storage and the Cost of Revalidation* · proposed subtitle
 
 [BED series](../) · [All studies](../../README.md) · **BED-005** · [Programme, p. 9](../../../draft_notes/Research_Programme.pdf#page=9) · [LaTeX passage](../../../draft_notes/Research_Programme.tex#L335-L357) · [Closest comparison](../../../draft_notes/Research_Programme.tex#L171-L173)

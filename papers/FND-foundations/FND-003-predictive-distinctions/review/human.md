@@ -1,8 +1,14 @@
 # Human review record
 
-**GSE-FND-002 · The Renewal Grand Tensor**
+**GSE-FND-003 · From Grand Tensor Theory to Scientific Evidence**
 
-**Pending for the next revision.** Prior review and release history remain with the original work. Record each reviewer’s own decision. Identify what the reviewer personally checked and which prior work they relied on.
+[Draft](../paper/main.pdf) · [Exact checks](../verification/) · [Review procedure](../../../../PUBLICATION_GUIDE.md#human-review)
+
+- Check whether the two histories share the same reading law and each adaptive leaf corresponds to a fixed-panel event.
+- Verify both bounds when only some address bits are observed and the regret identity under free measurements.
+- Compare the result with prior work on decisional states, adaptive sensing and the address function before making a novelty claim.
+
+**Pending.** Record each reviewer’s own decision. Identify what the reviewer personally checked and which prior work they relied on.
 
 | Field | Record |
 | --- | --- |

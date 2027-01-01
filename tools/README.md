@@ -2,7 +2,7 @@
 
 [Programme](../README.md) · [Catalogue](../papers/) · [Publication guide](../PUBLICATION_GUIDE.md) · [Registry](../registry.json)
 
-Run from the repository root using Python 3.10 or later. The registry, integrity checks, dry run and two exact examples use only the standard library.
+Run from the repository root using Python 3.10 or later. The registry, integrity checks, dry run and three exact examples use only the standard library.
 
 ```sh
 python tools/check_programme.py
@@ -11,7 +11,7 @@ python tools/intake.py GSE-OBS-003 --dry-run
 python tools/intake.py BED-002 --dry-run
 ```
 
-The checker compares the study and companion indexes with the local records, checks local Markdown links, verifies the hashes of manuscripts, proposals and candidate files, and executes the two finite calculations. It does not fetch private sources, reproduce companion benchmarks or certify a manuscript. Historical reviews and prior evidence stay at their recorded revisions.
+The checker compares the study and companion indexes with the local records, checks local Markdown links, verifies the hashes of manuscripts, proposals and candidate files, and executes the three finite calculations. It does not fetch private sources, reproduce companion benchmarks or certify a manuscript. Historical reviews and prior evidence stay at their recorded revisions.
 
 ## Editing a manuscript
 
@@ -30,13 +30,13 @@ Edit the included `.bib` files when the paper uses BibTeX. Other papers use `the
 
 ## Earlier papers
 
-Register an existing work in its own series using the same ID rules as a new proposal. Record its short name in `name`, the path relative to its folder in `document`, and other series in `also_in`. Add `paper_id` to the source entry. Reference this ID wherever the work appears.
+Register an existing work in its own series using the same ID rules as a new proposal. Record its short name in `name`, the path relative to its folder in `document`, and other series in `also_in`. Add `paper_id` to the source entry only when that repository supplies a catalogue paper. For background programmes, use `studies` to identify the papers drawing on them. Reference this ID wherever the work appears.
 
 Store the source repository, commit, path and checksums in an `original_document` input in `provenance.json`. Use `local_path` for the copy and `sha256` for its local digest. Keep the source digest in `source_sha256`. BED uses its existing `prior_manuscript` inputs or the unified candidate manifest. The checker verifies local copies offline. Intake accepts manuscript files through `--source`.
 
 ## Adding a study
 
-1. Give the study one home in its series. Write the question, finite example, closest comparator, failure case and a criterion for a separate paper. Initialize [provenance](../templates/provenance.json) and [human review](../templates/review/human.md).
+1. Apply the [preprint verification rule](../PUBLICATION_GUIDE.md#preprint-verification) to the catalogue and registry. Give the study one home in its series. Write the question, finite example, closest comparator, failure case and a criterion for a separate paper. Initialize [provenance](../templates/provenance.json) and [human review](../templates/review/human.md).
 2. Add its ID, title, relative paths, current status, human review status and companion repository names to the registry and update the two catalogues. Add companion pins in both directions. List each source as `related_work` in the study's inputs, with `repo`, `commit` and `path`.
 3. Use one `proposal` input with its repository-relative path and SHA-256. GSE uses [Foundations](../programme/Foundations.md) and the BED records keep the [original proposal](../draft_notes/Research_Programme.tex). Pin the reviewed bytes with LF line endings. Reconcile affected briefs before updating any hashes.
 4. Preview intake and run the checker. For actual planning, follow the [workspace guide](../PUBLICATION_GUIDE.md#prepare-a-workspace). Supply manuscript and data files explicitly. The current BED-002 metadata selects the unified question while preserving the earlier candidate and its review.
