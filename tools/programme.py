@@ -38,6 +38,14 @@ def study(row):
     proposal, = [x for x in record["inputs"] if x["role"] == "proposal"]
     source = local(proposal["path"])
     verify_hash(source, proposal["sha256"])
+    copies = [i for i in record["inputs"] if "local_path" in i]
+    if copies:
+        copy, = copies
+        if row.get("document") != copy["local_path"]:
+            raise ValueError(f"Wrong document for {row['id']}")
+        verify_hash(local(copy["local_path"], folder), copy["sha256"])
+    elif row.get("document") and not row.get("candidate"):
+        raise ValueError(f"Missing document provenance for {row['id']}")
     current = record.get("unified_candidate", record["manuscript"])
     if current["title"] != row["title"]:
         raise ValueError(f"Stale title for {row['id']}")
@@ -45,6 +53,8 @@ def study(row):
         if row.get("candidate") != current["directory"]:
             raise ValueError(f"Stale candidate for {row['id']}")
         directory = local(current["directory"], folder)
+        if row.get("document") != current["directory"] + "/main.pdf":
+            raise ValueError(f"Wrong candidate PDF for {row['id']}")
         for name, digest in current["sha256"].items():
             verify_hash(local(name, directory), digest)
     protocol = ("draft_notes/Joint_Evaluation.md" if row["series"] == "BED"

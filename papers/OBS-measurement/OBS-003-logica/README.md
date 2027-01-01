@@ -1,0 +1,21 @@
+# GSE-OBS-003 · LogiCA
+
+[**Read the PDF**](paper/main.pdf) · [OBS series](../) · [All papers](../../) · [Source document](https://github.com/AI-SysBio/LogiCA/blob/468a395e82fa789235f1cad5ceba97a5244fadba/manuscript/LogiCA_manuscript.pdf) · [Project](https://github.com/AI-SysBio/LogiCA/tree/468a395e82fa789235f1cad5ceba97a5244fadba) · [arXiv](https://arxiv.org/abs/2606.18703)
+
+## Contextualizing Biological Language Models Across Modalities via Logit-Space Contrastive Alignment
+
+**Preprint** · Can context change predictions in a model’s own token vocabulary while keeping local scores available for inspection?
+
+The original LogiCA paper provides a discrete observation model. Its contextual scores motivate the reference and graph studies. They also supply local comparisons for the consistency series.
+
+## Connection to the programme
+
+Use the two directions of a conditional prediction to test how much of a change in ranking comes from context and how much from the marginal reference.
+
+Related studies · [GSE-FND-001](../../FND-foundations/FND-001-conditional-errors/) · [GSE-OBS-001](../OBS-001-reference-data/) · [GSE-OBS-002](../OBS-002-graph-context/) · [GSE-COH-001](../../COH-consistency/COH-001-sparse-audits/) · [GSE-COH-002](../../COH-consistency/COH-002-edit-histories/)
+
+## Version and credit
+
+The PDF preserves the original byline and text. The programme ID follows the work across revisions. Cite the copy you use with its original authorship and publication details.
+
+[Source revision and checksums](provenance.json) · [Review for the next revision](review/human.md)

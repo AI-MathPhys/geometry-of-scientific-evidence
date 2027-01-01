@@ -1,0 +1,21 @@
+# GSE-OBS-007 · Node-LogiCA
+
+[**Read the PDF**](paper/main.pdf) · [OBS series](../) · [All papers](../../) · [Source document](https://github.com/AI-SysBio/Node-LogiCA/blob/8df72e9aede20d07f223345a08085d5f3a7dd126/manuscript/Node_LogiCA_manuscript.pdf) · [Project](https://github.com/AI-SysBio/Node-LogiCA/tree/8df72e9aede20d07f223345a08085d5f3a7dd126)
+
+## NodeLogiCA: Node-Preserving Graph Conditioning of Foundation Models in Native Logit Space
+
+**Anonymous draft** · When does correspondence between individual graph nodes and model tokens supply useful information?
+
+Node-LogiCA changes the observed context of a prediction. The related study treats that context as an observation with a price and explicitly accounts for cases where no graph is available.
+
+## Connection to the programme
+
+Compare a graph with its pooled summary, its availability flag and a version with shuffled correspondence. Keep the information available at decision time fixed.
+
+Related studies · [GSE-OBS-002](../OBS-002-graph-context/)
+
+## Version and credit
+
+The PDF preserves the original byline and text. The programme ID follows the work across revisions. Cite the copy you use with its original authorship and publication details.
+
+[Source revision and checksums](provenance.json) · [Review for the next revision](review/human.md)

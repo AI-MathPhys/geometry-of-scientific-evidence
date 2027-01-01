@@ -1,19 +1,28 @@
-# TRN · Evidence transfer and reuse
+# TRN · Evidence transfer, memory and scientific discovery
 
-[Programme](../../README.md) · [All studies](../README.md) · [Companions](../../companions/) · [Shared tests](../../programme/Evaluation.md)
+[Programme](../../README.md) · [All papers](../README.md) · [Sources](../../companions/) · [Shared tests](../../programme/Evaluation.md)
 
 **What remains valid when the instrument, population or objective changes?**
 
-When the measurement protocol changes, a rank reversal can be meaningful. [Phenotype-LogiCA](https://github.com/AI-SysBio/Phenotype-LogiCA/tree/6ab4e8f1bb9e49063419e52a762f6a1ff9c89044) compares related outcomes on common records. [AbRank](https://github.com/AI-SysBio/AbRank/tree/edb4a178fc125283cd9c920cb2c804db9cc18ee7) supplies distinct transfer and limited-budget tasks. [LogiCA-Indel](https://github.com/AI-SysBio/LogiCA-Indel/tree/63f0bfef3e7bb285030ddc753685584b77430e42) raises the additional question of which comparisons survive a change in the representation of an observation.
+When the measurement protocol changes, a rank reversal can be meaningful. [Phenotype-LogiCA](TRN-002-phenotype-logica/) compares related outcomes on common records. [AbRank](TRN-003-abrank/) supplies distinct transfer and limited-budget tasks. [LogiCA-Indel](../COH-consistency/COH-005-logica-indel/) raises the additional question of which comparisons survive a change in the representation of an observation.
 
 **Common experiment.** Freeze a source ranking, a joint predictive model and a small archive of linked outcomes before revealing the target property. A change of units should preserve an ordering. A change of objective need not.
 
-**Boundary with [BED-005](../05-cert-memory/) and [BED-006](../06-objective-discovery/).** First ask whether the old evidence identifies the new ordering. BED-005 prices the additional evidence after storage. BED-006 evaluates the decision to propose a question in the first place.
+**Boundary with [BED-005](../BED-experimental-design/BED-005-cert-memory/) and [BED-006](../BED-experimental-design/BED-006-objective-discovery/).** First ask whether the old evidence identifies the new ordering. BED-005 prices the additional evidence after storage. BED-006 evaluates the decision to propose a question in the first place.
 
-## Proposed studies
+## Manuscripts and proposals
 
-| Study | Question | Starting material |
-| --- | --- | --- |
-| [GSE-TRN-001 · When Can an Old Ranking Answer a New Question?](TRN-001-ranking-transfer/) | Which changes of measurement protocol or objective preserve a choice made from archived rankings? | Proposal |
+| Paper ID | Work | Read | Status |
+| --- | --- | --- | --- |
+| [GSE-TRN-002](TRN-002-phenotype-logica/) | Phenotype-LogiCA: Spatially Grounded Counterfactual-Contrastive Conditioning for Phenotype-Selective Variant Prediction | [PDF](TRN-002-phenotype-logica/paper/main.pdf) | Anonymous draft |
+| [GSE-TRN-003](TRN-003-abrank/) | AbRank: A Benchmark for Generalizable Antibody–Antigen Binding Prediction | [PDF](TRN-003-abrank/paper/main.pdf) | Benchmark manuscript · [Zenodo](https://doi.org/10.5281/zenodo.25510667) |
+| [GSE-TRN-001](TRN-001-ranking-transfer/) | When Can an Old Ranking Answer a New Question? | [Plan](TRN-001-ranking-transfer/) | Proposal |
 
-Each folder contains a research plan, a test for a distinct contribution, pinned sources and a pending review record.
+## Related papers in other series
+
+| Paper ID | Work | Read | Status |
+| --- | --- | --- | --- |
+| [BED-005](../BED-experimental-design/BED-005-cert-memory/) | Remember What Matters | [Proposal, p. 9](../../draft_notes/Research_Programme.pdf#page=9) | Proposal |
+| [BED-006](../BED-experimental-design/BED-006-objective-discovery/) | Objective Discovery | [Proposal, p. 10](../../draft_notes/Research_Programme.pdf#page=10) | Proposal |
+
+Open a paper ID for the research question, sources and version history. A pending review concerns the next revision.

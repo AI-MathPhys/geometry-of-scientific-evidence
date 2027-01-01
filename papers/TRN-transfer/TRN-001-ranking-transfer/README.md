@@ -2,7 +2,7 @@
 
 **GSE-TRN-001 · Proposed study**
 
-[Evidence transfer and reuse](../) · [Catalogue](../../README.md) · [Shared tests](../../../programme/Evaluation.md) · [Provenance](provenance.json) · [Human review](review/human.md)
+[Evidence transfer, memory and scientific discovery](../) · [Catalogue](../../README.md) · [Shared tests](../../../programme/Evaluation.md) · [Provenance](provenance.json) · [Human review](review/human.md)
 
 **Which changes of measurement protocol or objective preserve a choice made from archived rankings?**
 
@@ -12,7 +12,7 @@ An old ranking may be useful under a change of units and misleading when the mea
 
 ## Starting point
 
-[Phenotype-LogiCA](https://github.com/AI-SysBio/Phenotype-LogiCA/tree/6ab4e8f1bb9e49063419e52a762f6a1ff9c89044) studies changes of ordering between related outcomes. The [AbRank](https://github.com/AI-SysBio/AbRank) transfer and limited-budget tasks provide a separate retrospective setting. Use only archived outcomes with documented coverage.
+[Phenotype-LogiCA](../TRN-002-phenotype-logica/) studies changes of ordering between related outcomes. The [AbRank](https://github.com/AI-SysBio/AbRank) transfer and limited-budget tasks provide a separate retrospective setting. Use only archived outcomes with documented coverage.
 
 Freeze the source ranking and divide the target tasks into changes of units, changes of measurement protocol, and changes of objective. Hide target labels. Compare retaining the ranking, calibrated scores, a joint predictive model and a small random sample of linked records. Test whether the target winner is recoverable and identify the comparisons that remain ambiguous. Account for clusters and overlap between panels.
 
@@ -32,8 +32,8 @@ Give conditions under which the target ordering is identified from the source ev
 
 ## Related studies and evidence
 
-[GSE-OBS-001](../../OBS-measurement/OBS-001-reference-data/) · [BED-005](../../05-cert-memory/) · [BED-006](../../06-objective-discovery/)
+[GSE-OBS-001](../../OBS-measurement/OBS-001-reference-data/) · [BED-005](../../BED-experimental-design/BED-005-cert-memory/) · [BED-006](../../BED-experimental-design/BED-006-objective-discovery/)
 
-[Phenotype-LogiCA](https://github.com/AI-SysBio/Phenotype-LogiCA/tree/6ab4e8f1bb9e49063419e52a762f6a1ff9c89044) · [LogiCA-Indel](https://github.com/AI-SysBio/LogiCA-Indel/tree/63f0bfef3e7bb285030ddc753685584b77430e42) · [AbRank](https://github.com/AI-SysBio/AbRank/tree/edb4a178fc125283cd9c920cb2c804db9cc18ee7) · [POMA](https://github.com/AI-SysBio/POMA/tree/43086ec15f1bafa08685be710fdfa2d964daee9d)
+[Phenotype-LogiCA · GSE-TRN-002](../TRN-002-phenotype-logica/) · [LogiCA-Indel · GSE-COH-005](../../COH-consistency/COH-005-logica-indel/) · [AbRank · GSE-TRN-003](../TRN-003-abrank/) · [POMA · GSE-OBS-004](../../OBS-measurement/OBS-004-poma/)
 
 The finite example motivates the study. No new empirical result or formal verification is claimed. See the [source map](../../../SOURCES.md) for prior work.

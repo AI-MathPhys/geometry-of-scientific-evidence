@@ -2,7 +2,7 @@
 
 **GSE-FND-001 · Proposed study**
 
-[Operational foundations of evidence](../) · [Catalogue](../../README.md) · [Shared tests](../../../programme/Evaluation.md) · [Provenance](provenance.json) · [Human review](review/human.md)
+[Operational foundations of scientific evidence](../) · [Catalogue](../../README.md) · [Shared tests](../../../programme/Evaluation.md) · [Provenance](provenance.json) · [Human review](review/human.md)
 
 **How much independent evidence is needed to check a plan proposed by a possibly inconsistent model?**
 
@@ -65,7 +65,7 @@ $$
 - If every rectangle difference $D(x,y)-D(x',y)-D(x,y')+D(x',y')$ vanishes, $D$ is a row term plus a column term. The conditionals then fit **some** joint law. To see this, write $D=a(x)+b(y)$. Rescale $\mu$ by $e^{-a}$ and $\nu$ by $e^b$. The two joint arrays coincide. Normalize by their common total.
 - Even exact agreement with the specified marginals leaves open whether the joint law is correct. Every world in the sensor example passes both tests using its own conditionals and the same reference marginals.
 
-This is an elementary baseline from [conditional compatibility](https://arxiv.org/abs/math/0405046). It relates [reference anchoring](https://github.com/AI-MathPhys/calibrated-logica/tree/42d6886d031f619f80017f445f536b738fc53441) to the [cross-modal loop calculation](https://github.com/AI-MathPhys/hodge-mlm/blob/8f5bceb6b1461b8d3aadc4bda5661b61d9ded328/manuscript/hodge_mlm_manuscript.tex). It applies directly to genuine conditional tables for the same two variables. A masked token score, a pseudo-likelihood and a whole-object conditional distribution require different constructions. State which one is available. Structural zeros and incomplete graphs require support-specific cycle tests.
+This is an elementary baseline from [conditional compatibility](https://arxiv.org/abs/math/0405046). It relates [reference anchoring](../../OBS-measurement/OBS-006-calibrated-logica/) to the [cross-modal loop calculation](https://github.com/AI-MathPhys/hodge-mlm/blob/8f5bceb6b1461b8d3aadc4bda5661b61d9ded328/manuscript/hodge_mlm_manuscript.tex). It applies directly to genuine conditional tables for the same two variables. A masked token score, a pseudo-likelihood and a whole-object conditional distribution require different constructions. State which one is available. Structural zeros and incomplete graphs require support-specific cycle tests.
 
 ## A finite problem to solve first
 
@@ -99,8 +99,8 @@ In the example the marginal constraints leave one degree of freedom. Measuring t
 
 ## Related studies and evidence
 
-[GSE-OBS-001](../../OBS-measurement/OBS-001-reference-data/) · [GSE-COH-001](../../COH-consistency/COH-001-sparse-audits/) · [BED-001](../../01-dag-cert/)
+[GSE-OBS-001](../../OBS-measurement/OBS-001-reference-data/) · [GSE-COH-001](../../COH-consistency/COH-001-sparse-audits/) · [BED-001](../../BED-experimental-design/BED-001-dag-cert/)
 
-[LogiCA](https://github.com/AI-SysBio/LogiCA/tree/468a395e82fa789235f1cad5ceba97a5244fadba) · [POMA](https://github.com/AI-SysBio/POMA/tree/43086ec15f1bafa08685be710fdfa2d964daee9d) · [Hodge-MLM](https://github.com/AI-MathPhys/hodge-mlm/tree/8f5bceb6b1461b8d3aadc4bda5661b61d9ded328) · [Calibrated-LogiCA](https://github.com/AI-MathPhys/calibrated-logica/tree/42d6886d031f619f80017f445f536b738fc53441) · [Grand Tensor Theory](https://github.com/AI-MathPhys/grand-tensor-theory/tree/b14174beb8a816555fc8d4aa868ce5ef07882686) · [Thermal chamber](https://github.com/AI-MathPhys/thermal-chamber-bench/tree/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7)
+[LogiCA · GSE-OBS-003](../../OBS-measurement/OBS-003-logica/) · [POMA · GSE-OBS-004](../../OBS-measurement/OBS-004-poma/) · [Hodge-MLM · GSE-COH-004](../../COH-consistency/COH-004-hodge-mlm/) · [Calibrated-LogiCA · GSE-OBS-006](../../OBS-measurement/OBS-006-calibrated-logica/) · [Grand Tensor Theory · GSE-FND-002](../FND-002-grand-tensor-theory/) · [Thermal chamber](https://github.com/AI-MathPhys/thermal-chamber-bench/tree/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7)
 
 [Reproduction instructions](verification/README.md) cover the finite example. The broader research claims remain open. See the [source map](../../../SOURCES.md) for prior work.

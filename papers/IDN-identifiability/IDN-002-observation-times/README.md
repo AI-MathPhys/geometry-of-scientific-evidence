@@ -2,7 +2,7 @@
 
 **GSE-IDN-002 · Proposed study**
 
-[Identifiability and dynamics](../) · [Catalogue](../../README.md) · [Shared tests](../../../programme/Evaluation.md) · [Provenance](provenance.json) · [Human review](review/human.md)
+[Identifiability, mechanisms and interventions](../) · [Catalogue](../../README.md) · [Shared tests](../../../programme/Evaluation.md) · [Provenance](provenance.json) · [Human review](review/human.md)
 
 **Can an observation schedule preserve the action contrast while losing parameter sensitivity or trajectory detail?**
 
@@ -12,7 +12,7 @@ Matching a trajectory on an observation grid may erase the timing information ne
 
 ## Starting point
 
-[Differentiable renewal networks](https://github.com/AI-MathPhys/diff-renewal-network/tree/5aafab5414946ef50e1c52d41ba3edcba002e5b0) distinguish trajectory preservation from sensitivity preservation. [MemDyn](https://github.com/AI-MathPhys/MemDyn) and [MemGRN](https://github.com/AI-SysBio/MemGRN) motivate examples with competing explanations based on persistent memory and interaction strength. [ClockCert](https://github.com/AI-MathPhys/non-markov-diffusion/tree/64085e2c9df95e595608a2ce80678ebd29dbdfcd) poses a related question when the observer can see a clock count as well as the current state.
+[Differentiable renewal networks](../IDN-006-differentiable-renewal-networks/) distinguish trajectory preservation from sensitivity preservation. [MemDyn](https://github.com/AI-MathPhys/MemDyn) and [MemGRN](https://github.com/AI-SysBio/MemGRN) motivate examples with competing explanations based on persistent memory and interaction strength. [ClockCert](../IDN-007-clockcert/) poses a related question when the observer can see a clock count as well as the current state.
 
 Construct two small simulated dynamical systems that fit the same observation grid. Contrast a representation optimized for prediction, one preserving parameter sensitivity and one preserving a specified intervention contrast. Charge for observation times and repeats. Include a case in which the mechanisms remain unknown but the preferred action is already identified.
 
@@ -32,8 +32,8 @@ Establish a strict separation among the three observation requirements in one co
 
 ## Related studies and evidence
 
-[GSE-IDN-001](../IDN-001-intervention-menus/) · [GSE-COH-003](../../COH-consistency/COH-003-diffusion-clocks/) · [BED-004](../../04-policy-cert/)
+[GSE-IDN-001](../IDN-001-intervention-menus/) · [GSE-COH-003](../../COH-consistency/COH-003-diffusion-clocks/) · [BED-004](../../BED-experimental-design/BED-004-policy-cert/)
 
-[MemDyn](https://github.com/AI-MathPhys/MemDyn/tree/514ff419c58018c9862cde6e39a63e25869184ab) · [Differentiable Renewal Networks](https://github.com/AI-MathPhys/diff-renewal-network/tree/5aafab5414946ef50e1c52d41ba3edcba002e5b0) · [MemGRN](https://github.com/AI-SysBio/MemGRN/tree/2ee32762d88d0814d8df0a1baaf8107c7ed4f70f) · [ClockCert](https://github.com/AI-MathPhys/non-markov-diffusion/tree/64085e2c9df95e595608a2ce80678ebd29dbdfcd)
+[MemDyn · GSE-IDN-004](../IDN-004-memdyn/) · [Differentiable Renewal Networks · GSE-IDN-006](../IDN-006-differentiable-renewal-networks/) · [MemGRN · GSE-IDN-005](../IDN-005-memgrn/) · [ClockCert · GSE-IDN-007](../IDN-007-clockcert/)
 
 The finite example motivates the study. No new empirical result or formal verification is claimed. See the [source map](../../../SOURCES.md) for prior work.

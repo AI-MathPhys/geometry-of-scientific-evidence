@@ -6,9 +6,11 @@ Every paper uses the same process. [Paper Writer Orchestrator](https://github.co
 
 ## Paper folders
 
-Keep one folder per stable ID in the [registry](registry.json). New proposals live under `papers/<series>/<study>/` and use `GSE-<series>-NNN`. BED-001 through BED-006 retain their original folder paths and IDs. New studies should include a distinct contribution, closest comparison and a failure case. Preserve the original research homes, authorship and evidence of [companion projects](companions/).
+Assign every paper, monograph and proposal a unique ID in the [registry](registry.json), including previously released work. Use `GSE-<series>-NNN`, or `BED-NNN` within BED. Keep one folder per ID under `papers/<series>/`. Use the same ID for later versions and for links from other series. Preserve original publication identifiers and authorship. The next revision has its own review record.
 
-The [tools guide](tools/) explains the registry, input hashes and catalogue checks. For BED-002, use the [unified candidate record](papers/02-bayesian-calibration/review/unified-human.md) for the new version. The earlier review form, model reports and manuscript metadata remain tied to their original draft. A candidate version can be identified by a source commit and PDF digest before it receives a public version number. Use `v1`, `v2` and so on for releases, preserving any earlier publication history.
+Use the [paper catalogue](papers/) to find a local text and the [source index](companions/) to find its original project. A new proposal should identify a distinct contribution, a close comparison and a failure case.
+
+The [tools guide](tools/) explains the registry, input hashes and catalogue checks. For BED-002, use the [unified candidate record](papers/BED-experimental-design/BED-002-bayesian-calibration/review/unified-human.md) for the new version. The earlier review form, model reports and manuscript metadata remain tied to their original draft. A candidate version can be identified by a source commit and PDF digest before it receives a public version number. Use `v1`, `v2` and so on for releases, preserving any earlier publication history.
 
 | Path inside a paper folder | Purpose |
 | --- | --- |

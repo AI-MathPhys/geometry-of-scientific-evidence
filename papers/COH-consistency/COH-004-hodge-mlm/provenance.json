@@ -1,0 +1,83 @@
+{
+  "programme": "The Geometry of Scientific Evidence",
+  "manuscript": {
+    "id": "GSE-COH-004",
+    "title": "The Hodge Geometry of Masked Language Models: Integrability Defects, Path-Dependent Evolutionary Velocity, and Exact Coupling Recovery",
+    "version": null,
+    "authors": null,
+    "venue_candidate": null,
+    "status": "manuscript"
+  },
+  "question": "Can a system of local conditional log odds be represented by one potential?",
+  "inputs": [
+    {
+      "role": "proposal",
+      "path": "programme/Foundations.md",
+      "sha256": "224c86d6173ca129dd78d2a8ca534260ccee062da9763290daece72b18cef3ae"
+    },
+    {
+      "role": "related_work",
+      "repo": "AI-MathPhys/hodge-mlm",
+      "commit": "8f5bceb6b1461b8d3aadc4bda5661b61d9ded328",
+      "path": "README.md"
+    },
+    {
+      "role": "original_document",
+      "repo": "AI-MathPhys/hodge-mlm",
+      "commit": "8f5bceb6b1461b8d3aadc4bda5661b61d9ded328",
+      "path": "manuscript/hodge_mlm_manuscript.pdf",
+      "blob": "68e08cad2bd663ea97a000195be0bc3028aad5af",
+      "source_sha256": "2878ac36bd92e054333bc78aefeec2f4ee350a5777b9af20dfcbf4d534bd3f82",
+      "local_path": "paper/main.pdf",
+      "sha256": "2878ac36bd92e054333bc78aefeec2f4ee350a5777b9af20dfcbf4d534bd3f82"
+    }
+  ],
+  "orchestrator": {
+    "repository": "https://github.com/AI-MathPhys/paper-writer-orchestrator",
+    "profile": "machine-learning",
+    "commit": null,
+    "mode": null,
+    "cycle": null,
+    "verdict": null
+  },
+  "models": [],
+  "contributions": [],
+  "publication": {
+    "ai_use": null,
+    "code_url": "https://github.com/AI-MathPhys/hodge-mlm"
+  },
+  "review": {
+    "automated": {
+      "report": null,
+      "responses": null,
+      "model_overlap": null,
+      "open_issues": []
+    },
+    "human": {
+      "required": true,
+      "status": "pending",
+      "reviewer": null,
+      "capacity": null,
+      "date": null,
+      "scope": "Next programme revision only. Earlier publications and bylines remain as recorded at the source.",
+      "source_commit": null,
+      "pdf_sha256": null,
+      "record": "review/human.md"
+    }
+  },
+  "verification": {
+    "record": null,
+    "lean": {
+      "status": "undetermined",
+      "toolchain": null,
+      "coverage": []
+    }
+  },
+  "release": {
+    "version": null,
+    "url": null,
+    "report_url": null,
+    "archive_url": null,
+    "sha256": {}
+  }
+}

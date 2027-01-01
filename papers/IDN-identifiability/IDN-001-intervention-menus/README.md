@@ -2,7 +2,7 @@
 
 **GSE-IDN-001 · Proposed study**
 
-[Identifiability and dynamics](../) · [Catalogue](../../README.md) · [Shared tests](../../../programme/Evaluation.md) · [Provenance](provenance.json) · [Human review](review/human.md)
+[Identifiability, mechanisms and interventions](../) · [Catalogue](../../README.md) · [Shared tests](../../../programme/Evaluation.md) · [Provenance](provenance.json) · [Human review](review/human.md)
 
 **Which permitted interventions separate observationally identical systems with conflicting optimal actions?**
 
@@ -12,7 +12,7 @@ Two explanations can fit every observational record while implying different res
 
 ## Starting point
 
-[Causal-TIN](https://github.com/AI-MathPhys/causal-tin/tree/d79b511c79b29cab9504f61cf357b72e94c20f39) separates masked prediction, conditional dependence and intervention response. [BED-003](../../03-discovery-cert/) asks whether a mechanism outside the fitted family could reverse a choice.
+[Causal-TIN](../IDN-003-causal-tin/) separates masked prediction, conditional dependence and intervention response. [BED-003](../../BED-experimental-design/BED-003-discovery-cert/) asks whether a mechanism outside the fitted family could reverse a choice.
 
 Fix a small synthetic family of structural models with identical observational distributions. Before collecting data, determine which permitted interventions can separate the models that disagree on an action. Include a restricted experiment menu in which every affordable intervention fails. Compare the cost of identifying the preferred action with that of recovering the complete graph.
 
@@ -32,8 +32,8 @@ Give a necessary and sufficient condition on the intervention menu, or a strict 
 
 ## Related studies and evidence
 
-[GSE-IDN-002](../IDN-002-observation-times/) · [BED-003](../../03-discovery-cert/) · [GSE-FND-001](../../FND-foundations/FND-001-conditional-errors/)
+[GSE-IDN-002](../IDN-002-observation-times/) · [BED-003](../../BED-experimental-design/BED-003-discovery-cert/) · [GSE-FND-001](../../FND-foundations/FND-001-conditional-errors/)
 
-[Causal-TIN](https://github.com/AI-MathPhys/causal-tin/tree/d79b511c79b29cab9504f61cf357b72e94c20f39) · [MemDyn](https://github.com/AI-MathPhys/MemDyn/tree/514ff419c58018c9862cde6e39a63e25869184ab) · [MemGRN](https://github.com/AI-SysBio/MemGRN/tree/2ee32762d88d0814d8df0a1baaf8107c7ed4f70f)
+[Causal-TIN · GSE-IDN-003](../IDN-003-causal-tin/) · [MemDyn · GSE-IDN-004](../IDN-004-memdyn/) · [MemGRN · GSE-IDN-005](../IDN-005-memgrn/)
 
 The finite example motivates the study. No new empirical result or formal verification is claimed. See the [source map](../../../SOURCES.md) for prior work.

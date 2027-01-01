@@ -2,7 +2,7 @@
 
 **GSE-COH-002 · Proposed study**
 
-[Geometry of conditional predictions](../) · [Catalogue](../../README.md) · [Shared tests](../../../programme/Evaluation.md) · [Provenance](provenance.json) · [Human review](review/human.md)
+[Geometry and consistency of conditional predictions](../) · [Catalogue](../../README.md) · [Shared tests](../../../programme/Evaluation.md) · [Provenance](provenance.json) · [Human review](review/human.md)
 
 **Which local relations suffice to make edit scores independent of their representation and order?**
 
@@ -12,7 +12,7 @@ Repeated symbols permit several descriptions of the same edit. They also permit 
 
 ## Starting point
 
-The [Hodge-MLM scope discussion](https://github.com/AI-MathPhys/hodge-mlm/blob/8f5bceb6b1461b8d3aadc4bda5661b61d9ded328/manuscript/hodge_mlm_manuscript.tex) explicitly leaves variable length open. [LogiCA-Indel](https://github.com/AI-SysBio/LogiCA-Indel/tree/63f0bfef3e7bb285030ddc753685584b77430e42) already treats equivalent placements in repeated sequences. This is the clearest mathematical extension of that work.
+The [Hodge-MLM scope discussion](https://github.com/AI-MathPhys/hodge-mlm/blob/8f5bceb6b1461b8d3aadc4bda5661b61d9ded328/manuscript/hodge_mlm_manuscript.tex) explicitly leaves variable length open. [LogiCA-Indel](../COH-005-logica-indel/) already treats equivalent placements in repeated sequences. This is the clearest mathematical extension of that work.
 
 Start with short synthetic strings. Distinguish two alignments of the same edit from two genuinely different intermediate strings. A single score computed from the starting string is insufficient to define a field on all directed edges. Specify re-evaluation at each intermediate string and test the relation between forward and reverse scores before testing loops. Enumerate small graphs, compare elementary edit relations with a complete cycle basis and exhibit a missed loop if one exists.
 
@@ -34,6 +34,6 @@ Characterize which local relations guarantee a common potential after identifyin
 
 [GSE-COH-001](../COH-001-sparse-audits/) · [GSE-TRN-001](../../TRN-transfer/TRN-001-ranking-transfer/)
 
-[LogiCA-Indel](https://github.com/AI-SysBio/LogiCA-Indel/tree/63f0bfef3e7bb285030ddc753685584b77430e42) · [Hodge-MLM](https://github.com/AI-MathPhys/hodge-mlm/tree/8f5bceb6b1461b8d3aadc4bda5661b61d9ded328) · [LogiCA](https://github.com/AI-SysBio/LogiCA/tree/468a395e82fa789235f1cad5ceba97a5244fadba)
+[LogiCA-Indel · GSE-COH-005](../COH-005-logica-indel/) · [Hodge-MLM · GSE-COH-004](../COH-004-hodge-mlm/) · [LogiCA · GSE-OBS-003](../../OBS-measurement/OBS-003-logica/)
 
 The finite example motivates the study. No new empirical result or formal verification is claimed. See the [source map](../../../SOURCES.md) for prior work.

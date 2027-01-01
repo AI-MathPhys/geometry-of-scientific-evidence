@@ -1,0 +1,84 @@
+{
+  "programme": "The Geometry of Scientific Evidence",
+  "manuscript": {
+    "id": "GSE-OBS-005",
+    "title": "Measure-Invariant Masked Probabilistic Modeling for Heterogeneous Discrete–Continuous Scientific Data",
+    "version": null,
+    "authors": null,
+    "venue_candidate": null,
+    "status": "research_proposal"
+  },
+  "question": "How should a score compare a categorical outcome, a continuous reading and a point mass at zero?",
+  "inputs": [
+    {
+      "role": "proposal",
+      "path": "programme/Foundations.md",
+      "sha256": "224c86d6173ca129dd78d2a8ca534260ccee062da9763290daece72b18cef3ae"
+    },
+    {
+      "role": "related_work",
+      "repo": "AI-MathPhys/mixed-measure-mlm",
+      "commit": "089649ca72247a749e059b39f64a8687e29c2d7f",
+      "path": "README.md"
+    },
+    {
+      "role": "original_document",
+      "repo": "AI-MathPhys/mixed-measure-mlm",
+      "commit": "089649ca72247a749e059b39f64a8687e29c2d7f",
+      "path": "docs/RESEARCH_PROPOSAL.md",
+      "blob": "81fc5fd4cee61d7c5b54d475b4e76e429387812c",
+      "source_sha256": "54d4f61235eeaaee558266111ab13ea0bab200f06319d764c6dc8d66a5909b8c",
+      "local_path": "paper/proposal.md",
+      "sha256": "36a21837d22076a5e0987541e60271c8f1d72d25d86d275eabb4bbcea94d73b8",
+      "changes": "Normalized whitespace and line endings."
+    }
+  ],
+  "orchestrator": {
+    "repository": "https://github.com/AI-MathPhys/paper-writer-orchestrator",
+    "profile": "machine-learning",
+    "commit": null,
+    "mode": null,
+    "cycle": null,
+    "verdict": null
+  },
+  "models": [],
+  "contributions": [],
+  "publication": {
+    "ai_use": null,
+    "code_url": "https://github.com/AI-MathPhys/mixed-measure-mlm"
+  },
+  "review": {
+    "automated": {
+      "report": null,
+      "responses": null,
+      "model_overlap": null,
+      "open_issues": []
+    },
+    "human": {
+      "required": true,
+      "status": "pending",
+      "reviewer": null,
+      "capacity": null,
+      "date": null,
+      "scope": "Next programme revision only. Earlier publications and bylines remain as recorded at the source.",
+      "source_commit": null,
+      "pdf_sha256": null,
+      "record": "review/human.md"
+    }
+  },
+  "verification": {
+    "record": null,
+    "lean": {
+      "status": "undetermined",
+      "toolchain": null,
+      "coverage": []
+    }
+  },
+  "release": {
+    "version": null,
+    "url": null,
+    "report_url": null,
+    "archive_url": null,
+    "sha256": {}
+  }
+}

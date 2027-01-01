@@ -12,7 +12,7 @@ A predictor receives an optional graph. The mere availability of a graph may alr
 
 ## Starting point
 
-[Node-LogiCA](https://github.com/AI-SysBio/Node-LogiCA/tree/8df72e9aede20d07f223345a08085d5f3a7dd126) conditions on graph nodes while retaining the token heads of [LogiCA](https://github.com/AI-SysBio/LogiCA/tree/468a395e82fa789235f1cad5ceba97a5244fadba). Its NodeLogiCA-POMA extension also permits structured outputs from [POMA](https://github.com/AI-SysBio/POMA/tree/43086ec15f1bafa08685be710fdfa2d964daee9d). The scientific question is whether the added information pays for its acquisition.
+[Node-LogiCA](../OBS-007-node-logica/) conditions on graph nodes while retaining the token heads of [LogiCA](../OBS-003-logica/). Its NodeLogiCA-POMA extension also permits structured outputs from [POMA](../OBS-004-poma/). The scientific question is whether the added information pays for its acquisition.
 
 Treat the graph as a priced observation. Compare buying it selectively, buying it for every case and never buying it. Separate availability, identity of the corresponding nodes and access to the relationships themselves.
 
@@ -32,8 +32,8 @@ Identify when selective graph acquisition is defensible after accounting for gra
 
 ## Related studies and evidence
 
-[GSE-OBS-001](../OBS-001-reference-data/) · [BED-002](../../02-bayesian-calibration/) · [GSE-TRN-001](../../TRN-transfer/TRN-001-ranking-transfer/)
+[GSE-OBS-001](../OBS-001-reference-data/) · [BED-002](../../BED-experimental-design/BED-002-bayesian-calibration/) · [GSE-TRN-001](../../TRN-transfer/TRN-001-ranking-transfer/)
 
-[Node-LogiCA](https://github.com/AI-SysBio/Node-LogiCA/tree/8df72e9aede20d07f223345a08085d5f3a7dd126) · [LogiCA](https://github.com/AI-SysBio/LogiCA/tree/468a395e82fa789235f1cad5ceba97a5244fadba) · [POMA](https://github.com/AI-SysBio/POMA/tree/43086ec15f1bafa08685be710fdfa2d964daee9d)
+[Node-LogiCA · GSE-OBS-007](../OBS-007-node-logica/) · [LogiCA · GSE-OBS-003](../OBS-003-logica/) · [POMA · GSE-OBS-004](../OBS-004-poma/)
 
 The finite example motivates the study. No new empirical result or formal verification is claimed. See the [source map](../../../SOURCES.md) for prior work.

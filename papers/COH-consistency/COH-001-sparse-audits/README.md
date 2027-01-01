@@ -2,7 +2,7 @@
 
 **GSE-COH-001 · Proposed study**
 
-[Geometry of conditional predictions](../) · [Catalogue](../../README.md) · [Shared tests](../../../programme/Evaluation.md) · [Provenance](provenance.json) · [Human review](review/human.md)
+[Geometry and consistency of conditional predictions](../) · [Catalogue](../../README.md) · [Shared tests](../../../programme/Evaluation.md) · [Provenance](provenance.json) · [Human review](review/human.md)
 
 **Which unqueried conditional odds can still reverse a specified comparison?**
 
@@ -12,7 +12,7 @@ An inexpensive set of loop checks may remove large local inconsistencies but mis
 
 ## Starting point
 
-[Hodge-MLM](https://github.com/AI-MathPhys/hodge-mlm/tree/8f5bceb6b1461b8d3aadc4bda5661b61d9ded328) analyzes substitution loops and cross-modal inconsistency. In practice, a scientist may be able to query only a fraction of the conditionals. Which omitted loops could still change the conclusion?
+[Hodge-MLM](../COH-004-hodge-mlm/) analyzes substitution loops and cross-modal inconsistency. In practice, a scientist may be able to query only a fraction of the conditionals. Which omitted loops could still change the conclusion?
 
 Start on a finite product space with known support. Compare uniform loop sampling, large estimated curl, a cycle basis and queries chosen for their influence on a fixed plan. Hide edges so that every inspected square is flat while a longer uninspected loop may disagree. Vary the cost of model calls independently of the cost of labels.
 
@@ -34,6 +34,6 @@ Prove a query bound for the effect of unobserved inconsistencies on a specified 
 
 [GSE-FND-001](../../FND-foundations/FND-001-conditional-errors/) · [GSE-COH-002](../COH-002-edit-histories/) · [GSE-OBS-001](../../OBS-measurement/OBS-001-reference-data/)
 
-[Hodge-MLM](https://github.com/AI-MathPhys/hodge-mlm/tree/8f5bceb6b1461b8d3aadc4bda5661b61d9ded328) · [LogiCA](https://github.com/AI-SysBio/LogiCA/tree/468a395e82fa789235f1cad5ceba97a5244fadba) · [Calibrated-LogiCA](https://github.com/AI-MathPhys/calibrated-logica/tree/42d6886d031f619f80017f445f536b738fc53441)
+[Hodge-MLM · GSE-COH-004](../COH-004-hodge-mlm/) · [LogiCA · GSE-OBS-003](../../OBS-measurement/OBS-003-logica/) · [Calibrated-LogiCA · GSE-OBS-006](../../OBS-measurement/OBS-006-calibrated-logica/)
 
 The finite example motivates the study. No new empirical result or formal verification is claimed. See the [source map](../../../SOURCES.md) for prior work.

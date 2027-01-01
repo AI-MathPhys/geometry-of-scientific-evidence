@@ -1,0 +1,83 @@
+{
+  "programme": "The Geometry of Scientific Evidence",
+  "manuscript": {
+    "id": "GSE-TRN-002",
+    "title": "Phenotype-LogiCA: Spatially Grounded Counterfactual-Contrastive Conditioning for Phenotype-Selective Variant Prediction",
+    "version": null,
+    "authors": null,
+    "venue_candidate": null,
+    "status": "anonymous_draft"
+  },
+  "question": "Can the same items have a different ordering when the measured property changes?",
+  "inputs": [
+    {
+      "role": "proposal",
+      "path": "programme/Foundations.md",
+      "sha256": "224c86d6173ca129dd78d2a8ca534260ccee062da9763290daece72b18cef3ae"
+    },
+    {
+      "role": "related_work",
+      "repo": "AI-SysBio/Phenotype-LogiCA",
+      "commit": "6ab4e8f1bb9e49063419e52a762f6a1ff9c89044",
+      "path": "README.md"
+    },
+    {
+      "role": "original_document",
+      "repo": "AI-SysBio/Phenotype-LogiCA",
+      "commit": "6ab4e8f1bb9e49063419e52a762f6a1ff9c89044",
+      "path": "manuscript/Phenotype_LogiCA_manuscript.pdf",
+      "blob": "c00cdd855b7d79635600779cea51674e1f8d696f",
+      "source_sha256": "ef63a7b77e1aad842328d55451a355f848bad7faa17a46179a7db9ab07a3dc7e",
+      "local_path": "paper/main.pdf",
+      "sha256": "ef63a7b77e1aad842328d55451a355f848bad7faa17a46179a7db9ab07a3dc7e"
+    }
+  ],
+  "orchestrator": {
+    "repository": "https://github.com/AI-MathPhys/paper-writer-orchestrator",
+    "profile": "machine-learning",
+    "commit": null,
+    "mode": null,
+    "cycle": null,
+    "verdict": null
+  },
+  "models": [],
+  "contributions": [],
+  "publication": {
+    "ai_use": null,
+    "code_url": "https://github.com/AI-SysBio/Phenotype-LogiCA"
+  },
+  "review": {
+    "automated": {
+      "report": null,
+      "responses": null,
+      "model_overlap": null,
+      "open_issues": []
+    },
+    "human": {
+      "required": true,
+      "status": "pending",
+      "reviewer": null,
+      "capacity": null,
+      "date": null,
+      "scope": "Next programme revision only. Earlier publications and bylines remain as recorded at the source.",
+      "source_commit": null,
+      "pdf_sha256": null,
+      "record": "review/human.md"
+    }
+  },
+  "verification": {
+    "record": null,
+    "lean": {
+      "status": "undetermined",
+      "toolchain": null,
+      "coverage": []
+    }
+  },
+  "release": {
+    "version": null,
+    "url": null,
+    "report_url": null,
+    "archive_url": null,
+    "sha256": {}
+  }
+}

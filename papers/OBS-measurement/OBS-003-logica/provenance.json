@@ -1,0 +1,84 @@
+{
+  "programme": "The Geometry of Scientific Evidence",
+  "manuscript": {
+    "id": "GSE-OBS-003",
+    "title": "Contextualizing Biological Language Models Across Modalities via Logit-Space Contrastive Alignment",
+    "version": null,
+    "authors": null,
+    "venue_candidate": null,
+    "status": "preprint"
+  },
+  "question": "Can context change predictions in a model’s own token vocabulary while keeping local scores available for inspection?",
+  "inputs": [
+    {
+      "role": "proposal",
+      "path": "programme/Foundations.md",
+      "sha256": "224c86d6173ca129dd78d2a8ca534260ccee062da9763290daece72b18cef3ae"
+    },
+    {
+      "role": "related_work",
+      "repo": "AI-SysBio/LogiCA",
+      "commit": "468a395e82fa789235f1cad5ceba97a5244fadba",
+      "path": "README.md"
+    },
+    {
+      "role": "original_document",
+      "repo": "AI-SysBio/LogiCA",
+      "commit": "468a395e82fa789235f1cad5ceba97a5244fadba",
+      "path": "manuscript/LogiCA_manuscript.pdf",
+      "blob": "3c5249bd9af53bdcd12f50265cb181e886b97781",
+      "source_sha256": "d5fc5f6ed819c685f31a5c533b2e9794dc35045f815b0662cf00db00b3bd27c7",
+      "local_path": "paper/main.pdf",
+      "sha256": "d5fc5f6ed819c685f31a5c533b2e9794dc35045f815b0662cf00db00b3bd27c7"
+    }
+  ],
+  "orchestrator": {
+    "repository": "https://github.com/AI-MathPhys/paper-writer-orchestrator",
+    "profile": "machine-learning",
+    "commit": null,
+    "mode": null,
+    "cycle": null,
+    "verdict": null
+  },
+  "models": [],
+  "contributions": [],
+  "publication": {
+    "ai_use": null,
+    "code_url": "https://github.com/AI-SysBio/LogiCA",
+    "prior_reference": "https://arxiv.org/abs/2606.18703"
+  },
+  "review": {
+    "automated": {
+      "report": null,
+      "responses": null,
+      "model_overlap": null,
+      "open_issues": []
+    },
+    "human": {
+      "required": true,
+      "status": "pending",
+      "reviewer": null,
+      "capacity": null,
+      "date": null,
+      "scope": "Next programme revision only. Earlier publications and bylines remain as recorded at the source.",
+      "source_commit": null,
+      "pdf_sha256": null,
+      "record": "review/human.md"
+    }
+  },
+  "verification": {
+    "record": null,
+    "lean": {
+      "status": "undetermined",
+      "toolchain": null,
+      "coverage": []
+    }
+  },
+  "release": {
+    "version": null,
+    "url": null,
+    "report_url": null,
+    "archive_url": null,
+    "sha256": {}
+  }
+}

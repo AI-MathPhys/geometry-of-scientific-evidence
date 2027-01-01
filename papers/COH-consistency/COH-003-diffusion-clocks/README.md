@@ -2,7 +2,7 @@
 
 **GSE-COH-003 · Proposed study**
 
-[Geometry of conditional predictions](../) · [Catalogue](../../README.md) · [Shared tests](../../../programme/Evaluation.md) · [Provenance](provenance.json) · [Human review](review/human.md)
+[Geometry and consistency of conditional predictions](../) · [Catalogue](../../README.md) · [Shared tests](../../../programme/Evaluation.md) · [Provenance](provenance.json) · [Human review](review/human.md)
 
 **When can a record of noise events change which prediction or stopping rule is defensible?**
 
@@ -12,7 +12,7 @@ A denoiser can be evaluated at any noise level. A sequential comparison can be v
 
 ## Starting point
 
-[Diff-LogiCA](https://github.com/AI-SysBio/Diff-LogiCA/tree/51764fe172c759db9bfc39b896f303d5047e9990) supplies conditional advice at varying noise levels. [ClockCert](https://github.com/AI-MathPhys/non-markov-diffusion/tree/64085e2c9df95e595608a2ce80678ebd29dbdfcd) studies which information survives discrete noise and how to validate selected distributional comparisons. [POMA](https://github.com/AI-SysBio/POMA/tree/43086ec15f1bafa08685be710fdfa2d964daee9d) supplies a way to summarize joint uncertainty. These projects use different assumptions about the information available at each step.
+[Diff-LogiCA](../COH-006-diff-logica/) supplies conditional advice at varying noise levels. [ClockCert](../../IDN-identifiability/IDN-007-clockcert/) studies which information survives discrete noise and how to validate selected distributional comparisons. [POMA](../../OBS-measurement/OBS-004-poma/) supplies a way to summarize joint uncertainty. These projects use different assumptions about the information available at each step.
 
 Study the value of observing the event history, conditional on the current noisy state and time. Equal terminal noise alone need not make two observation histories equivalent.
 
@@ -32,8 +32,8 @@ Identify when a change in the admissible decision or history changes the value o
 
 ## Related studies and evidence
 
-[GSE-IDN-002](../../IDN-identifiability/IDN-002-observation-times/) · [BED-004](../../04-policy-cert/) · [GSE-COH-001](../COH-001-sparse-audits/)
+[GSE-IDN-002](../../IDN-identifiability/IDN-002-observation-times/) · [BED-004](../../BED-experimental-design/BED-004-policy-cert/) · [GSE-COH-001](../COH-001-sparse-audits/)
 
-[Diff-LogiCA](https://github.com/AI-SysBio/Diff-LogiCA/tree/51764fe172c759db9bfc39b896f303d5047e9990) · [ClockCert](https://github.com/AI-MathPhys/non-markov-diffusion/tree/64085e2c9df95e595608a2ce80678ebd29dbdfcd) · [POMA](https://github.com/AI-SysBio/POMA/tree/43086ec15f1bafa08685be710fdfa2d964daee9d) · [Hodge-MLM](https://github.com/AI-MathPhys/hodge-mlm/tree/8f5bceb6b1461b8d3aadc4bda5661b61d9ded328)
+[Diff-LogiCA · GSE-COH-006](../COH-006-diff-logica/) · [ClockCert · GSE-IDN-007](../../IDN-identifiability/IDN-007-clockcert/) · [POMA · GSE-OBS-004](../../OBS-measurement/OBS-004-poma/) · [Hodge-MLM · GSE-COH-004](../COH-004-hodge-mlm/)
 
 [Reproduction instructions](verification/README.md) cover the finite example. The broader research claims remain open. See the [source map](../../../SOURCES.md) for prior work.

@@ -32,6 +32,13 @@ def check_links(doc):
 
 def main():
     registry, projects = catalogue()
+    papers = ROOT / "papers"
+    series_dirs = {key: local(value["path"]) for key, value in registry["series"].items()}
+    require({d for d in papers.iterdir() if d.is_dir()} == set(series_dirs.values()),
+            "Only the registered series should be in papers/")
+    require({d for d in papers.glob("*/*") if d.is_dir()} ==
+            {local(row["path"]) for row in projects.values()},
+            "Every paper folder needs one registered ID")
     index = (ROOT / "papers/README.md").read_text(encoding="utf-8")
     records = {p for p in (ROOT / "papers").rglob("provenance.json")}
     require(records == {local(row["provenance"]) for row in projects.values()},
@@ -42,6 +49,11 @@ def main():
     refs = local("companions/README.md").read_text(encoding="utf-8")
     for item in companions:
         repo, commit = item["repository"], item["commit"]
+        if "paper_id" in item:
+            key = item["paper_id"]
+            require(key in projects and key in item["studies"] and
+                    f"[{key}](../{projects[key]['path']}/)" in refs,
+                    f"Missing local paper for {repo}")
         require(re.fullmatch(r"[0-9a-f]{40}", commit) and f"{repo}/tree/{commit}" in refs,
                 f"Missing companion pin for {repo}")
         if item["manuscript"]:
@@ -52,8 +64,24 @@ def main():
         record, _, notes = study(row)
         folder = notes[0].parent
         require(folder / "provenance.json" == local(row["provenance"]), sid)
-        series = local(registry["series"][row["series"]]["path"])
+        series = series_dirs[row["series"]]
+        prefix = "" if row["series"] == "BED" else "GSE-"
+        require(folder.parent == series and
+                re.fullmatch(prefix + row["series"] + r"-\d{3}", sid)
+                and folder.name.startswith(sid.removeprefix(prefix) + "-"),
+                f"Incorrect ID or series path for {sid}")
         listing = local("README.md", series).read_text(encoding="utf-8")
+        require(f"[{sid}]({folder.relative_to(papers).as_posix()}/)" in index
+                and f"]({folder.name}/)" in listing, f"Missing catalogue link for {sid}")
+        if "document" in row:
+            doc = local(row["document"], folder)
+            require(f"]({doc.relative_to(papers).as_posix()})" in index and
+                    f"]({doc.relative_to(series).as_posix()})" in listing,
+                    f"Missing direct document link for {sid}")
+        for other in row.get("also_in", []):
+            cross = local("README.md", series_dirs[other]).read_text(encoding="utf-8")
+            require(f"[{sid}](../{folder.relative_to(papers).as_posix()}/)" in cross,
+                    f"Missing {sid} in {other}")
         require(sid in listing and row["title"] in listing and sid in index
                 and row["title"] in index and row["title"] in notes[0].read_text(encoding="utf-8"),
                 f"Missing ID or title for {sid}")
@@ -62,7 +90,6 @@ def main():
         status = record.get("unified_candidate", {}).get("human_review", review["status"])
         require(status == row["human_review"], f"Review status mismatch for {sid}")
         if row["series"] != "BED":
-            require(folder.parent == series, f"Incorrect series path for {sid}")
             related = {i["repo"]: i["commit"] for i in record["inputs"]
                        if i["role"] == "related_work"}
             expected = {repo: sha for repo, sha in pins.items()
@@ -70,17 +97,9 @@ def main():
             reverse = {c["repository"]: c["commit"] for c in companions if sid in c["studies"]}
             require(len(expected) == len(row["companions"]) and related == expected == reverse,
                     f"Companion mismatch for {sid}")
-    # Prior reports and historical archives are immutable. Audit live navigation.
-    docs = [ROOT / name for name in ("README.md", "SOURCES.md", "PUBLICATION_GUIDE.md",
-            "tools/README.md", "templates/README.md", "draft_notes/README.md",
-            "draft_notes/Joint_Evaluation.md", "companions/README.md", "papers/README.md")]
-    docs += list((ROOT / "programme").glob("*.md"))
-    docs += [ROOT / s["path"] / "README.md" for s in registry["series"].values()]
-    for row in projects.values():
-        folder = ROOT / row["path"]
-        docs += ([folder / "README.md"] if row["series"] == "BED" else list(folder.rglob("*.md")))
-        if "human_record" in row:
-            docs.append(folder / row["human_record"])
+    docs = list(ROOT.glob("*.md"))
+    for subtree in ("papers", "programme", "tools", "templates", "draft_notes", "companions"):
+        docs.extend((ROOT / subtree).rglob("*.md"))
     for doc in docs:
         check_links(doc)
     ET.parse(ROOT / "assets/price-of-evidence.svg")

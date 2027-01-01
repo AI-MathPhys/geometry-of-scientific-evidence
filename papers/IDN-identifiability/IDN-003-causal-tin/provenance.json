@@ -1,0 +1,84 @@
+{
+  "programme": "The Geometry of Scientific Evidence",
+  "manuscript": {
+    "id": "GSE-IDN-003",
+    "title": "Identifiable Sample-Specific Token Interaction Networks: Separating Self-Leakage, Markov Blankets, and Interventional Graphs in Masked Decoders",
+    "version": null,
+    "authors": null,
+    "venue_candidate": null,
+    "status": "research_proposal"
+  },
+  "question": "What can a masked prediction identify about an interaction graph?",
+  "inputs": [
+    {
+      "role": "proposal",
+      "path": "programme/Foundations.md",
+      "sha256": "224c86d6173ca129dd78d2a8ca534260ccee062da9763290daece72b18cef3ae"
+    },
+    {
+      "role": "related_work",
+      "repo": "AI-MathPhys/causal-tin",
+      "commit": "d79b511c79b29cab9504f61cf357b72e94c20f39",
+      "path": "README.md"
+    },
+    {
+      "role": "original_document",
+      "repo": "AI-MathPhys/causal-tin",
+      "commit": "d79b511c79b29cab9504f61cf357b72e94c20f39",
+      "path": "docs/RESEARCH_PROPOSAL.md",
+      "blob": "9f7b04449cafd1a906797a11e551bf320242bd9b",
+      "source_sha256": "2a1934c5ba0330e47b062cf5e900ad02df7a8fa70cda9f76efd9d3a94b77506f",
+      "local_path": "paper/proposal.md",
+      "sha256": "da037861ba19b0e1ff155fc2628a70414804a1c7015dce7c42a50eb0a8d5ab57",
+      "changes": "Normalized whitespace and line endings."
+    }
+  ],
+  "orchestrator": {
+    "repository": "https://github.com/AI-MathPhys/paper-writer-orchestrator",
+    "profile": "machine-learning",
+    "commit": null,
+    "mode": null,
+    "cycle": null,
+    "verdict": null
+  },
+  "models": [],
+  "contributions": [],
+  "publication": {
+    "ai_use": null,
+    "code_url": "https://github.com/AI-MathPhys/causal-tin"
+  },
+  "review": {
+    "automated": {
+      "report": null,
+      "responses": null,
+      "model_overlap": null,
+      "open_issues": []
+    },
+    "human": {
+      "required": true,
+      "status": "pending",
+      "reviewer": null,
+      "capacity": null,
+      "date": null,
+      "scope": "Next programme revision only. Earlier publications and bylines remain as recorded at the source.",
+      "source_commit": null,
+      "pdf_sha256": null,
+      "record": "review/human.md"
+    }
+  },
+  "verification": {
+    "record": null,
+    "lean": {
+      "status": "undetermined",
+      "toolchain": null,
+      "coverage": []
+    }
+  },
+  "release": {
+    "version": null,
+    "url": null,
+    "report_url": null,
+    "archive_url": null,
+    "sha256": {}
+  }
+}

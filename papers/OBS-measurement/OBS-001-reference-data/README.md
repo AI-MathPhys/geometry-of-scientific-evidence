@@ -12,7 +12,7 @@ One score may rank pairs well on the training population and make the wrong comp
 
 ## Starting point
 
-[LogiCA](https://github.com/AI-SysBio/LogiCA/tree/468a395e82fa789235f1cad5ceba97a5244fadba) preserves native conditional outputs. [POMA](https://github.com/AI-SysBio/POMA/tree/43086ec15f1bafa08685be710fdfa2d964daee9d) gives a corresponding interface for structured measurements. [Calibrated-LogiCA](https://github.com/AI-MathPhys/calibrated-logica/tree/42d6886d031f619f80017f445f536b738fc53441) studies the choice of reference and negative distribution. [Mixed-measure MLM](https://github.com/AI-MathPhys/mixed-measure-mlm/tree/089649ca72247a749e059b39f64a8687e29c2d7f) raises the issue of comparable scores across observation types.
+[LogiCA](../OBS-003-logica/) preserves native conditional outputs. [POMA](../OBS-004-poma/) gives a corresponding interface for structured measurements. [Calibrated-LogiCA](../OBS-006-calibrated-logica/) studies the choice of reference and negative distribution. [Mixed-measure MLM](../OBS-005-mixed-measure-mlm/) raises the issue of comparable scores across observation types.
 
 Change a coordinate system, a reference population and the fraction of mislabeled negative examples separately. Include a change of units with a consistently transformed reference as a negative control. Compare a fixed reference, a newly estimated reference and an independent paired validation sample at equal total cost. Measure changes in both retrieval and the sign of a predeclared decision contrast.
 
@@ -32,8 +32,8 @@ Find a bound or a counterexample identifying when unpaired target marginals suff
 
 ## Related studies and evidence
 
-[GSE-FND-001](../../FND-foundations/FND-001-conditional-errors/) · [GSE-COH-001](../../COH-consistency/COH-001-sparse-audits/) · [BED-002](../../02-bayesian-calibration/)
+[GSE-FND-001](../../FND-foundations/FND-001-conditional-errors/) · [GSE-COH-001](../../COH-consistency/COH-001-sparse-audits/) · [BED-002](../../BED-experimental-design/BED-002-bayesian-calibration/)
 
-[LogiCA](https://github.com/AI-SysBio/LogiCA/tree/468a395e82fa789235f1cad5ceba97a5244fadba) · [Calibrated-LogiCA](https://github.com/AI-MathPhys/calibrated-logica/tree/42d6886d031f619f80017f445f536b738fc53441) · [Mixed-Measure MLM](https://github.com/AI-MathPhys/mixed-measure-mlm/tree/089649ca72247a749e059b39f64a8687e29c2d7f) · [POMA](https://github.com/AI-SysBio/POMA/tree/43086ec15f1bafa08685be710fdfa2d964daee9d)
+[LogiCA · GSE-OBS-003](../OBS-003-logica/) · [Calibrated-LogiCA · GSE-OBS-006](../OBS-006-calibrated-logica/) · [Mixed-Measure MLM · GSE-OBS-005](../OBS-005-mixed-measure-mlm/) · [POMA · GSE-OBS-004](../OBS-004-poma/)
 
 The finite example motivates the study. No new empirical result or formal verification is claimed. See the [source map](../../../SOURCES.md) for prior work.

@@ -2,7 +2,7 @@
   "programme": "The Geometry of Scientific Evidence",
   "series": {
     "FND": {
-      "name": "Operational foundations of evidence",
+      "name": "Operational foundations of scientific evidence",
       "path": "papers/FND-foundations"
     },
     "OBS": {
@@ -10,19 +10,19 @@
       "path": "papers/OBS-measurement"
     },
     "COH": {
-      "name": "Geometry of conditional predictions",
+      "name": "Geometry and consistency of conditional predictions",
       "path": "papers/COH-consistency"
     },
     "IDN": {
-      "name": "Identifiability and dynamics",
+      "name": "Identifiability, mechanisms and interventions",
       "path": "papers/IDN-identifiability"
     },
     "BED": {
-      "name": "Bayesian experimental design",
+      "name": "Experimental design and decision certification",
       "path": "papers/BED-experimental-design"
     },
     "TRN": {
-      "name": "Evidence transfer and reuse",
+      "name": "Evidence transfer, memory and scientific discovery",
       "path": "papers/TRN-transfer"
     }
   },
@@ -30,6 +30,7 @@
     {
       "id": "GSE-FND-001",
       "series": "FND",
+      "name": "Conditional errors and the next experiment",
       "title": "Which Conditional Errors Change the Next Experiment?",
       "path": "papers/FND-foundations/FND-001-conditional-errors",
       "status": "Proposal",
@@ -45,8 +46,23 @@
       ]
     },
     {
+      "id": "GSE-FND-002",
+      "series": "FND",
+      "name": "Grand Tensor Theory",
+      "title": "The Renewal Grand Tensor",
+      "path": "papers/FND-foundations/FND-002-grand-tensor-theory",
+      "status": "Monograph V163",
+      "human_review": "pending",
+      "provenance": "papers/FND-foundations/FND-002-grand-tensor-theory/provenance.json",
+      "companions": [
+        "grand-tensor-theory"
+      ],
+      "document": "paper/main.pdf"
+    },
+    {
       "id": "GSE-OBS-001",
       "series": "OBS",
+      "name": "Reference data and score portability",
       "title": "How Much Reference Data Makes an Aligned Score Portable?",
       "path": "papers/OBS-measurement/OBS-001-reference-data",
       "status": "Proposal",
@@ -62,6 +78,7 @@
     {
       "id": "GSE-OBS-002",
       "series": "OBS",
+      "name": "The cost of graph context",
       "title": "When Is Graph Context Worth Acquiring?",
       "path": "papers/OBS-measurement/OBS-002-graph-context",
       "status": "Proposal",
@@ -74,8 +91,81 @@
       ]
     },
     {
+      "id": "GSE-OBS-003",
+      "series": "OBS",
+      "name": "LogiCA",
+      "title": "Contextualizing Biological Language Models Across Modalities via Logit-Space Contrastive Alignment",
+      "path": "papers/OBS-measurement/OBS-003-logica",
+      "status": "Preprint",
+      "human_review": "pending",
+      "provenance": "papers/OBS-measurement/OBS-003-logica/provenance.json",
+      "companions": [
+        "LogiCA"
+      ],
+      "reference_url": "https://arxiv.org/abs/2606.18703",
+      "document": "paper/main.pdf"
+    },
+    {
+      "id": "GSE-OBS-004",
+      "series": "OBS",
+      "name": "POMA",
+      "title": "Probabilistic Output-Space Multimodal Alignment for Biological Foundation Models",
+      "path": "papers/OBS-measurement/OBS-004-poma",
+      "status": "Preprint",
+      "human_review": "pending",
+      "provenance": "papers/OBS-measurement/OBS-004-poma/provenance.json",
+      "companions": [
+        "POMA"
+      ],
+      "reference_url": "https://arxiv.org/abs/2611.40569",
+      "document": "paper/main.pdf"
+    },
+    {
+      "id": "GSE-OBS-005",
+      "series": "OBS",
+      "name": "Mixed-Measure MLM",
+      "title": "Measure-Invariant Masked Probabilistic Modeling for Heterogeneous Discrete–Continuous Scientific Data",
+      "path": "papers/OBS-measurement/OBS-005-mixed-measure-mlm",
+      "status": "Research proposal",
+      "human_review": "pending",
+      "provenance": "papers/OBS-measurement/OBS-005-mixed-measure-mlm/provenance.json",
+      "companions": [
+        "mixed-measure-mlm"
+      ],
+      "document": "paper/proposal.md"
+    },
+    {
+      "id": "GSE-OBS-006",
+      "series": "OBS",
+      "name": "Calibrated-LogiCA",
+      "title": "Calibration-Preserving Logit-Space Contrastive Alignment under Long-Tailed Imbalance and Positive-Unlabeled Mismatches",
+      "path": "papers/OBS-measurement/OBS-006-calibrated-logica",
+      "status": "Research proposal",
+      "human_review": "pending",
+      "provenance": "papers/OBS-measurement/OBS-006-calibrated-logica/provenance.json",
+      "companions": [
+        "calibrated-logica"
+      ],
+      "document": "paper/proposal.md"
+    },
+    {
+      "id": "GSE-OBS-007",
+      "series": "OBS",
+      "name": "Node-LogiCA",
+      "title": "NodeLogiCA: Node-Preserving Graph Conditioning of Foundation Models in Native Logit Space",
+      "path": "papers/OBS-measurement/OBS-007-node-logica",
+      "status": "Anonymous draft",
+      "human_review": "pending",
+      "provenance": "papers/OBS-measurement/OBS-007-node-logica/provenance.json",
+      "companions": [
+        "Node-LogiCA"
+      ],
+      "document": "paper/main.pdf"
+    },
+    {
       "id": "GSE-COH-001",
       "series": "COH",
+      "name": "Sparse audits of conditional predictions",
       "title": "What Can a Sparse Audit of Conditional Predictions Certify?",
       "path": "papers/COH-consistency/COH-001-sparse-audits",
       "status": "Proposal",
@@ -90,6 +180,7 @@
     {
       "id": "GSE-COH-002",
       "series": "COH",
+      "name": "Equivalent edit histories",
       "title": "When Do Different Edit Histories Describe the Same Evidence?",
       "path": "papers/COH-consistency/COH-002-edit-histories",
       "status": "Proposal",
@@ -104,6 +195,7 @@
     {
       "id": "GSE-COH-003",
       "series": "COH",
+      "name": "Observing the diffusion clock",
       "title": "What Does the Diffusion Clock Tell the Decision Maker?",
       "path": "papers/COH-consistency/COH-003-diffusion-clocks",
       "status": "Proposal",
@@ -117,8 +209,51 @@
       ]
     },
     {
+      "id": "GSE-COH-004",
+      "series": "COH",
+      "name": "Hodge-MLM",
+      "title": "The Hodge Geometry of Masked Language Models: Integrability Defects, Path-Dependent Evolutionary Velocity, and Exact Coupling Recovery",
+      "path": "papers/COH-consistency/COH-004-hodge-mlm",
+      "status": "Manuscript",
+      "human_review": "pending",
+      "provenance": "papers/COH-consistency/COH-004-hodge-mlm/provenance.json",
+      "companions": [
+        "hodge-mlm"
+      ],
+      "document": "paper/main.pdf"
+    },
+    {
+      "id": "GSE-COH-005",
+      "series": "COH",
+      "name": "LogiCA-Indel",
+      "title": "LogiCA-Indel: Single-Pass Edit-Logit Scoring for Protein Indel Effect Prediction",
+      "path": "papers/COH-consistency/COH-005-logica-indel",
+      "status": "Manuscript",
+      "human_review": "pending",
+      "provenance": "papers/COH-consistency/COH-005-logica-indel/provenance.json",
+      "companions": [
+        "LogiCA-Indel"
+      ],
+      "document": "paper/main.pdf"
+    },
+    {
+      "id": "GSE-COH-006",
+      "series": "COH",
+      "name": "Diff-LogiCA",
+      "title": "Diff-LogiCA: Any-Time Logit-Space Contrastive and Probabilistic Alignment of Masked Discrete Diffusion Models for De Novo Molecular and Peptide Design",
+      "path": "papers/COH-consistency/COH-006-diff-logica",
+      "status": "Anonymous draft",
+      "human_review": "pending",
+      "provenance": "papers/COH-consistency/COH-006-diff-logica/provenance.json",
+      "companions": [
+        "Diff-LogiCA"
+      ],
+      "document": "paper/main.pdf"
+    },
+    {
       "id": "GSE-IDN-001",
       "series": "IDN",
+      "name": "Choosing informative interventions",
       "title": "Which Interventions Distinguish Otherwise Equivalent Explanations?",
       "path": "papers/IDN-identifiability/IDN-001-intervention-menus",
       "status": "Proposal",
@@ -133,6 +268,7 @@
     {
       "id": "GSE-IDN-002",
       "series": "IDN",
+      "name": "Observation times and intervention value",
       "title": "Which Observation Times Preserve the Value of an Intervention?",
       "path": "papers/IDN-identifiability/IDN-002-observation-times",
       "status": "Proposal",
@@ -146,65 +282,158 @@
       ]
     },
     {
+      "id": "GSE-IDN-003",
+      "series": "IDN",
+      "name": "Causal-TIN",
+      "title": "Identifiable Sample-Specific Token Interaction Networks: Separating Self-Leakage, Markov Blankets, and Interventional Graphs in Masked Decoders",
+      "path": "papers/IDN-identifiability/IDN-003-causal-tin",
+      "status": "Research proposal",
+      "human_review": "pending",
+      "provenance": "papers/IDN-identifiability/IDN-003-causal-tin/provenance.json",
+      "companions": [
+        "causal-tin"
+      ],
+      "document": "paper/proposal.md"
+    },
+    {
+      "id": "GSE-IDN-004",
+      "series": "IDN",
+      "name": "MemDyn",
+      "title": "MemDyn: Learning Interacting Dynamical Systems with Source-Isolated Adaptive Memory",
+      "path": "papers/IDN-identifiability/IDN-004-memdyn",
+      "status": "Preprint",
+      "human_review": "pending",
+      "provenance": "papers/IDN-identifiability/IDN-004-memdyn/provenance.json",
+      "companions": [
+        "MemDyn"
+      ],
+      "reference_url": "https://doi.org/10.5281/zenodo.25553088",
+      "document": "paper/main.pdf"
+    },
+    {
+      "id": "GSE-IDN-005",
+      "series": "IDN",
+      "name": "MemGRN",
+      "title": "MemGRN: Learning Regulatory Dynamics with Explicit Weights and Adaptive Memory",
+      "path": "papers/IDN-identifiability/IDN-005-memgrn",
+      "status": "Manuscript",
+      "human_review": "pending",
+      "provenance": "papers/IDN-identifiability/IDN-005-memgrn/provenance.json",
+      "companions": [
+        "MemGRN"
+      ],
+      "document": "paper/main.pdf"
+    },
+    {
+      "id": "GSE-IDN-006",
+      "series": "IDN",
+      "name": "Differentiable Renewal Networks",
+      "title": "Differentiable Renewal Networks for Learning Interpretable Non-Markovian Dynamics",
+      "path": "papers/IDN-identifiability/IDN-006-differentiable-renewal-networks",
+      "status": "Preprint",
+      "human_review": "pending",
+      "provenance": "papers/IDN-identifiability/IDN-006-differentiable-renewal-networks/provenance.json",
+      "companions": [
+        "diff-renewal-network"
+      ],
+      "reference_url": "https://arxiv.org/abs/2612.16195",
+      "document": "paper/main.pdf"
+    },
+    {
+      "id": "GSE-IDN-007",
+      "series": "IDN",
+      "name": "ClockCert",
+      "title": "ClockCert: Anytime-Valid Certification and Non-Markovian Bridge Design for Discrete Diffusion",
+      "path": "papers/IDN-identifiability/IDN-007-clockcert",
+      "status": "Manuscript",
+      "human_review": "pending",
+      "provenance": "papers/IDN-identifiability/IDN-007-clockcert/provenance.json",
+      "companions": [
+        "non-markov-diffusion"
+      ],
+      "also_in": [
+        "COH",
+        "BED"
+      ],
+      "document": "paper/main.pdf"
+    },
+    {
       "id": "BED-001",
       "series": "BED",
+      "name": "DAG-Cert",
       "title": "Certify the Decision, Not the Outcome",
-      "path": "papers/01-dag-cert",
+      "path": "papers/BED-experimental-design/BED-001-dag-cert",
       "status": "Preprint and code",
       "human_review": "pending",
-      "provenance": "papers/01-dag-cert/provenance.json"
+      "provenance": "papers/BED-experimental-design/BED-001-dag-cert/provenance.json",
+      "document": "paper/main.pdf"
     },
     {
       "id": "BED-002",
       "series": "BED",
+      "name": "Question reuse under selective measurement",
       "title": "The Cost of Reusing Questions Under Selective Measurement",
-      "path": "papers/02-bayesian-calibration",
+      "path": "papers/BED-experimental-design/BED-002-bayesian-calibration",
       "status": "Unified draft",
       "human_review": "pending",
-      "provenance": "papers/02-bayesian-calibration/provenance.json",
+      "provenance": "papers/BED-experimental-design/BED-002-bayesian-calibration/provenance.json",
       "candidate": "candidates/unified-9f48b28390fc2433",
       "question": "When can a full-access question be reused under selective measurement?",
-      "human_record": "review/unified-human.md"
+      "human_record": "review/unified-human.md",
+      "document": "candidates/unified-9f48b28390fc2433/main.pdf"
     },
     {
       "id": "BED-003",
       "series": "BED",
+      "name": "Discovery-Cert",
       "title": "Discover What Matters",
-      "path": "papers/03-discovery-cert",
-      "status": "Companion draft",
+      "path": "papers/BED-experimental-design/BED-003-discovery-cert",
+      "status": "Working draft",
       "human_review": "pending",
-      "provenance": "papers/03-discovery-cert/provenance.json"
+      "provenance": "papers/BED-experimental-design/BED-003-discovery-cert/provenance.json",
+      "document": "paper/main.pdf"
     },
     {
       "id": "BED-004",
       "series": "BED",
+      "name": "Policy-Cert",
       "title": "Certify the Policy, Not the Trajectory",
-      "path": "papers/04-policy-cert",
-      "status": "Companion draft",
+      "path": "papers/BED-experimental-design/BED-004-policy-cert",
+      "status": "Working draft",
       "human_review": "pending",
-      "provenance": "papers/04-policy-cert/provenance.json"
+      "provenance": "papers/BED-experimental-design/BED-004-policy-cert/provenance.json",
+      "document": "paper/main.pdf"
     },
     {
       "id": "BED-005",
       "series": "BED",
+      "name": "Remember What Matters",
       "title": "Remember What Matters",
-      "path": "papers/05-cert-memory",
+      "path": "papers/BED-experimental-design/BED-005-cert-memory",
       "status": "Proposal",
       "human_review": "pending",
-      "provenance": "papers/05-cert-memory/provenance.json"
+      "provenance": "papers/BED-experimental-design/BED-005-cert-memory/provenance.json",
+      "also_in": [
+        "TRN"
+      ]
     },
     {
       "id": "BED-006",
       "series": "BED",
+      "name": "Objective Discovery",
       "title": "Objective Discovery",
-      "path": "papers/06-objective-discovery",
+      "path": "papers/BED-experimental-design/BED-006-objective-discovery",
       "status": "Proposal",
       "human_review": "pending",
-      "provenance": "papers/06-objective-discovery/provenance.json"
+      "provenance": "papers/BED-experimental-design/BED-006-objective-discovery/provenance.json",
+      "also_in": [
+        "TRN"
+      ]
     },
     {
       "id": "GSE-TRN-001",
       "series": "TRN",
+      "name": "Transferring a ranking to a new question",
       "title": "When Can an Old Ranking Answer a New Question?",
       "path": "papers/TRN-transfer/TRN-001-ranking-transfer",
       "status": "Proposal",
@@ -216,6 +445,35 @@
         "AbRank",
         "POMA"
       ]
+    },
+    {
+      "id": "GSE-TRN-002",
+      "series": "TRN",
+      "name": "Phenotype-LogiCA",
+      "title": "Phenotype-LogiCA: Spatially Grounded Counterfactual-Contrastive Conditioning for Phenotype-Selective Variant Prediction",
+      "path": "papers/TRN-transfer/TRN-002-phenotype-logica",
+      "status": "Anonymous draft",
+      "human_review": "pending",
+      "provenance": "papers/TRN-transfer/TRN-002-phenotype-logica/provenance.json",
+      "companions": [
+        "Phenotype-LogiCA"
+      ],
+      "document": "paper/main.pdf"
+    },
+    {
+      "id": "GSE-TRN-003",
+      "series": "TRN",
+      "name": "AbRank",
+      "title": "AbRank: A Benchmark for Generalizable Antibody–Antigen Binding Prediction",
+      "path": "papers/TRN-transfer/TRN-003-abrank",
+      "status": "Benchmark manuscript",
+      "human_review": "pending",
+      "provenance": "papers/TRN-transfer/TRN-003-abrank/provenance.json",
+      "companions": [
+        "AbRank"
+      ],
+      "reference_url": "https://doi.org/10.5281/zenodo.25510667",
+      "document": "paper/main.pdf"
     }
   ],
   "companions": [
@@ -230,8 +488,10 @@
         "GSE-OBS-001",
         "GSE-OBS-002",
         "GSE-COH-001",
-        "GSE-COH-002"
-      ]
+        "GSE-COH-002",
+        "GSE-OBS-003"
+      ],
+      "paper_id": "GSE-OBS-003"
     },
     {
       "name": "Calibrated-LogiCA",
@@ -242,8 +502,10 @@
       "studies": [
         "GSE-FND-001",
         "GSE-OBS-001",
-        "GSE-COH-001"
-      ]
+        "GSE-COH-001",
+        "GSE-OBS-006"
+      ],
+      "paper_id": "GSE-OBS-006"
     },
     {
       "name": "Node-LogiCA",
@@ -252,8 +514,10 @@
       "visibility": "private",
       "manuscript": "manuscript/Node_LogiCA_manuscript.pdf",
       "studies": [
-        "GSE-OBS-002"
-      ]
+        "GSE-OBS-002",
+        "GSE-OBS-007"
+      ],
+      "paper_id": "GSE-OBS-007"
     },
     {
       "name": "LogiCA-Indel",
@@ -263,8 +527,10 @@
       "manuscript": "manuscript/LogiCA_Indel_manuscript.pdf",
       "studies": [
         "GSE-COH-002",
-        "GSE-TRN-001"
-      ]
+        "GSE-TRN-001",
+        "GSE-COH-005"
+      ],
+      "paper_id": "GSE-COH-005"
     },
     {
       "name": "Phenotype-LogiCA",
@@ -273,8 +539,10 @@
       "visibility": "private",
       "manuscript": "manuscript/Phenotype_LogiCA_manuscript.pdf",
       "studies": [
-        "GSE-TRN-001"
-      ]
+        "GSE-TRN-001",
+        "GSE-TRN-002"
+      ],
+      "paper_id": "GSE-TRN-002"
     },
     {
       "name": "Diff-LogiCA",
@@ -283,8 +551,10 @@
       "visibility": "private",
       "manuscript": null,
       "studies": [
-        "GSE-COH-003"
-      ]
+        "GSE-COH-003",
+        "GSE-COH-006"
+      ],
+      "paper_id": "GSE-COH-006"
     },
     {
       "name": "POMA",
@@ -297,8 +567,10 @@
         "GSE-OBS-001",
         "GSE-OBS-002",
         "GSE-COH-003",
-        "GSE-TRN-001"
-      ]
+        "GSE-TRN-001",
+        "GSE-OBS-004"
+      ],
+      "paper_id": "GSE-OBS-004"
     },
     {
       "name": "Mixed-Measure MLM",
@@ -307,8 +579,10 @@
       "visibility": "private",
       "manuscript": null,
       "studies": [
-        "GSE-OBS-001"
-      ]
+        "GSE-OBS-001",
+        "GSE-OBS-005"
+      ],
+      "paper_id": "GSE-OBS-005"
     },
     {
       "name": "Hodge-MLM",
@@ -320,8 +594,10 @@
         "GSE-FND-001",
         "GSE-COH-001",
         "GSE-COH-002",
-        "GSE-COH-003"
-      ]
+        "GSE-COH-003",
+        "GSE-COH-004"
+      ],
+      "paper_id": "GSE-COH-004"
     },
     {
       "name": "Causal-TIN",
@@ -330,8 +606,10 @@
       "visibility": "private",
       "manuscript": null,
       "studies": [
-        "GSE-IDN-001"
-      ]
+        "GSE-IDN-001",
+        "GSE-IDN-003"
+      ],
+      "paper_id": "GSE-IDN-003"
     },
     {
       "name": "MemDyn",
@@ -341,8 +619,10 @@
       "manuscript": "manuscript/MemDyn_manuscript.pdf",
       "studies": [
         "GSE-IDN-001",
-        "GSE-IDN-002"
-      ]
+        "GSE-IDN-002",
+        "GSE-IDN-004"
+      ],
+      "paper_id": "GSE-IDN-004"
     },
     {
       "name": "Differentiable Renewal Networks",
@@ -351,8 +631,10 @@
       "visibility": "public",
       "manuscript": "manuscript/Diff_Renewal_Network_manuscript.pdf",
       "studies": [
-        "GSE-IDN-002"
-      ]
+        "GSE-IDN-002",
+        "GSE-IDN-006"
+      ],
+      "paper_id": "GSE-IDN-006"
     },
     {
       "name": "MemGRN",
@@ -362,8 +644,10 @@
       "manuscript": "manuscript/MemGRN_manuscript.pdf",
       "studies": [
         "GSE-IDN-001",
-        "GSE-IDN-002"
-      ]
+        "GSE-IDN-002",
+        "GSE-IDN-005"
+      ],
+      "paper_id": "GSE-IDN-005"
     },
     {
       "name": "ClockCert",
@@ -373,8 +657,10 @@
       "manuscript": "manuscript/ClockCert_manuscript.pdf",
       "studies": [
         "GSE-COH-003",
-        "GSE-IDN-002"
-      ]
+        "GSE-IDN-002",
+        "GSE-IDN-007"
+      ],
+      "paper_id": "GSE-IDN-007"
     },
     {
       "name": "AbRank",
@@ -383,8 +669,10 @@
       "visibility": "public",
       "manuscript": "manuscript/AbRank_manuscript.pdf",
       "studies": [
-        "GSE-TRN-001"
-      ]
+        "GSE-TRN-001",
+        "GSE-TRN-003"
+      ],
+      "paper_id": "GSE-TRN-003"
     },
     {
       "name": "Thermal chamber",
@@ -409,8 +697,10 @@
       "visibility": "public",
       "manuscript": null,
       "studies": [
-        "GSE-FND-001"
-      ]
+        "GSE-FND-001",
+        "GSE-FND-002"
+      ],
+      "paper_id": "GSE-FND-002"
     }
   ]
 }

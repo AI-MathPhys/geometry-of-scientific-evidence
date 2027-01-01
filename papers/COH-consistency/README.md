@@ -1,21 +1,30 @@
-# COH · Geometry of conditional predictions
+# COH · Geometry and consistency of conditional predictions
 
-[Programme](../../README.md) · [All studies](../README.md) · [Companions](../../companions/) · [Shared tests](../../programme/Evaluation.md)
+[Programme](../../README.md) · [All papers](../README.md) · [Sources](../../companions/) · [Shared tests](../../programme/Evaluation.md)
 
 **When can local predictions, edit paths and partially observed trajectories be combined?**
 
-A closed loop of local comparisons should return to its starting value if the scores arise from one potential. [Hodge-MLM](https://github.com/AI-MathPhys/hodge-mlm/tree/8f5bceb6b1461b8d3aadc4bda5661b61d9ded328) supplies the fixed-length case. [LogiCA-Indel](https://github.com/AI-SysBio/LogiCA-Indel/tree/63f0bfef3e7bb285030ddc753685584b77430e42) introduces changes of length and equivalent descriptions of the same edit. A sparse audit may miss the loop that matters.
+A closed loop of local comparisons should return to its starting value if the scores arise from one potential. [Hodge-MLM](COH-004-hodge-mlm/) supplies the fixed-length case. [LogiCA-Indel](COH-005-logica-indel/) introduces changes of length and equivalent descriptions of the same edit. A sparse audit may miss the loop that matters.
 
-**A different kind of path.** In [Diff-LogiCA](https://github.com/AI-SysBio/Diff-LogiCA/tree/51764fe172c759db9bfc39b896f303d5047e9990) the intermediate state can carry information about a noise process. [ClockCert](https://github.com/AI-MathPhys/non-markov-diffusion/tree/64085e2c9df95e595608a2ce80678ebd29dbdfcd) provides a setting in which the value of observing that process depends on the channel. A history effect can be legitimate. First establish whether the two paths were meant to represent the same observation.
+**A different kind of path.** In [Diff-LogiCA](COH-006-diff-logica/) the intermediate state can carry information about a noise process. [ClockCert](../IDN-identifiability/IDN-007-clockcert/) provides a setting in which the value of observing that process depends on the channel. A history effect can be legitimate. First establish whether the two paths were meant to represent the same observation.
 
 **Boundary with [FND](../FND-foundations/).** A cycle test concerns compatibility. Claims about errors shared by compatible models require an independent reference.
 
-## Proposed studies
+## Manuscripts and proposals
 
-| Study | Question | Starting material |
-| --- | --- | --- |
-| [GSE-COH-001 · What Can a Sparse Audit of Conditional Predictions Certify?](COH-001-sparse-audits/) | Which unqueried conditional odds can still reverse a specified comparison? | Proposal |
-| [GSE-COH-002 · When Do Different Edit Histories Describe the Same Evidence?](COH-002-edit-histories/) | Which local relations suffice to make edit scores independent of their representation and order? | Proposal |
-| [GSE-COH-003 · What Does the Diffusion Clock Tell the Decision Maker?](COH-003-diffusion-clocks/) | When can a record of noise events change which prediction or stopping rule is defensible? | Proposal with finite check |
+| Paper ID | Work | Read | Status |
+| --- | --- | --- | --- |
+| [GSE-COH-004](COH-004-hodge-mlm/) | **Hodge-MLM** · The Hodge Geometry of Masked Language Models: Integrability Defects, Path-Dependent Evolutionary Velocity, and Exact Coupling Recovery | [PDF](COH-004-hodge-mlm/paper/main.pdf) | Manuscript |
+| [GSE-COH-005](COH-005-logica-indel/) | LogiCA-Indel: Single-Pass Edit-Logit Scoring for Protein Indel Effect Prediction | [PDF](COH-005-logica-indel/paper/main.pdf) | Manuscript |
+| [GSE-COH-006](COH-006-diff-logica/) | Diff-LogiCA: Any-Time Logit-Space Contrastive and Probabilistic Alignment of Masked Discrete Diffusion Models for De Novo Molecular and Peptide Design | [PDF](COH-006-diff-logica/paper/main.pdf) | Anonymous draft |
+| [GSE-COH-001](COH-001-sparse-audits/) | What Can a Sparse Audit of Conditional Predictions Certify? | [Plan](COH-001-sparse-audits/) | Proposal |
+| [GSE-COH-002](COH-002-edit-histories/) | When Do Different Edit Histories Describe the Same Evidence? | [Plan](COH-002-edit-histories/) | Proposal |
+| [GSE-COH-003](COH-003-diffusion-clocks/) | What Does the Diffusion Clock Tell the Decision Maker? | [Plan](COH-003-diffusion-clocks/) · [Example](COH-003-diffusion-clocks/verification/) | Proposal |
 
-Each folder contains a research plan, a test for a distinct contribution, pinned sources and a pending review record.
+## Related papers in other series
+
+| Paper ID | Work | Read | Status |
+| --- | --- | --- | --- |
+| [GSE-IDN-007](../IDN-identifiability/IDN-007-clockcert/) | ClockCert: Anytime-Valid Certification and Non-Markovian Bridge Design for Discrete Diffusion | [PDF](../IDN-identifiability/IDN-007-clockcert/paper/main.pdf) | Manuscript |
+
+Open a paper ID for the research question, sources and version history. A pending review concerns the next revision.

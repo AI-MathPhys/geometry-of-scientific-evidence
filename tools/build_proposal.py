@@ -180,7 +180,7 @@ def build():
     p.para("This bound applies at price 10 in the specified family. The audit is a separate "
            "upfront expense. The calculation does not establish a minimum sample size.",
            10, 14, 0, SOFT)
-    p.end("Open the exact example and proof", p.projects["GSE-FND-001"]["path"])
+    p.end("GSE-FND-001  /  Exact example and proof", p.projects["GSE-FND-001"]["path"])
 
     p.begin("02   /   Foundations", "The geometry of a choice",
             "A scientist may know which plan is better without knowing the value of either plan.")
@@ -229,7 +229,7 @@ def build():
            "and both be wrong about the population. An independent sample is needed to "
            "detect a shared error. Conversely, a model may fail a loop check on a part of "
            "the space that no affordable decision visits.")
-    p.end("Open the companion studies and original manuscripts", "companions")
+    p.end("Open the paper catalogue", "papers")
 
     p.begin("04   /   Time and intervention", "Which histories matter?",
             "Order dependence can reveal a contradiction in a static model or genuine "
@@ -269,10 +269,10 @@ def build():
     p.study("BED-002", "Unified candidate. Compare reusing a question with refitting its "
             "decision rules or redesigning the question. Savings at matched accuracy "
             "remain unresolved in the image and activity studies.")
-    p.study("BED-003", "Companion draft. Competing models can fit all the observations "
+    p.study("BED-003", "Working draft. Competing models can fit all the observations "
             "with a fan switched off. Could an omitted interaction change which control "
             "is best? Test the rival predictions with independent evidence.")
-    p.study("BED-004", "Companion draft. Two controllers may rarely disagree, yet those "
+    p.study("BED-004", "Working draft. Two controllers may rarely disagree, yet those "
             "cases can determine which wins. Count the cost of reaching, replaying "
             "and checking each relevant history.")
     p.study("BED-005", "Proposal. Freeze an archive before revealing the next question. "
@@ -309,14 +309,37 @@ def build():
            "before revealing future questions. Keep linked observations in the same "
            "split. Report missing outcomes and label retrospective evidence explicitly.")
     p.heading("Status and review")
-    p.para("The catalogue contains six BED studies and nine new proposals. Linked "
-           "companion manuscripts retain their original authorship. The two finite "
+    p.para("One ID follows each work across versions and series. Earlier papers "
+           "retain their authorship and release history. The two finite "
            "examples are illustrations. New empirical and theoretical claims require "
            "study-specific evidence and human review before release.")
     p.para("AI-assisted programme draft prepared with Codex. The repository records "
            "the original sources, limitations and pending manuscript reviews.",
            10, 14, 0, SOFT)
     p.end("Read the source map and prior work", "SOURCES.md")
+
+    p.begin("07   /   Catalogue", "Papers by research series",
+            "Select an ID for the research record or a title for the text. "
+            "BED-005 and BED-006 also belong to the transfer series.")
+    for x, label in [(LEFT, "PAPER ID"), (LEFT + 102, "WORK")]:
+        p.label(x, p.y, label, 9, SOFT, "Helvetica-Bold")
+    p.label(RIGHT, p.y, "STATUS", 9, SOFT, "Helvetica-Bold", True)
+    group = None
+    for key, row in p.projects.items():
+        if row["series"] != group:
+            group = row["series"]
+            p.y += 7
+            p.rule(p.y)
+        p.y += 17
+        p.label(LEFT, p.y, key, 9.3, TEAL, "Helvetica-Bold")
+        p.label(LEFT + 102, p.y, row["name"], 10.4, INK)
+        p.label(RIGHT, p.y, row["status"], 9.3, SOFT, right=True)
+        url = BASE + row["path"]
+        p.pdf.linkURL(url, (LEFT, H-p.y-3, LEFT+98, H-p.y+11))
+        if row.get("document"):
+            url = url.replace("/tree/", "/blob/") + "/" + row["document"]
+        p.pdf.linkURL(url, (LEFT+98, H-p.y-3, RIGHT, H-p.y+11))
+    p.end("Read the full titles and publication records", "papers")
     p.pdf.save()
 
 

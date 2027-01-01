@@ -1,10 +1,79 @@
-# Research catalogue
+# Papers by research series
 
-[Programme](../README.md) · [Foundations](../programme/Foundations.md) · [Companion studies](../companions/) · [Shared tests](../programme/Evaluation.md) · [Registry](../registry.json)
+[Programme](../README.md) · [Foundations](../programme/Foundations.md) · [Shared tests](../programme/Evaluation.md) · [Sources](../companions/) · [Registry](../registry.json)
 
-**15 studies in six series.** The nine GSE proposals extend six BED records. Companion manuscripts, software projects and benchmarks have their own authorship and are listed separately. A proposal is a research question. Reproducing a small example does not establish a proposed method.
+**31 distinct works in six series** · 17 have a manuscript or monograph PDF and 14 are proposals. Open an ID for the research question, history and sources. Use the reading links for the text itself.
 
-**Start with [GSE-FND-001](FND-foundations/FND-001-conditional-errors/).** Run the paired-record calculation, compare the consistency diagnostic against simple decision margins, then transfer the comparison to the thermal chamber. The existing [BED](BED-experimental-design/) work can proceed independently. Check the current version of BED-002 before using the original calibration proposal.
+Each work keeps one ID across versions and research areas, including work released before the programme began. IDs follow catalogue order. Cite each work under its original authorship and publication date. Earlier drafts stay with the current paper.
+
+[FND (2)](FND-foundations/) · [OBS (7)](OBS-measurement/) · [COH (6)](COH-consistency/) · [IDN (7)](IDN-identifiability/) · [BED (6)](BED-experimental-design/) · [TRN (3)](TRN-transfer/)
+
+## [FND · Operational foundations of scientific evidence](FND-foundations/)
+
+| Paper ID | Work | Read | Status |
+| --- | --- | --- | --- |
+| [GSE-FND-002](FND-foundations/FND-002-grand-tensor-theory/) | **Grand Tensor Theory** · The Renewal Grand Tensor | [PDF](FND-foundations/FND-002-grand-tensor-theory/paper/main.pdf) | Monograph V163 |
+| [GSE-FND-001](FND-foundations/FND-001-conditional-errors/) | Which Conditional Errors Change the Next Experiment? | [Plan](FND-foundations/FND-001-conditional-errors/) · [Example](FND-foundations/FND-001-conditional-errors/verification/) | Proposal |
+
+## [OBS · Probabilistic representations and measurement](OBS-measurement/)
+
+| Paper ID | Work | Read | Status |
+| --- | --- | --- | --- |
+| [GSE-OBS-003](OBS-measurement/OBS-003-logica/) | **LogiCA** · Contextualizing Biological Language Models Across Modalities via Logit-Space Contrastive Alignment | [PDF](OBS-measurement/OBS-003-logica/paper/main.pdf) | Preprint · [arXiv](https://arxiv.org/abs/2606.18703) |
+| [GSE-OBS-004](OBS-measurement/OBS-004-poma/) | **POMA** · Probabilistic Output-Space Multimodal Alignment for Biological Foundation Models | [PDF](OBS-measurement/OBS-004-poma/paper/main.pdf) | Preprint · [arXiv](https://arxiv.org/abs/2611.40569) |
+| [GSE-OBS-007](OBS-measurement/OBS-007-node-logica/) | **Node-LogiCA** · NodeLogiCA: Node-Preserving Graph Conditioning of Foundation Models in Native Logit Space | [PDF](OBS-measurement/OBS-007-node-logica/paper/main.pdf) | Anonymous draft |
+| [GSE-OBS-005](OBS-measurement/OBS-005-mixed-measure-mlm/) | **Mixed-Measure MLM** · Measure-Invariant Masked Probabilistic Modeling for Heterogeneous Discrete–Continuous Scientific Data | [Proposal](OBS-measurement/OBS-005-mixed-measure-mlm/paper/proposal.md) | Research proposal |
+| [GSE-OBS-006](OBS-measurement/OBS-006-calibrated-logica/) | **Calibrated-LogiCA** · Calibration-Preserving Logit-Space Contrastive Alignment under Long-Tailed Imbalance and Positive-Unlabeled Mismatches | [Proposal](OBS-measurement/OBS-006-calibrated-logica/paper/proposal.md) | Research proposal |
+| [GSE-OBS-001](OBS-measurement/OBS-001-reference-data/) | How Much Reference Data Makes an Aligned Score Portable? | [Plan](OBS-measurement/OBS-001-reference-data/) | Proposal |
+| [GSE-OBS-002](OBS-measurement/OBS-002-graph-context/) | When Is Graph Context Worth Acquiring? | [Plan](OBS-measurement/OBS-002-graph-context/) | Proposal |
+
+## [COH · Geometry and consistency of conditional predictions](COH-consistency/)
+
+| Paper ID | Work | Read | Status |
+| --- | --- | --- | --- |
+| [GSE-COH-004](COH-consistency/COH-004-hodge-mlm/) | **Hodge-MLM** · The Hodge Geometry of Masked Language Models: Integrability Defects, Path-Dependent Evolutionary Velocity, and Exact Coupling Recovery | [PDF](COH-consistency/COH-004-hodge-mlm/paper/main.pdf) | Manuscript |
+| [GSE-COH-005](COH-consistency/COH-005-logica-indel/) | LogiCA-Indel: Single-Pass Edit-Logit Scoring for Protein Indel Effect Prediction | [PDF](COH-consistency/COH-005-logica-indel/paper/main.pdf) | Manuscript |
+| [GSE-COH-006](COH-consistency/COH-006-diff-logica/) | Diff-LogiCA: Any-Time Logit-Space Contrastive and Probabilistic Alignment of Masked Discrete Diffusion Models for De Novo Molecular and Peptide Design | [PDF](COH-consistency/COH-006-diff-logica/paper/main.pdf) | Anonymous draft |
+| [GSE-COH-001](COH-consistency/COH-001-sparse-audits/) | What Can a Sparse Audit of Conditional Predictions Certify? | [Plan](COH-consistency/COH-001-sparse-audits/) | Proposal |
+| [GSE-COH-002](COH-consistency/COH-002-edit-histories/) | When Do Different Edit Histories Describe the Same Evidence? | [Plan](COH-consistency/COH-002-edit-histories/) | Proposal |
+| [GSE-COH-003](COH-consistency/COH-003-diffusion-clocks/) | What Does the Diffusion Clock Tell the Decision Maker? | [Plan](COH-consistency/COH-003-diffusion-clocks/) · [Example](COH-consistency/COH-003-diffusion-clocks/verification/) | Proposal |
+
+Also in this series · [GSE-IDN-007 · ClockCert](IDN-identifiability/IDN-007-clockcert/)
+
+## [IDN · Identifiability, mechanisms and interventions](IDN-identifiability/)
+
+| Paper ID | Work | Read | Status |
+| --- | --- | --- | --- |
+| [GSE-IDN-004](IDN-identifiability/IDN-004-memdyn/) | MemDyn: Learning Interacting Dynamical Systems with Source-Isolated Adaptive Memory | [PDF](IDN-identifiability/IDN-004-memdyn/paper/main.pdf) | Preprint · [Zenodo](https://doi.org/10.5281/zenodo.25553088) |
+| [GSE-IDN-005](IDN-identifiability/IDN-005-memgrn/) | MemGRN: Learning Regulatory Dynamics with Explicit Weights and Adaptive Memory | [PDF](IDN-identifiability/IDN-005-memgrn/paper/main.pdf) | Manuscript |
+| [GSE-IDN-006](IDN-identifiability/IDN-006-differentiable-renewal-networks/) | Differentiable Renewal Networks for Learning Interpretable Non-Markovian Dynamics | [PDF](IDN-identifiability/IDN-006-differentiable-renewal-networks/paper/main.pdf) | Preprint · [arXiv](https://arxiv.org/abs/2612.16195) |
+| [GSE-IDN-007](IDN-identifiability/IDN-007-clockcert/) | ClockCert: Anytime-Valid Certification and Non-Markovian Bridge Design for Discrete Diffusion | [PDF](IDN-identifiability/IDN-007-clockcert/paper/main.pdf) | Manuscript |
+| [GSE-IDN-003](IDN-identifiability/IDN-003-causal-tin/) | **Causal-TIN** · Identifiable Sample-Specific Token Interaction Networks: Separating Self-Leakage, Markov Blankets, and Interventional Graphs in Masked Decoders | [Proposal](IDN-identifiability/IDN-003-causal-tin/paper/proposal.md) | Research proposal |
+| [GSE-IDN-001](IDN-identifiability/IDN-001-intervention-menus/) | Which Interventions Distinguish Otherwise Equivalent Explanations? | [Plan](IDN-identifiability/IDN-001-intervention-menus/) | Proposal |
+| [GSE-IDN-002](IDN-identifiability/IDN-002-observation-times/) | Which Observation Times Preserve the Value of an Intervention? | [Plan](IDN-identifiability/IDN-002-observation-times/) | Proposal |
+
+## [BED · Experimental design and decision certification](BED-experimental-design/)
+
+| Paper ID | Work | Read | Status |
+| --- | --- | --- | --- |
+| [BED-001](BED-experimental-design/BED-001-dag-cert/) | **DAG-Cert** · Certify the Decision, Not the Outcome | [PDF](BED-experimental-design/BED-001-dag-cert/paper/main.pdf) | [Preprint](https://arxiv.org/abs/2612.02877v1) |
+| [BED-002](BED-experimental-design/BED-002-bayesian-calibration/) | The Cost of Reusing Questions Under Selective Measurement | [PDF](BED-experimental-design/BED-002-bayesian-calibration/candidates/unified-9f48b28390fc2433/main.pdf) | Unified draft |
+| [BED-003](BED-experimental-design/BED-003-discovery-cert/) | **Discovery-Cert** · Discover What Matters | [PDF](BED-experimental-design/BED-003-discovery-cert/paper/main.pdf) | Working draft |
+| [BED-004](BED-experimental-design/BED-004-policy-cert/) | **Policy-Cert** · Certify the Policy, Not the Trajectory | [PDF](BED-experimental-design/BED-004-policy-cert/paper/main.pdf) | Working draft |
+| [BED-005](BED-experimental-design/BED-005-cert-memory/) | Remember What Matters | [Proposal, p. 9](../draft_notes/Research_Programme.pdf#page=9) | Proposal |
+| [BED-006](BED-experimental-design/BED-006-objective-discovery/) | Objective Discovery | [Proposal, p. 10](../draft_notes/Research_Programme.pdf#page=10) | Proposal |
+
+Also in this series · [GSE-IDN-007 · ClockCert](IDN-identifiability/IDN-007-clockcert/)
+
+## [TRN · Evidence transfer, memory and scientific discovery](TRN-transfer/)
+
+| Paper ID | Work | Read | Status |
+| --- | --- | --- | --- |
+| [GSE-TRN-002](TRN-transfer/TRN-002-phenotype-logica/) | Phenotype-LogiCA: Spatially Grounded Counterfactual-Contrastive Conditioning for Phenotype-Selective Variant Prediction | [PDF](TRN-transfer/TRN-002-phenotype-logica/paper/main.pdf) | Anonymous draft |
+| [GSE-TRN-003](TRN-transfer/TRN-003-abrank/) | AbRank: A Benchmark for Generalizable Antibody–Antigen Binding Prediction | [PDF](TRN-transfer/TRN-003-abrank/paper/main.pdf) | Benchmark manuscript · [Zenodo](https://doi.org/10.5281/zenodo.25510667) |
+| [GSE-TRN-001](TRN-transfer/TRN-001-ranking-transfer/) | When Can an Old Ranking Answer a New Question? | [Plan](TRN-transfer/TRN-001-ranking-transfer/) | Proposal |
+
+Also in this series · [BED-005 · Remember What Matters](BED-experimental-design/BED-005-cert-memory/) · [BED-006 · Objective Discovery](BED-experimental-design/BED-006-objective-discovery/)
 
 ## How the series connect
 
@@ -28,73 +97,8 @@ flowchart TD
     T -.-> F
 ```
 
-## I · Foundations
-
-### [FND · Operational foundations of evidence](FND-foundations/)
-
-Which differences between worlds change the best affordable plan?
-
-| Study | Question | Starting material |
-| --- | --- | --- |
-| [GSE-FND-001 · Which Conditional Errors Change the Next Experiment?](FND-foundations/FND-001-conditional-errors/) | How much independent evidence is needed to check a plan proposed by a possibly inconsistent model? | Proposal with finite check |
-
-## II · Learning from observations
-
-### [OBS · Probabilistic representations and measurement](OBS-measurement/)
-
-What does a model score mean when the reference population or the observed context changes?
-
-| Study | Question | Starting material |
-| --- | --- | --- |
-| [GSE-OBS-001 · How Much Reference Data Makes an Aligned Score Portable?](OBS-measurement/OBS-001-reference-data/) | Which changes in a joint decision can be detected from unpaired reference observations? | Proposal |
-| [GSE-OBS-002 · When Is Graph Context Worth Acquiring?](OBS-measurement/OBS-002-graph-context/) | When does paying for a graph improve the decision beyond the information in its availability? | Proposal |
-
-### [COH · Geometry of conditional predictions](COH-consistency/)
-
-When can local predictions, edit paths and partially observed trajectories be combined?
-
-| Study | Question | Starting material |
-| --- | --- | --- |
-| [GSE-COH-001 · What Can a Sparse Audit of Conditional Predictions Certify?](COH-consistency/COH-001-sparse-audits/) | Which unqueried conditional odds can still reverse a specified comparison? | Proposal |
-| [GSE-COH-002 · When Do Different Edit Histories Describe the Same Evidence?](COH-consistency/COH-002-edit-histories/) | Which local relations suffice to make edit scores independent of their representation and order? | Proposal |
-| [GSE-COH-003 · What Does the Diffusion Clock Tell the Decision Maker?](COH-consistency/COH-003-diffusion-clocks/) | When can a record of noise events change which prediction or stopping rule is defensible? | Proposal with finite check |
-
-## III · Interventions and experiments
-
-### [IDN · Identifiability and dynamics](IDN-identifiability/)
-
-Which observations distinguish mechanisms that recommend different interventions?
-
-| Study | Question | Starting material |
-| --- | --- | --- |
-| [GSE-IDN-001 · Which Interventions Distinguish Otherwise Equivalent Explanations?](IDN-identifiability/IDN-001-intervention-menus/) | Which permitted interventions separate observationally identical systems with conflicting optimal actions? | Proposal |
-| [GSE-IDN-002 · Which Observation Times Preserve the Value of an Intervention?](IDN-identifiability/IDN-002-observation-times/) | Can an observation schedule preserve the action contrast while losing parameter sensitivity or trajectory detail? | Proposal |
-
-### [BED · Bayesian experimental design](BED-experimental-design/)
-
-Which test is worth its cost, and when is there enough evidence to act?
-
-| Study | Question | Starting material |
-| --- | --- | --- |
-| [BED-001 · Certify the Decision, Not the Outcome](01-dag-cert/) | Can we commit to a first step while the best final design is still unknown? | Preprint and code |
-| [BED-002 · The Cost of Reusing Questions Under Selective Measurement](02-bayesian-calibration/) | When can a full-access question be reused under selective measurement? | Unified draft |
-| [BED-003 · Discover What Matters](03-discovery-cert/) | Can we justify an intervention when the true mechanism might be missing? | Companion draft |
-| [BED-004 · Certify the Policy, Not the Trajectory](04-policy-cert/) | When does the cost of verifying a policy depend on where policies disagree? | Companion draft |
-| [BED-005 · Remember What Matters](05-cert-memory/) | How much memory saves a future experiment without weakening its guarantee? | Proposal |
-| [BED-006 · Objective Discovery](06-objective-discovery/) | Can a system predict which scientific questions will repay their cost? | Proposal |
-
-## IV · Evidence over time
-
-### [TRN · Evidence transfer and reuse](TRN-transfer/)
-
-What remains valid when the instrument, population or objective changes?
-
-| Study | Question | Starting material |
-| --- | --- | --- |
-| [GSE-TRN-001 · When Can an Old Ranking Answer a New Question?](TRN-transfer/TRN-001-ranking-transfer/) | Which changes of measurement protocol or objective preserve a choice made from archived rankings? | Proposal |
-
 ## Publication and review
 
-The [BED index](BED-experimental-design/) keeps the original study IDs, proposal, candidate venues and manuscript links. The [companion catalogue](../companions/) points to work maintained in AI-SysBio and AI-MathPhys. A new project needs a separate scientific claim and a comparison that could defeat it.
+The [source index](../companions/) connects each paper to its original project. A pending review concerns the next revision. See the [publication guide](../PUBLICATION_GUIDE.md) and the [review templates](../templates/).
 
-Record human review, automated review, proof coverage and public release independently. The [publication guide](../PUBLICATION_GUIDE.md) describes intake and the [templates](../templates/) supply the records. Check the local catalogue and exact illustrations with `python tools/check_programme.py`.
+Check the catalogue, document hashes, links and exact examples with `python tools/check_programme.py`.
