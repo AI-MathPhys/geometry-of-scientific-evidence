@@ -8,3 +8,4 @@ papers/*/*/paper/tex/**/*.sty text eol=lf
 draft_notes/Research_Programme.tex text eol=lf
 programme/Foundations.md text eol=lf
 papers/*/*/paper/proposal.md text eol=lf
+programme/DAG-Cert-146-results.csv text eol=lf

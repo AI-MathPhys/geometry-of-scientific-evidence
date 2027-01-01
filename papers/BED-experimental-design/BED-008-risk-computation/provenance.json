@@ -1,0 +1,108 @@
+{
+  "programme": "The Geometry of Scientific Evidence",
+  "manuscript": {
+    "id": "BED-008",
+    "title": "When Is a Tighter Risk Bound Worth Computing?",
+    "version": null,
+    "authors": null,
+    "venue_candidate": "UAI",
+    "status": "proposal"
+  },
+  "question": "When does computing a sharper posterior risk bound save enough observations to pay for its cost?",
+  "inputs": [
+    {
+      "role": "proposal",
+      "path": "papers/BED-experimental-design/BED-008-risk-computation/paper/proposal.md",
+      "local_path": "paper/proposal.md",
+      "sha256": "ef777dba17815135f95272af48dbb3c4699b16fcf4addde1adfc88b00e8a1d56"
+    },
+    {
+      "role": "related_work",
+      "repo": "AI-MathPhys/dag-cert",
+      "commit": "25f9f81a8f91afaf1b1f9d3d7408ea4e803d6407",
+      "path": "manuscript/dag_cert_manuscript.tex",
+      "archive": "https://zenodo.org/records/24672858",
+      "archive_md5": "bdc83d738ef20ed431e0c2e254b87f3f"
+    },
+    {
+      "role": "prior_mathematics",
+      "path": "papers/BED-experimental-design/BED-001-dag-cert/paper/main.pdf",
+      "source": "https://zenodo.org/records/24672266",
+      "sha256": "f9d9cf58191f6d47209739336886746569d2d39c7f35035c40d86fc134b04c79",
+      "scope": "E.1, P.11–P.19, Table 82 and v36"
+    }
+  ],
+  "orchestrator": {
+    "repository": "https://github.com/AI-MathPhys/paper-writer-orchestrator",
+    "profile": "machine-learning",
+    "commit": null,
+    "mode": null,
+    "cycle": null,
+    "verdict": null
+  },
+  "models": [
+    {
+      "key": "codex",
+      "configured_id": null,
+      "reported_version": null,
+      "harness": "Codex"
+    }
+  ],
+  "contributions": [
+    {
+      "component": "preparation",
+      "model": "codex",
+      "task": "Draft the proposal, distinguish archived claims from candidate results and design the evaluation.",
+      "evidence": [
+        "README.md",
+        "paper/proposal.md"
+      ]
+    },
+    {
+      "component": "implementation",
+      "model": "codex",
+      "task": "Implement the finite checks.",
+      "evidence": [
+        "verification/grouped_tails.py"
+      ]
+    }
+  ],
+  "publication": {
+    "ai_use": null,
+    "code_url": null
+  },
+  "review": {
+    "automated": {
+      "report": null,
+      "responses": null,
+      "model_overlap": null,
+      "open_issues": []
+    },
+    "human": {
+      "required": true,
+      "status": "pending",
+      "reviewer": null,
+      "capacity": null,
+      "date": null,
+      "scope": null,
+      "source_commit": null,
+      "pdf_sha256": null,
+      "record": "review/human.md"
+    }
+  },
+  "verification": {
+    "record": "verification/README.md",
+    "lean": {
+      "status": "undetermined",
+      "toolchain": null,
+      "coverage": []
+    }
+  },
+  "release": {
+    "version": null,
+    "url": null,
+    "report_url": null,
+    "archive_url": null,
+    "sha256": {}
+  }
+}

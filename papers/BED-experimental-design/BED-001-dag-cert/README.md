@@ -19,6 +19,7 @@
 | Item | Plan |
 | --- | --- |
 | Public preprint | [arXiv:2612.02877v1](https://arxiv.org/abs/2612.02877v1) |
+| Extended manuscript and code | [Zenodo preprint](https://zenodo.org/records/24672266) · [Zenodo companion v2.0.2](https://zenodo.org/records/24672858) |
 | First task | Reproduce the preprint results |
 | Conference for a possible revision | **ICLR** |
 | Human manuscript review | [Pending for the next version](review/human.md) |
@@ -59,4 +60,12 @@ If a structured comparator with equal information achieves the same cost, report
 
 ## Version history
 
-The first public version is available on [arXiv:2612.02877v1](https://arxiv.org/abs/2612.02877v1). The working manuscript above is tracked separately. Record subsequent versions in the [version table](../../../templates/version.md).
+The [local PDF](paper/main.pdf) is the 257-page Zenodo edition. The [arXiv v1 preprint](https://arxiv.org/abs/2612.02877v1) presents the shorter 80-page version. Record subsequent versions in the [version table](../../../templates/version.md).
+
+## Research building on the extended manuscript
+
+[Zenodo and arXiv comparison](../../../programme/DAG-Cert.md) · [146 numbered results](../../../programme/DAG-Cert-146-results.csv)
+
+- [BED-007](../BED-007-reveal-or-measure/) · [When to Reveal and When to Measure](../BED-007-reveal-or-measure/paper/proposal.md)
+- [GSE-IDN-008](../../IDN-identifiability/IDN-008-unobservable-mechanisms/) · [Which Decisions Survive Unobservable Mechanisms?](../../IDN-identifiability/IDN-008-unobservable-mechanisms/paper/proposal.md)
+- [BED-008](../BED-008-risk-computation/) · [When Is a Tighter Risk Bound Worth Computing?](../BED-008-risk-computation/paper/proposal.md)

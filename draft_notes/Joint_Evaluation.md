@@ -1,6 +1,8 @@
-# Shared evaluation across the six BED papers
+# Shared evaluation across the six original BED papers
 
 [Programme](../README.md) · [Shared tests across all series](../programme/Evaluation.md) · [Original protocol, p. 11](Research_Programme.pdf#page=11) · [BED index](../papers/BED-experimental-design/)
+
+For the [three DAG-Cert follow-ups](../programme/DAG-Cert.md), use the [additional evaluation criteria](../programme/Evaluation.md#follow-up-studies-from-dag-cert) and each proposal’s own error guarantee and cost model.
 
 Use matched worlds to measure the value of a new observation. Start from the [thermal chamber simulator](https://github.com/AI-MathPhys/thermal-chamber-bench/tree/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7) and its [campaign archive](https://github.com/AI-MathPhys/thermal-chamber-bench/blob/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7/src/thermal_chamber/archive.py). Check its [sample data](https://github.com/AI-MathPhys/thermal-chamber-bench/blob/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7/results/sample_campaign_archive.jsonl) against the selected revision. Treat illustrative scenarios as design checks. Establish performance on a separate evaluation set.
 

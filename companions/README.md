@@ -114,6 +114,14 @@ Non-Markovian discrete diffusion supplies examples where clock counts help with 
 
 [GSE-COH-003](../papers/COH-consistency/COH-003-diffusion-clocks/) · [GSE-IDN-002](../papers/IDN-identifiability/IDN-002-observation-times/)
 
+## Decision certification
+
+### DAG-Cert
+
+[BED-001](../papers/BED-experimental-design/BED-001-dag-cert/) · [PDF](../papers/BED-experimental-design/BED-001-dag-cert/paper/main.pdf) · [AI-MathPhys/dag-cert](https://github.com/AI-MathPhys/dag-cert) · Public · [Source 25f9f81](https://github.com/AI-MathPhys/dag-cert/tree/25f9f81a8f91afaf1b1f9d3d7408ea4e803d6407) · [Manuscript](https://github.com/AI-MathPhys/dag-cert/blob/25f9f81a8f91afaf1b1f9d3d7408ea4e803d6407/manuscript/dag_cert_manuscript.pdf)
+
+The [v2.0.2 deposit](https://zenodo.org/records/24672858) supplies the results and archived tables for [BED-007](../papers/BED-experimental-design/BED-007-reveal-or-measure/), [GSE-IDN-008](../papers/IDN-identifiability/IDN-008-unobservable-mechanisms/) and [BED-008](../papers/BED-experimental-design/BED-008-risk-computation/). The [source comparison](../programme/DAG-Cert.md) distinguishes that archive from the revision in BED-001.
+
 ## Benchmarks and related programmes
 
 ### AbRank

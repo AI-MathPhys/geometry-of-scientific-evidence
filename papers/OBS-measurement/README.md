@@ -24,10 +24,13 @@ A model can produce a sharper score after receiving context even when a change o
 
 Open a paper ID for the research question, sources and version history. A pending review concerns the next revision.
 
-## Related paper in TRN
+## Related papers in TRN and IDN
 
 | Paper ID | Work | Read | Status | Authorship | Verification | Target venue |
 | --- | --- | --- | --- | --- | --- | --- |
 | [GSE-TRN-004](../TRN-transfer/TRN-004-bindmode/) | BindMode: Dual-Space Asymmetric Binding-Mode Transport Across General Protein and Immune Interfaces | [PDF](../TRN-transfer/TRN-004-bindmode/paper/main.pdf) · [LaTeX](../TRN-transfer/TRN-004-bindmode/paper/tex/main.tex) | Manuscript | Aurelien Pelissier et al. | Unverified | [NeurIPS](https://neurips.cc/) |
+| [GSE-IDN-008](../IDN-identifiability/IDN-008-unobservable-mechanisms/) | Which Decisions Survive Unobservable Mechanisms? | [Proposal](../IDN-identifiability/IDN-008-unobservable-mechanisms/paper/proposal.md) · [Checks](../IDN-identifiability/IDN-008-unobservable-mechanisms/verification/) | Proposal | AI planned | Unverified | [JRSS B](https://academic.oup.com/jrsssb/pages/about) |
 
 BindMode connects [the cost of graph context](OBS-002-graph-context/) to [transfer](../TRN-transfer/). A change in which cases have structural measurements can look like a change in how well a prediction transfers.
+
+[GSE-IDN-008](../IDN-identifiability/IDN-008-unobservable-mechanisms/) asks which actions still admit a certificate when a shared offset makes part of the mechanism invisible.

@@ -1,0 +1,147 @@
+Index,Zenodo result,Zenodo page,Source label,Lean status per archive,arXiv v1 comparison,arXiv result,arXiv page,Topic,Suggested treatment
+1,Theorem 2.1,3,thm:bay-main-dual,proved,Same statement after labels and whitespace,2.1,3,Core geometry and main claims,Keep in BED-001
+2,Theorem 2.2,4,thm:t4-finite-sample,proved,Same statement after labels and whitespace,2.2,4,Core geometry and main claims,Keep in BED-001
+3,Theorem 2.3,5,thm:main-growing,proved,Same statement after labels and whitespace,2.3,5,Core geometry and main claims,Keep in BED-001
+4,Theorem 2.4,6,thm:main-df-lcv,proved,Same statement after labels and whitespace,2.4,6,Core geometry and main claims,Keep in BED-001
+5,Lemma A.1,22,lem:bay-reduction,proved,Same statement after labels and whitespace,A.1,17,Core geometry and main claims,Keep in BED-001
+6,Theorem A.2,23,thm:shared-regret,proved,Same statement after labels and whitespace,A.2,17,Core geometry and main claims,Keep in BED-001
+7,Corollary A.3,23,cor:shared-regret-pac,proved,Same statement after labels and whitespace,A.3,17,Core geometry and main claims,Keep in BED-001
+8,Theorem A.4,24,thm:t2-hull,proved,Same statement after labels and whitespace,A.4,18,Core geometry and main claims,Keep in BED-001
+9,Proposition A.5,24,prop:directed-containment,proved,Same statement after labels and whitespace,A.5,19,Core geometry and main claims,Keep in BED-001
+10,Theorem B.2,28,thm:active-er,proved,No separate numbered match,,,Independent observations and active sampling,Use as baselines
+11,Lemma B.3,28,lem:active-width,proved,No separate numbered match,,,Independent observations and active sampling,Use as baselines
+12,Lemma B.4,29,lem:active-inversion,proved,No separate numbered match,,,Independent observations and active sampling,Use as baselines
+13,Lemma B.5,30,lem:active-os-width,proved,No separate numbered match,,,Independent observations and active sampling,Use as baselines
+14,Theorem B.6,31,thm:active-restart,proved,No separate numbered match,,,Independent observations and active sampling,Use as baselines
+15,Lemma B.7,31,lem:ma-equivalence,proved,Same statement after labels and whitespace,B.2,23,"Lookahead, margins and progress gates",Keep with acquisition analysis
+16,Proposition B.8,33,prop:ma-jensen-drag,proved,No separate numbered match,,,"Lookahead, margins and progress gates",Keep with acquisition analysis
+17,Theorem B.9,34,thm:ma-safe-termination,proved,No separate numbered match,,,"Lookahead, margins and progress gates",Keep with acquisition analysis
+18,Theorem B.10,35,thm:lma-properties,proved,No separate numbered match,,,"Lookahead, margins and progress gates",Keep with acquisition analysis
+19,Theorem B.11,37,thm:adaptive-smooth-cd,proved,Reduced to progress-gate result,B.3,24,"Lookahead, margins and progress gates",Keep with acquisition analysis
+20,Theorem C.1,39,thm:mixture-sparsity,proved,Same statement after labels and whitespace,A.6,19,Sparse witnesses and acquisition separations,"Keep with BED-001, especially the production caveats"
+21,Proposition C.3,41,prop:f4-valid,proved,No separate numbered match,,,Sparse witnesses and acquisition separations,"Keep with BED-001, especially the production caveats"
+22,Lemma C.4,42,lem:f4-single-counts,proved,No separate numbered match,,,Sparse witnesses and acquisition separations,"Keep with BED-001, especially the production caveats"
+23,Lemma C.5,42,lem:f4-mixture-counts,proved,No separate numbered match,,,Sparse witnesses and acquisition separations,"Keep with BED-001, especially the production caveats"
+24,Proposition C.6,43,prop:f4-mixture-mean,proved,No separate numbered match,,,Sparse witnesses and acquisition separations,"Keep with BED-001, especially the production caveats"
+25,Theorem C.7,44,thm:unbounded-mixture-separation,proved,No separate numbered match,,,Sparse witnesses and acquisition separations,"Keep with BED-001, especially the production caveats"
+26,Corollary C.8,45,cor:mixture-safeguard-boundary,proved,No separate numbered match,,,Sparse witnesses and acquisition separations,"Keep with BED-001, especially the production caveats"
+27,Proposition C.9,45,prop:f5-production-audit,partial,No separate numbered match,,,Sparse witnesses and acquisition separations,"Keep with BED-001, especially the production caveats"
+28,Theorem D.2,48,thm:growing-cancellation,proved,Same statement after labels and whitespace,C.2,26,Growing graphs and completeness,Baseline for discovery
+29,Theorem D.3,48,thm:growing-conic-duality,proved,Same statement after labels and whitespace,C.3,27,Growing graphs and completeness,Baseline for discovery
+30,Theorem D.4,50,thm:growing-separation,proved,Same statement after labels and whitespace,C.4,29,Growing graphs and completeness,Baseline for discovery
+31,Theorem D.5,51,thm:growing-finite-sample,proved,Same statement after labels and whitespace,C.5,30,Growing graphs and completeness,Baseline for discovery
+32,Proposition D.6,53,thm:joint-cost-complexity,proved,Same statement after labels and whitespace,C.6,32,Growing graphs and completeness,Baseline for discovery
+33,Theorem D.7,54,thm:observable-completeness-v12,proved,Renamed label and edited text,C.7,33,Growing graphs and completeness,Baseline for discovery
+34,Theorem D.8,55,thm:discovery-lower-bound,proved,Same statement after labels and whitespace,C.8,34,Growing graphs and completeness,Baseline for discovery
+35,Theorem D.10,56,thm:joint-lower-bound,proved,No separate numbered match,,,Censored discovery and statistical information,BED-007
+36,Proposition D.11,58,prop:hybrid-growing-safety,proved,No separate numbered match,,,Robust structural validation,BED-007 boundary
+37,Theorem E.1,61,thm:summed-tail-qp,proved,Matched label with edited text,D.1,36,Posterior tails and fixed-feature coverage,Core and comparison for BED-008
+38,Lemma E.3,63,lem:bay-cs,proved,No separate numbered match,,,Posterior tails and fixed-feature coverage,Core and comparison for BED-008
+39,Theorem E.4,64,thm:projected-score-nuisance,partial,No separate numbered match,,,Nuisance coupling and estimability,GSE-IDN-008
+40,Theorem E.5,65,thm:v8-estimability,proved,No separate numbered match,,,Nuisance coupling and estimability,GSE-IDN-008
+41,Proposition E.6,65,prop:v8-schur,proved,No separate numbered match,,,Nuisance coupling and estimability,GSE-IDN-008
+42,Lemma E.7,66,lem:nested-interval-valid,proved,Same statement after labels and whitespace,D.2,37,Robustness and distribution-free validity,Keep in BED-001
+43,Proposition E.8,67,thm:t3-misspec,proved,Same statement after labels and whitespace,D.3,38,Robustness and distribution-free validity,Keep in BED-001
+44,Theorem E.9,67,thm:df-lcv-bounds,proved,Matched label with edited text,D.4,39,Robustness and distribution-free validity,Keep in BED-001
+45,Theorem E.10,68,thm:df-lcv-se-safety,proved,Matched label with edited text,D.5,40,Robustness and distribution-free validity,Keep in BED-001
+46,Lemma F.1,71,lem:c9-hoeffding,proved,No separate numbered match,,,Fixed-pilot completion,"Validation programme, conditional"
+47,Theorem F.2,71,thm:c9-safety,proved,No separate numbered match,,,Fixed-pilot completion,"Validation programme, conditional"
+48,Lemma F.3,72,lem:c9-margin,proved,No separate numbered match,,,Fixed-pilot completion,"Validation programme, conditional"
+49,Proposition F.4,72,prop:c9-allocation,proved,No separate numbered match,,,Fixed-pilot completion,"Validation programme, conditional"
+50,Proposition F.5,73,prop:c9-common,proved,No separate numbered match,,,Fixed-pilot completion,"Validation programme, conditional"
+51,Theorem F.6,73,thm:c9-completion,proved,No separate numbered match,,,Fixed-pilot completion,"Validation programme, conditional"
+52,Lemma F.7,76,lem:c10-empirical,proved,No separate numbered match,,,Variance adaptation and lower bound,"Validation programme, conditional"
+53,Lemma F.8,76,lem:c10-grid,proved,No separate numbered match,,,Variance adaptation and lower bound,"Validation programme, conditional"
+54,Theorem F.9,77,thm:c10-safety,proved,No separate numbered match,,,Variance adaptation and lower bound,"Validation programme, conditional"
+55,Lemma F.10,78,lem:c10-bernstein,proved,No separate numbered match,,,Variance adaptation and lower bound,"Validation programme, conditional"
+56,Lemma F.11,78,lem:c10-power,proved,No separate numbered match,,,Variance adaptation and lower bound,"Validation programme, conditional"
+57,Theorem F.12,79,thm:c10-completion,proved,No separate numbered match,,,Variance adaptation and lower bound,"Validation programme, conditional"
+58,Theorem F.13,80,thm:c10-lower,proved,No separate numbered match,,,Variance adaptation and lower bound,"Validation programme, conditional"
+59,Lemma F.14,81,lem:c11-single-safety,proved,No separate numbered match,,,Heterogeneous costs and precision,"Validation programme, conditional"
+60,Theorem F.15,82,thm:c11-single-cost,proved,No separate numbered match,,,Heterogeneous costs and precision,"Validation programme, conditional"
+61,Theorem F.16,83,thm:c11-safety,proved,No separate numbered match,,,Heterogeneous costs and precision,"Validation programme, conditional"
+62,Theorem F.17,84,thm:c11-total,proved,No separate numbered match,,,Heterogeneous costs and precision,"Validation programme, conditional"
+63,Theorem F.18,86,thm:c11-lower,proved,No separate numbered match,,,Heterogeneous costs and precision,"Validation programme, conditional"
+64,Theorem F.19,87,thm:c12-safe,proved,No separate numbered match,,,Persistent evidence and gap sensitivity,"Validation programme, conditional"
+65,Theorem F.20,87,thm:c12-finite,proved,No separate numbered match,,,Persistent evidence and gap sensitivity,"Validation programme, conditional"
+66,Lemma F.21,88,lem:c12-stop-gaps,proved,No separate numbered match,,,Persistent evidence and gap sensitivity,"Validation programme, conditional"
+67,Theorem F.22,89,thm:c12-cost,proved,No separate numbered match,,,Persistent evidence and gap sensitivity,"Validation programme, conditional"
+68,Theorem F.23,90,thm:main-gap-exact,proved,No separate numbered match,,,Zero tolerance and exterior separation,Boundary case for GSE-IDN-008
+69,Theorem F.24,91,thm:c13-safe,proved,No separate numbered match,,,Zero tolerance and exterior separation,Boundary case for GSE-IDN-008
+70,Lemma F.25,92,lem:c13-progress,proved,No separate numbered match,,,Zero tolerance and exterior separation,Boundary case for GSE-IDN-008
+71,Theorem F.26,92,thm:c13-complete,proved,No separate numbered match,,,Zero tolerance and exterior separation,Boundary case for GSE-IDN-008
+72,Lemma F.27,93,lem:c13-epoch-cost,proved,No separate numbered match,,,Zero tolerance and exterior separation,Boundary case for GSE-IDN-008
+73,Theorem F.28,93,thm:c13-total,proved,No separate numbered match,,,Zero tolerance and exterior separation,Boundary case for GSE-IDN-008
+74,Corollary F.29,94,cor:c13-exact,proved,No separate numbered match,,,Zero tolerance and exterior separation,Boundary case for GSE-IDN-008
+75,Proposition F.30,94,prop:c13-tie,proved,No separate numbered match,,,Zero tolerance and exterior separation,Boundary case for GSE-IDN-008
+76,Theorem N.1,175,thm:ast-main,proved,No separate numbered match,,,Information games and lower bounds,Baseline for BED-007 and statistical follow-up
+77,Theorem N.2,175,thm:bay-main-optimal,proved,No separate numbered match,,,Information games and lower bounds,Baseline for BED-007 and statistical follow-up
+78,Lemma N.3,176,lem:active-com,proved,No separate numbered match,,,Information games and lower bounds,Baseline for BED-007 and statistical follow-up
+79,Theorem N.4,176,thm:active-kl-projection,proved,No separate numbered match,,,Information games and lower bounds,Baseline for BED-007 and statistical follow-up
+80,Theorem N.5,177,thm:active-star-lb,proved,No separate numbered match,,,Information games and lower bounds,Baseline for BED-007 and statistical follow-up
+81,Proposition N.6,177,prop:df-lower-bound,proved,Matched label with edited text,J.1,68,Information games and lower bounds,Baseline for BED-007 and statistical follow-up
+82,Proposition N.7,183,prop:ast-gap-tradeoff,proved,No separate numbered match,,,Margins and the cost of discovery,BED-007
+83,Proposition N.8,183,prop:ast-discovery,proved,No separate numbered match,,,Margins and the cost of discovery,BED-007
+84,Lemma N.9,184,lem:bay-projection,proved,No separate numbered match,,,Correlated discovery and confirmation,Baseline for BED-007 and GSE-IDN-008
+85,Lemma N.10,185,lem:bay-distance-certificate,proved,No separate numbered match,,,Correlated discovery and confirmation,Baseline for BED-007 and GSE-IDN-008
+86,Proposition N.11,188,prop:bay-finite,proved,No separate numbered match,,,Correlated discovery and confirmation,Baseline for BED-007 and GSE-IDN-008
+87,Lemma N.12,188,lem:bay-fc-inversion,proved,No separate numbered match,,,Correlated discovery and confirmation,Baseline for BED-007 and GSE-IDN-008
+88,Theorem N.13,189,thm:v10g-discovery,proved,No separate numbered match,,,Correlated discovery and confirmation,Baseline for BED-007 and GSE-IDN-008
+89,Proposition N.14,190,prop:v10g-safety-fallback,proved,No separate numbered match,,,Correlated discovery and confirmation,Baseline for BED-007 and GSE-IDN-008
+90,Theorem N.15,191,thm:v10g-expectation,proved,No separate numbered match,,,Correlated discovery and confirmation,Baseline for BED-007 and GSE-IDN-008
+91,Corollary N.16,192,cor:v10g-target,proved,No separate numbered match,,,Correlated discovery and confirmation,Baseline for BED-007 and GSE-IDN-008
+92,Theorem N.17,193,thm:v34-action-local,proved,No separate numbered match,,,Unknown variance and local evidence,Reserve for a new statistical theorem
+93,Theorem N.18,193,thm:v34-adaptive,proved,No separate numbered match,,,Unknown variance and local evidence,Reserve for a new statistical theorem
+94,Theorem N.19,194,thm:v34-converse-main,proved,No separate numbered match,,,Unknown variance and local evidence,Reserve for a new statistical theorem
+95,Proposition N.20,194,prop:v34-work,proved,No separate numbered match,,,Unknown variance and local evidence,Reserve for a new statistical theorem
+96,Lemma N.21,195,lem:v34-transport,proved,No separate numbered match,,,Unknown variance and local evidence,Reserve for a new statistical theorem
+97,Lemma N.22,196,lem:v34-batch-comparison,proved,No separate numbered match,,,Unknown variance and local evidence,Reserve for a new statistical theorem
+98,Lemma N.23,196,lem:v34-concentration,proved,No separate numbered match,,,Unknown variance and local evidence,Reserve for a new statistical theorem
+99,Theorem N.24,198,thm:v34-converse,proved,No separate numbered match,,,Unknown variance and local evidence,Reserve for a new statistical theorem
+100,Proposition O.1,204,prop:uct-coupling,proved,No separate numbered match,,,Selective versus eager maintenance,Reserve for a computation paper
+101,Theorem O.2,205,thm:onpolicy-uct,proved,No separate numbered match,,,Selective versus eager maintenance,Reserve for a computation paper
+102,Theorem O.3,207,thm:ta-core,proved,No separate numbered match,,,Selective versus eager maintenance,Reserve for a computation paper
+103,Lemma O.4,208,lem:v2counts,proved,No separate numbered match,,,Selective versus eager maintenance,Reserve for a computation paper
+104,Corollary O.5,209,cor:v2countscales,proved,No separate numbered match,,,Selective versus eager maintenance,Reserve for a computation paper
+105,Lemma O.7,209,lem:v2strict,proved,No separate numbered match,,,Selective versus eager maintenance,Reserve for a computation paper
+106,Theorem O.8,209,thm:v2horizon,proved,No separate numbered match,,,Selective versus eager maintenance,Reserve for a computation paper
+107,Proposition O.9,210,prop:v2postcut,proved,No separate numbered match,,,Selective versus eager maintenance,Reserve for a computation paper
+108,Theorem O.10,211,thm:v2separation,proved,No separate numbered match,,,Selective versus eager maintenance,Reserve for a computation paper
+109,Corollary O.11,212,cor:v2quarter,proved,No separate numbered match,,,Selective versus eager maintenance,Reserve for a computation paper
+110,Proposition O.12,212,prop:v2escape,proved,No separate numbered match,,,Selective versus eager maintenance,Reserve for a computation paper
+111,Theorem O.14,213,thm:puct-noisy-main,proved,No separate numbered match,,,Recursive PUCT coverage,Reserve for a computation paper
+112,Theorem O.15,214,thm:v35local,proved,No separate numbered match,,,Recursive PUCT coverage,Reserve for a computation paper
+113,Theorem O.17,215,thm:v35dag,proved,No separate numbered match,,,Recursive PUCT coverage,Reserve for a computation paper
+114,Lemma O.19,215,lem:v35width,proved,No separate numbered match,,,Recursive PUCT coverage,Reserve for a computation paper
+115,Theorem O.20,216,thm:v35horizon,proved,No separate numbered match,,,Recursive PUCT coverage,Reserve for a computation paper
+116,Corollary O.21,216,cor:v35poly,proved,No separate numbered match,,,Recursive PUCT coverage,Reserve for a computation paper
+117,Proposition O.22,217,prop:v35rootrates,proved,No separate numbered match,,,Recursive PUCT coverage,Reserve for a computation paper
+118,Counterexample O.23,217,ce:v35prior,proved,No separate numbered match,,,Recursive PUCT coverage,Reserve for a computation paper
+119,Theorem P.1,222,thm:lipschitz-impossibility,proved,No separate numbered match,,,Residual structure and partial identification,Boundary with BED-003 and GSE-IDN-008
+120,Theorem P.2,224,thm:ev9-ev12-symbolic,proved,No separate numbered match,,,Residual structure and partial identification,Boundary with BED-003 and GSE-IDN-008
+121,Proposition P.3,225,prop:v12-composition,proved,No separate numbered match,,,Residual structure and partial identification,Boundary with BED-003 and GSE-IDN-008
+122,Lemma P.4,226,v13-b-projector,proved,No separate numbered match,,,"Observable contrasts, rank and restricted panels",GSE-IDN-008
+123,Lemma P.5,227,v13-b-floor,proved,No separate numbered match,,,"Observable contrasts, rank and restricted panels",GSE-IDN-008
+124,Theorem P.6,228,v13-b-final-span,proved,No separate numbered match,,,"Observable contrasts, rank and restricted panels",GSE-IDN-008
+125,Theorem P.7,228,v13-b-termination,partial,No separate numbered match,,,"Observable contrasts, rank and restricted panels",GSE-IDN-008
+126,Proposition P.8,230,prop:panel-confidence,proved,No separate numbered match,,,"Observable contrasts, rank and restricted panels",GSE-IDN-008
+127,Theorem P.9,231,thm:panel-complete,proved,No separate numbered match,,,"Observable contrasts, rank and restricted panels",GSE-IDN-008
+128,Proposition P.10,232,thm:intrinsic-contrast-unified,proved,No separate numbered match,,,"Observable contrasts, rank and restricted panels",GSE-IDN-008
+129,Theorem P.11,233,v13-e-intersection,proved,No separate numbered match,,,Structural posterior risk and integration,BED-008
+130,Corollary P.12,234,v13-e-stopping,proved,No separate numbered match,,,Structural posterior risk and integration,BED-008
+131,Proposition P.13,234,v13-e-compression,proved,No separate numbered match,,,Structural posterior risk and integration,BED-008
+132,Theorem P.14,235,v13-e-boxes,partial,No separate numbered match,,,Structural posterior risk and integration,BED-008
+133,Proposition P.15,236,v13-e-separation,proved,No separate numbered match,,,Structural posterior risk and integration,BED-008
+134,Proposition P.16,237,prop:factor-conditional,proved,No separate numbered match,,,Structural posterior risk and integration,BED-008
+135,Proposition P.17,238,prop:factor-coupling,proved,No separate numbered match,,,Structural posterior risk and integration,BED-008
+136,Theorem P.18,238,thm:factor-frontier,partial,No separate numbered match,,,Structural posterior risk and integration,BED-008
+137,Proposition P.19,239,prop:structural-intersection-risk,proved,No separate numbered match,,,Structural posterior risk and integration,BED-008
+138,Proposition Q.1,241,prop:growing-scope,proved,No separate numbered match,,,Adversarial games,Reserve for a new sequential theorem
+139,Theorem Q.2,242,thm:minmax-complete,proved,No separate numbered match,,,Adversarial games,Reserve for a new sequential theorem
+140,Theorem R.1,245,thm:adaptive-oracle-coupling,proved,No separate numbered match,,,Representation and maintenance cost,Reserve for a computation paper
+141,Proposition R.2,246,prop:representation-coupling,proved,No separate numbered match,,,Representation and maintenance cost,Reserve for a computation paper
+142,Proposition R.3,247,prop:representation-cost,proved,No separate numbered match,,,Representation and maintenance cost,Reserve for a computation paper
+143,Theorem R.4,247,thm:coded-main,proved,No separate numbered match,,,Representation and maintenance cost,Reserve for a computation paper
+144,Theorem R.5,247,thm:coded-covers,proved,No separate numbered match,,,Representation and maintenance cost,Reserve for a computation paper
+145,Proposition R.6,248,prop:unrestricted-compiler,proved,No separate numbered match,,,Representation and maintenance cost,Reserve for a computation paper
+146,Lemma R.7,249,lem:df-log-enclosure,proved,No separate numbered match,,,Numerical enclosures,Supporting lemma

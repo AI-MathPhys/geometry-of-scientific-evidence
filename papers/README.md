@@ -2,9 +2,9 @@
 
 [Programme](../README.md) · [Foundations](../programme/Foundations.md) · [Shared tests](../programme/Evaluation.md) · [Sources](../companions/) · [Registry](../registry.json)
 
-**31 papers and proposals in six series** · 17 have a manuscript PDF and 14 are proposals. Open an ID for the research question, history and sources. Select PDF to read a paper or LaTeX to open its editable source. See [how to compile a paper](../tools/README.md#editing-a-manuscript).
+**34 papers and proposals in six series** · 17 have a manuscript PDF and 17 are proposals. Open an ID for the research question, history and sources. Select PDF to read a paper or LaTeX to open its editable source. See [how to compile a paper](../tools/README.md#editing-a-manuscript).
 
-**Target venue** · The first choice is a conference with proceedings for 18 studies and a journal for 13. [Browse by venue](../PUBLICATION_GUIDE.md#publication-venues) or open a paper ID for the reasoning and alternatives. These are recommendations for future submissions.
+**Target venue** · The first choice is a conference with proceedings for 20 studies and a journal for 14. [Browse by venue](../PUBLICATION_GUIDE.md#publication-venues) or open a paper ID for the reasoning and alternatives. These are recommendations for future submissions.
 
 **Authorship** · Open an ID for the full byline. **AI planned** is a tentative drafting plan. A name followed by **(proposal)** credits the original proposal only. See the [publication guide](../PUBLICATION_GUIDE.md#authorship-and-target-venues) for how to read these labels.
 
@@ -12,7 +12,7 @@
 
 Each work keeps one ID across versions and research areas, including work released before the programme began. IDs follow catalogue order. Cite each work under its original authorship and publication date. Earlier drafts stay with the current paper.
 
-[FND (2)](FND-foundations/) · [OBS (7)](OBS-measurement/) · [COH (6)](COH-consistency/) · [IDN (6)](IDN-identifiability/) · [BED (6)](BED-experimental-design/) · [TRN (4)](TRN-transfer/)
+[FND (2)](FND-foundations/) · [OBS (7)](OBS-measurement/) · [COH (6)](COH-consistency/) · [IDN (7)](IDN-identifiability/) · [BED (8)](BED-experimental-design/) · [TRN (4)](TRN-transfer/)
 
 ## [FND · Operational foundations of scientific evidence](FND-foundations/)
 
@@ -33,7 +33,7 @@ Each work keeps one ID across versions and research areas, including work releas
 | [GSE-OBS-001](OBS-measurement/OBS-001-reference-data/) | How Much Reference Data Makes an Aligned Score Portable? | [Plan](OBS-measurement/OBS-001-reference-data/) | Proposal | AI planned | Unverified | [JRSS B](https://academic.oup.com/jrsssb/pages/about) |
 | [GSE-OBS-002](OBS-measurement/OBS-002-graph-context/) | When Is Graph Context Worth Acquiring? | [Plan](OBS-measurement/OBS-002-graph-context/) | Proposal | AI planned | Unverified | [ICML](https://icml.cc/) |
 
-Also in this series · [GSE-TRN-004 · BindMode](TRN-transfer/TRN-004-bindmode/)
+Also in this series · [GSE-TRN-004 · BindMode](TRN-transfer/TRN-004-bindmode/) · [GSE-IDN-008](IDN-identifiability/IDN-008-unobservable-mechanisms/) · Decisions with hidden mechanisms
 
 ## [COH · Geometry and consistency of conditional predictions](COH-consistency/)
 
@@ -58,6 +58,7 @@ Also in this series · [GSE-IDN-007 · ClockCert](IDN-identifiability/IDN-007-cl
 | [GSE-IDN-003](IDN-identifiability/IDN-003-causal-tin/) | **Causal-TIN** · Identifiable Sample-Specific Token Interaction Networks: Separating Self-Leakage, Markov Blankets, and Interventional Graphs in Masked Decoders | [Proposal](IDN-identifiability/IDN-003-causal-tin/paper/proposal.md) | Research proposal | Aurélien Pélissier (proposal) | Unverified | [ICML](https://icml.cc/) |
 | [GSE-IDN-001](IDN-identifiability/IDN-001-intervention-menus/) | Which Interventions Distinguish Otherwise Equivalent Explanations? | [Plan](IDN-identifiability/IDN-001-intervention-menus/) | Proposal | AI planned | Unverified | [J. Causal Inference](https://www.degruyterbrill.com/journal/key/jci/html) |
 | [GSE-IDN-002](IDN-identifiability/IDN-002-observation-times/) | Which Observation Times Preserve the Value of an Intervention? | [Plan](IDN-identifiability/IDN-002-observation-times/) | Proposal | AI planned | Unverified | [SIAM J. Appl. Dyn. Syst.](https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/) |
+| [GSE-IDN-008](IDN-identifiability/IDN-008-unobservable-mechanisms/) | Which Decisions Survive Unobservable Mechanisms? | [Proposal](IDN-identifiability/IDN-008-unobservable-mechanisms/paper/proposal.md) · [Checks](IDN-identifiability/IDN-008-unobservable-mechanisms/verification/) | Proposal | AI planned | Unverified | [JRSS B](https://academic.oup.com/jrsssb/pages/about) |
 
 ## [BED · Experimental design and decision certification](BED-experimental-design/)
 
@@ -69,8 +70,10 @@ Also in this series · [GSE-IDN-007 · ClockCert](IDN-identifiability/IDN-007-cl
 | [BED-004](BED-experimental-design/BED-004-policy-cert/) | **Policy-Cert** · Certify the Policy, Not the Trajectory | [PDF](BED-experimental-design/BED-004-policy-cert/paper/main.pdf) · [LaTeX](BED-experimental-design/BED-004-policy-cert/paper/tex/main.tex) | Working draft | Aurélien Pélissier | Unverified | [ICML](https://icml.cc/) |
 | [BED-005](BED-experimental-design/BED-005-cert-memory/) | Remember What Matters | [Proposal, p. 9](../draft_notes/Research_Programme.pdf#page=9) | Proposal | Aurélien Pélissier (proposal) | Unverified | [NeurIPS](https://neurips.cc/) |
 | [BED-006](BED-experimental-design/BED-006-objective-discovery/) | Objective Discovery | [Proposal, p. 10](../draft_notes/Research_Programme.pdf#page=10) | Proposal | Aurélien Pélissier (proposal) | Unverified | [ICLR](https://iclr.cc/) |
+| [BED-007](BED-experimental-design/BED-007-reveal-or-measure/) | When to Reveal and When to Measure | [Proposal](BED-experimental-design/BED-007-reveal-or-measure/paper/proposal.md) · [Checks](BED-experimental-design/BED-007-reveal-or-measure/verification/) | Proposal | AI planned | Unverified | [COLT](https://learningtheory.org/) |
+| [BED-008](BED-experimental-design/BED-008-risk-computation/) | When Is a Tighter Risk Bound Worth Computing? | [Proposal](BED-experimental-design/BED-008-risk-computation/paper/proposal.md) · [Checks](BED-experimental-design/BED-008-risk-computation/verification/) | Proposal | AI planned | Unverified | [UAI](https://www.auai.org/) |
 
-Also in this series · [GSE-IDN-007 · ClockCert](IDN-identifiability/IDN-007-clockcert/)
+Also in this series · [GSE-IDN-007 · ClockCert](IDN-identifiability/IDN-007-clockcert/) · [GSE-IDN-008](IDN-identifiability/IDN-008-unobservable-mechanisms/) · Decisions with hidden mechanisms
 
 ## [TRN · Evidence transfer, memory and scientific discovery](TRN-transfer/)
 

@@ -189,7 +189,7 @@ def main():
         local(row.get("human_record", review["record"]), folder)
         status = record.get("unified_candidate", {}).get("human_review", review["status"])
         require(status == row["human_review"], f"Review status mismatch for {sid}")
-        if row["series"] != "BED":
+        if row["series"] != "BED" or "companions" in row:
             related = {i["repo"]: i["commit"] for i in record["inputs"]
                        if i["role"] == "related_work"}
             expected = {repo: sha for repo, sha in pins.items()
@@ -204,7 +204,10 @@ def main():
         check_links(doc)
     ET.parse(ROOT / "assets/price-of-evidence.svg")
     for sid, name in (("GSE-FND-001", "paired_records.py"), ("GSE-FND-003", "panels.py"),
-                      ("GSE-COH-003", "clock_value.py")):
+                      ("GSE-COH-003", "clock_value.py"),
+                      ("BED-007", "miss_probability.py"),
+                      ("GSE-IDN-008", "invisible_slopes.py"),
+                      ("BED-008", "grouped_tails.py")):
         example = ROOT / projects[sid]["path"] / "verification" / name
         subprocess.run([sys.executable, "-I", str(example)], check=True)
     verified = sum(row["verification"] == "human-verified" for row in projects.values())

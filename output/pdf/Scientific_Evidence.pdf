@@ -34,7 +34,7 @@ endobj
 endobj
 7 0 obj
 <<
-/Annots [ 6 0 R ] /Contents 195 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 194 0 R /Resources <<
+/Annots [ 6 0 R ] /Contents 213 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 212 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -51,7 +51,7 @@ endobj
 endobj
 9 0 obj
 <<
-/Annots [ 8 0 R ] /Contents 196 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 194 0 R /Resources <<
+/Annots [ 8 0 R ] /Contents 214 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 212 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -96,7 +96,7 @@ endobj
 endobj
 15 0 obj
 <<
-/Annots [ 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R ] /Contents 197 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 194 0 R /Resources <<
+/Annots [ 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R ] /Contents 215 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 212 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -134,7 +134,7 @@ endobj
 endobj
 20 0 obj
 <<
-/Annots [ 16 0 R 17 0 R 18 0 R 19 0 R ] /Contents 198 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 194 0 R /Resources <<
+/Annots [ 16 0 R 17 0 R 18 0 R 19 0 R ] /Contents 216 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 212 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -193,7 +193,7 @@ endobj
 endobj
 28 0 obj
 <<
-/Annots [ 21 0 R 22 0 R 23 0 R 24 0 R 25 0 R 26 0 R 27 0 R ] /Contents 199 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 194 0 R /Resources <<
+/Annots [ 21 0 R 22 0 R 23 0 R 24 0 R 25 0 R 26 0 R 27 0 R ] /Contents 217 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 212 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -217,7 +217,7 @@ endobj
 endobj
 31 0 obj
 <<
-/Annots [ 29 0 R 30 0 R ] /Contents 200 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 194 0 R /Resources <<
+/Annots [ 29 0 R 30 0 R ] /Contents 218 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 212 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -228,616 +228,697 @@ endobj
 32 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/FND-foundations/FND-001-conditional-errors)
->> /Border [ 0 0 0 ] /Rect [ 49 631.8898 129 645.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-007-reveal-or-measure)
+>> /Border [ 0 0 0 ] /Rect [ 49 629.8898 546.2756 648.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 33 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/FND-foundations/FND-001-conditional-errors)
->> /Border [ 0 0 0 ] /Rect [ 129 631.8898 341 645.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-008-unobservable-mechanisms)
+>> /Border [ 0 0 0 ] /Rect [ 49 529.8898 546.2756 548.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 34 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/FND-foundations/FND-003-predictive-distinctions)
->> /Border [ 0 0 0 ] /Rect [ 49 614.8898 129 628.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-008-risk-computation)
+>> /Border [ 0 0 0 ] /Rect [ 49 444.3898 546.2756 463.3898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 35 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/FND-foundations/FND-003-predictive-distinctions/paper/main.pdf)
->> /Border [ 0 0 0 ] /Rect [ 129 614.8898 341 628.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/programme/DAG-Cert.md)
+>> /Border [ 0 0 0 ] /Rect [ 49 34.88976 264 53.88976 ] /Subtype /Link /Type /Annot
 >>
 endobj
 36 0 obj
 <<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/FND-foundations/FND-003-predictive-distinctions/paper/tex/main.tex)
->> /Border [ 0 0 0 ] /Rect [ 343 614.8898 378 628.8898 ] /Subtype /Link /Type /Annot
+/Annots [ 32 0 R 33 0 R 34 0 R 35 0 R ] /Contents 219 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 212 0 R /Resources <<
+/Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
+>> /Rotate 0 
+  /Trans <<
+
+>> /Type /Page
 >>
 endobj
 37 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-001-reference-data)
->> /Border [ 0 0 0 ] /Rect [ 49 590.8898 129 604.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/FND-foundations/FND-001-conditional-errors)
+>> /Border [ 0 0 0 ] /Rect [ 49 633.1898 129 647.1898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 38 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-001-reference-data)
->> /Border [ 0 0 0 ] /Rect [ 129 590.8898 341 604.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/FND-foundations/FND-001-conditional-errors)
+>> /Border [ 0 0 0 ] /Rect [ 129 633.1898 341 647.1898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 39 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-002-graph-context)
->> /Border [ 0 0 0 ] /Rect [ 49 573.8898 129 587.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/FND-foundations/FND-003-predictive-distinctions)
+>> /Border [ 0 0 0 ] /Rect [ 49 617.4898 129 631.4898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 40 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-002-graph-context)
->> /Border [ 0 0 0 ] /Rect [ 129 573.8898 341 587.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/FND-foundations/FND-003-predictive-distinctions/paper/main.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 129 617.4898 341 631.4898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 41 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://arxiv.org/abs/2606.18703v2)
->> /Border [ 0 0 0 ] /Rect [ 472.2756 556.8898 546.2756 570.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/FND-foundations/FND-003-predictive-distinctions/paper/tex/main.tex)
+>> /Border [ 0 0 0 ] /Rect [ 343 617.4898 378 631.4898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 42 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-003-logica)
->> /Border [ 0 0 0 ] /Rect [ 49 556.8898 129 570.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-001-reference-data)
+>> /Border [ 0 0 0 ] /Rect [ 49 594.7898 129 608.7898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 43 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/OBS-measurement/OBS-003-logica/paper/main.pdf)
->> /Border [ 0 0 0 ] /Rect [ 129 556.8898 341 570.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-001-reference-data)
+>> /Border [ 0 0 0 ] /Rect [ 129 594.7898 341 608.7898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 44 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/OBS-measurement/OBS-003-logica/paper/tex/main.tex)
->> /Border [ 0 0 0 ] /Rect [ 343 556.8898 378 570.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-002-graph-context)
+>> /Border [ 0 0 0 ] /Rect [ 49 579.0898 129 593.0898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 45 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://arxiv.org/abs/2611.40569v2)
->> /Border [ 0 0 0 ] /Rect [ 472.2756 539.8898 546.2756 553.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-002-graph-context)
+>> /Border [ 0 0 0 ] /Rect [ 129 579.0898 341 593.0898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 46 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-004-poma)
->> /Border [ 0 0 0 ] /Rect [ 49 539.8898 129 553.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://arxiv.org/abs/2606.18703v2)
+>> /Border [ 0 0 0 ] /Rect [ 472.2756 563.3898 546.2756 577.3898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 47 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/OBS-measurement/OBS-004-poma/paper/main.pdf)
->> /Border [ 0 0 0 ] /Rect [ 129 539.8898 341 553.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-003-logica)
+>> /Border [ 0 0 0 ] /Rect [ 49 563.3898 129 577.3898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 48 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/OBS-measurement/OBS-004-poma/paper/tex/main.tex)
->> /Border [ 0 0 0 ] /Rect [ 343 539.8898 378 553.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/OBS-measurement/OBS-003-logica/paper/main.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 129 563.3898 341 577.3898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 49 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-005-mixed-measure-mlm)
->> /Border [ 0 0 0 ] /Rect [ 49 522.8898 129 536.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/OBS-measurement/OBS-003-logica/paper/tex/main.tex)
+>> /Border [ 0 0 0 ] /Rect [ 343 563.3898 378 577.3898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 50 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/OBS-measurement/OBS-005-mixed-measure-mlm/paper/proposal.md)
->> /Border [ 0 0 0 ] /Rect [ 129 522.8898 341 536.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://arxiv.org/abs/2611.40569v2)
+>> /Border [ 0 0 0 ] /Rect [ 472.2756 547.6898 546.2756 561.6898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 51 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-006-calibrated-logica)
->> /Border [ 0 0 0 ] /Rect [ 49 505.8898 129 519.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-004-poma)
+>> /Border [ 0 0 0 ] /Rect [ 49 547.6898 129 561.6898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 52 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/OBS-measurement/OBS-006-calibrated-logica/paper/proposal.md)
->> /Border [ 0 0 0 ] /Rect [ 129 505.8898 341 519.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/OBS-measurement/OBS-004-poma/paper/main.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 129 547.6898 341 561.6898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 53 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-007-node-logica)
->> /Border [ 0 0 0 ] /Rect [ 49 488.8898 129 502.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/OBS-measurement/OBS-004-poma/paper/tex/main.tex)
+>> /Border [ 0 0 0 ] /Rect [ 343 547.6898 378 561.6898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 54 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/OBS-measurement/OBS-007-node-logica/paper/main.pdf)
->> /Border [ 0 0 0 ] /Rect [ 129 488.8898 341 502.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-005-mixed-measure-mlm)
+>> /Border [ 0 0 0 ] /Rect [ 49 531.9898 129 545.9898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 55 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/OBS-measurement/OBS-007-node-logica/paper/tex/main.tex)
->> /Border [ 0 0 0 ] /Rect [ 343 488.8898 378 502.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/OBS-measurement/OBS-005-mixed-measure-mlm/paper/proposal.md)
+>> /Border [ 0 0 0 ] /Rect [ 129 531.9898 341 545.9898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 56 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-001-sparse-audits)
->> /Border [ 0 0 0 ] /Rect [ 49 464.8898 129 478.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-006-calibrated-logica)
+>> /Border [ 0 0 0 ] /Rect [ 49 516.2898 129 530.2898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 57 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-001-sparse-audits)
->> /Border [ 0 0 0 ] /Rect [ 129 464.8898 341 478.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/OBS-measurement/OBS-006-calibrated-logica/paper/proposal.md)
+>> /Border [ 0 0 0 ] /Rect [ 129 516.2898 341 530.2898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 58 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-002-edit-histories)
->> /Border [ 0 0 0 ] /Rect [ 49 447.8898 129 461.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-007-node-logica)
+>> /Border [ 0 0 0 ] /Rect [ 49 500.5898 129 514.5898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 59 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-002-edit-histories)
->> /Border [ 0 0 0 ] /Rect [ 129 447.8898 341 461.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/OBS-measurement/OBS-007-node-logica/paper/main.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 129 500.5898 341 514.5898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 60 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-003-diffusion-clocks)
->> /Border [ 0 0 0 ] /Rect [ 49 430.8898 129 444.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/OBS-measurement/OBS-007-node-logica/paper/tex/main.tex)
+>> /Border [ 0 0 0 ] /Rect [ 343 500.5898 378 514.5898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 61 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-003-diffusion-clocks)
->> /Border [ 0 0 0 ] /Rect [ 129 430.8898 341 444.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-001-sparse-audits)
+>> /Border [ 0 0 0 ] /Rect [ 49 477.8898 129 491.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 62 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-004-hodge-mlm)
->> /Border [ 0 0 0 ] /Rect [ 49 413.8898 129 427.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-001-sparse-audits)
+>> /Border [ 0 0 0 ] /Rect [ 129 477.8898 341 491.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 63 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/COH-consistency/COH-004-hodge-mlm/paper/main.pdf)
->> /Border [ 0 0 0 ] /Rect [ 129 413.8898 341 427.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-002-edit-histories)
+>> /Border [ 0 0 0 ] /Rect [ 49 462.1898 129 476.1898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 64 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/COH-consistency/COH-004-hodge-mlm/paper/tex/main.tex)
->> /Border [ 0 0 0 ] /Rect [ 343 413.8898 378 427.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-002-edit-histories)
+>> /Border [ 0 0 0 ] /Rect [ 129 462.1898 341 476.1898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 65 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-005-logica-indel)
->> /Border [ 0 0 0 ] /Rect [ 49 396.8898 129 410.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-003-diffusion-clocks)
+>> /Border [ 0 0 0 ] /Rect [ 49 446.4898 129 460.4898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 66 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/COH-consistency/COH-005-logica-indel/paper/main.pdf)
->> /Border [ 0 0 0 ] /Rect [ 129 396.8898 341 410.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-003-diffusion-clocks)
+>> /Border [ 0 0 0 ] /Rect [ 129 446.4898 341 460.4898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 67 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/COH-consistency/COH-005-logica-indel/paper/tex/main.tex)
->> /Border [ 0 0 0 ] /Rect [ 343 396.8898 378 410.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-004-hodge-mlm)
+>> /Border [ 0 0 0 ] /Rect [ 49 430.7898 129 444.7898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 68 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-006-diff-logica)
->> /Border [ 0 0 0 ] /Rect [ 49 379.8898 129 393.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/COH-consistency/COH-004-hodge-mlm/paper/main.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 129 430.7898 341 444.7898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 69 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/COH-consistency/COH-006-diff-logica/paper/main.pdf)
->> /Border [ 0 0 0 ] /Rect [ 129 379.8898 341 393.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/COH-consistency/COH-004-hodge-mlm/paper/tex/main.tex)
+>> /Border [ 0 0 0 ] /Rect [ 343 430.7898 378 444.7898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 70 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/COH-consistency/COH-006-diff-logica/paper/tex/main.tex)
->> /Border [ 0 0 0 ] /Rect [ 343 379.8898 378 393.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-005-logica-indel)
+>> /Border [ 0 0 0 ] /Rect [ 49 415.0898 129 429.0898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 71 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-001-intervention-menus)
->> /Border [ 0 0 0 ] /Rect [ 49 355.8898 129 369.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/COH-consistency/COH-005-logica-indel/paper/main.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 129 415.0898 341 429.0898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 72 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-001-intervention-menus)
->> /Border [ 0 0 0 ] /Rect [ 129 355.8898 341 369.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/COH-consistency/COH-005-logica-indel/paper/tex/main.tex)
+>> /Border [ 0 0 0 ] /Rect [ 343 415.0898 378 429.0898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 73 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-002-observation-times)
->> /Border [ 0 0 0 ] /Rect [ 49 338.8898 129 352.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-006-diff-logica)
+>> /Border [ 0 0 0 ] /Rect [ 49 399.3898 129 413.3898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 74 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-002-observation-times)
->> /Border [ 0 0 0 ] /Rect [ 129 338.8898 341 352.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/COH-consistency/COH-006-diff-logica/paper/main.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 129 399.3898 341 413.3898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 75 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-003-causal-tin)
->> /Border [ 0 0 0 ] /Rect [ 49 321.8898 129 335.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/COH-consistency/COH-006-diff-logica/paper/tex/main.tex)
+>> /Border [ 0 0 0 ] /Rect [ 343 399.3898 378 413.3898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 76 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/IDN-identifiability/IDN-003-causal-tin/paper/proposal.md)
->> /Border [ 0 0 0 ] /Rect [ 129 321.8898 341 335.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-001-intervention-menus)
+>> /Border [ 0 0 0 ] /Rect [ 49 376.6898 129 390.6898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 77 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://doi.org/10.5281/zenodo.25553088)
->> /Border [ 0 0 0 ] /Rect [ 472.2756 304.8898 546.2756 318.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-001-intervention-menus)
+>> /Border [ 0 0 0 ] /Rect [ 129 376.6898 341 390.6898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 78 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-004-memdyn)
->> /Border [ 0 0 0 ] /Rect [ 49 304.8898 129 318.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-002-observation-times)
+>> /Border [ 0 0 0 ] /Rect [ 49 360.9898 129 374.9898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 79 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/IDN-identifiability/IDN-004-memdyn/paper/main.pdf)
->> /Border [ 0 0 0 ] /Rect [ 129 304.8898 341 318.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-002-observation-times)
+>> /Border [ 0 0 0 ] /Rect [ 129 360.9898 341 374.9898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 80 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/IDN-identifiability/IDN-004-memdyn/paper/tex/main.tex)
->> /Border [ 0 0 0 ] /Rect [ 343 304.8898 378 318.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-003-causal-tin)
+>> /Border [ 0 0 0 ] /Rect [ 49 345.2898 129 359.2898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 81 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://arxiv.org/abs/2612.16195v1)
->> /Border [ 0 0 0 ] /Rect [ 472.2756 287.8898 546.2756 301.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/IDN-identifiability/IDN-003-causal-tin/paper/proposal.md)
+>> /Border [ 0 0 0 ] /Rect [ 129 345.2898 341 359.2898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 82 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-006-differentiable-renewal-networks)
->> /Border [ 0 0 0 ] /Rect [ 49 287.8898 129 301.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://doi.org/10.5281/zenodo.25553088)
+>> /Border [ 0 0 0 ] /Rect [ 472.2756 329.5898 546.2756 343.5898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 83 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/IDN-identifiability/IDN-006-differentiable-renewal-networks/paper/main.pdf)
->> /Border [ 0 0 0 ] /Rect [ 129 287.8898 341 301.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-004-memdyn)
+>> /Border [ 0 0 0 ] /Rect [ 49 329.5898 129 343.5898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 84 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/IDN-identifiability/IDN-006-differentiable-renewal-networks/paper/tex/main.tex)
->> /Border [ 0 0 0 ] /Rect [ 343 287.8898 378 301.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/IDN-identifiability/IDN-004-memdyn/paper/main.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 129 329.5898 341 343.5898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 85 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-007-clockcert)
->> /Border [ 0 0 0 ] /Rect [ 49 270.8898 129 284.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/IDN-identifiability/IDN-004-memdyn/paper/tex/main.tex)
+>> /Border [ 0 0 0 ] /Rect [ 343 329.5898 378 343.5898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 86 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/IDN-identifiability/IDN-007-clockcert/paper/main.pdf)
->> /Border [ 0 0 0 ] /Rect [ 129 270.8898 341 284.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://arxiv.org/abs/2612.16195v1)
+>> /Border [ 0 0 0 ] /Rect [ 472.2756 313.8898 546.2756 327.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 87 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/IDN-identifiability/IDN-007-clockcert/paper/tex/main.tex)
->> /Border [ 0 0 0 ] /Rect [ 343 270.8898 378 284.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-006-differentiable-renewal-networks)
+>> /Border [ 0 0 0 ] /Rect [ 49 313.8898 129 327.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 88 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://arxiv.org/abs/2612.02877v1)
->> /Border [ 0 0 0 ] /Rect [ 472.2756 246.8898 546.2756 260.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/IDN-identifiability/IDN-006-differentiable-renewal-networks/paper/main.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 129 313.8898 341 327.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 89 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-001-dag-cert)
->> /Border [ 0 0 0 ] /Rect [ 49 246.8898 129 260.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/IDN-identifiability/IDN-006-differentiable-renewal-networks/paper/tex/main.tex)
+>> /Border [ 0 0 0 ] /Rect [ 343 313.8898 378 327.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 90 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/BED-experimental-design/BED-001-dag-cert/paper/main.pdf)
->> /Border [ 0 0 0 ] /Rect [ 129 246.8898 341 260.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-007-clockcert)
+>> /Border [ 0 0 0 ] /Rect [ 49 298.1898 129 312.1898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 91 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/BED-experimental-design/BED-001-dag-cert/paper/tex/main.tex)
->> /Border [ 0 0 0 ] /Rect [ 343 246.8898 378 260.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/IDN-identifiability/IDN-007-clockcert/paper/main.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 129 298.1898 341 312.1898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 92 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-002-bayesian-calibration)
->> /Border [ 0 0 0 ] /Rect [ 49 229.8898 129 243.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/IDN-identifiability/IDN-007-clockcert/paper/tex/main.tex)
+>> /Border [ 0 0 0 ] /Rect [ 343 298.1898 378 312.1898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 93 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/BED-experimental-design/BED-002-bayesian-calibration/candidates/unified-9f48b28390fc2433/main.pdf)
->> /Border [ 0 0 0 ] /Rect [ 129 229.8898 341 243.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-008-unobservable-mechanisms)
+>> /Border [ 0 0 0 ] /Rect [ 49 282.4898 129 296.4898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 94 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/BED-experimental-design/BED-002-bayesian-calibration/paper/tex/main.tex)
->> /Border [ 0 0 0 ] /Rect [ 343 229.8898 378 243.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/IDN-identifiability/IDN-008-unobservable-mechanisms/paper/proposal.md)
+>> /Border [ 0 0 0 ] /Rect [ 129 282.4898 341 296.4898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 95 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-003-discovery-cert)
->> /Border [ 0 0 0 ] /Rect [ 49 212.8898 129 226.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://arxiv.org/abs/2612.02877v1)
+>> /Border [ 0 0 0 ] /Rect [ 472.2756 259.7898 546.2756 273.7898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 96 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/BED-experimental-design/BED-003-discovery-cert/paper/main.pdf)
->> /Border [ 0 0 0 ] /Rect [ 129 212.8898 341 226.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-001-dag-cert)
+>> /Border [ 0 0 0 ] /Rect [ 49 259.7898 129 273.7898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 97 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/BED-experimental-design/BED-003-discovery-cert/paper/tex/main.tex)
->> /Border [ 0 0 0 ] /Rect [ 343 212.8898 378 226.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/BED-experimental-design/BED-001-dag-cert/paper/main.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 129 259.7898 341 273.7898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 98 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-004-policy-cert)
->> /Border [ 0 0 0 ] /Rect [ 49 195.8898 129 209.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/BED-experimental-design/BED-001-dag-cert/paper/tex/main.tex)
+>> /Border [ 0 0 0 ] /Rect [ 343 259.7898 378 273.7898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 99 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/BED-experimental-design/BED-004-policy-cert/paper/main.pdf)
->> /Border [ 0 0 0 ] /Rect [ 129 195.8898 341 209.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-002-bayesian-calibration)
+>> /Border [ 0 0 0 ] /Rect [ 49 244.0898 129 258.0898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 100 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/BED-experimental-design/BED-004-policy-cert/paper/tex/main.tex)
->> /Border [ 0 0 0 ] /Rect [ 343 195.8898 378 209.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/BED-experimental-design/BED-002-bayesian-calibration/candidates/unified-9f48b28390fc2433/main.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 129 244.0898 341 258.0898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 101 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-005-cert-memory)
->> /Border [ 0 0 0 ] /Rect [ 49 178.8898 129 192.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/BED-experimental-design/BED-002-bayesian-calibration/paper/tex/main.tex)
+>> /Border [ 0 0 0 ] /Rect [ 343 244.0898 378 258.0898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 102 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-005-cert-memory)
->> /Border [ 0 0 0 ] /Rect [ 129 178.8898 341 192.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-003-discovery-cert)
+>> /Border [ 0 0 0 ] /Rect [ 49 228.3898 129 242.3898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 103 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-006-objective-discovery)
->> /Border [ 0 0 0 ] /Rect [ 49 161.8898 129 175.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/BED-experimental-design/BED-003-discovery-cert/paper/main.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 129 228.3898 341 242.3898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 104 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-006-objective-discovery)
->> /Border [ 0 0 0 ] /Rect [ 129 161.8898 341 175.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/BED-experimental-design/BED-003-discovery-cert/paper/tex/main.tex)
+>> /Border [ 0 0 0 ] /Rect [ 343 228.3898 378 242.3898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 105 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/TRN-transfer/TRN-001-ranking-transfer)
->> /Border [ 0 0 0 ] /Rect [ 49 137.8898 129 151.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-004-policy-cert)
+>> /Border [ 0 0 0 ] /Rect [ 49 212.6898 129 226.6898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 106 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/TRN-transfer/TRN-001-ranking-transfer)
->> /Border [ 0 0 0 ] /Rect [ 129 137.8898 341 151.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/BED-experimental-design/BED-004-policy-cert/paper/main.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 129 212.6898 341 226.6898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 107 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/TRN-transfer/TRN-002-phenotype-logica)
->> /Border [ 0 0 0 ] /Rect [ 49 120.8898 129 134.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/BED-experimental-design/BED-004-policy-cert/paper/tex/main.tex)
+>> /Border [ 0 0 0 ] /Rect [ 343 212.6898 378 226.6898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 108 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/TRN-transfer/TRN-002-phenotype-logica/paper/main.pdf)
->> /Border [ 0 0 0 ] /Rect [ 129 120.8898 341 134.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-005-cert-memory)
+>> /Border [ 0 0 0 ] /Rect [ 49 196.9898 129 210.9898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 109 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/TRN-transfer/TRN-002-phenotype-logica/paper/tex/main.tex)
->> /Border [ 0 0 0 ] /Rect [ 343 120.8898 378 134.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-005-cert-memory)
+>> /Border [ 0 0 0 ] /Rect [ 129 196.9898 341 210.9898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 110 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://doi.org/10.5281/zenodo.25510667)
->> /Border [ 0 0 0 ] /Rect [ 472.2756 103.8898 546.2756 117.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-006-objective-discovery)
+>> /Border [ 0 0 0 ] /Rect [ 49 181.2898 129 195.2898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 111 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/TRN-transfer/TRN-003-abrank)
->> /Border [ 0 0 0 ] /Rect [ 49 103.8898 129 117.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-006-objective-discovery)
+>> /Border [ 0 0 0 ] /Rect [ 129 181.2898 341 195.2898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 112 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/TRN-transfer/TRN-003-abrank/paper/main.pdf)
->> /Border [ 0 0 0 ] /Rect [ 129 103.8898 341 117.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-007-reveal-or-measure)
+>> /Border [ 0 0 0 ] /Rect [ 49 165.5898 129 179.5898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 113 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/TRN-transfer/TRN-003-abrank/paper/tex/main.tex)
->> /Border [ 0 0 0 ] /Rect [ 343 103.8898 378 117.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/BED-experimental-design/BED-007-reveal-or-measure/paper/proposal.md)
+>> /Border [ 0 0 0 ] /Rect [ 129 165.5898 341 179.5898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 114 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/TRN-transfer/TRN-004-bindmode)
->> /Border [ 0 0 0 ] /Rect [ 49 86.88976 129 100.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-008-risk-computation)
+>> /Border [ 0 0 0 ] /Rect [ 49 149.8898 129 163.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 115 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/TRN-transfer/TRN-004-bindmode/paper/main.pdf)
->> /Border [ 0 0 0 ] /Rect [ 129 86.88976 341 100.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/BED-experimental-design/BED-008-risk-computation/paper/proposal.md)
+>> /Border [ 0 0 0 ] /Rect [ 129 149.8898 341 163.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 116 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/TRN-transfer/TRN-004-bindmode/paper/tex/main.tex)
->> /Border [ 0 0 0 ] /Rect [ 343 86.88976 378 100.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/TRN-transfer/TRN-001-ranking-transfer)
+>> /Border [ 0 0 0 ] /Rect [ 49 127.1898 129 141.1898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 117 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/TRN-transfer/TRN-001-ranking-transfer)
+>> /Border [ 0 0 0 ] /Rect [ 129 127.1898 341 141.1898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+118 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/TRN-transfer/TRN-002-phenotype-logica)
+>> /Border [ 0 0 0 ] /Rect [ 49 111.4898 129 125.4898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+119 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/TRN-transfer/TRN-002-phenotype-logica/paper/main.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 129 111.4898 341 125.4898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+120 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/TRN-transfer/TRN-002-phenotype-logica/paper/tex/main.tex)
+>> /Border [ 0 0 0 ] /Rect [ 343 111.4898 378 125.4898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+121 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://doi.org/10.5281/zenodo.25510667)
+>> /Border [ 0 0 0 ] /Rect [ 472.2756 95.78976 546.2756 109.7898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+122 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/TRN-transfer/TRN-003-abrank)
+>> /Border [ 0 0 0 ] /Rect [ 49 95.78976 129 109.7898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+123 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/TRN-transfer/TRN-003-abrank/paper/main.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 129 95.78976 341 109.7898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+124 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/TRN-transfer/TRN-003-abrank/paper/tex/main.tex)
+>> /Border [ 0 0 0 ] /Rect [ 343 95.78976 378 109.7898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+125 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/TRN-transfer/TRN-004-bindmode)
+>> /Border [ 0 0 0 ] /Rect [ 49 80.08976 129 94.08976 ] /Subtype /Link /Type /Annot
+>>
+endobj
+126 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/TRN-transfer/TRN-004-bindmode/paper/main.pdf)
+>> /Border [ 0 0 0 ] /Rect [ 129 80.08976 341 94.08976 ] /Subtype /Link /Type /Annot
+>>
+endobj
+127 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/papers/TRN-transfer/TRN-004-bindmode/paper/tex/main.tex)
+>> /Border [ 0 0 0 ] /Rect [ 343 80.08976 378 94.08976 ] /Subtype /Link /Type /Annot
+>>
+endobj
+128 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers)
 >> /Border [ 0 0 0 ] /Rect [ 49 34.88976 264 53.88976 ] /Subtype /Link /Type /Annot
 >>
 endobj
-118 0 obj
+129 0 obj
 <<
-/Annots [ 32 0 R 33 0 R 34 0 R 35 0 R 36 0 R 37 0 R 38 0 R 39 0 R 40 0 R 41 0 R 
-  42 0 R 43 0 R 44 0 R 45 0 R 46 0 R 47 0 R 48 0 R 49 0 R 50 0 R 51 0 R 
-  52 0 R 53 0 R 54 0 R 55 0 R 56 0 R 57 0 R 58 0 R 59 0 R 60 0 R 61 0 R 
-  62 0 R 63 0 R 64 0 R 65 0 R 66 0 R 67 0 R 68 0 R 69 0 R 70 0 R 71 0 R 
-  72 0 R 73 0 R 74 0 R 75 0 R 76 0 R 77 0 R 78 0 R 79 0 R 80 0 R 81 0 R 
-  82 0 R 83 0 R 84 0 R 85 0 R 86 0 R 87 0 R 88 0 R 89 0 R 90 0 R 91 0 R 
-  92 0 R 93 0 R 94 0 R 95 0 R 96 0 R 97 0 R 98 0 R 99 0 R 100 0 R 101 0 R 
-  102 0 R 103 0 R 104 0 R 105 0 R 106 0 R 107 0 R 108 0 R 109 0 R 110 0 R 111 0 R 
-  112 0 R 113 0 R 114 0 R 115 0 R 116 0 R 117 0 R ] /Contents 201 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 194 0 R /Resources <<
+/Annots [ 37 0 R 38 0 R 39 0 R 40 0 R 41 0 R 42 0 R 43 0 R 44 0 R 45 0 R 46 0 R 
+  47 0 R 48 0 R 49 0 R 50 0 R 51 0 R 52 0 R 53 0 R 54 0 R 55 0 R 56 0 R 
+  57 0 R 58 0 R 59 0 R 60 0 R 61 0 R 62 0 R 63 0 R 64 0 R 65 0 R 66 0 R 
+  67 0 R 68 0 R 69 0 R 70 0 R 71 0 R 72 0 R 73 0 R 74 0 R 75 0 R 76 0 R 
+  77 0 R 78 0 R 79 0 R 80 0 R 81 0 R 82 0 R 83 0 R 84 0 R 85 0 R 86 0 R 
+  87 0 R 88 0 R 89 0 R 90 0 R 91 0 R 92 0 R 93 0 R 94 0 R 95 0 R 96 0 R 
+  97 0 R 98 0 R 99 0 R 100 0 R 101 0 R 102 0 R 103 0 R 104 0 R 105 0 R 106 0 R 
+  107 0 R 108 0 R 109 0 R 110 0 R 111 0 R 112 0 R 113 0 R 114 0 R 115 0 R 116 0 R 
+  117 0 R 118 0 R 119 0 R 120 0 R 121 0 R 122 0 R 123 0 R 124 0 R 125 0 R 126 0 R 
+  127 0 R 128 0 R ] /Contents 220 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 212 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -845,456 +926,498 @@ endobj
 >> /Type /Page
 >>
 endobj
-119 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/FND-foundations/FND-001-conditional-errors)
->> /Border [ 0 0 0 ] /Rect [ 49 632.3898 511.49 646.3898 ] /Subtype /Link /Type /Annot
->>
-endobj
-120 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://academic.oup.com/jrsssb/pages/about)
->> /Border [ 0 0 0 ] /Rect [ 514.49 632.3898 546.2756 646.3898 ] /Subtype /Link /Type /Annot
->>
-endobj
-121 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/FND-foundations/FND-003-predictive-distinctions)
->> /Border [ 0 0 0 ] /Rect [ 49 615.8898 446.9332 629.8898 ] /Subtype /Link /Type /Annot
->>
-endobj
-122 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://www.itsoc.org/it-trans)
->> /Border [ 0 0 0 ] /Rect [ 449.9332 615.8898 546.2756 629.8898 ] /Subtype /Link /Type /Annot
->>
-endobj
-123 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-001-reference-data)
->> /Border [ 0 0 0 ] /Rect [ 49 592.3898 511.49 606.3898 ] /Subtype /Link /Type /Annot
->>
-endobj
-124 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://academic.oup.com/jrsssb/pages/about)
->> /Border [ 0 0 0 ] /Rect [ 514.49 592.3898 546.2756 606.3898 ] /Subtype /Link /Type /Annot
->>
-endobj
-125 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-002-graph-context)
->> /Border [ 0 0 0 ] /Rect [ 49 575.8898 521.7684 589.8898 ] /Subtype /Link /Type /Annot
->>
-endobj
-126 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://icml.cc/)
->> /Border [ 0 0 0 ] /Rect [ 524.7684 575.8898 546.2756 589.8898 ] /Subtype /Link /Type /Annot
->>
-endobj
-127 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-003-logica)
->> /Border [ 0 0 0 ] /Rect [ 49 559.3898 518.838 573.3898 ] /Subtype /Link /Type /Annot
->>
-endobj
-128 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://www.jmlr.org/tmlr/)
->> /Border [ 0 0 0 ] /Rect [ 521.838 559.3898 546.2756 573.3898 ] /Subtype /Link /Type /Annot
->>
-endobj
-129 0 obj
-<<
-/A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-004-poma)
->> /Border [ 0 0 0 ] /Rect [ 49 542.8898 473.8348 556.8898 ] /Subtype /Link /Type /Annot
->>
-endobj
 130 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://www.nature.com/natmachintell/)
->> /Border [ 0 0 0 ] /Rect [ 476.8348 542.8898 546.2756 556.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/FND-foundations/FND-001-conditional-errors)
+>> /Border [ 0 0 0 ] /Rect [ 49 633.5898 511.49 647.5898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 131 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-005-mixed-measure-mlm)
->> /Border [ 0 0 0 ] /Rect [ 49 526.3898 521.7684 540.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://academic.oup.com/jrsssb/pages/about)
+>> /Border [ 0 0 0 ] /Rect [ 514.49 633.5898 546.2756 647.5898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 132 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://icml.cc/)
->> /Border [ 0 0 0 ] /Rect [ 524.7684 526.3898 546.2756 540.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/FND-foundations/FND-003-predictive-distinctions)
+>> /Border [ 0 0 0 ] /Rect [ 49 618.2898 446.9332 632.2898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 133 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-006-calibrated-logica)
->> /Border [ 0 0 0 ] /Rect [ 49 509.8898 509.0436 523.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://www.itsoc.org/it-trans)
+>> /Border [ 0 0 0 ] /Rect [ 449.9332 618.2898 546.2756 632.2898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 134 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://neurips.cc/)
->> /Border [ 0 0 0 ] /Rect [ 512.0436 509.8898 546.2756 523.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-001-reference-data)
+>> /Border [ 0 0 0 ] /Rect [ 49 595.9898 511.49 609.9898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 135 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-007-node-logica)
->> /Border [ 0 0 0 ] /Rect [ 49 493.3898 522.7452 507.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://academic.oup.com/jrsssb/pages/about)
+>> /Border [ 0 0 0 ] /Rect [ 514.49 595.9898 546.2756 609.9898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 136 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://iclr.cc/)
->> /Border [ 0 0 0 ] /Rect [ 525.7452 493.3898 546.2756 507.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-002-graph-context)
+>> /Border [ 0 0 0 ] /Rect [ 49 580.6898 521.7684 594.6898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 137 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-001-sparse-audits)
->> /Border [ 0 0 0 ] /Rect [ 49 469.8898 509.0436 483.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://icml.cc/)
+>> /Border [ 0 0 0 ] /Rect [ 524.7684 580.6898 546.2756 594.6898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 138 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://neurips.cc/)
->> /Border [ 0 0 0 ] /Rect [ 512.0436 469.8898 546.2756 483.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-003-logica)
+>> /Border [ 0 0 0 ] /Rect [ 49 565.3898 518.838 579.3898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 139 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-002-edit-histories)
->> /Border [ 0 0 0 ] /Rect [ 49 453.3898 446.9332 467.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://www.jmlr.org/tmlr/)
+>> /Border [ 0 0 0 ] /Rect [ 521.838 565.3898 546.2756 579.3898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 140 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://www.itsoc.org/it-trans)
->> /Border [ 0 0 0 ] /Rect [ 449.9332 453.3898 546.2756 467.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-004-poma)
+>> /Border [ 0 0 0 ] /Rect [ 49 550.0898 473.8348 564.0898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 141 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-003-diffusion-clocks)
->> /Border [ 0 0 0 ] /Rect [ 49 436.8898 522.7452 450.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://www.nature.com/natmachintell/)
+>> /Border [ 0 0 0 ] /Rect [ 476.8348 550.0898 546.2756 564.0898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 142 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://iclr.cc/)
->> /Border [ 0 0 0 ] /Rect [ 525.7452 436.8898 546.2756 450.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-005-mixed-measure-mlm)
+>> /Border [ 0 0 0 ] /Rect [ 49 534.7898 521.7684 548.7898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 143 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-004-hodge-mlm)
->> /Border [ 0 0 0 ] /Rect [ 49 420.3898 521.7684 434.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://icml.cc/)
+>> /Border [ 0 0 0 ] /Rect [ 524.7684 534.7898 546.2756 548.7898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 144 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://icml.cc/)
->> /Border [ 0 0 0 ] /Rect [ 524.7684 420.3898 546.2756 434.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-006-calibrated-logica)
+>> /Border [ 0 0 0 ] /Rect [ 49 519.4898 509.0436 533.4898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 145 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-005-logica-indel)
->> /Border [ 0 0 0 ] /Rect [ 49 403.8898 481.6668 417.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://neurips.cc/)
+>> /Border [ 0 0 0 ] /Rect [ 512.0436 519.4898 546.2756 533.4898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 146 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://academic.oup.com/bioinformatics/pages/About)
->> /Border [ 0 0 0 ] /Rect [ 484.6668 403.8898 546.2756 417.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/OBS-measurement/OBS-007-node-logica)
+>> /Border [ 0 0 0 ] /Rect [ 49 504.1898 522.7452 518.1898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 147 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-006-diff-logica)
->> /Border [ 0 0 0 ] /Rect [ 49 387.3898 522.7452 401.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://iclr.cc/)
+>> /Border [ 0 0 0 ] /Rect [ 525.7452 504.1898 546.2756 518.1898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 148 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://iclr.cc/)
->> /Border [ 0 0 0 ] /Rect [ 525.7452 387.3898 546.2756 401.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-001-sparse-audits)
+>> /Border [ 0 0 0 ] /Rect [ 49 481.8898 509.0436 495.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 149 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-001-intervention-menus)
->> /Border [ 0 0 0 ] /Rect [ 49 363.8898 463.0636 377.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://neurips.cc/)
+>> /Border [ 0 0 0 ] /Rect [ 512.0436 481.8898 546.2756 495.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 150 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://www.degruyterbrill.com/journal/key/jci/html)
->> /Border [ 0 0 0 ] /Rect [ 466.0636 363.8898 546.2756 377.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-002-edit-histories)
+>> /Border [ 0 0 0 ] /Rect [ 49 466.5898 446.9332 480.5898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 151 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-002-observation-times)
->> /Border [ 0 0 0 ] /Rect [ 49 347.3898 442.0492 361.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://www.itsoc.org/it-trans)
+>> /Border [ 0 0 0 ] /Rect [ 449.9332 466.5898 546.2756 480.5898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 152 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/)
->> /Border [ 0 0 0 ] /Rect [ 445.0492 347.3898 546.2756 361.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-003-diffusion-clocks)
+>> /Border [ 0 0 0 ] /Rect [ 49 451.2898 522.7452 465.2898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 153 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-003-causal-tin)
->> /Border [ 0 0 0 ] /Rect [ 49 330.8898 521.7684 344.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://iclr.cc/)
+>> /Border [ 0 0 0 ] /Rect [ 525.7452 451.2898 546.2756 465.2898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 154 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://icml.cc/)
->> /Border [ 0 0 0 ] /Rect [ 524.7684 330.8898 546.2756 344.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-004-hodge-mlm)
+>> /Border [ 0 0 0 ] /Rect [ 49 435.9898 521.7684 449.9898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 155 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-004-memdyn)
->> /Border [ 0 0 0 ] /Rect [ 49 314.3898 442.0492 328.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://icml.cc/)
+>> /Border [ 0 0 0 ] /Rect [ 524.7684 435.9898 546.2756 449.9898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 156 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/)
->> /Border [ 0 0 0 ] /Rect [ 445.0492 314.3898 546.2756 328.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-005-logica-indel)
+>> /Border [ 0 0 0 ] /Rect [ 49 420.6898 481.6668 434.6898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 157 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-006-differentiable-renewal-networks)
->> /Border [ 0 0 0 ] /Rect [ 49 297.8898 470.4204 311.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://academic.oup.com/bioinformatics/pages/About)
+>> /Border [ 0 0 0 ] /Rect [ 484.6668 420.6898 546.2756 434.6898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 158 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://www.nature.com/natcomputsci/)
->> /Border [ 0 0 0 ] /Rect [ 473.4204 297.8898 546.2756 311.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/COH-consistency/COH-006-diff-logica)
+>> /Border [ 0 0 0 ] /Rect [ 49 405.3898 522.7452 419.3898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 159 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-007-clockcert)
->> /Border [ 0 0 0 ] /Rect [ 49 281.3898 509.0436 295.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://iclr.cc/)
+>> /Border [ 0 0 0 ] /Rect [ 525.7452 405.3898 546.2756 419.3898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 160 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://neurips.cc/)
->> /Border [ 0 0 0 ] /Rect [ 512.0436 281.3898 546.2756 295.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-001-intervention-menus)
+>> /Border [ 0 0 0 ] /Rect [ 49 383.0898 463.0636 397.0898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 161 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-001-dag-cert)
->> /Border [ 0 0 0 ] /Rect [ 49 257.8898 522.7452 271.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://www.degruyterbrill.com/journal/key/jci/html)
+>> /Border [ 0 0 0 ] /Rect [ 466.0636 383.0898 546.2756 397.0898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 162 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://iclr.cc/)
->> /Border [ 0 0 0 ] /Rect [ 525.7452 257.8898 546.2756 271.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-002-observation-times)
+>> /Border [ 0 0 0 ] /Rect [ 49 367.7898 442.0492 381.7898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 163 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-002-bayesian-calibration)
->> /Border [ 0 0 0 ] /Rect [ 49 241.3898 509.0436 255.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/)
+>> /Border [ 0 0 0 ] /Rect [ 445.0492 367.7898 546.2756 381.7898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 164 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://neurips.cc/)
->> /Border [ 0 0 0 ] /Rect [ 512.0436 241.3898 546.2756 255.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-003-causal-tin)
+>> /Border [ 0 0 0 ] /Rect [ 49 352.4898 521.7684 366.4898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 165 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-003-discovery-cert)
->> /Border [ 0 0 0 ] /Rect [ 49 224.8898 521.7684 238.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://icml.cc/)
+>> /Border [ 0 0 0 ] /Rect [ 524.7684 352.4898 546.2756 366.4898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 166 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://icml.cc/)
->> /Border [ 0 0 0 ] /Rect [ 524.7684 224.8898 546.2756 238.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-004-memdyn)
+>> /Border [ 0 0 0 ] /Rect [ 49 337.1898 442.0492 351.1898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 167 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-004-policy-cert)
->> /Border [ 0 0 0 ] /Rect [ 49 208.3898 521.7684 222.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/)
+>> /Border [ 0 0 0 ] /Rect [ 445.0492 337.1898 546.2756 351.1898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 168 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://icml.cc/)
->> /Border [ 0 0 0 ] /Rect [ 524.7684 208.3898 546.2756 222.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-006-differentiable-renewal-networks)
+>> /Border [ 0 0 0 ] /Rect [ 49 321.8898 470.4204 335.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 169 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-005-cert-memory)
->> /Border [ 0 0 0 ] /Rect [ 49 191.8898 509.0436 205.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://www.nature.com/natcomputsci/)
+>> /Border [ 0 0 0 ] /Rect [ 473.4204 321.8898 546.2756 335.8898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 170 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://neurips.cc/)
->> /Border [ 0 0 0 ] /Rect [ 512.0436 191.8898 546.2756 205.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-007-clockcert)
+>> /Border [ 0 0 0 ] /Rect [ 49 306.5898 509.0436 320.5898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 171 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-006-objective-discovery)
->> /Border [ 0 0 0 ] /Rect [ 49 175.3898 522.7452 189.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://neurips.cc/)
+>> /Border [ 0 0 0 ] /Rect [ 512.0436 306.5898 546.2756 320.5898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 172 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://iclr.cc/)
->> /Border [ 0 0 0 ] /Rect [ 525.7452 175.3898 546.2756 189.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/IDN-identifiability/IDN-008-unobservable-mechanisms)
+>> /Border [ 0 0 0 ] /Rect [ 49 291.2898 511.49 305.2898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 173 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/TRN-transfer/TRN-001-ranking-transfer)
->> /Border [ 0 0 0 ] /Rect [ 49 151.8898 511.49 165.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://academic.oup.com/jrsssb/pages/about)
+>> /Border [ 0 0 0 ] /Rect [ 514.49 291.2898 546.2756 305.2898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 174 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://academic.oup.com/jrsssb/pages/about)
->> /Border [ 0 0 0 ] /Rect [ 514.49 151.8898 546.2756 165.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-001-dag-cert)
+>> /Border [ 0 0 0 ] /Rect [ 49 268.9898 522.7452 282.9898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 175 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/TRN-transfer/TRN-002-phenotype-logica)
->> /Border [ 0 0 0 ] /Rect [ 49 135.3898 481.6668 149.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://iclr.cc/)
+>> /Border [ 0 0 0 ] /Rect [ 525.7452 268.9898 546.2756 282.9898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 176 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://academic.oup.com/bioinformatics/pages/About)
->> /Border [ 0 0 0 ] /Rect [ 484.6668 135.3898 546.2756 149.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-002-bayesian-calibration)
+>> /Border [ 0 0 0 ] /Rect [ 49 253.6898 509.0436 267.6898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 177 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/TRN-transfer/TRN-003-abrank)
->> /Border [ 0 0 0 ] /Rect [ 49 118.8898 509.0436 132.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://neurips.cc/)
+>> /Border [ 0 0 0 ] /Rect [ 512.0436 253.6898 546.2756 267.6898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 178 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://neurips.cc/)
->> /Border [ 0 0 0 ] /Rect [ 512.0436 118.8898 546.2756 132.8898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-003-discovery-cert)
+>> /Border [ 0 0 0 ] /Rect [ 49 238.3898 521.7684 252.3898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 179 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/TRN-transfer/TRN-004-bindmode)
->> /Border [ 0 0 0 ] /Rect [ 49 102.3898 509.0436 116.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://icml.cc/)
+>> /Border [ 0 0 0 ] /Rect [ 524.7684 238.3898 546.2756 252.3898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 180 0 obj
 <<
 /A <<
-/S /URI /Type /Action /URI (https://neurips.cc/)
->> /Border [ 0 0 0 ] /Rect [ 512.0436 102.3898 546.2756 116.3898 ] /Subtype /Link /Type /Annot
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-004-policy-cert)
+>> /Border [ 0 0 0 ] /Rect [ 49 223.0898 521.7684 237.0898 ] /Subtype /Link /Type /Annot
 >>
 endobj
 181 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://icml.cc/)
+>> /Border [ 0 0 0 ] /Rect [ 524.7684 223.0898 546.2756 237.0898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+182 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-005-cert-memory)
+>> /Border [ 0 0 0 ] /Rect [ 49 207.7898 509.0436 221.7898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+183 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://neurips.cc/)
+>> /Border [ 0 0 0 ] /Rect [ 512.0436 207.7898 546.2756 221.7898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+184 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-006-objective-discovery)
+>> /Border [ 0 0 0 ] /Rect [ 49 192.4898 522.7452 206.4898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+185 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://iclr.cc/)
+>> /Border [ 0 0 0 ] /Rect [ 525.7452 192.4898 546.2756 206.4898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+186 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-007-reveal-or-measure)
+>> /Border [ 0 0 0 ] /Rect [ 49 177.1898 519.322 191.1898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+187 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://learningtheory.org/)
+>> /Border [ 0 0 0 ] /Rect [ 522.322 177.1898 546.2756 191.1898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+188 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/BED-experimental-design/BED-008-risk-computation)
+>> /Border [ 0 0 0 ] /Rect [ 49 161.8898 528.122 175.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+189 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://www.auai.org/)
+>> /Border [ 0 0 0 ] /Rect [ 531.122 161.8898 546.2756 175.8898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+190 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/TRN-transfer/TRN-001-ranking-transfer)
+>> /Border [ 0 0 0 ] /Rect [ 49 139.5898 511.49 153.5898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+191 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://academic.oup.com/jrsssb/pages/about)
+>> /Border [ 0 0 0 ] /Rect [ 514.49 139.5898 546.2756 153.5898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+192 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/TRN-transfer/TRN-002-phenotype-logica)
+>> /Border [ 0 0 0 ] /Rect [ 49 124.2898 481.6668 138.2898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+193 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://academic.oup.com/bioinformatics/pages/About)
+>> /Border [ 0 0 0 ] /Rect [ 484.6668 124.2898 546.2756 138.2898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+194 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/TRN-transfer/TRN-003-abrank)
+>> /Border [ 0 0 0 ] /Rect [ 49 108.9898 509.0436 122.9898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+195 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://neurips.cc/)
+>> /Border [ 0 0 0 ] /Rect [ 512.0436 108.9898 546.2756 122.9898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+196 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/papers/TRN-transfer/TRN-004-bindmode)
+>> /Border [ 0 0 0 ] /Rect [ 49 93.68976 509.0436 107.6898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+197 0 obj
+<<
+/A <<
+/S /URI /Type /Action /URI (https://neurips.cc/)
+>> /Border [ 0 0 0 ] /Rect [ 512.0436 93.68976 546.2756 107.6898 ] /Subtype /Link /Type /Annot
+>>
+endobj
+198 0 obj
 <<
 /A <<
 /S /URI /Type /Action /URI (https://github.com/AI-MathPhys/geometry-of-scientific-evidence/blob/main/PUBLICATION_GUIDE.md#publication-venues)
 >> /Border [ 0 0 0 ] /Rect [ 49 34.88976 264 53.88976 ] /Subtype /Link /Type /Annot
 >>
 endobj
-182 0 obj
+199 0 obj
 <<
-/Annots [ 119 0 R 120 0 R 121 0 R 122 0 R 123 0 R 124 0 R 125 0 R 126 0 R 127 0 R 128 0 R 
-  129 0 R 130 0 R 131 0 R 132 0 R 133 0 R 134 0 R 135 0 R 136 0 R 137 0 R 138 0 R 
-  139 0 R 140 0 R 141 0 R 142 0 R 143 0 R 144 0 R 145 0 R 146 0 R 147 0 R 148 0 R 
-  149 0 R 150 0 R 151 0 R 152 0 R 153 0 R 154 0 R 155 0 R 156 0 R 157 0 R 158 0 R 
-  159 0 R 160 0 R 161 0 R 162 0 R 163 0 R 164 0 R 165 0 R 166 0 R 167 0 R 168 0 R 
-  169 0 R 170 0 R 171 0 R 172 0 R 173 0 R 174 0 R 175 0 R 176 0 R 177 0 R 178 0 R 
-  179 0 R 180 0 R 181 0 R ] /Contents 202 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 194 0 R /Resources <<
+/Annots [ 130 0 R 131 0 R 132 0 R 133 0 R 134 0 R 135 0 R 136 0 R 137 0 R 138 0 R 139 0 R 
+  140 0 R 141 0 R 142 0 R 143 0 R 144 0 R 145 0 R 146 0 R 147 0 R 148 0 R 149 0 R 
+  150 0 R 151 0 R 152 0 R 153 0 R 154 0 R 155 0 R 156 0 R 157 0 R 158 0 R 159 0 R 
+  160 0 R 161 0 R 162 0 R 163 0 R 164 0 R 165 0 R 166 0 R 167 0 R 168 0 R 169 0 R 
+  170 0 R 171 0 R 172 0 R 173 0 R 174 0 R 175 0 R 176 0 R 177 0 R 178 0 R 179 0 R 
+  180 0 R 181 0 R 182 0 R 183 0 R 184 0 R 185 0 R 186 0 R 187 0 R 188 0 R 189 0 R 
+  190 0 R 191 0 R 192 0 R 193 0 R 194 0 R 195 0 R 196 0 R 197 0 R 198 0 R ] /Contents 221 0 R /MediaBox [ 0 0 595.2756 841.8898 ] /Parent 212 0 R /Resources <<
 /Font 1 0 R /ProcSet [ /PDF /Text /ImageB /ImageC /ImageI ]
 >> /Rotate 0 
   /Trans <<
@@ -1302,125 +1425,137 @@ endobj
 >> /Type /Page
 >>
 endobj
-183 0 obj
+200 0 obj
 <<
-/Outlines 185 0 R /PageMode /UseNone /Pages 194 0 R /Type /Catalog
+/Outlines 202 0 R /PageMode /UseNone /Pages 212 0 R /Type /Catalog
 >>
 endobj
-184 0 obj
+201 0 obj
 <<
 /Author (AI-MathPhys | Research programme) /CreationDate (D:20000101000000+00'00') /Creator (anonymous) /Keywords () /ModDate (D:20000101000000+00'00') /Producer (ReportLab PDF Library - \(opensource\)) 
   /Subject (Working proposal for scientific review) /Title (The Geometry of Scientific Evidence) /Trapped /False
 >>
 endobj
-185 0 obj
+202 0 obj
 <<
-/Count 8 /First 186 0 R /Last 193 0 R /Type /Outlines
+/Count 9 /First 203 0 R /Last 211 0 R /Type /Outlines
 >>
 endobj
-186 0 obj
+203 0 obj
 <<
-/Dest [ 7 0 R /Fit ] /Next 187 0 R /Parent 185 0 R /Title (The Geometry of Scientific Evidence)
+/Dest [ 7 0 R /Fit ] /Next 204 0 R /Parent 202 0 R /Title (The Geometry of Scientific Evidence)
 >>
 endobj
-187 0 obj
+204 0 obj
 <<
-/Dest [ 9 0 R /Fit ] /Next 188 0 R /Parent 185 0 R /Prev 186 0 R /Title (The geometry of a choice)
+/Dest [ 9 0 R /Fit ] /Next 205 0 R /Parent 202 0 R /Prev 203 0 R /Title (The geometry of a choice)
 >>
 endobj
-188 0 obj
+205 0 obj
 <<
-/Dest [ 15 0 R /Fit ] /Next 189 0 R /Parent 185 0 R /Prev 187 0 R /Title (What do the predictions mean?)
+/Dest [ 15 0 R /Fit ] /Next 206 0 R /Parent 202 0 R /Prev 204 0 R /Title (What do the predictions mean?)
 >>
 endobj
-189 0 obj
+206 0 obj
 <<
-/Dest [ 20 0 R /Fit ] /Next 190 0 R /Parent 185 0 R /Prev 188 0 R /Title (Which histories matter?)
+/Dest [ 20 0 R /Fit ] /Next 207 0 R /Parent 202 0 R /Prev 205 0 R /Title (Which histories matter?)
 >>
 endobj
-190 0 obj
+207 0 obj
 <<
-/Dest [ 28 0 R /Fit ] /Next 191 0 R /Parent 185 0 R /Prev 189 0 R /Title (Which experiment should come next?)
+/Dest [ 28 0 R /Fit ] /Next 208 0 R /Parent 202 0 R /Prev 206 0 R /Title (Which experiment should come next?)
 >>
 endobj
-191 0 obj
+208 0 obj
 <<
-/Dest [ 31 0 R /Fit ] /Next 192 0 R /Parent 185 0 R /Prev 190 0 R /Title (What should the next scientist inherit?)
+/Dest [ 31 0 R /Fit ] /Next 209 0 R /Parent 202 0 R /Prev 207 0 R /Title (What should the next scientist inherit?)
 >>
 endobj
-192 0 obj
+209 0 obj
 <<
-/Dest [ 118 0 R /Fit ] /Next 193 0 R /Parent 185 0 R /Prev 191 0 R /Title (Papers by research series)
+/Dest [ 36 0 R /Fit ] /Next 210 0 R /Parent 202 0 R /Prev 208 0 R /Title (What can a search establish?)
 >>
 endobj
-193 0 obj
+210 0 obj
 <<
-/Dest [ 182 0 R /Fit ] /Parent 185 0 R /Prev 192 0 R /Title (Authorship and target venues)
+/Dest [ 129 0 R /Fit ] /Next 211 0 R /Parent 202 0 R /Prev 209 0 R /Title (Papers by research series)
 >>
 endobj
-194 0 obj
+211 0 obj
 <<
-/Count 8 /Kids [ 7 0 R 9 0 R 15 0 R 20 0 R 28 0 R 31 0 R 118 0 R 182 0 R ] /Type /Pages
+/Dest [ 199 0 R /Fit ] /Parent 202 0 R /Prev 210 0 R /Title (Authorship and target venues)
 >>
 endobj
-195 0 obj
+212 0 obj
+<<
+/Count 9 /Kids [ 7 0 R 9 0 R 15 0 R 20 0 R 28 0 R 31 0 R 36 0 R 129 0 R 199 0 R ] /Type /Pages
+>>
+endobj
+213 0 obj
 <<
 /Filter [ /ASCII85Decode /FlateDecode ] /Length 2031
 >>
 stream
 Gau0D>uqt(&:N_CbR<U\*4"r*a&A!k%,j#d.<_0/7sV5E<O=8XP&8:DmmpWcf=5f,\8\[W<h?jj\Ji^m!'^Adp9gt&IN?>F<<,;jisLCjMdcMqL>rq/*^X:jI4oMoIIQ5ELp@<DK-3f#O>A[OB[+O#j??>b$iEI'B7l\_T*F<d?U"BJ!rTS_0;H^[iU-F&lK/_6J)%[YhHg\AJam)$IWN<0(ZoG!-/_3P!f55eIZ4$VqhZ+9EOlOp%pIS/_pNFBGPM9RgjQoN)gqM3GO/m0(aKuDH'7>6HH7las+@q!Hj&c!`[iac1M=0$FQ4O=F?@KNFRo/t0,.R=U*sf)i;&eW%UNiK_=teWMY,"'I#&6qMlR-#g]Sc-9aK%aEsgMue5XU]&/C-r7N9T%<l/gpVR.ddD_]#emgbSh.!e_h.uc_<%R^^k@R,U\"`YhW%:#-N_a;d#.lA!"!\Jpd/?!):6;lu#V'T(6$#-7jAZ?Fp.N]2\HVp`9e4UfYUi9__Mkiore,aMD&X$gYn[`YW>/=IF0li^@^pJ\NOUZ)<^tEP,Tu>#%&<0,kSOd]O.ooQH#ij'[!L.ZRbU>[3XQE48<&@'Q:)$Bt\B"&PbSFj94\Ve\drn!["V*#AG"-PXjAS!S$ZeTT9e=IJ/almW#+K9e?NtaB+*7nVh4]oW=`E/XN]TYQL2'J.jVET-pV8mL@9R+gE'`!t9)V[-1a+.sFcS@E1&MB&\.8t`/8GM$8h";[=?#>'Q,7-%1h`5=WC^8B0T;km^jpLE+=W#POF4($@bQE39=\L^1DsI+3E6Pt.JU2d/:O,>q3#o,1Ua$Db,(t6%('ogGu*Gdg"9^eMn&7Do4E0.M5@<e8JJbWa$o-*"E%e09(cdph@OsI,9(r3prqH\,Zo-)D-?aJf"59L?Xc&eZX)<e/s#2:o*S.RQ@Z72'4J+gr/C'si^fs<i5lT7k@/iZj)H"+)S`%LckQH3j.dhgn+c+dbjhquNrK:Co/<fr#p/+Id.bb#]VeVON<dXl^5L&s7>_fYkqTkRVY%QtrXjG(2k97QILU2<PeQt/s(RYknNKN&A&fcbS>TSM?Q2Qs<p[M7nlhXOGY'J_dX@_"]Tt[bIoHIn:Njt&8*A!Tbs.+6EL-%_U`2B6:Qg+/l5cKDI4'`F8TalNZK(%r+A:U>E275[C!nr1rB*g6I%MaTYs$2AD)cgBVU:q'$e'g[PSc^%fAoeON?F7j/Y`R=^tqiBT*+D)f3<H9B\/a,rj6-4C"k9*3Kqod;b1Mt6ZbI5)E&U!51+H#Ehe8.Qn5WW.W-;NjS7-$!:7^lMXGSD#]39^2P(Qr2+AFn((jWVBg`[gq.[mZ)s$&p\hIqH=\uIdkO0]s[\\/ObmJ0c#`[3)]K1]l/@+:_r7da,Et_3j>cSD$-0E/=j)#8\_t]X']ndTKW%ZY([?sj@DR7r,RV4Y47=VbaQ!po5S6*!D45[jhCV"oJDsem!'9[F;?Sut"i5A3<[0;OWSObouZ2r32aq2o:C1gf!"YhLIpnIGtFGK*RK\2@6?*OXa-=f,J/J:X?i%#0<2["OOon"9u$ODXZ"aH4"LFN8W/-ts;.+'B!aq\o!YKUPYk(G?8^,-eRME77M%88Z:1H,W1TJgFWDZdNqU0])='K8[OP(p-AW^]e(U%t#&W!GPr'[+Kn^Ea.l+FPO&<=53e*+l_BT+i9DKENit4lKNO,CQ@LmHjEe^unNkh"d6HArD:,qf9q\X*m!j1ID]#MIO139F'k>$#;rRE36_RG9OqY9GhE2+ZP<oR+f`Jf^k$noH:&`,jOR^=gqo9QZj>>h1]2dm#a7@iuZ9N_$q6U>L)7sk&uhQ=j/@M_66DSpnM'$,9epJEjI'"\\R!150WG22W;JOQV25,Z/&mk>r;[r.SV7[WO\u0XC:e-#%`W"MLDCLqYN8X?YYKMb4=E*f8XqOd>REPUS9VUNo]NRnEncnqmX;MB=n3]g6B)DYcSs5<;ZX6$h$&lrt)*?+MN9<qsEP>g>$Lnq)fRCK^QDdr1N3k:At8qfngj~>endstream
 endobj
-196 0 obj
+214 0 obj
 <<
 /Filter [ /ASCII85Decode /FlateDecode ] /Length 2329
 >>
 stream
 Gau0D>>sQA(4OT53029Wj0iLAQUeJ'BPM.0L!4@-e[u/X8[RkeBuqO&^OFLkY6g;.Qu5eIQ7STmVfNH&&3nBg(Ft#c:#Z$g"3+b1#8RP!9Rh]Dl,:nhaSg2tAF4IE5od-XNUW:>1_F+3[$J+1iuG?9QY/>H=M`D,`UWCEdneSfrji:2HV\"X+"g;AV\`t^+5le;MiXd&+&7<;l$m.<o)Zi3cOufV#bh_2Lljh1j!X0s%oSN8]0_1`AUSapa5t@*l,D37m>,86k+%8BJkT\m8((NYiY1+;j"&bW.affkdY?Ze7%=B.8i"VUE'*kN);--l>5#oB?Nae06:8Qe"9.F+bEG*B6\n=fpLb*-N3nX*l$bHp.Te+*;RLoU1C"6*dca#W2#'"YG5*G152uT"VhH63c7q"=S9[YqO2HL%,,2%gH4jJV<E3g9_b*,0kK7UL]@=e4etoH541J43XXn:2]el54YL(f$C/j+tQ5`9@.t!1hBM6]d&/'V.eTd8qUEiAKI1Y"h&<04Q]IhJ%"5<4e7_)]l$=l$3iSA+S:iuc9ZI?dp<MASZ3E/i+:`ELckr)SUK-b8lA#nD=cu/d=/ldUHSMj!@2X:>q.Sq_5NRN*JJuu<>ll?dP[?ajE/5+=6H%V5`c"_r!=Z'8]<J:e<=/FL)Ho!p(-XG&q2CLH:1,oC>OiMAF,&cGUneR$^[9>Q:W:JN4?n55;[&#i472ij.MAP)n;T%5J&\nB$fX%ike?d/MhPfkK?EXrn!F-SACOM768a;2+MLOsMm`?O2rg5s4F+!!BRujEk@"h)YifJAhJ7YKal%alb_dmDeSBQJS?uUr+lCLKp(SYR$8ad3p!TuPOBdf.2=EVP$bN<'&fn3N@oj7'8q.bER*pmKNe;tGSSqS"$Kf92=M%;$L,kl#"@KZ#PVj_o!acdJ:1r_'"4QQZT*[Ir3$5i9,/0FH!E>%[eS2X=];%UbZjZeDXbP(#r?A+Lr&;#OB5CbZTHU@>mB'TTK;%,d=L%sCP#KA!E;DF7sa#F*@CK<,JAa)#(;dM$IbkUKt,S8^^%BTP.[ap-`5sAZlV+P<,DUlG+DO:0M!*W+f'FU/n*&XKJLr'R@`%&s7Zk/tVWc[=5k@0UnJ]Ls98+0Tqfg#%V.3Un`iY;"%YUt_;ZJBRV);'+R,ZD1!/8[[mk(WAeOc/r"QmG:9":"S,ML8=QITu71*o\CT0reGr]IVL58V,3=+_]:MJ*iXIG2XM9*;k5,/24j;_SX';K"cR!`#.O.Xm/`N/;u:NU[/%lZH!&I[W0k#U)>jaA]"<k_A(gPS71"4#K;A8NH<,JfWa0ro3j?`e(1_?c86T):4$(O]__jX=hfG;okT,piWL]i_o0#,j(0J'\I&K[OX?Fm;-?oAq?K;2(=,:!,;en*#9('Rd#=>V>PD24:2];pD*)Q=b$!nmY4C^`4q*;T%m.N9$eV]>5P&;<%U&,F@4-t'Ufib7JTnlEYO;+FV1(!?G_h.mVn;.3&Fm0:anoZi,pMor7r;7'rtlk@(F+C&)AiRq%M6p5ar7PB.E<[)]V->.iJ[@g[Aa+(ej-2bCmnDQIYQRc:V0'je@.2R@4Fro[)uh3K+"Z"ga_T`Dum?]I2VJT39`MrV-`rRd?jiMWTUYk$AOVG2S,nsB!tE0LCG/!.b20qfH'M[+119Zh9l&cl1*Hga5\k4cj=?L]@U*.FQ#;UPc/GkkINpPoo,?MK<fXFI[+_@p7dbr/X^4.m@(<@$%mD:HRB%kD!R',QeaffmBd%<kENZHe@Ej`2)`55Med/,9r25rko)D77<GYPO7aai#l;CP`Pst-%?CobXm/qKltT=D$Wc;"H?6`bO(LQtg0VS?X>22mX5A1]WX%T^O#RR(0W6WD=h845kI\1b:>Y55f8h=4$B7*n,t*A!\%s,j;-H'=CDV`2C%&'K2<aRAU[MdYg!%iS`5B\s,EJ\8[g)caTL/F&@ujo*>4j">l]M6_[a*bHaI-;bh+^G:*pT=eH`c4?'h_[]<20gM:U_Xk(Rofe=5q>Apse6$4#"A*%cX!)q00_:S`.,f.%d[1koOCZ8YUk(fj!I\JSUbdD9H9;<Ill8Z,,HW,NN;J:mQ\@g<!;(NJ$YGCr4P_`FS1d>`XM5n!I"p)-OY46(^h2lgD%MbUX*F6RP5cW#6bO0M@".%E_iW6)A+EQl-qUk<3E8eP+DZPN9FY!ld.t/kI77-_ZdgofX$hl-u#$4LqQgQJ9U$a14#Ehd6"tI=(pile\K?:VEfhDU<2Ob-uI@WlA'LAld4Cn("JXQp"B.7G\OCs'4CXH?"3?f/Hd_=19QlNRD5p/c]>NJ#2V0I/~>endstream
 endobj
-197 0 obj
+215 0 obj
 <<
 /Filter [ /ASCII85Decode /FlateDecode ] /Length 2071
 >>
 stream
 Gatm<?$"`@&q0MXkXY(n>L=gMVct]!0m/-92=+')iuedbZ(t5RP)95;T%4/j-P^RNZ)KK4R[O.9IC^AY>eI`CJ!(KD^8?,C4n<u(DoiBXOObLf^-6>aI@@OdXu#L3?#mft$fV0TSemG3Wcl&,l`L[E1j6-P4MclEcDQTDj`Gp!GQ$-NnFqtCX_*Lec$Jo/0r+RE(K^3tg&*d4J#;mg?4cJuj,kERj9/s@&4/LnL>Rk!7O,s7imDfngn5=oS5349hTqN":Xbd`Rb_;rn%Y"R`"V$d@WKK9GjIfE3-OhKmQ]VA*R5##0cnC/qOF8k,3*?Y>0CT%p>p,KOZ;Qh8THq4gmCeYa)=3#IH#R:d5RB$'XI/qh?W,&fb]4cSiHbW(H&%XlFj"!P,V&gV$fZ$'ZGP,B)I531F5N\A>$k*`R,trZLUBR,*q]0Xo)m!nnVM;dMjF38&<VF)/>,c2Ata'H_T5oLOHJ,nIZ\?RM&IoZ5:JTP+Yc$b4&86*L/hggmD8^TCC@[Q,^OqP"_h0H-*.$'#)5lOme71H%<WLTEj+=CuD/UGjZu%4^&rkr1i,Jfp!PR/59nY!J;I?/:<Pu1]NA'Te`mp,],F2ep/\oATZnXh<f5tI?E5F6m8i`"/"-?BURUIK@rss2n5-jC%*:$"-#Z`S2)917_EkVTb"M=7uLUe3$k4&A/D6)/L&)]]b)3KWVYkRpN*sIP,<ohC^Qf5Tcb&U=/:m,JXRP6e9'?DA5BTi2=E)c$6_7STt.roJrYc'1^^]8`.moXkf"foR66jTKD/=/'odk7d]6a8oK&.gj)m15nUI.'U/>mhL(C?\jmDN;9@rh@R[tYa!DQEJIKd^m$S_V%X\kQPf*L'8Ja`$g<`ZMVUT[';BIP"\6c=)8W?'$"Q0:igSZZ]seW3Y@<=fuW:($t7<C0"/)>?_\_Y^bC=?U:@;k$D/1;3%;JC1W$?a6iBi2#JT-06$OJSdYq-%Sr#h"+U:l)4$CY:EHej@8"g5Z7Y8(Ip[IQ)aRKWQQW(M<0>]'Z44U/<NH8XhT**l\!-Y!?iUtY%0+7c3b[2%l73J^o<TP=-84=g.Pq;>tSY2JnR+]>F,jCg9:H17)QOHkrD01+$qfCK-:;F$)4'E@1,FE.T,VJerdit+E:3+KX4r!]9`O9qU%!,h>iYqAN,XE_".&g+J'OCas/fK&nB(LZtm'M"[gO8Vh9T\$m)27OpP;;>u_NnDY[;#qLhkl`_0/Vp07[="/H]$Ou4[iY>XZpBPJ&bOP)SI/UoFH&bN"Q\$d]mS-kB][LpVK%pCRu\M=A\[+F78fj7W>><`8&fsE=03co]IG6HX'rA$EdM>s)2d7:l@TY[ljH4tBEE&/'%TG7M<+A<a(447>fC1$f)#.8_'.rHnEL27F4Dp4m`g!Fm%Y_CQ6:3Z8l.5M,b,q,(Y11CL:j<>+(dLDk4BoPji[LB4H:/er<9#fR8>'j-HTAu3qe=H%\gB4:NbCp+L;jKs_gg_D:WnnFs)HeL3=$ei%m*K^Ga/UT9XDN7;TWNJK.K_p7N\gR??Upq35Nb^uarb\:i;.B8R9,i[e@$r=29e-PfAIAQ%ia"CP>l:,X4W;V\bW"8.H4o@qGI%-9\MA3QO>KHL47IAh_8TNh;FT`*YDgu3A**jm(f.4,ORj!a3("I-C1&jCl8Y=p2I!lbpjg2D5D;'7D1XGLJOgJ_%dlXpenK5TL*O=\^RY@UL^0)=DfB4nH;AM7@?&<W4t;2ptk6-F-ke/4l4-&4_Q!Z9/E^0S<p\%I7XP0fP:CILlHj?SXcko)D4Dsdo"#E-JCr:B(8?&(ncnA=<!7G)L=4&^sedM/W<r(2B"j^/.Xj_SOS:@pMX]g^)7#o@+$Qc*E^S<E]M)];b3=.*[&aK)inqdAkXaUV(7=h\W(:rF?uXfP&!Np/tPl]'qj36e9[B^4lE2P4l.)S!c5;](Ri8XQq5tWWuiW0\RN9ji#&j(H9<*$;nk5$VLSVe820;2@9U6rn#T_^al=s6s%Ml"3RG>660<=)IrLC.rG_C6lDND6s"/+Pd,"Zfh<etROnt\Za:/?Jl0N<l"5&M~>endstream
 endobj
-198 0 obj
+216 0 obj
 <<
 /Filter [ /ASCII85Decode /FlateDecode ] /Length 2216
 >>
 stream
 Gau0D?$G!b'#)\qR*4iC'$&lf=*q6+[[_3.RrI)fQbo%SDi@(13P=^^h\k*t.;bBJCiW8nZ90q3kF!t,i8\b6rY@#7J'?j=>l[.rZO2<:Mdc;k7^FVS*l>]Eqd/,2qr#Fj&7lH&#!nP%TGOsoketICaF2j8&+GPn>i1T\5MaXLI/`X(-bu?9qXZN`O!_4']C?G%?cEVOa`-l2R/I>t5@.4RKm=SK$$]=-#/mG]s,Bh(qh^ZYKCme%5OMLs`h,_>5C%eLA2\c36<6c-4l'F&#_OB)02M.$6m[-@j#;41O,m[i-0]e[T!b:oOMn,R7\tmJ)P4+G?1kjm7@bU@$6OMA7co=>\hEh=n,kNAp_5p1AG=ol#f<,0&;B2!l`WrY/7Bud<Ea>D.qUBbJ+"E9?heuD50X9pp&>C_+2Xi(*(,gLk0S=@Vn1q-9"sGnjKd]?0F=2_E)m'n6:n4\.1.Si"<hd,=Csu&.ol-YP_K@.NKAO#lEu_=dV/[[KlS]s8e`[L8a_"NUpG#3PPbQMr>OY#A!RpQg_tk/ZT=*:"/4R9NGaO#&%B7podi6c5!XqQ.!c!b;="4#(Q_2n4L=OM&9>DDn0"a21$#lRXbpbYn[`T[n3XYX:[Im7?BBG(Smj,8br[Ged(I`K>71OR@+HW`ek376p7kfIiB:&4'SNW?[H8Je%,`j4gr2.;(2Do+D*V)DPq_!/O#,kN,(5oC(g[PJBPn?n.JIK4#eMAM3>]%WYluJtQ?pP3/eq#c4<"h!bqj1%*1`mF&"mC]YBcg`\JJO&R9XhdSo\Cm]eE<iH-MKHX^f-/j\_s&@FFo6\U^Sa](]l'kncLO3e,Ed76G"tKZ4+[(jI_Neq:/Jo!MM>2A`d*>Da8"ZF]<CD-aIL%jUGd;3g9Ufa:(q(m?m2n9-1jofXB1B7^>(i7`,O&BH/\f/J?b$JZhUQupP.3YW1WkWnd'1`Q)PR\$5s2n3FoQ!EYsr.f(LE+*fU7S"[=4.X+7jkd@;brL/eR)Y(s:?(1,%\5V9#C]2c'W'k`(]!T]bOH]jiuZ[Hk"u#]Mg=Aul9$#3fssD@,Ufi09L1mZST.i5hBG($f(Pn8)nTu!(0PQ/UEL!B@gs['$s";NcVeW@A^nY4E3/1b@f38QFUqk5FmmrUWB9mKJ`d1TJXPX*.j*LG=eSL&pVZHuENo007!J/IjZ?<9o!>t+JiNHM#=js'K/(JD@GItj%*$pa(jS>)9$]5g\?p?t,l=Tji9B,go)C,qiRsRds"^%*Iu<B+mA/'fG20W-p$5&FlS`P(?FVN2>qt?8.qFWU$[:jO'B_aeg=)A(RbP9BX1@3cKo1@aK_@j,<L-[j>*PImW3-_p0M?0+9'Re"63UXri.Q:HGL:A>E1PO^kZR7;JH*ShCMXe&iWYrNiS3[$TMhf!F+s(+AbEFSSHDNLA1+VJf7(?VNM<M@b-B235>8<+%=[$n7bA?f!V`4n\MW3&V'W3RgG(lg.jl-m^uf3#rS%N\72UGg`!`UPj3_4)#3dH@o6SS!k&J-\^I67,A;t$jm;+n)/^>`XHIti[H7W64WHki"8@f;TClRO,+qcfM'bXT4F@J4Z3-M`#nG3SsPiQiJR\WH<UTo`#4Bus@&if`Qa=(jCYeM2fJC"s.#SN"UMks=+/8,Hq)P#70iJ^H-bt`Pl4mBsWb%@W7`I`'m?<_*O?@MA!Zfi<>_9#Zb?i+]OL.Q>HQ*k]CInJ<(D7JA#7Wb1B^k8%W@GlXT:7E*e&Ga3.L=;*6#kaVa3`UgKi53s2lgH&_CA[m`h%1pgI.PE*h]NLYghr@*2IQ<KBk$SC4\L,a3X+H;s!RO=1i65rXc@QE;[Ko@beGE;`N?a:ckI:\*BeKQ8iYmDf'uFu/s6RL_Y7a711GfKTMg*.9CY(sQqIfGBW3gJBYMh5jJIm%Y_LcbI=$*I$e!rBaXc5S_-N0+"36.CW_7#(X5BqJA,*)/p_U*%BE`V/[!"lZ:.5O.a=(1F)V2@aYh]fH<:B\DZHH:Y+$jQch>!p+SHb_EGeIGXP/Xii]VKPO`tY@"XMJ\BQ)b['bOgD@RpG\=O2c8nYg1O`&pL":KIPJJb@T@ln,qH*1SXejckgi\?m]DKK(ci],'P&__di_4BXcR=8&'NC)%AV]h122!fbA9=^`MICD+W+!78k9sbG!a=j/&[>%cd36J?RGBIuYoFiUc+%oCV;H,OFl+_=,\qE:mT6Z_fV~>endstream
 endobj
-199 0 obj
+217 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 1966
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 1955
 >>
 stream
-Gau1/>BAOY&r#6A/,IZ*Pq]jLHC@HB-)924p=PhYmNY+X7:^X?!)ej>fC&`.;Na3:-?@*Y>80U0c,PN[)YD+iY@mm5("'Vs]m9(/kL1V&06BNaI&,HTbdRC*[EYj1l'kt!_S?PB!2#jL`"Au6\^p)Y%Au%&EVX.&4"<:@4+I4nmGc`e?iPICpj$BKh-J6;=,ZnOq$#%B4hmLm?-N:6M_DI4k;*3%rZq3$Ln%k)!(%*TYMl884jWYNBm^nR)tcSErc9m-SU\N?Da2\3lu)g]l<n-MRJL6SO>D_?'-BS8&f4&[qZ3VYriA"RQV<QJ`t_$Oll`*KhcA1]g"3Q_>U2TW7U"c(j!H*tEdW4ac`-4Rf]-U`.5Xo:Gor,40j+d0PCrJQKhMm6DeiCZijpFA1gQMHg/La'IqsNoGa@7VHPB&A9Fi?CJ(*VE+74Xcabrh(^2&@''MM\ZUIN@jX@5_L`0ReF2<hQm,\tPlZ>Ar#:r]KaZDf9S9gpXObb``>M*,]U-C,rVbP9pP6epke,4d(U;i)ld\P27'LPsN=oAJlICUW59nn>JO2D\P>D3!6>2YFhWoJi6)+aZ/[I-nN%6'V9EH^OFb#YmW.fZf"4/C;J`_?DG8B5<]Wfr+W\>rAa$\aEY=`03%1B\Xgd^M@iJDrUBiGpZTaY8OsFDA9:>"IGi@:hK(@kCN^=DchQ)bsDHh[:fqB-&W0fDr]@L!-=^5)r1C,#K;,-32K)"_uNSJ=J-AD/Xa=pg-ELmY*XkjoQDnR>1TaZ6W..q=_m<f'PYJD8L-`SZ0nC)FoNYKU,[EhP5ce!;=+<>P0A6dBTUjnVd&SrakUh5MUV3ES["nN/fAB\0R[E(46.&jo3&XK0*4a18lsq4P:,Vk^"uI?Aj2EHBL16=;lta_9^jZP0kpk7BFD31Z>Ii(g$66jWNLnJ21)bGB99?_V8a''.Lt9k%2q*\Q7C:Z"i_?mg*r/%H`TJt@bm7fSAI4+]<&r.pYaVjKm"]qm@]T>!U0BlS/q_k[(R<lE74Kf#;CB8^bA=iVtWU[?:pbH&-uqQZM[;$/M$cN>bOAF6+WYAlZ8j#0XIB#OgdEVfRd$f`_(+0"tYlb90:,;;R>)5h'0,*6(a)@in./WjS:dWk82^HEOr-bUBLf33@J#Rl4k9:Ji9K#h5[=tWM+4@rIl$<+>KUR)bB02W(MEoR%eX`]Ym-B6h*iQ^`/-VPY\#)o\r@r2n$De1/qirAM/@nZ=)tr/V\Q"PVV(_m;eo=([,(u[a/D!$t[?&F3FmA/af*ZJ.db?Oopu#^m/-HU_YK"r/.q!U2Ddi9$KFS1BpX?XS8a$_[0AB%F&1lHd]8;HGq'[0^pS4X\5q,ib;)ui7%sAcJr0O)hD3$WD.P2i[G/.7m)cJ0B^H<*qC".c'*WL/cO?ah808pjc?@+T*.C5&oUaUDR:f4H4Mk3A0Wh+`%k*$A/*_:)E04i_:WR<]m$s%57<_AQ)I4NcZ<2l6.OiYiLVgN=g9QV;O$Vg<?$Yn[n&i_ADS5gjKG+'oKWd8cm$G$*B<Glb?!Dik'qjH54ZInmDU@HU&34:i[7=gKBT6/ht?P5?X+%8pq.#\6d>FNE-/GXQem_9Nch"gjM"L2kA#F+rF`faBEgul:l&8]epSW%3ufXGaHsV\g&VY"_'iiK<m&#iN);+t+%E7;T`>SL-%S\1>4=]_N&,XY\%:Z.0Uh?Jp5l5JXfiP\V^QcK`!7_!G:=JhB!XRu!'C,5$3>gl7OU/eM"=I-d2YlLCYbr@9.;^'+KBS+j/tdHV`F4m&_?2Efp]cqJ`$b<c\nOHY.f@'@+K+k;^L$tG=Wacd>Z%\VIM0/`Nna4Pod"#FU)n?VK(<jg8\cu+)Rj0[_qe4j)9m.C#=nQI+R;q(0]iX_sgR?&;.nnAJ@l0rLcIfh]$hg^Gk_S`"1ng:d/7DrbHuUJSoA/Dm&QcI\cKK(*32ZSc''TOU,L~>endstream
+Gau1/>?BQ='SYH?($C^I7:"fA4EXL,SZF9%69<=Q.^g=Tq@Y&8OSSRU,s+j'KkUXC"`\'W3]d,EpTYaEn`uSBEC'5:9(1(GEa5'1jS5$:e'Bk>*gh,;L8NY4#$nQ0QL?h?jPeR-U+d]Mf@N&h\,MHn2D-'[ECW<Ma5_C,a4!7"J,F@^pj'(C?(['G(Xqp-pk2+dNDE%\-_oR4H:u`E?PqF9#GE(?A9e7[i+%"Zoq)Z]30rk>_qcI%TGr4LpLJA'50)m-TBUH>4oTQ.26mr+>pkHL)?b\DM]i:eN?c%2KMuuB;!Q_&K;e1ITYM'iKG8=XEk4HE44q\EjE4nL"\r0CUk:&<2$`mrg(&_jSV'YNNr&^B8+&WT_/j`/%W=*7B>bl->`+-"26!Zlnq?#&i)K9&qSUlh^>O2_Ot[el7IkrOBTjCB629LD3XF=q5tj(08j#or`E\WYViPZ5Q!bo;\k*$+PZE'9h%QQ:a$PW_Uf:@ue[R=K;Ur_6[#t`bjd^(Gmrc$uqbUXqB0n'`R%[&>9Qppu69!Jjg&994Ku)]hC@uFi[FV]f:<2,9rGg7QDm4fZj66-+D*(s!DY!7(d6l77!sPl6"a@XG"1&=^>Tu0YPLS&6bsukQeY_H6WAP@8dU8fSGJO-Mc%Wo`eHP$t>Xb2qZp@D3?Ut2M=fJ)g\4&=o#8hj1,tLn'8H?D2Ff$SM/A]JuGSL=r]M'(UmQPBZ\Bd-0adrpLL*tP':^l8oS8K:B+lNa1(Rc`DFt_!9Pk2UVP.Y1s<7I-edY>ZQ8.*);mt:"Us!j1`0R?EUq^b<)ke7p+H9\$$88OR>'lT>^gm;p!.Jd3p>gbLU3RYY&FO$:hOAG5f([29s!%@ds?(Pg@Su(agfe,*^4qS+%6.\\./=>L#i&5K(CBYiZ1UO'SY4WZ0X,S+@-AP8p)n%"f+CT=YN@(T**4f`T1b)rl's*EON6gLnOXsg]=FhsD<L#4W$K(LCU0r&V!Ok`2ZqF9"ef)(@J@=4pF;r#<gT(AI#@1+E!53"GoV6)HH!^a5WDIR<JUgcDbNGt0\Pt6!jh&DnV!CIZDCYHVYC7Zu>.7mZ"&8k7bE\2/YXC%gbn=)6`T<8jS&DN8IF90m@m`hQVYq\\Sf!s:l)F`E"r'aOX^i;"k?R<hZn\`+>#mWi"a*c:#FZQ``/%;B+e]::.a3<hM@Ro#!ZQ7_`RAB!?OD2#HnWWi-[[+ZIG:eO6Y5snk58j@o7kOD1!E4SMg2Y7bGf$]d'lWM?Gt,nQORlrR#eJ@hH+IoEbkeJ%TEW6Q`heLMTmI18$q8:l:Q%]WHa>5_SK.ob)P\n35GreVR\/1RDtfE9?uN*"!?K8OgC;b:Mnf'O%hn94O3&9a`)#BPg7Q\4F)DFKVuQOofTe$A"J;8H#iYY`P9aJ'g/^frJYL%On[Fm30Dac;Co<@$u#R^[D_8A90;g*UWD$;\E#2J)k/:Y2t"-JcOAo]_9*i!_\AE&;6_j&\>Mkr0"EF/@[-<g<?$Yn[n&h079XJjjEHS9oKWd8clg<(giD+OPK\<cTDuHqrP\a4[TA[RqY"G!$_J`eon#-o^WY;I='Vkun7<JXehuWoi+UR89BScgI3#78\Z_h&\Ph8Dq6QSq1kHr0.)ZNtMlr,l%f6FenYHI32aB_J0J\c`Q-uN6@oP8W9hSL+,esGl`)%m#$f4:&EVb^G9%CQSN&l;JGtc`5UT`^5q^?Z!Kj-"tgQ_A"Z[Oqa!'C,5#Q]Uj6msBSM"A4+UG82O03'=Ublgtd!\5$Hn"32h22\:@3l4(O8Q/QT7j.TCepL>:RbcRY)sI7SW*"o\p)R%dDA:-'f#uGW_/*.0Ga.WspI,1(d&+)*UU3nE.,9*4?FOe?^Rp!cj:/_=o]Eag0*\E#Rgu7)XjAd?M6&mi>NG/L[`Gj#f+3'-\@K9KF+!M7-<HOtbNn37eA&Mf*I"30rr>K""S_~>endstream
 endobj
-200 0 obj
+218 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2012
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2010
 >>
 stream
-Gatm;bAu>s&A7ljk31WY(d94.3c-=+S>_V'NiYriO"^m.Le0o;5fqldhZcA<PiHEj=8^Et">Pn-SfT!s+2:,=RT2ao(A.GcTHL&LP(KAdUr>im/l(-d+cY7"^6a#0II`+i&1%qFK-6"@Ui,SPTUU*aVUWZUFGqRs3h=J!T-fKj=7?1"-N(Nb0@sjCl,@+T5!,P(QeC-X`S'ko>(!*aT18s0@2apCLqG,>J0DeilgVOUU$j;T0KoWua'InG34f#CS^V'AW?9bc`aLPna@f$;)BqM:q"R8KGIU)2PM.WA8J=%$7AF;X!E$ME<mpZ_rCN'-,jJ3:'lJ8F@^2+5[NG!&p4IA_A-kF//a1gL&V[21+UTe)VdBgD8/JQ\F#!osRQo_W-?sB\2C.R>.q/GB/a,!>&)bCJ\-M3s;X%+>E_(p!N%C.=Dim_.@O`nHRKEg\XVBAlXgocJ)c>4]^87om,3+omR^<Z<8YsqL`Qd!YkB1AQ^iPODa=ZK%S1f/YP;'q@L+>ra's,.2,aTcp^@BDiVY=VT5F&[%P^\t-h)1\1Xm3Qle(m"]H,[g$\ej,5lfhe3^DQ`pcpPCj6N@;.;=joq6nTG;[TH%j/pL*'i#.$2d)MU+G;]Pe>&RRS0DL8c2]QOnooJ3C@?&\PjgBa6;\]O>TpIfNJL)r5N5VF%!]k$:=+'L7hMSWG;!'UFYokKZeVYed[k[Ykjb%mpB=^sQJug+HBk/P`^!$5ep\^`R-Rb)dS\>\Yr^l7BR(h%VZ!)7$Z!Y9RK>ogVP,kHjG4idG/ZE-HEj8kiARkAlmDJ_doNqug'r2hARP8Pp2:!/C\i<3\D)=r`D#RW.LL&"*@om]s<Pl$!6^7GN#9SY+]LugDHN=\r/V:r2P2_m/3LIT$-gT#8@m6KhgsT(Kh'R!XQ$N"8;=MW^fWZ;VG%3D,WcO4J[,L#Q0Ke7'!*aN`Ygat'b=:aI1u-S54sh["?%Vg[[Sc!C8dPcrZ=.0;n/oBa:q2Z;[,hf/m:*Wa(.OX&Msf8$CWI=mesr#Noh5D@.qI<c@\93g('[A`A^+q!c$C1ACQn/`=9j^^ZtRN'\6_d-3L-=T3F#L>b[@-=c4i)BCepVj0]Bq5\#Jc#"c('5Uq/W+eF+?r@IN]VPam-T&=oJCN/^R7O3S*(h/t^XQaVZ_hN_\[Q_u\'aA:Z'NmUbSG<?sh)R3bp8r8rk<b>Y9CQHbL)6Ngq!Mb'In`+RFDX/@l;Jo5]W`@0CnsY`rhM)oN3D>>K2rMDYV1:bF<<XTsM</O-pQeEPm=7(^kM:r39iaNHo?_<F@lG;Q5@QR/?c$[dG!"$(J@PhZ9'A@WQF(G81d/nPhd,ur5@dr$_,iQ,M31o7Z7:Q9S(=uc"Db,e-[]&'K*%tKZ"B9B1^<,jKhd]V-%#c>PfgA^B+ea-.b#=_AU(:[fggBAr<gOe8mG:hI1XDaQT84o@@I1%66hkfQ%pktY+B.k>]KbH,HoiZ]lI:rrJj5gNN7CV1/0]TBs#Q]NHM%.A$GU]1@MhU%OlkbI+@I&?,;tfP;rnlnmrPB<`&"?j@X+Ag0DDUQL'?m4W]TGHKBIsI_3TA0Ms05`f>(u*qHpjkh7`>3/F4pnBJ5R_>#;sDk$K63o2/&I.iklZ7P*,]=)VeO]Vg:1dRkIA_Z2Hq<0j\9pmI7l=.`Z3&G"^k)pml'l-JdPqL#?M/GtbRo=lT]Mu%P[bYNXJGau+5")i"Z'fK+CKj04]/p^`5ds!]=ssX\!L`Y.<\dP:?E!`j[*>Gh*sX^E@O\U2NpYjq;k[nd^@u)Q+Wa@*&Gn-549iL$UY@c>rQ]5p+B32n+!uK<=9U/:$KhJ;goqQ[_iILm6d,:XisaP9(7)ko:;sVEESJ(-`c`Qdq@uU,Nms=d582V3CiOuU7V>>p9ZMd7fqG0(r$CmLTjrGOJ*?\#1NkVCVQhM/3G7bNkS=I!Xh[2dOQpNjn':e`4C/8dQ\7>)+2n2*3WCeFGXkj,bH&hPa[b'UoZ</@U$:W&J?Y(B~>endstream
+Gatm;bAu>s&A7ljk31WY(d94.3c-=+S>_V'NiYriO"^m.Le0o;5fqldhZcA<PiHEj=8^Et">Pn-SfT!s+2:,=RT2ao(A.GcTHL&LP(KAdUr>im/l(-d+cY7"^6a#0II`+i&1%qFK-6"@Ui,SPTUU*aVUWZUFGqRs3h=J!T-fKj=7?1"-N(Nb0@sjCl,@+T5!,P(QeC-X`S'ko>(!*aT18s0@2apCLqG,>J0DeilgVOUU$j;T0KoWua'InG34f#CS^V'AW?9bc`aLPna@f$;)BqM:q"R8KGIU)2PM.WA8J=%$7AF;X!E$ME<mpZ_rCN'-,jJ3:'lJ8F@^2+5[NG!&p4IA_A-kF//a1gL&V[21+UTe)VdBgD8/JQ\F#!osRQo_W-?sB\2C.R>.q/GB/a,!>&)bCJ\-M3s;X%+>E_(p!N%C.=Dim_.@O`nHRKEg\XVBAlXgocJ)c>4]^87om,3+omR^<Z<8YsqL`Qd!YkB1AQ^iPODa=ZK%S1f/YP;'q@L+>ra's,.2,aTcp^@BDiVY=VT5F&[%P^\t-h)1\1Xm3Qle(m"]H,[g$\ej,5lfhe3^DQ`pcpPCj6N@;.;=joq6nTG;[TH%j/pL*'i#.$2d)MU+G;]Pe>&RRS0DL8c2]QOnooJ3C@?&\PjgBa6;\]O>TpIfNJL)r5N5VF%!]k$:=+'L7hMSWG;!'UFYokKZeVYed[k[Ykjb%mpB=^sQJug+HBk/P`^!$5ep\^`R-Rb)dS\>\Yr^l7BR(h%VZ!)7$Z!Y9RK>ogVP,kHjG4idG/ZE-HEj8kiARkAlmDJ_doNqug'r2hARP8Pp2:!/C\i<3\D)=r`D#RW.LL&"*@om]s<Pl$!6^7GN#9SY+]LugDHN=\r/V:r2P2_m/3LIT$-gT#8@m6KhgsT(Kh'R!XQ$N"8;=MW^fWZ;VG%3D,WcO4J[,L#Q0Ke7'!*aN`Ygat'b=:aI1u-S54sh["?%Vg[[Sc!C8dPcrZ=.0;n/oBa:q2Z;[,hf/m:*Wa(.OX&Msf8$CWI=mesr#Noh5D@.qI<c@\93g('[A`A^+q!c$C1ACQn/`=9j^^ZtRN'\6_d-3L-=T3F#L>b[@-=c4i)BCepVj0]Bq5\#Jc#"c('5Uq/W+eF+?r@IN]VPam-T&=oJCN/^R7O3S*(h/t^XQaVZ_hN_\[Q_u\'aA:Z'NmUbSG<?sh)R3bp8r8rk<b>Y9CQHbL)6Ngq!Mb'In`+RFDX/@l;Jo5]W`@0CnsY`rhM)oN3D>>K2rMDYV1:bF<<XTsM</O-pQeEPm=7(^kM:r39iaNHo?_<F@lG;Q5@QR/?c$[dG!"$(J@PhZ9'A@WQF(G81d/nPhd,ur5@dr$_,iQ,M31o7Z7:Q9S(=uc"Db,e-[]&'K*%tKZ"B9B1^<,jKhd]V-%#c>PfgA^B+ea-.b#=_AU(:[fggBAr<gOe8mG:hI1XDaQT84o@@I1%66hkfQ%pktY+B.k>]KbH,HoiZ]lI:rrJj5gNN7CV1/0]TBs#Q]NHM%.A$GU]1@MhU%OlkbI+@I&?,;tfP;rnlnmrPB<`&"?j@X+Ag0DDUQL'?m4W]TGHKBIsI_3TA0Ms05`f>(u*qHpjkh7`>3/F4pnBJ5R_>#;sDk$K63o2/&I.iklZ7P*,]=)VeO]Vg:1dRkIA_Z2Hq<0j\9pmI7l=.`Z3&G"^k)pml'l-JdPqL#?M/GtbRo=lT]Mu%PDS;)qYh"BHeh"8W%B=5[AThF9ndt!u-qF^I@3?T>Ia:V5.LY1K&O#f#e)ZPlRpE95ffm%AnY3#0/fiDf)7JI`VEB\5(Mk%ChPS\;);S&#2IMWF[T*ib^K%@eLi\7`JN[[Ko?-%1VLXrnr5#XllV\,6hJSD6R]O#9rDmDQO`C=,`<%^XMPQjHlUJ<65X;)#-!$o'6,2crd2r1Jpu&Ze^",Dcr;,Y=)L'Z_Zc8LkG8PE0"T2;(+A,2t[!R!Er>-NVK@!7X*39\1J%_A%QsIA"X81l-jn7[ZmEYLfa1]iAnfOoSN7.~>endstream
 endobj
-201 0 obj
+219 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2314
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2212
 >>
 stream
-GauI:?$G!^&;KZF/*=.LB6!leF%HX/3#b$g:><Gr[Re%c2O.!?rr'uo&.NWgBc&-V-c#lH*W(sg1QlU+.=\J^DnH-2O5T&p"dTVF&hMXR+hE4jFOmhRcu#4G,MY5I@(;6Y"HNCu=b6$m\>qi0mEN4J#Yk-bYUdJnJe,P'B@MjBVq:sm62l85s31AX_)N?>%f7sT4M2Miqh%*UqA5kjs$t_G6f/A90Uts#i(A9?ke</Q/L0b4+$3m8Hg,u4lJ5.:DH/hEkh;==J.[*9BM66O@*2P)]97*KpTqLrV]ZCkk#UEN^*+NeTA),gT7&e"Y!Cq3`T*52__?_sAMEK5L&BgcXfd07\I!0@lc2X'm'&Zta0*bd_j%:6-t0@a_+W'AHk.M>.5-rbp`t?O"+JTs*;C7)'5VTbm=OHMg:#[Jc[!Oj$<ReU$Wn/GWd?ASL^T@C"UqE<b4q[Di]eoSY9X&>crLo$&Td!SeIU9$(!A\"df3n$'4C-K-I2gP4PN2&1geAQr'A')hCPrhL:,rTOlhpKFLJ)i&p]&@n@<m>Hdff)Sg%/^Zm7[Xn7=BPS'&8$qUg$Lpe#-[1pQFne;J5-A:l\FN?GHcr;SmHeY/WP%4C2n*L=EP]bm&j[X)%>q.hsLa-In!?QI48a*i.&C-LidN\<GjBcUOk9A4Uap?faDH.Aj3\r%ud0CgBjdNW<AE$5QKoN@bB,9sAs)#kbs6+Z'$e`+R&TrTe>7BnI;Q;Is5VIp%GN6+WP2Lc&9/`#`0\?)>4QU?`?abZB\`:L9pI.t8bgP/cIV\5+S]bpNSRd`H%UqBYK^(fQMc0lbeCe<2.StW,]`6arTVV7AXa)?_5bBt0/T%ZpL!FFBoI;3ddf+8"Fb`"3cW-\puXCD(p<!X!"6<%c`AneZLlqBrTgYbROoRl$/r&.A02(2HoNd$;;;J&'b\.`\,09>Zb%3hXD.dEe(WbA'cFkc+VLLqfQ;r"5J*[qHHr,eR!r]3(9jn/pS#sj;4A07_lADn;<i,F#]@FoBAlr"KtAYtY'/RN$n"(0Tm0#"=i-"#DBj6KS6<FnYa&"[l4S<Y$Rqi,J_Up*jqfi)UueeVXn3=Q#?%,::He9Fr\50MB.@$P8u+kEYcmsmonUW;D<XYr9B0chSr/eY;f%+=A$7D<%BRo32TJ]'AZ+3=F#M@VXf?PFT;[ZcU[f0:`uqibe)`<VQoYF-e!YYC9]AY%Jnb(@Q8n0F"ZK9ET7W=ET7EKQ-5+mtb8Yc%p@,W#5(8KV*To*Qb1$LZBK.ZW)7:T's;lD(,SBV=BFD02]a&0s&7P[$?%.l6k`?'6h,Ro0_:LpJ:S+=6*]7feZM1_?tj2F>ms"Hp;JOuqMD:+VOELuk*](?o#?gh>q&fpfNL[80mr38JHkB^/1kam@HKc7i$RftaOh,8#p:OcBXsa?Cp9cu*>f?'ZV$$Q3V8jLn)OGM\7rFRTci\k;Il][mJ&(O>JCmGtq3nW&L[iPendhMYq@pI.s1F*3p)$aF/@qT.da9$ZAf7LjFXMkmc*fLU^F`cbUf%23m(Me$uk'rumNQ*0n"G?!Z,1*PM9DRL\noYGS@Q+Ah(gMMR3SH'n&524./eVT#j;B2]irfnWPVh'aDZuMd7H]cO.Y:d7D.2*@pnDl+_aM+O:F/2*h"%ahVKW0#8,ZEkkocA.=Z:2cA`cM-MAME8spHh!(:1Zst"+"Kb'7-H?M*>n4cr2Up,+3nn]$TVlF;#QABWQ9:NeY1_fmcBGC]"*h]_BcrEo(TD8elM5cuH6,P.9^]Fi\oeX*9UEg"-rK>WpWAmF]I,WKUm=nS,na-7'FT;f^OO#o?Drp[m%ec"a_m8pr?9EoAq6h<Cu<9KnW6mg+rFc#ah:N]R;b,*!p$dP<H9e_/@]G?%-$NJL+t#AhpS+`+1u*lFl#mZGGpaO6HI1t'`D)G+WcNU0T,%]s6he>q:o@O>UZC*@*`Q[;cLLfG0+Uq&Wde$egu<9PiKbBK#H:tK#E@^>cQ5J\DX/h%J64`8e?.]lBNPqU;k]Z?EMD("MiQ?uS67l)1O`(23f/2(RO/aDiG5TVe6YU\^b/@+6h53F+Ym[ETq>ZK0*$uMmO(3K\;A>])`0<4DCa*gcT8G@QE'%8Q[g-;]t:P3Q]D:#8G>pRm'biGEB7;\c'nB#HLA7&80M_k\GLJ=`fpd^":1L)2HT'".n84Y[bOFY=c/u57N,U<2)H(<%4Ip[VolD[LKZ%'6hf/J.,Y0Ar\4k7'tAD-BBin[qtm_N8=?alsU2'tt1?->,-]=H``nYCUnG<!<gl"i,Gb^29fGYT:+8hHS3#7F`jWW~>endstream
+Gau0E?!#cO&q/qEe73Ys;"Q@8Bb(6^q!8-hfJArO\&N/e]s6*oFka^HT3EmMQ:&`DA&:7YBsjt@le_JQ!qPjp\DPa]dDlQA\-sbkBelG+p0sKg7`3?)>7YH+Q@1E)Q[SGa.#>/7T0\R8$.X+R)mj)7!TcMRk6&B%Uj$IHdnaV??U+SeT/#<^#Q?SE*t>D$UW_%F%K@8N%'S!4s.IL6B_'=W'RO8[L06iLPf&"glLEd,>P6AdnZk,FpPn[K<qYt.amaU=]"&m2bp?Yc?(IPtD^R^0?8`(A,U4s<niVSk4S/*&DQiPcmS>;r@$YGblm3rtlG9KB\$ht"ao>._m`;-RP3ESi4?m?QaU?o@Hk-'^OFD6ZT40_V_du5EcAm]IG/LpFV6Dck'aZWneC0SVZ/TYp9_m#k.K5=!4WDgcd'M^"0_?ef)YGfg$*+SbVuDY!<6<94do`jfO(:-4Q"5g@C/I^KpUmer_Q7NEfV@&AWgAljbn';d[C1=a[J&FIZrYb"Vq4p7ZW]"R5!Zi^k+qI)X>e!G>oA^;PgE<ABh/Rpp]IlA8P?ngIs_#.iKttf'-+VA`c4X?05/He#[\VWBpA''pi1OulMF`1arNYHk`A9]!@3L?Peq;0-7qgI./<X>DPUA7K7^O)T,Lt+V$`]TA3o+;(PNn)RX)"m!BVcHZUnZS=[f>G.lh/hWHNG&\hBm3!BlgF+%R87=au]j7q^J[P(JNBaf'K=;],%<W7:RK:g`>DOd*g(*Jl>f"i"pnp38E'7bW3;C*-LiMdj5K0^,93X]O5tJdTW*BrN/hWB4ri-?@qhNP3n7?e)GY;i=)mPruINWXCKu6"%V87.oc66aD"`;2CK;)d$r#8Br;C=DA]`$VN?14/l.abu>jeWB?!La`kgq*0%U&T=e7ciT]Rc)?e?X-#dm(!\4EKKq'XQYSaS0%6O7WWm(gnMbe@sMFs;5Gs:i)@<%lj]<A&P'RKTHFJbJ+J\Ke-fa?)qfs].K+LcB=!n.k3?)\/R9l`-Z$m:mB9BE,0/@\r2f1"f52L?V\-@4Oe#SX\2]gUQXM_2]d%pD'5SB\9kn>[S>.Q:hAQ<ks8bdqa\XqgWiHf"%&M3rE`)I#``Q:u8*`!MB3LNE0T[8f!c?Ngs>Hn_Ue46`rBDk'6*/3WiQCHkPN3,']+EprVLNT7[tOIsk4,L-u:`&`\PXYO8JUT89>F:D-<]+Tq,nMe,Rr<(L;%s`M#!EY@MbU(/3BtJ.&3*X7A,eti94On8U/Sf&m]dO_:6!%M).Y&RW2?c84FiUS/Xk0VUGf0+B*9+RemrC8:Ig@olBc<O1[DlfTX-AMWDloDSS^;fj5QVD6<7eN_+LMufXu5U"BS_T8dV_EJi,l'.NMRp2odru63i"/5&+@r`[S7)5].U3".l8[&q9B-m\htb<+1>mG5<'pFVI%tb*cM2l92]EEW6m1=J8G<kN*R5*qjCdBc@8<Wn5b7sW+(`1]@%(@#1(WtHN=J?-`a+hdW6WQ]rk0?EN[7SG=>CXUb&OtgoF.AWG8Tq?p#3eXR=#t=t%S2i>c?i)S*g;'Ja(PGR57<Kf$!.ZXZk>e>T:^aurofY/pls!NPGM8IfdDK'rp6^^p6n1BkD9AY1YlK.A!R:$t<:%=69Jg#a:X:[/o;HJ(q):Qdt:J+dS!0AnutlJh&eF,6"+:\V8iVrJ[@$M`'i7n46tq`6]L/J)/W3^\k+YU=p"Til,603;%X4-=Z1p8U]nel@pl]>hQ9bS]([gfZa/<!Xa,Tb^For\Jj?]R<4W"<ZdH<8l3kX,-<ATc_M!d,HbIC[oMsVF]Xa*fXK\D]Cs[GIr#TI)C2A/P966%ZcWg?VqYbKCl+6GPLl3]H+_7/\^BQ3LNr9)oPOGh6%b+=tK(M^#\JQ<nQhS!k)5I*ZNis'lSioSe`DrBD-XfK04R6D7=[FCt%7>3^uL.B$g5d]b.W"'lO=o?]4A!Bm]ofhmn1AqUZ7)NGT6&#7NCSDj4r?);!BLCKjK,ZjAnQ$fARs^fn;*FG"0BUDH_J4>*:D71Y6Qge>;ndLA(g9-Cs&ibdug@uHd)*k?3Xb=nrfB&8rY];AN#kJ_4_7N)rhI!8A>_9$)`5Ni="[4#]^q_sVk[Jgm<qHN`.d#-NMDgYA&#6$,'?"dl\W;fg9'P4UWf^FL:@9;s',A!D5>O^b:p0XT\/,FX?oD*!Gp)A.(%A:CM;*+L\c6a0<~>endstream
 endobj
-202 0 obj
+220 0 obj
 <<
-/Filter [ /ASCII85Decode /FlateDecode ] /Length 2615
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2526
 >>
 stream
-GauaB?#uJp'Sc)J/'_^MB2&+*?P:CRfSr,HVVTpnhI)FT)N7q:C&RMp!0/:4\kSAU2OUh0ip[4[SYK7!dQkcYXaZ8<!1*`!s.Fq?6a-d><(mR8@2rP%jZ3h9@T@E/`@<:5Tc&lAn!`Ck(?B\iGI?IFbosSHIbc%(Ir+)7k78nGE&59)B*nA)^3WqBr:)W55PQH?J+Be_e'[qL#eiRnqgX,2h6hCG!l],`![cpscof53VP7:L/QY8]O6HD[b?KJW"o`<Fo36.E'Y'#Ve2>DM`O/rP7tBp(p^%_fpa>i[O]C#q\5%,!/QemP@"msFZ4rT@?S@'oi>BU-6sKSAU,l<)6.,!/pc_ZbU#!9](!N]'mlqY^]@B%uo]cq!oCh:#kJ\e$6(#VfLA;i?iIPQe<X;ds(]I$LYaqIaLS)\dJo3Gj'/Zc,lY;EOm8sQ9m(sdd@EijA2[n:71kjI'9et:!$Ho0J@.b=&Lj6@?3QiTNGl39ao.3QMn?U+2^'fj^j[jG&gG$Aq+AReBjTURYo-#ZBUaSV.Dl%T)YA5;+9.]h:D9T]hGQIdY<=@;Q0+%.BD"/n'ac6#9]oU"SCpCYCk@>1c=GgTuZ]mG#\%!Ian7b#`3<%HqYq>>oAklo;bWOHX1$TZmMIo(;gXq77(Ncb@ol<1i0YJC'Wn+m+)P1;#SmQn>EmG-8>#Gqgi`Ve9$-20:/C-%%:X)+6hb.A70hRT\bKBE[\;GX_`Nju!Ha+>',J,eV1)?Ktha.(k]sOg#hn#G0/=&r=ltBQUP=cKle<<i9[8[bcYET>q<aZ7A2N6gS>,ri>:nD3g7)0k,\4TZK>)CcHnX+`[c]r*^*j3]4^QE2ARR:Y2#4omq0a)a[K`Z_3<fYf1bAjS*`2uKD\(7bu\$O7h%rj+.(@8:jMSh23[KE*Wf^ZT_=%SjF#NAc,nb\/F#sfN8QIC`D7O4O.,S:\h-A!$[n29"_iGMTiL_A/d[5&qj=rF]@NpW8j`#h]kacs('Y4/.1V%VpVh^'M.=pC,Y:RHR`B<^0E*73MBDXhop5qm3pY"T3M[gOrS9WK[A9PQ^Yb^;;l=$o*b\'J37h'C57%Ga!)Ii:1<a$qp[=2mtP;LqCVD5ppCA8/'*M5(TnK#OH"8&S)amjoMR=BOKeKZWV7=t(&<8prTKXV%W0eEHT$h(IkP?A'bij*8^_,+g]uBmNi+g!jJfQr04tX#qq1Z$qk+#^\qD&?D7S/b>lVTDS4+Q!WV"mKtS%=>'t:76B=d;A.!mG]qa1I6lEliRlkk=qlH3F[OLGk,*Ka5/E_\b$OJ[9rA_XUY/?PhH[oKG@=f3#kp<a/h6<+$%qSMcJg+L%LQsa`B'+Xo4.Pe&F/bk>2e(H7;^EubkUKfGmI=g5Qg:L_Bp^(SgTJ%*"bdoc=uJn6%2">I[sT\YUcrV?+YcXXU:@Y,hZHd58>R3otJ4,Jgfa.4geZAR!_U#Qomf..s\j(*Sood-#*rD@;^=;`s220:kJVdER6a5#ta@e:"AZh)J].%@2a2An?\LYeC'/Co._"TG&pBs[V]*#>p_\Uei_iEAJ1O[l^,b(%+VMbTf26MjpKR>56as$S.$NW#*TlWZ%%LDSCtYUfrOM4@CP7@^RFk(s!5g%_g,+%;Ps`q_!lE%>urmZ:N-.V3jlH4F/q2;57-n9!i'^qUV"ZO2"T()+_\8MYYgA5"A5'$=+lhs:aTDtXFZ4k!ID[Ios0HS#BEURiGBI@+A:U]!/ft,G,YOELJ39\Td\#pV[UK,$9)]u-t/R!3!fF2[6,YpJ!cObplm,Dd%%6MUGdl?B#;"/go(r#$2mTgSjH#eoc?`b;a4&%O]rD0;d#54S!Q^V8f90^`kGlAT<e#,cgSuf/a;5o+2o&H1qfTM3o1qb>#3V.pia-epLTSNM5R+]m>*I]M*qY+WWp9aQ;]Fh8s"LW?]UCE'(UF5kuk_uGFUHrGq+0KYLIE_)-r:"GYCUo>^=qR5.%`J2cq:d%2L3/j`H8q$4WkpKA&"OLqiYbW,5tgp'$(3%]se#=N[Allu/AiZ6#U+P%sOET&_%Dl5=7""W43G`&#3?m^0lhg,ho_X/(RH"3V4g"IDZ*Rs?Lj8SK&br-g03W9p=4R.E.kqGB]"]TFZfP#<$3BXYg4H6uKU/23o;=.!CphLm1K_@d*pe?2ULrX\><&t_.sBo^r.,&0=q+_Ic.`uaK0kc!#EEGmj,4us%-s,uV:c-agQii2:p2GpeSGn:cCqNu_r0_LSN%cd+p$8M`H]!#2Z3$."&%_a!t$[#)Rld3u,Tb;tNktoWDjT/R1'X`d^0_5asG^7s7o_=3[U7M6I/]gPBI[4M$?0_h@C0N)p][[(YL0>+EE'Dif*YKdebX<e#B;Sj<+[^)S--Tq``=j:k:W,nb[us3kSkC;FHunWQaK^eqn"+Z-.d2aqS\.h8X=N#k^RH<,@u.-tOidaBh(ChjcgV+MM<`b$SgS_RrO<K;E<Vs)Gr<%T$7m$iGYi;YWL(1'BY&F(\$rk1DhCMB0n<=RDU<VZ'>*5S7^-O-koNW!2kZ[j_Z>,0,/2%TH!IQK'X0VTgCHC"m`TdFTurC5g+p=p53G_F@D8,RB1q\/:>8<*FTjU,r!T%/7HO~>endstream
+GauI;>Bed\&BE]".H[nIB5r@74AqgYB>\;sh0'm"/V7/9;qWG@[pKFTd"J!-RuB6c-NPNbhq3EaB#ZS9f^dcWr62VMmo"E-h>tZNF:F7Kq2jIM.(q[K]9"#$D(@e.gL0iKj$fR;m5Rr[J@JPXlQ"1G$,j:MpGe:*CuJ*<gmdrbS,(;n99<M!eW8g"4IW/-pYu:5rZ2S?e%t6,83]K<qgX,J2\+Xl!6^:s"2;^s\,HOpFK?kr6gTIH+45^ig:s1aJ'`IAPdjI"JJAE0lq508ABS&Y\<_VrLT=%<;\V`m\Ldr5BLt_2F'AsoX05UY'o9LI4Q":G=E^KF#0T0BOM;I`8]#,3gYaShhnJj#NRbRdXuc/5o5)H8"04p'XC7O<2pa7p=ehP)?h,-r&4VN=^lL=Y_$rH6%o/eMY'j\2=ip4MZ3nT==P!W.%?k\j[4)$)$sMMRm*smtD_9&^.Jn4%C[/USRJ#Y+S"'@7X*XNgs#"EmA@l+rcNNO5I"\pl*)c@mMu;%A^FFL=42H)l=0;/^CgYdcj95nMF8)'rkG*_n7B0,H8Eg]Dj)"65Q#Y+\Z12r.M9L-ZA)#26T70n*%F3V6U<%WBs50T*RL8oUGW,NN@2T9p`NVJ4WF>V`YN6ceFt?5bl%pt`6HaXpo6NF^]q5d][d?2l*fdVr+76\<9Cc#Vrm4Yebb2*GhX\8#8mk!8Ep..9E>TRY)IVp$S.>=[<UG"CGe*%L$Zf26l6\$\!.c.m;(1U<7/9YB9`s;;?8%Mc[4VDV/rs0gKFphIPZ<^3q)5;iNsE@eS4e_"l/f_KH,6MNOm8e?n?Ea9G]a7FaOXn8i[gOY+r9Q"Qg+5*g@<?bJE(dmlVkStgT.6&+Gm0jmo-Q:9*8)m_CX?.$.WOYaP-"5SSGuK=,St@nWLABPar,sN=C>)Tca2`>[-PfTj2?+FGq4.OOoJNHId$_ZJA!aX&Kp(WfBh2ViFM,TM?=r7kW;bSsg8R[_CdS5,f7-q=ua#rGcfK_s7uj;?Sup,5X?!-C\lb"&HD0;`M"`n5<\e>%&F-T1s"l7E,f#X4oS0YKifjfCQ-*;W!".?QCr]hcS9qYcQO$eSfIi+Ve3//Y5l+SZrK%`u17PSO>M\+\tW\O,b)g-!uM1Po:O-CN\)*+HMO=+HPnm_507+[6-K^=r5D90KPt9e^`]ghD^1P%g4\MHm&;>83Zqsm#K\\O&Of6P7P'?`-SU)b\dh7*sf4.AYNUpm0hc/.^71*K#CEgK'2Dn6eS;t"3*Z47%k^^IMh!P;(!-%!eN,$YBt_jQ)n^d$IckH2f8Mp2Z.lDFJ:d<FG^*AqukW+3d%A7&;6IR)CFlPAO]\g$GKj8)``!_0C/NDWBrYrS3f9UJ3oi_.kR;Ye-Q8pgsj:`lOaAfLbQrNI?P&QUL+rPa2$Dblk<tD^(]O!9d_c?-@mjV(t9L+"X=s'#H`-)8Zd,q$*A@IPZlfoY5<<E;l:oI1R&QTJ[cLN9ZOgPAjUFlrX7^l0+#5M[CGt\p?K0>M\98f)@r_Mia.9UD!JT/CGi<H[Ff(C^M!+[.p$\4,DS8<7;-0]2PSR%fO!e#P#*M>Fi91l>tgM46(m=Df%h@sFTNElmn%H++U?5JV,IeYji=kre;6U7!$f]1gWM+t9?0t/3HTrMaq2E-d)C'GAZ4(33p];&$/5q3.oK)`o*-]-aM+@j3FWQ>5b8YK.SclqFUWpW.L&fFOB\<Y8d5Z(Z%oE6.;L#?nV)-8e%$g$fBo&j?>!),D`bHUe4EGAp-k@"W\+^I+MA)@#R9l?`%_ht,5[$[]5`AE9:aEaZ-Wb4A3!`aU]qlb]7CDE$<G!/jdW@2c'EI5,I"Ea#Z8=:r_FgfDA6IE#WfB,3]V1IpKSJZ2_qW]&0Zf,lQ5_<7K<O32R777c:/5bU$P;4;Fm]=F[gupJ*gB[aBJf%2[oC[_#uTMNRoW`h0+"WWAf2K(HtgSG&/tBN+XR8NhG.)lj02(Y*!fHJN@"%L`p^->$daiqVeSebjH68-kg(Up*mt(Jodoe':V#d6\p"no%\cD3lA2M3m*-(\pZoASKp5I=ZWCYD`o5]6I+EAQ(6;fDR($)=kb\t)Ohn=Z.KI^kfY)Dm%:=0SLW+q1.'2cT8sBHC"al`6t_q:7&LmK,`L%QO\QSTbS;9:m%.dbHA(W%oT1PsPKYJM;[b&e\E>nAV[.F&M%G="k4ZIEme3bd9*B0([k8en3E^IHb7dOh%kaG3412a_Z#i)I(Q6^qM7[("PDZGVek?@GD$KRe+_#,#q5.U3nF`0=O@lZ;?qta5@ULI]-`&K8U<XGbB"h\Rh*17#m-6t]ds&85bWtBJlk>,68ZXBO;><h,lDtP*qQ#;iPa#&jo*1(:aM+A-%q6)"*.+]ME1nt..YoeIGZ@H&Ji)1I!/'rj`%`s/Oo:V/*.$9./!&:(%Xi*@=6s;]ltQpPd7b@fB&,8sl[;oZT8V(`9^"[[+?LA6e-@@_jaOr(>*5k'C?V7fNuAj2Y@5/4c"G6!/Y#"I"&Q')=8r>/,t/[~>endstream
+endobj
+221 0 obj
+<<
+/Filter [ /ASCII85Decode /FlateDecode ] /Length 2817
+>>
+stream
+GauaB>B?9)'8GuI/,D$5<@45%Qa3^Flt7>>,.k6_\\Tu*L_2%cm-*>V%3s'F.%Ak/j%ZO)$-PHK]Q8>0B>solru:@OGQVn+_M=0V(aand0Po!gn/B=*]CrfBKD)URq1m-SBXVJSSqXA&iOKG_\'9,V_encApc<l[+5gLBi;G>hRgd38q:.]&^jdGp+3RM8Sqb)%?j,N)JrB/@2#[s$0+e-^"0cD6Y3@s>=[!V:7Qc.,:[k6`R?$CW6Kj%(HN*1,3Z&=D?oE`7ol.KA\=,?1%EARqGC8:9JFDat%MkE+.sQ<*2p^X^T"OFp*8B#J5jm+/%$p@r^/Jd`ZOV\F2u!bTpR7h/B!uXIFeBZU\+9_`fM.buI'g]]Rl[dtV?YlfGP/NqX*)"--r6Lrb$.`\]uYDl;P)lDr(kJnH39uP5EekJdueko%&^q2HAeD471KoGUTGqQ<Kp=`"fulM"ulE1c%R\_?AkRNZsSV30(P8U732iPcX2Q8R7EYL_u-dPn"ZluAQmp+-7\I68CB!5MFo-J$m;RM[&PAKCT[2UYA5:`-'&#T2WhpQGQGVa<spi]0*:oq[eLrrc)pEYLS)Gafj]4Abh7<(k@gHFc'!%_iSnkt_I)?fVt!FWN9_<.IHGdVkqeC^eZ?3tL1[sA+)P9+eXXZh?7s92+/]of\o)WU_nc/=L\pCuKA?(0A1OX:)&7F[enK][)+7V:[lcSK>^WS<I)B9RDF@g'QGV8OK.`2]Ep_CT?m"'6;4`^,<;Z,\ITDe11\c1Zo8gk2$0U2[>/)DLC#GbX87cd675/;J9ITH=LS/T<MK7Th<Q-E0PHN=N`-n(2K+tdqC,&1H,/1nV7^JnL<qYY5=>[AOJMoK="lo+i6@A8pK-4N8LZa,+^VpCcG5L[e[9**,BAdP-[5#nNQTatFJm!oMq'_*bkg0fs;S]^hlf]\?dX'6p$4+D=*_R'W4kB-Tbrlf`j;(>+KT1g:WZ$a0gm6?2h=udELK/5'<%,42BL=r7[j`R>9s306EIE5Q'4n\o;M)G3DU[!p>6^A^:R$@^jfhu["e`JEgu@crJtV#*HqFbof*aK"*)"aVoru"":bhRpKO#&[rki"j17T\"N\BV9dJ<C4@='W,@J^`tNG8nL;7pdYX]f8'`[6`-C#5gK%_"DIAs.TVak9'M("OR&Xs`!sWA%<:ZfN$%/GW'+p%eQp/@It^APA-EBk10<X<X3KCA+W/0"4q4Ae\h@9c;K[=?hG.$@>.F$ko\]E[cJfG%E@7ZK\34RW5?oa/t\cRA-8?8LYB1b_pk`.<ZH\/;1:9m;sbmLeL1^o&bt8b8Vkdr-7VZhV@hlVpN2@F>UVp_4)+^EZ::/J7s_#Fk(`O=:):BV+B%Eq+rg3:!19>cO\im5a]0Um1*h/6YaSWd0XF_FdLrT)$\H<]%!rZX1B]X_(L`TAJXGG3YTT\6g*'Xjk)Bl,/rPbm0#5WWC2$(k-o2V.S3^B?%j:*iiIt)\-5gIlnR%!n0F+@i;#EVXA2ASWl+5_$0J6YDT*L.4X?,=Eu_iQO<?P(Tl"tY&5j<^qbAin>attC+u4%M<6f3:`A>*aN8qLP:LWF#Oli^=gdH9'T+';c/<AXZ77_^6%6MC2i%W`C!@4&-!G!7f<5u,o5?g)-%2A\`]_6+;BDF1)AHWgu*paubN7LEp23ZOpJ_gc^?fTYdjQZK"+/*b&$Q&:!U@BIi5;X3G4,iSGB-Hln>[>_IFIM-LMK,+NJs!bkC:&OQh$COqVFh'V&U3$R.\mL>T$Y;g)0@"E?oS0$Dn+V8)I2WM%@6mkB$3qPN^FI$;EShq82.=mSqY"F>99(#+/G_=T@8Hq[SG9k;C-4%82(^^_</b>O@n^i`I$rD.^&NKA9JS%;C$-1684B6Bh%\TNG^KP$^$>P*93rkION?#p1[/gs(hYo9%."5D.<GTBUbk@'q=S#?^GcT-_B2:A4Z7#'8ZiJC4bB+.(L-1$)HJJlS6LLON^9CF3r$5883H`BaEif`+bF6W8Ji$f<A#6"RBtNicUK`eV:\G&U$AHo`T9?;#`*,Du/>4SrD^;<uZY<1S,fco5PlLW!MBlG^7k-k9GrBB"2>-7rY!o.+<1$fY*Q&gX-\QT0#oX^:b5m9#*&TYd,a@M7APb2KCCULM^n('L+L8p[+?`^HtDI^cd"t``'B#FlYIT"EBQ)EH*YSI4q-a-,!#^OWZYI]kJtT\J0eQcP+70aO7R?<E.0]WM1S><AB`r>H5Q2l6V5i%V_CO*+8bP7l<u7\eZU(]24(Y_$0nVB-,ogJJ)ur]sn.sJsbAA3Qt%7JW<kbJpYZd`kbL`5,Y/0HmKVr;K7In"L/O4!b:2`Ho)Ah6E)[4ogVldbRS,>]+3N4E0[A*MSU<0&]En;WA\X(pEnMK*51<3`9hP/KnU7XFr6j+_+TD/r5-R,PiK/Q#>p4mdPOG'k[X:=@+lV/.oDUlWY+0e]6;$*^^mu#J?K2jcRlS/L43TDK&GJ?DO;J>C.P&.6S*hWY=2dIqe]-@f*I:Ynaa2a9Gm`0-l[n,2e#<h\:Z,[);ZpKf5U%ar&>?5pUKfu4i1a<H@n+Hp=tZ^gd)UiS>UWf.2$Oa5T"Db%:Pi#6dH73L[WBl_p<W]*Uo,YRnEqO[\33dnGHZo+`=_deeLU-D753D`ud981g@kT1;-E:h3L$ZC[a0P2s)]qnA8=_+56=%m7Md1dK#3$HU@IPkKDSsdJ/C[q6J%Vl83meDuTu6$%p-4g'1Ll&!_ZCT^g]k4DC.`/%F9Ue'm2g],ffc&'golSnYeNhOOQSVO&uDbiZ7nn/@=bi'AG5BR'9$rj#El~>endstream
 endobj
 xref
-0 203
+0 222
 0000000000 65535 f 
 0000000061 00000 n 
 0000000122 00000 n 
@@ -1454,186 +1589,205 @@ xref
 0000006824 00000 n 
 0000007049 00000 n 
 0000007283 00000 n 
-0000007547 00000 n 
-0000007812 00000 n 
-0000008081 00000 n 
-0000008366 00000 n 
-0000008655 00000 n 
-0000008915 00000 n 
-0000009176 00000 n 
-0000009435 00000 n 
-0000009695 00000 n 
-0000009882 00000 n 
-0000010134 00000 n 
-0000010402 00000 n 
-0000010674 00000 n 
-0000010861 00000 n 
-0000011111 00000 n 
-0000011377 00000 n 
-0000011647 00000 n 
-0000011910 00000 n 
-0000012192 00000 n 
-0000012455 00000 n 
-0000012737 00000 n 
-0000012994 00000 n 
-0000013267 00000 n 
-0000013544 00000 n 
-0000013803 00000 n 
-0000014063 00000 n 
-0000014323 00000 n 
-0000014584 00000 n 
-0000014846 00000 n 
-0000015109 00000 n 
-0000015364 00000 n 
-0000015635 00000 n 
-0000015910 00000 n 
-0000016168 00000 n 
-0000016442 00000 n 
-0000016720 00000 n 
-0000016977 00000 n 
-0000017250 00000 n 
-0000017527 00000 n 
-0000017795 00000 n 
-0000018064 00000 n 
-0000018331 00000 n 
-0000018599 00000 n 
-0000018859 00000 n 
-0000019138 00000 n 
-0000019330 00000 n 
-0000019586 00000 n 
-0000019858 00000 n 
-0000020134 00000 n 
-0000020321 00000 n 
-0000020602 00000 n 
+0000007559 00000 n 
+0000007837 00000 n 
+0000008112 00000 n 
+0000008348 00000 n 
+0000008596 00000 n 
+0000008860 00000 n 
+0000009125 00000 n 
+0000009394 00000 n 
+0000009679 00000 n 
+0000009968 00000 n 
+0000010228 00000 n 
+0000010489 00000 n 
+0000010748 00000 n 
+0000011008 00000 n 
+0000011195 00000 n 
+0000011447 00000 n 
+0000011715 00000 n 
+0000011987 00000 n 
+0000012174 00000 n 
+0000012424 00000 n 
+0000012690 00000 n 
+0000012960 00000 n 
+0000013223 00000 n 
+0000013505 00000 n 
+0000013768 00000 n 
+0000014050 00000 n 
+0000014307 00000 n 
+0000014580 00000 n 
+0000014857 00000 n 
+0000015116 00000 n 
+0000015376 00000 n 
+0000015636 00000 n 
+0000015897 00000 n 
+0000016159 00000 n 
+0000016422 00000 n 
+0000016677 00000 n 
+0000016948 00000 n 
+0000017223 00000 n 
+0000017481 00000 n 
+0000017755 00000 n 
+0000018033 00000 n 
+0000018290 00000 n 
+0000018563 00000 n 
+0000018840 00000 n 
+0000019108 00000 n 
+0000019377 00000 n 
+0000019644 00000 n 
+0000019912 00000 n 
+0000020172 00000 n 
+0000020451 00000 n 
+0000020643 00000 n 
 0000020899 00000 n 
-0000021200 00000 n 
-0000021459 00000 n 
-0000021734 00000 n 
-0000022013 00000 n 
-0000022200 00000 n 
-0000022462 00000 n 
-0000022740 00000 n 
-0000023022 00000 n 
-0000023296 00000 n 
-0000023616 00000 n 
-0000023910 00000 n 
-0000024178 00000 n 
-0000024462 00000 n 
-0000024750 00000 n 
-0000025015 00000 n 
-0000025296 00000 n 
-0000025582 00000 n 
-0000025848 00000 n 
-0000026115 00000 n 
-0000026389 00000 n 
-0000026664 00000 n 
-0000026924 00000 n 
-0000027185 00000 n 
-0000027445 00000 n 
-0000027721 00000 n 
-0000028001 00000 n 
-0000028194 00000 n 
-0000028444 00000 n 
-0000028710 00000 n 
-0000028980 00000 n 
-0000029232 00000 n 
-0000029500 00000 n 
-0000029772 00000 n 
-0000029994 00000 n 
-0000030859 00000 n 
-0000031127 00000 n 
-0000031322 00000 n 
-0000031597 00000 n 
-0000031781 00000 n 
-0000032045 00000 n 
-0000032240 00000 n 
-0000032505 00000 n 
-0000032675 00000 n 
-0000032932 00000 n 
-0000033111 00000 n 
-0000033367 00000 n 
-0000033558 00000 n 
-0000033827 00000 n 
-0000033997 00000 n 
-0000034266 00000 n 
-0000034439 00000 n 
-0000034702 00000 n 
-0000034872 00000 n 
-0000035137 00000 n 
-0000035310 00000 n 
-0000035576 00000 n 
-0000035760 00000 n 
-0000036028 00000 n 
-0000036198 00000 n 
-0000036459 00000 n 
-0000036629 00000 n 
-0000036893 00000 n 
-0000037098 00000 n 
-0000037361 00000 n 
-0000037531 00000 n 
-0000037805 00000 n 
-0000038010 00000 n 
-0000038283 00000 n 
-0000038527 00000 n 
-0000038793 00000 n 
-0000038963 00000 n 
-0000039225 00000 n 
-0000039469 00000 n 
-0000039756 00000 n 
-0000039946 00000 n 
-0000040211 00000 n 
-0000040384 00000 n 
-0000040652 00000 n 
-0000040822 00000 n 
-0000041102 00000 n 
-0000041275 00000 n 
-0000041549 00000 n 
-0000041719 00000 n 
-0000041990 00000 n 
-0000042160 00000 n 
-0000042431 00000 n 
-0000042604 00000 n 
-0000042883 00000 n 
-0000043053 00000 n 
-0000043316 00000 n 
-0000043511 00000 n 
-0000043776 00000 n 
-0000043981 00000 n 
-0000044236 00000 n 
-0000044409 00000 n 
-0000044666 00000 n 
-0000044839 00000 n 
-0000045094 00000 n 
-0000045837 00000 n 
-0000045927 00000 n 
-0000046267 00000 n 
-0000046344 00000 n 
-0000046463 00000 n 
-0000046585 00000 n 
-0000046713 00000 n 
-0000046835 00000 n 
-0000046968 00000 n 
-0000047106 00000 n 
-0000047231 00000 n 
-0000047345 00000 n 
-0000047456 00000 n 
-0000049580 00000 n 
-0000052002 00000 n 
-0000054166 00000 n 
-0000056475 00000 n 
-0000058534 00000 n 
-0000060639 00000 n 
-0000063046 00000 n 
+0000021171 00000 n 
+0000021447 00000 n 
+0000021634 00000 n 
+0000021915 00000 n 
+0000022212 00000 n 
+0000022513 00000 n 
+0000022772 00000 n 
+0000023047 00000 n 
+0000023326 00000 n 
+0000023599 00000 n 
+0000023891 00000 n 
+0000024078 00000 n 
+0000024340 00000 n 
+0000024618 00000 n 
+0000024900 00000 n 
+0000025174 00000 n 
+0000025495 00000 n 
+0000025790 00000 n 
+0000026059 00000 n 
+0000026344 00000 n 
+0000026633 00000 n 
+0000026899 00000 n 
+0000027181 00000 n 
+0000027467 00000 n 
+0000027733 00000 n 
+0000028000 00000 n 
+0000028274 00000 n 
+0000028549 00000 n 
+0000028821 00000 n 
+0000029112 00000 n 
+0000029383 00000 n 
+0000029673 00000 n 
+0000029933 00000 n 
+0000030194 00000 n 
+0000030454 00000 n 
+0000030730 00000 n 
+0000031010 00000 n 
+0000031203 00000 n 
+0000031453 00000 n 
+0000031719 00000 n 
+0000031989 00000 n 
+0000032241 00000 n 
+0000032509 00000 n 
+0000032781 00000 n 
+0000033003 00000 n 
+0000033924 00000 n 
+0000034192 00000 n 
+0000034387 00000 n 
+0000034662 00000 n 
+0000034846 00000 n 
+0000035110 00000 n 
+0000035305 00000 n 
+0000035570 00000 n 
+0000035740 00000 n 
+0000035997 00000 n 
+0000036176 00000 n 
+0000036432 00000 n 
+0000036623 00000 n 
+0000036892 00000 n 
+0000037062 00000 n 
+0000037331 00000 n 
+0000037504 00000 n 
+0000037767 00000 n 
+0000037937 00000 n 
+0000038202 00000 n 
+0000038375 00000 n 
+0000038641 00000 n 
+0000038825 00000 n 
+0000039093 00000 n 
+0000039263 00000 n 
+0000039524 00000 n 
+0000039694 00000 n 
+0000039958 00000 n 
+0000040163 00000 n 
+0000040426 00000 n 
+0000040596 00000 n 
+0000040870 00000 n 
+0000041075 00000 n 
+0000041348 00000 n 
+0000041592 00000 n 
+0000041858 00000 n 
+0000042028 00000 n 
+0000042290 00000 n 
+0000042534 00000 n 
+0000042821 00000 n 
+0000043011 00000 n 
+0000043276 00000 n 
+0000043449 00000 n 
+0000043726 00000 n 
+0000043921 00000 n 
+0000044189 00000 n 
+0000044359 00000 n 
+0000044639 00000 n 
+0000044812 00000 n 
+0000045086 00000 n 
+0000045256 00000 n 
+0000045527 00000 n 
+0000045697 00000 n 
+0000045968 00000 n 
+0000046141 00000 n 
+0000046420 00000 n 
+0000046590 00000 n 
+0000046866 00000 n 
+0000047046 00000 n 
+0000047321 00000 n 
+0000047495 00000 n 
+0000047758 00000 n 
+0000047953 00000 n 
+0000048218 00000 n 
+0000048423 00000 n 
+0000048678 00000 n 
+0000048851 00000 n 
+0000049108 00000 n 
+0000049281 00000 n 
+0000049536 00000 n 
+0000050327 00000 n 
+0000050417 00000 n 
+0000050757 00000 n 
+0000050834 00000 n 
+0000050953 00000 n 
+0000051075 00000 n 
+0000051203 00000 n 
+0000051325 00000 n 
+0000051458 00000 n 
+0000051596 00000 n 
+0000051723 00000 n 
+0000051848 00000 n 
+0000051962 00000 n 
+0000052080 00000 n 
+0000054204 00000 n 
+0000056626 00000 n 
+0000058790 00000 n 
+0000061099 00000 n 
+0000063147 00000 n 
+0000065250 00000 n 
+0000067555 00000 n 
+0000070174 00000 n 
 trailer
 <<
 /ID 
 [<4666ac0b478452cd5b954e316aabe54b><4666ac0b478452cd5b954e316aabe54b>]
 % ReportLab generated PDF document -- digest (opensource)
 
-/Info 184 0 R
-/Root 183 0 R
-/Size 203
+/Info 201 0 R
+/Root 200 0 R
+/Size 222
 >>
 startxref
-65754
+73084
 %%EOF

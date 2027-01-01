@@ -64,6 +64,9 @@ def study(row):
     proposal, = [x for x in record["inputs"] if x["role"] == "proposal"]
     source = local(proposal["path"])
     verify_hash(source, proposal["sha256"])
+    for item in record["inputs"]:
+        if item["role"] == "prior_mathematics":
+            verify_hash(local(item["path"]), item["sha256"])
     copies = [i for i in record["inputs"] if "local_path" in i]
     if copies:
         copy, = copies

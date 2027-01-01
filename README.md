@@ -12,7 +12,7 @@ The programme asks what must survive when observations become a model and a mode
 
 ## Research programme
 
-[All 31 papers and proposals](papers/) · 17 manuscripts with [editable LaTeX projects](tools/README.md#editing-a-manuscript) and PDFs, plus 14 proposals. Each work has one permanent ID, including earlier publications.
+[All 34 papers and proposals](papers/) · 17 manuscripts with [editable LaTeX projects](tools/README.md#editing-a-manuscript) and PDFs, plus 17 proposals. Each work has one permanent ID, including earlier publications.
 
 | Series | Research area | Existing foundations |
 | --- | --- | --- |
@@ -24,6 +24,14 @@ The programme asks what must survive when observations become a model and a mode
 | [**TRN**](papers/TRN-transfer/) | Evidence transfer, memory and scientific discovery | [GSE-TRN-002](papers/TRN-transfer/TRN-002-phenotype-logica/) · Phenotype-LogiCA<br>[GSE-TRN-003](papers/TRN-transfer/TRN-003-abrank/) · AbRank<br>[GSE-TRN-004](papers/TRN-transfer/TRN-004-bindmode/) · BindMode<br>[BED-005](papers/BED-experimental-design/BED-005-cert-memory/) · Remember What Matters<br>[BED-006](papers/BED-experimental-design/BED-006-objective-discovery/) · Objective Discovery |
 
 ![For a low reading price, three internally consistent models with matching marginal rates recommend following the light, skipping it or reversing it. Above 20 points, all recommend skipping.](assets/price-of-evidence.svg)
+
+## Three questions from DAG-Cert
+
+How much of a search must we reveal, which decisions are identifiable and how much effort should we spend computing the risk? The [archive comparison](programme/DAG-Cert.md) connects the extended manuscript to three proposals.
+
+- **BED-007** · [When to Reveal and When to Measure](papers/BED-experimental-design/BED-007-reveal-or-measure/paper/proposal.md)
+- **GSE-IDN-008** · [Which Decisions Survive Unobservable Mechanisms?](papers/IDN-identifiability/IDN-008-unobservable-mechanisms/paper/proposal.md)
+- **BED-008** · [When Is a Tighter Risk Bound Worth Computing?](papers/BED-experimental-design/BED-008-risk-computation/paper/proposal.md)
 
 ## A small experiment with three answers
 
@@ -69,7 +77,7 @@ In [From Grand Tensor Theory to Scientific Evidence](papers/FND-foundations/FND-
 
 ## Human-verified preprints
 
-The programme maintainer designates the six linked preprints as **Human-verified**. The label applies to the deposit shown here. All other [catalogue entries](papers/) are **Unverified**. Review of a later draft is recorded separately. The [catalogue](papers/) lists authorship and target venues for all 31 studies. See the [venue guide](PUBLICATION_GUIDE.md#publication-venues) for conference proceedings and journal recommendations.
+The programme maintainer designates the six linked preprints as **Human-verified**. The label applies to the deposit shown here. All other [catalogue entries](papers/) are **Unverified**. Review of a later draft is recorded separately. The [catalogue](papers/) lists authorship and target venues for all 34 studies. See the [venue guide](PUBLICATION_GUIDE.md#publication-venues) for conference proceedings and journal recommendations.
 
 | Paper ID | Work | Preprint | Authorship | Verification | Target venue |
 | --- | --- | --- | --- | --- | --- |

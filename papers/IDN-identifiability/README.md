@@ -10,6 +10,8 @@ Two explanations can forecast the same trajectory while disagreeing about a new 
 
 **Boundary with [BED-003](../BED-experimental-design/BED-003-discovery-cert/).** Begin with a specified family and an exact observation law. BED-003 adds uncertainty about mechanisms outside that family.
 
+[GSE-IDN-008](IDN-008-unobservable-mechanisms/) asks when a decision is identifiable even if no instrument can recover each payoff. Its [source comparison](../../programme/DAG-Cert.md) connects measurement design to sequential stopping.
+
 ## Manuscripts and proposals
 
 | Paper ID | Work | Read | Status | Authorship | Verification | Target venue |
@@ -20,5 +22,6 @@ Two explanations can forecast the same trajectory while disagreeing about a new 
 | [GSE-IDN-003](IDN-003-causal-tin/) | **Causal-TIN** · Identifiable Sample-Specific Token Interaction Networks: Separating Self-Leakage, Markov Blankets, and Interventional Graphs in Masked Decoders | [Proposal](IDN-003-causal-tin/paper/proposal.md) | Research proposal | Aurélien Pélissier (proposal) | Unverified | [ICML](https://icml.cc/) |
 | [GSE-IDN-001](IDN-001-intervention-menus/) | Which Interventions Distinguish Otherwise Equivalent Explanations? | [Plan](IDN-001-intervention-menus/) | Proposal | AI planned | Unverified | [J. Causal Inference](https://www.degruyterbrill.com/journal/key/jci/html) |
 | [GSE-IDN-002](IDN-002-observation-times/) | Which Observation Times Preserve the Value of an Intervention? | [Plan](IDN-002-observation-times/) | Proposal | AI planned | Unverified | [SIAM J. Appl. Dyn. Syst.](https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/) |
+| [GSE-IDN-008](IDN-008-unobservable-mechanisms/) | Which Decisions Survive Unobservable Mechanisms? | [Proposal](IDN-008-unobservable-mechanisms/paper/proposal.md) · [Checks](IDN-008-unobservable-mechanisms/verification/) | Proposal | AI planned | Unverified | [JRSS B](https://academic.oup.com/jrsssb/pages/about) |
 
 Open a paper ID for the research question, sources and version history. A pending review concerns the next revision.

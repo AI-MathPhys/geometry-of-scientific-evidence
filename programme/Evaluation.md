@@ -39,4 +39,8 @@ Use normalized simulation rewards and start with the BED tolerances $\varepsilon
 
 A time-uniform confidence claim requires a valid sequential argument or a preallocated schedule of simultaneous checks. State the filtration, estimand and family of claims. Reusing a validation set after searching for a favourable test requires a new justification or independent evidence.
 
-For transfer, freeze the contents, serialized size and digest of the archive before revealing questions. Keep an untouched set of future tasks, a separate executor and a budget for auditing rejected questions. Compare against doing nothing and collecting fresh evidence. The [six BED briefs](../papers/BED-experimental-design/) retain their own proof obligations.
+For transfer, freeze the contents, serialized size and digest of the archive before revealing questions. Keep an untouched set of future tasks, a separate executor and a budget for auditing rejected questions. Compare against doing nothing and collecting fresh evidence. The [six original BED briefs](../papers/BED-experimental-design/) retain their own proof obligations.
+
+## Follow-up studies from DAG-Cert
+
+Use the [archive comparison](DAG-Cert.md) to distinguish prior results from proposed tests. For BED-007 report null cost and error in every placement. For GSE-IDN-008 report abstention at indistinguishable mechanisms and whether the safe region has interior. For BED-008 price computation separately and distinguish a posterior guarantee from uniform repeated-sampling safety. Freeze the evaluation families and the cost model before comparing methods.

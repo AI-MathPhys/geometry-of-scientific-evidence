@@ -6,9 +6,13 @@ This programme draws on the repository listings of [AI-MathPhys](https://github.
 
 ## Local manuscripts
 
-The [catalogue](papers/) assigns an ID to each paper or proposal and links directly to the text. Each imported PDF matches the file at the commit in the paper’s `provenance.json`. The three Markdown proposals preserve the original text with whitespace normalized. The Calibrated-LogiCA link to preliminary results points back to the source revision. Each record gives the original and local file hashes.
+The [catalogue](papers/) assigns an ID to each paper or proposal and links directly to the text. Each imported PDF matches the file at the commit in the paper’s `provenance.json`. The three imported Markdown proposals preserve the original text with whitespace normalized. The Calibrated-LogiCA link to preliminary results points back to the source revision. Each record gives the original and local file hashes.
 
 [Diff-LogiCA](papers/COH-consistency/COH-006-diff-logica/) has separate manuscript and implementation repositories. [Grand Tensor Theory](https://github.com/AI-MathPhys/grand-tensor-theory) is a separate research programme. Its monograph is background material. [GSE-FND-003](papers/FND-foundations/FND-003-predictive-distinctions/) is a new working draft on the relation between predictive equivalence and scientific evidence. References to earlier commits use the paths at those commits.
+
+## DAG-Cert and the new proposals
+
+The [DAG-Cert source comparison](programme/DAG-Cert.md) maps the 146 numbered results in the extended manuscript to the shorter preprint and the new research questions in BED-007, GSE-IDN-008 and BED-008. The comparison recalculates summary statistics from archived tables. The full experiment campaigns and the Lean proofs have separate reproduction requirements.
 
 ## Verification of preprints
 

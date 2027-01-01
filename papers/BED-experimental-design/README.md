@@ -23,6 +23,17 @@ Open an ID for the abstract, comparisons and review questions. The target column
 | [BED-005](BED-005-cert-memory/) | Remember What Matters | [Proposal, p. 9](../../draft_notes/Research_Programme.pdf#page=9) | Proposal | Aurélien Pélissier (proposal) | Unverified | [NeurIPS](https://neurips.cc/) |
 | [BED-006](BED-006-objective-discovery/) | Objective Discovery | [Proposal, p. 10](../../draft_notes/Research_Programme.pdf#page=10) | Proposal | Aurélien Pélissier (proposal) | Unverified | [ICLR](https://iclr.cc/) |
 
+## New proposals from DAG-Cert
+
+[Archived mathematics and evidence](../../programme/DAG-Cert.md) · [Comparison of 146 numbered results](../../programme/DAG-Cert-146-results.csv)
+
+| Paper ID | Work | Read | Status | Authorship | Verification | Target venue |
+| --- | --- | --- | --- | --- | --- | --- |
+| [BED-007](BED-007-reveal-or-measure/) | When to Reveal and When to Measure | [Proposal](BED-007-reveal-or-measure/paper/proposal.md) · [Checks](BED-007-reveal-or-measure/verification/) | Proposal | AI planned | Unverified | [COLT](https://learningtheory.org/) |
+| [BED-008](BED-008-risk-computation/) | When Is a Tighter Risk Bound Worth Computing? | [Proposal](BED-008-risk-computation/paper/proposal.md) · [Checks](BED-008-risk-computation/verification/) | Proposal | AI planned | Unverified | [UAI](https://www.auai.org/) |
+
+The companion proposal [GSE-IDN-008](../IDN-identifiability/IDN-008-unobservable-mechanisms/) in IDN examines what an experiment can identify before either cost is incurred. Each proposal has its own mathematical argument, tests and publication criteria.
+
 ## Conference plans and review
 
 | Study | Conference plan | First task | Starting material | Next review |
@@ -45,6 +56,7 @@ Use [Paper 3's discovery archive](https://github.com/AI-MathPhys/discovery-cert/
 | Paper ID | Work | Read | Status | Authorship | Verification | Target venue |
 | --- | --- | --- | --- | --- | --- | --- |
 | [GSE-IDN-007](../IDN-identifiability/IDN-007-clockcert/) | ClockCert: Anytime-Valid Certification and Non-Markovian Bridge Design for Discrete Diffusion | [PDF](../IDN-identifiability/IDN-007-clockcert/paper/main.pdf) · [LaTeX](../IDN-identifiability/IDN-007-clockcert/paper/tex/main.tex) | Manuscript | Aurélien Pélissier | Unverified | [NeurIPS](https://neurips.cc/) |
+| [GSE-IDN-008](../IDN-identifiability/IDN-008-unobservable-mechanisms/) | Which Decisions Survive Unobservable Mechanisms? | [Proposal](../IDN-identifiability/IDN-008-unobservable-mechanisms/paper/proposal.md) · [Checks](../IDN-identifiability/IDN-008-unobservable-mechanisms/verification/) | Proposal | AI planned | Unverified | [JRSS B](https://academic.oup.com/jrsssb/pages/about) |
 
 ClockCert asks when a certificate remains valid if the observer chooses when to stop. Compare the history available to the observer with the history available to the policy in BED-004.
 

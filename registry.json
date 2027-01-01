@@ -550,6 +550,32 @@
       "alternative_rationale": "JMLR fits a longer treatment of the statistical guarantees and their dependence on the observation process."
     },
     {
+      "id": "GSE-IDN-008",
+      "series": "IDN",
+      "name": "Decisions with hidden mechanisms",
+      "title": "Which Decisions Survive Unobservable Mechanisms?",
+      "path": "papers/IDN-identifiability/IDN-008-unobservable-mechanisms",
+      "status": "Proposal",
+      "human_review": "pending",
+      "provenance": "papers/IDN-identifiability/IDN-008-unobservable-mechanisms/provenance.json",
+      "companions": [
+        "dag-cert"
+      ],
+      "also_in": [
+        "OBS",
+        "BED"
+      ],
+      "document": "paper/proposal.md",
+      "verification": "unverified",
+      "authorship": null,
+      "authors": null,
+      "planned_authorship": "AI",
+      "target_venue": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+      "venue_rationale": "An estimability criterion, a limit on sequential completion and an attainable design would give statisticians a method for making decisions under partial identification.",
+      "alternative_venue": "Conference on Neural Information Processing Systems (NeurIPS)",
+      "alternative_rationale": "Choose NeurIPS if the theory leads to an adaptive measurement algorithm that works across several classes of learned models."
+    },
+    {
       "id": "BED-001",
       "series": "BED",
       "name": "DAG-Cert",
@@ -686,6 +712,50 @@
       "venue_rationale": "The proposed evaluation asks whether an agent can learn to select useful research questions and whether those choices remain valuable with a different executor.",
       "alternative_venue": "Transactions on Machine Learning Research",
       "alternative_rationale": "TMLR fits a narrower evaluation of how well the proposed measure of question quality generalizes to new tasks."
+    },
+    {
+      "id": "BED-007",
+      "series": "BED",
+      "name": "Reveal or measure",
+      "title": "When to Reveal and When to Measure",
+      "path": "papers/BED-experimental-design/BED-007-reveal-or-measure",
+      "status": "Proposal",
+      "human_review": "pending",
+      "provenance": "papers/BED-experimental-design/BED-007-reveal-or-measure/provenance.json",
+      "companions": [
+        "dag-cert"
+      ],
+      "document": "paper/proposal.md",
+      "verification": "unverified",
+      "authorship": null,
+      "authors": null,
+      "planned_authorship": "AI",
+      "target_venue": "Conference on Learning Theory (COLT)",
+      "venue_rationale": "The main result would be a sharp complexity bound for active testing with both finite inspections and repeatable observations.",
+      "alternative_venue": "International Conference on Machine Learning (ICML)",
+      "alternative_rationale": "Choose ICML if the resulting algorithm works on uneven search graphs and improves the cost of high-confidence decisions across tasks."
+    },
+    {
+      "id": "BED-008",
+      "series": "BED",
+      "name": "Cost of computing risk",
+      "title": "When Is a Tighter Risk Bound Worth Computing?",
+      "path": "papers/BED-experimental-design/BED-008-risk-computation",
+      "status": "Proposal",
+      "human_review": "pending",
+      "provenance": "papers/BED-experimental-design/BED-008-risk-computation/provenance.json",
+      "companions": [
+        "dag-cert"
+      ],
+      "document": "paper/proposal.md",
+      "verification": "unverified",
+      "authorship": null,
+      "authors": null,
+      "planned_authorship": "AI",
+      "target_venue": "Conference on Uncertainty in Artificial Intelligence (UAI)",
+      "venue_rationale": "The paper would link the complexity of Gaussian event probabilities to the actual cost of a Bayesian stopping decision.",
+      "alternative_venue": "Conference on Neural Information Processing Systems (NeurIPS)",
+      "alternative_rationale": "Choose NeurIPS if an adaptive computation policy generalizes to new graph families and saves end-to-end cost under matched error and completion."
     },
     {
       "id": "GSE-TRN-001",
@@ -1023,6 +1093,20 @@
         "GSE-FND-001",
         "GSE-FND-003"
       ]
+    },
+    {
+      "name": "DAG-Cert",
+      "repository": "AI-MathPhys/dag-cert",
+      "commit": "25f9f81a8f91afaf1b1f9d3d7408ea4e803d6407",
+      "visibility": "public",
+      "manuscript": "manuscript/dag_cert_manuscript.pdf",
+      "studies": [
+        "BED-001",
+        "BED-007",
+        "BED-008",
+        "GSE-IDN-008"
+      ],
+      "paper_id": "BED-001"
     }
   ],
   "retired_ids": [
@@ -1035,9 +1119,19 @@
       "url": "https://academic.oup.com/bioinformatics/pages/About",
       "type": "journal"
     },
+    "Conference on Learning Theory (COLT)": {
+      "short": "COLT",
+      "url": "https://learningtheory.org/",
+      "type": "conference"
+    },
     "Conference on Neural Information Processing Systems (NeurIPS)": {
       "short": "NeurIPS",
       "url": "https://neurips.cc/",
+      "type": "conference"
+    },
+    "Conference on Uncertainty in Artificial Intelligence (UAI)": {
+      "short": "UAI",
+      "url": "https://www.auai.org/",
       "type": "conference"
     },
     "IEEE Transactions on Information Theory": {

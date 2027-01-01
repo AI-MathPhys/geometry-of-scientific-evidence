@@ -285,7 +285,7 @@ def build():
     p.para("The thermal chamber connects these studies. Its sensor-bias example remains "
            "a useful calibration test. The current BED-002 manuscript asks a separate "
            "question about selective purchases.", 10.4, 14, 0, SOFT)
-    p.end("Open all six studies and their review records", "papers/BED-experimental-design")
+    p.end("Open the experimental design series", "papers/BED-experimental-design")
 
     p.begin("06   /   Evidence over time", "What should the next scientist inherit?",
             "An archive that preserves a winning choice can still lose the evidence "
@@ -311,7 +311,7 @@ def build():
            "split. Report missing outcomes and label retrospective evidence explicitly.")
     p.heading("Status and review")
     p.para("One ID follows each work across versions and series. Earlier papers "
-           "retain their authorship and release history. The three finite "
+           "retain their authorship and release history. The finite "
            "examples are illustrations. New empirical and theoretical claims require "
            "study-specific evidence and human review before release.")
     p.para("AI-assisted programme draft prepared with Codex. The repository records "
@@ -319,7 +319,36 @@ def build():
            10, 14, 0, SOFT)
     p.end("Read the source map and prior work", "SOURCES.md")
 
-    p.begin("07   /   Catalogue", "Papers by research series",
+    p.begin("07   /   Extensions of DAG-Cert", "What can a search establish?",
+            "A scientist can pay to open a branch, to measure an outcome or to compute "
+            "a better bound from existing observations. When does each expense matter?")
+    p.study("BED-007", "An inspection reveals whether a box is marked. A repeatable "
+            "signal says how likely it is that marks exist. In a two-type example the "
+            "proposed design mixes both operations and predicts a one-third cost saving. "
+            "Can any adaptive strategy do better at high confidence?")
+    p.study("GSE-IDN-008", "A first action retains two outcomes with opposite hidden "
+            "effects. Neither effect can be measured. Together the outcomes may protect "
+            "the action against every hidden value. At a boundary, even a safe action "
+            "can be almost impossible to certify in finite time.")
+    p.study("BED-008", "One average cannot establish a ten percent risk threshold in a "
+            "Gaussian example. Two group averages can. Test whether that compression "
+            "continues to help when the observations are correlated and computation "
+            "competes with another measurement.")
+    p.heading("What happened in the archive?")
+    p.para("In the extended study, four and six individual policies led to identical "
+           "measurement counts in 500 paired runs. Their reported probabilities at "
+           "stopping differed in 56 pairs. These runs motivate the grouped comparison.")
+    p.grid([["Archived method", "Mean readings", "Completed", "Integration time"],
+            ["Scalar tails", "23.418", "498 / 500", "0 s recorded"],
+            ["Two policies", "21.960", "498 / 500", "0.018 s"],
+            ["Four policies", "21.772", "498 / 500", "0.387 s"],
+            ["Six policies", "21.772", "498 / 500", "0.564 s"]], [151, 115, 103, WIDTH-369])
+    p.para("DAG-Cert v2.0.2, experiment v36. Times are means per run. The three "
+           "proposals are unverified. Open a title for its proof obligations and tests.",
+           10, 14, 0, SOFT)
+    p.end("Compare the Zenodo and arXiv results", "programme/DAG-Cert.md")
+
+    p.begin("08   /   Catalogue", "Papers by research series",
             "Select an ID for the record, a title for the text or TeX for the source. "
             "Human-verified applies only to the linked public preprint.")
     source_x = LEFT + 297
@@ -334,7 +363,7 @@ def build():
             group = row["series"]
             p.y += 7
             p.rule(p.y)
-        p.y += 17
+        p.y += 15.7
         p.label(LEFT, p.y, key, 9.3, TEAL, "Helvetica-Bold")
         p.label(LEFT + 83, p.y, row["name"], 9.4, INK)
         p.label(status_x, p.y, row["status"], 9, SOFT)
@@ -354,7 +383,7 @@ def build():
             p.pdf.linkURL(tex, (source_x-3, H-p.y-3, source_x+32, H-p.y+11))
     p.end("Read the full titles and publication records", "papers")
 
-    p.begin("08   /   Publication plans", "Authorship and target venues",
+    p.begin("09   /   Publication plans", "Authorship and target venues",
             "Open a paper for the full byline and the case for a conference or journal. "
             "An asterisk marks disclosed AI assistance.")
     author_x = LEFT + 283
@@ -367,7 +396,7 @@ def build():
             group = row["series"]
             p.y += 7
             p.rule(p.y)
-        p.y += 16.5
+        p.y += 15.3
         credit = authorship_label(row, print_view=True)
         if row.get("ai_assisted"):
             credit += " *"
