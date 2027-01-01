@@ -38,6 +38,12 @@
       "repo": "AI-SysBio/POMA",
       "commit": "43086ec15f1bafa08685be710fdfa2d964daee9d",
       "path": "README.md"
+    },
+    {
+      "role": "related_work",
+      "repo": "AI-SysBio/BindMode",
+      "commit": "b484ae0b4ff85a7f05957f8c6602c13c8f39a48e",
+      "path": "README.md"
     }
   ],
   "orchestrator": {

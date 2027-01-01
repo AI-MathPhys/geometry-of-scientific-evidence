@@ -23,3 +23,11 @@ A model can produce a sharper score after receiving context even when a change o
 | [GSE-OBS-002](OBS-002-graph-context/) | When Is Graph Context Worth Acquiring? | [Plan](OBS-002-graph-context/) | Proposal | AI planned | Unverified | [TMLR](https://www.jmlr.org/tmlr/) |
 
 Open a paper ID for the research question, sources and version history. A pending review concerns the next revision.
+
+## Related paper in TRN
+
+| Paper ID | Work | Read | Status | Authorship | Verification | Target journal |
+| --- | --- | --- | --- | --- | --- | --- |
+| [GSE-TRN-004](../TRN-transfer/TRN-004-bindmode/) | BindMode: Dual-Space Asymmetric Binding-Mode Transport Across General Protein and Immune Interfaces | [PDF](../TRN-transfer/TRN-004-bindmode/paper/main.pdf) · [LaTeX](../TRN-transfer/TRN-004-bindmode/paper/tex/main.tex) | Manuscript | Aurelien Pelissier et al. | Unverified | [Bioinformatics](https://academic.oup.com/bioinformatics/pages/About) |
+
+BindMode connects [the cost of graph context](OBS-002-graph-context/) to [transfer](../TRN-transfer/). A change in which cases have structural measurements can look like a change in how well a prediction transfers.

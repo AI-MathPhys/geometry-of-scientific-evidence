@@ -40,6 +40,6 @@ Identify when selective graph acquisition is defensible after accounting for gra
 
 [GSE-OBS-001](../OBS-001-reference-data/) · [BED-002](../../BED-experimental-design/BED-002-bayesian-calibration/) · [GSE-TRN-001](../../TRN-transfer/TRN-001-ranking-transfer/)
 
-[Node-LogiCA · GSE-OBS-007](../OBS-007-node-logica/) · [LogiCA · GSE-OBS-003](../OBS-003-logica/) · [POMA · GSE-OBS-004](../OBS-004-poma/)
+[Node-LogiCA · GSE-OBS-007](../OBS-007-node-logica/) · [LogiCA · GSE-OBS-003](../OBS-003-logica/) · [POMA · GSE-OBS-004](../OBS-004-poma/) · [BindMode · GSE-TRN-004](../../TRN-transfer/TRN-004-bindmode/)
 
 The finite example motivates the study. No new empirical result or formal verification is claimed. See the [source map](../../../SOURCES.md) for prior work.

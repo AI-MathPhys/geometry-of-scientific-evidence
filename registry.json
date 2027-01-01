@@ -106,7 +106,8 @@
       "companions": [
         "Node-LogiCA",
         "LogiCA",
-        "POMA"
+        "POMA",
+        "BindMode"
       ],
       "verification": "unverified",
       "authorship": null,
@@ -649,7 +650,8 @@
         "Phenotype-LogiCA",
         "LogiCA-Indel",
         "AbRank",
-        "POMA"
+        "POMA",
+        "BindMode"
       ],
       "verification": "unverified",
       "authorship": null,
@@ -710,6 +712,33 @@
       ],
       "target_journal": "PLOS Computational Biology",
       "journal_rationale": "The comparison across assay formats is a computational biology benchmarking study. It asks how panel overlap affects the apparent ability to generalize."
+    },
+    {
+      "id": "GSE-TRN-004",
+      "series": "TRN",
+      "name": "BindMode",
+      "title": "BindMode: Dual-Space Asymmetric Binding-Mode Transport Across General Protein and Immune Interfaces",
+      "path": "papers/TRN-transfer/TRN-004-bindmode",
+      "status": "Manuscript",
+      "human_review": "pending",
+      "provenance": "papers/TRN-transfer/TRN-004-bindmode/provenance.json",
+      "companions": [
+        "BindMode"
+      ],
+      "also_in": [
+        "OBS"
+      ],
+      "document": "paper/main.pdf",
+      "latex": "paper/tex/main.tex",
+      "verification": "unverified",
+      "authorship": "human",
+      "authors": [
+        "Aurelien Pelissier",
+        "Akshay Nuthanapati",
+        "María Rodríguez Martínez"
+      ],
+      "target_journal": "Bioinformatics",
+      "journal_rationale": "The paper introduces a computational method for comparing protein interfaces and studies how well its predictions transfer across protein families."
     }
   ],
   "companions": [
@@ -896,6 +925,19 @@
         "GSE-TRN-003"
       ],
       "paper_id": "GSE-TRN-003"
+    },
+    {
+      "name": "BindMode",
+      "repository": "AI-SysBio/BindMode",
+      "commit": "b484ae0b4ff85a7f05957f8c6602c13c8f39a48e",
+      "visibility": "private",
+      "manuscript": "manuscript/BindMode_manuscript.pdf",
+      "studies": [
+        "GSE-OBS-002",
+        "GSE-TRN-001",
+        "GSE-TRN-004"
+      ],
+      "paper_id": "GSE-TRN-004"
     },
     {
       "name": "Thermal chamber",

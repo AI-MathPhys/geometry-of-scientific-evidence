@@ -290,9 +290,9 @@ def build():
     p.begin("06   /   Evidence over time", "What should the next scientist inherit?",
             "An archive that preserves a winning choice can still lose the evidence "
             "needed to defend it after a change of objective.")
-    p.study("GSE-TRN-001", "Phenotype-LogiCA and AbRank motivate comparisons across "
-            "measurement protocols and target properties. Test whether a source ranking, "
-            "a joint model or a small linked sample preserves a future decision.")
+    p.study("GSE-TRN-001", "Phenotype-LogiCA and AbRank compare outcomes and measurement "
+            "protocols. BindMode asks what changes when a new population also has different "
+            "measurements. Which rankings survive each change?")
     p.heading("A change of objective")
     p.para("Two records score 0.8 and 0.6 on a first property. They score 0.2 and 0.9 "
            "on a second. A weighted average favours the first record only when the first "

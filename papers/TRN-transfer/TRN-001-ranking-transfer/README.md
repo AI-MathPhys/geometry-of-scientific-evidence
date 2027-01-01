@@ -40,6 +40,6 @@ Give conditions under which the target ordering is identified from the source ev
 
 [GSE-OBS-001](../../OBS-measurement/OBS-001-reference-data/) · [BED-005](../../BED-experimental-design/BED-005-cert-memory/) · [BED-006](../../BED-experimental-design/BED-006-objective-discovery/)
 
-[Phenotype-LogiCA · GSE-TRN-002](../TRN-002-phenotype-logica/) · [LogiCA-Indel · GSE-COH-005](../../COH-consistency/COH-005-logica-indel/) · [AbRank · GSE-TRN-003](../TRN-003-abrank/) · [POMA · GSE-OBS-004](../../OBS-measurement/OBS-004-poma/)
+[Phenotype-LogiCA · GSE-TRN-002](../TRN-002-phenotype-logica/) · [LogiCA-Indel · GSE-COH-005](../../COH-consistency/COH-005-logica-indel/) · [AbRank · GSE-TRN-003](../TRN-003-abrank/) · [POMA · GSE-OBS-004](../../OBS-measurement/OBS-004-poma/) · [BindMode · GSE-TRN-004](../TRN-004-bindmode/)
 
 The finite example motivates the study. No new empirical result or formal verification is claimed. See the [source map](../../../SOURCES.md) for prior work.

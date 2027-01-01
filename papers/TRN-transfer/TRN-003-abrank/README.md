@@ -20,7 +20,7 @@ AbRank distinguishes fixed-budget selection from transfer between measurement fo
 
 Keep the budget and independent unit explicit. Account for overlapping panels and missing outcomes when interpreting performance across settings.
 
-Related studies · [GSE-TRN-001](../TRN-001-ranking-transfer/)
+Related studies · [BindMode · GSE-TRN-004](../TRN-004-bindmode/) · [GSE-TRN-001](../TRN-001-ranking-transfer/)
 
 ## Version and credit
 

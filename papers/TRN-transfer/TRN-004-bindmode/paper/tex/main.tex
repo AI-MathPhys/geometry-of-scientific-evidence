@@ -1,0 +1,587 @@
+\documentclass{article}
+
+\PassOptionsToPackage{numbers, compress}{natbib}
+\usepackage[preprint]{neurips_2025}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[colorlinks=true, citecolor=blue, linkcolor=blue, urlcolor=blue]{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{nicefrac}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{caption}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{bm}
+
+\newtheorem{proposition}{Proposition}
+
+% Top-align float pages and prevent loose vertical gaps
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{10pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.82}
+
+\title{BindMode: Dual-Space Asymmetric Binding-Mode Transport Across General Protein and Immune Interfaces}
+
+\author{%
+  Aurelien Pelissier$^{1,2}$\thanks{Corresponding: \texttt{aurelien.pelissier.38@gmail.com}, \texttt{maria.rodriguezmartinez@yale.edu}},\quad
+  Akshay Nuthanapati$^{2}$,\quad
+  Mar\'{\i}a Rodr\'{\i}guez Mart\'{\i}nez$^{2}$\footnotemark[1]\\[.1922cm]
+    \small $^{1}$Institute of Computational Life Sciences, Z\"urich University of Applied Sciences (ZHAW), Switzerland\\
+    \small $^{2}$Biomedical Informatics and Data Science, Yale School of Medicine, United States
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Adaptive immune receptors and engineered proteins frequently exhibit functional convergence, in which sequence-divergent binders or distinct scaffolds recognize the same target surface patch and share neutralization or viral escape profiles. Existing clonotyping heuristics and antibody language models compare binders strictly in paratope space, failing across low-homology ($<30\%$ CDR-H3 identity) and cross-modality ($\text{IgG}\leftrightarrow\text{VHH}$) boundaries, whereas all-atom co-folding models require minutes of GPU diffusion per candidate complex. Moreover, discrete binding-mode classifiers depend on pathogen-specific labels that cannot generalize to unseen targets. Here we introduce BindMode, a continuous, label-free optimal transport framework that maps framework-centered binder mode queries onto an $\mathrm{SE}(3)$-invariant 3D monomer surface graph via two-sided partial entropic Sinkhorn transport, prior-tilted pointwise mutual information deconfounding, and doubly-stochastic steric surface overlap. Pretraining on asymmetric non-immune heterodimers transfers zero-shot to crystal TCR--pMHC binding modes ($\text{AUROC}=0.71$), reaches $\text{AUROC}=0.95$ in few-shot pMHC localization, and achieves $\text{AUROC}=0.65$ on unseen-antigen localization while remaining invariant to sequence-folded unbound monomers. Screening repertoires at $314$ antibodies per second on CPU, BindMode aligns convergent $\text{IgG}\leftrightarrow\text{VHH}$ binders, enriches non-homologous hits $4.6\times$, improves Chai-1 pose selection ($p=4.7\times 10^{-4}$), and reveals that $73\text{--}78\%$ of co-folding failures stem from complete epitope hallucination.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Humoral and cellular immunity rely on recognizing localized patches on target proteins~\cite{lu2020development, bennett2026atomically}. Across natural repertoires, independent V(D)J rearrangements repeatedly converge onto shared antigenic sites~\cite{klein2013somatic, briney2019commonality, pelissier2023convergent}: antibodies sharing a binding mode compete sterically, trigger comparable physiological blockade, and face shared viral escape mutations~\cite{barnes2020sars, greaney2021mapping, jiang2023sars}. Functional convergence also spans distinct structural scaffolds, as single-domain camelid nanobodies (VHHs) often target the exact epitopes bound by heavy--light immunoglobulins (IgGs)~\cite{schneider2022sabdabnano} and $\alpha\beta$ T-cell receptors (TCRs) adopt recurring footprints across peptide--MHC (pMHC) surfaces~\cite{gowthaman2019tcr3d}. Determining whether divergent candidates engage the same patch---or orthogonal patches suitable for escape-resistant cocktails~\cite{west2014structural, chuang2019structural}---is a central challenge in immunology and protein design.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics{Figures/fig1_bindmode_overview.pdf}
+    \caption{\textbf{Continuous asymmetric binding-mode transport across protein and immune interfaces.} \textbf{a}, BindMode pretrains linear-complexity binder mode-query and $\mathrm{SE}(3)$-invariant 3D monomer surface-patch encoders on asymmetric non-immune PDB heterodimers before immune adaptation. Partial entropic Sinkhorn transport with a slack channel maps $M=8$ orthogonal queries $\bm{\Phi}_\theta(b)$ onto target patches $\bm{\Psi}_\theta(g)$, yielding footprint $p_\theta(r \mid b, g)$ and a prior-deconfounded steric mode kernel. \textbf{b}, Crystal convergence on held-out Tumor Necrosis Factor ($<45\%$ identity): paired IgG 4G3Y and VHH nanobody 9BN7 share a crystal epitope ($\text{IoU}=0.50$) and aligned predicted footprints ($K=0.98$). \textbf{c}, CPU throughput versus non-homologous ($<30\%$ CDR-H3) unseen-antigen binning AUROC.}
+    \label{fig:overview}
+\end{figure}
+
+\paragraph{Limitations of existing paradigms.}
+Current computational approaches face three fundamental bottlenecks on novel targets and diverse repertoires. First, discrete epitope classifications---such as Barnes Classes 1--4 on SARS-CoV-2 RBD~\cite{barnes2020sars, piccoli2020mapping} or HIV-1 Env classes~\cite{chuang2019structural}---are defined post hoc for individual pathogens and cannot generalize to unseen antigens. Geometric surface predictors such as MaSIF~\cite{gainza2020deciphering} and ScanNet~\cite{tubiana2022scannet} identify static monomer hotspots independently of which antibody is queried, whereas partner-conditioned graph and attention models (EpiPred~\cite{krawczyk2014improving}, PECAN~\cite{pittala2020pecan}, AntiBinder~\cite{zhang2025antibinder}, AsEP~\cite{chunan2024asep}) score target residues independently without mass conservation across asymmetric interfaces. Second, repertoire tools compare binders strictly in receptor space: sequence heuristics (CDRdist, Paratype~\cite{richardson2021computational}) fail beyond clonal relatives~\cite{hsiao2020restricted, erlach2024evaluating, wong2021ab}, while 3D paratope aligners (Ab-Ligity~\cite{wong2021ab}, SPACE2~\cite{spoendlin2023space2, chomicz2024benchmarking}) and antibody or protein language models~\cite{lin2023evolutionary, ruffolo2021deciphering, olsen2024ablang2, holt2025ablangpdb, shao2026logica} omit the target protein, preventing epitope localization on unseen antigens, collapsing across two-chain IgG versus single-domain VHH scaffolds, or requiring 3D structure prediction~\cite{ruffolo2023fast} for every sequence. Third, all-atom diffusion co-folding models---AlphaFold~3~\cite{abramson2024accurate}, Chai-1~\cite{chai2024decoding}, Boltz-2~\cite{passaro2025boltz2}, and Protenix~\cite{bytedance2025protenix}---require minutes of GPU sampling per complex and struggle on immune interfaces lacking cross-chain evolutionary alignments~\cite{smorodina2025structural}.
+
+\paragraph{Continuous binding-mode transport across protein interfaces.}
+Here we introduce \textbf{BindMode} to unify receptor-centric representation with target-surface geometry without discrete mode labels (Figure~\ref{fig:overview}a). BindMode encodes an unbound target monomer once using a sparse $\mathrm{SE}(3)$-invariant 3D $k$-nearest-neighbor surface graph and maps each candidate binder into $M=8$ orthogonal paratope mode queries. Partial entropic Sinkhorn optimal transport~\cite{cuturi2013sinkhorn, sarlin2020superglue} with a learnable slack channel routes active queries onto localized target patches while absorbing non-contacting regions. Combining prior-tilted pointwise mutual information (PMI) deconfounding with a doubly-stochastic 3D steric surface operator reconciles sharp per-residue contact localization with cross-scaffold ($\text{IgG}\leftrightarrow\text{VHH}$) steric competition, while 3D modality dropout enables inference directly on 1D repertoire sequences. Pretrained on non-immune asymmetric heterodimers~\cite{jankauskaite2019skempi, kovtun2024pinder} rather than symmetric homodimers, BindMode transfers zero-shot and few-shot to TCR--pMHC complexes, enriches non-homologous repertoire hits and viral escape cocktails in milliseconds per binder, and reveals that complete epitope hallucination drives three-quarters of all co-folding failures. Code and weights are available at \url{https://github.com/AI-SysBio/BindMode}.
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Datasets, Preprocessing, and Quality Control}
+\label{sec:methods_data}
+
+To prevent target homology or clonal relatives from inflating generalization~\cite{chunan2024asep, kovtun2024pinder, suzek2015uniref}, we curated nine datasets spanning pretraining, structural holdouts, viral escape, repertoire mining, and co-folding selection (Appendix Table~\ref{tab:app_datasets}). From SAbDab and SAbDab-nano~\cite{dunbar2014sabdab, schneider2022sabdabnano}, we retained crystal/cryo-EM complexes ($\le 3.5\text{ \AA}$) with protein antigens ($40 \le L_t \le 800$), complete variable domains, and $\ge 5$ contacts ($<5.0\text{ \AA}$). Deduplicating at $95\%$ heavy-chain and $90\%$ antigen identity yielded $1{,}050$ complexes ($776$ IgGs, $274$ VHHs), partitioned via $45\%$ domain-windowed identity into $166$ disjoint antigen clusters ($682$ train / $158$ val / $210$ test, plus a $350/350/350$ three-fold out-of-fold [OOF] split).
+
+For non-immune PPI pretraining, we extracted RCSB X-ray dimers ($\le 3.0\text{ \AA}$, $50 \le L \le 600$, $\ge 8$ contacts), excluding all $22{,}866$ SAbDab entries, immune/MHC annotations, and any chain with $\ge 45\%$ identity to validation/test or TCR3d targets; $<35\%$ intra-complex dimers formed \textbf{Heterodimer-PPI} ($258$ dimers; $516$ pairs) and $\ge 90\%$ $C_2$ dimers formed \textbf{Homodimer-PPI} ($307$ dimers). Cross-receptor transfer used $309$ crystal $\alpha\beta$ TCR--pMHC complexes from TCR3d~\cite{gowthaman2019tcr3d} ($92/52/165$; $3{,}575$ test pairs). Downstream suites comprised $1{,}417$ SARS-CoV-2 RBD DMS antibodies with Barnes Class 1--4 labels~\cite{greaney2021mapping, greaney2022antibody, barnes2020sars}, $2{,}906$ CoV-AbDab Spike binders~\cite{raybould2021cov}, $513$ HIV-1 bNAbs across $80$ CATNAP strains~\cite{yoon2015catnap}, paired-Fv discovery pools for OVA ($791$, $<40\%$ H3)~\cite{goldstein2019massively} and Spike ($631$), and $13{,}600$ co-folded poses ($340$ complexes $\times$ AlphaFold~3, Boltz-2, Chai-1, Protenix $\times 10$ poses) scored by DockQ~\cite{basu2016dockq} and $<5.0\text{ \AA}$ epitope IoU under strict OOF splits.
+
+\subsection{Monomer Surface-Patch and Sparse 3D Graph Representation}
+\label{sec:methods_features}
+
+For binder $b$ ($L_b$) and target monomer $g$ ($L_t$), let $d_{\min}(r, b)$ be the minimum heavy-atom distance from target residue $r$ to $b$ in a resolved training complex. Alongside the binary $<5.0\text{ \AA}$ epitope mask, we define the ground-truth Boltzmann footprint $p^{\star}(r \mid b, g) \propto \exp(-d_{\min}(r, b) / 1.5\text{ \AA})\,\mathbb{I}[d_{\min}(r, b) < 9.0\text{ \AA}]$ and paratope $q^{\star}(u \mid b, g)$ analogously. At inference, $b$ and $g$ use only sequences and optional unbound $\mathrm{C}\alpha/\mathrm{C}\beta$ coordinates in independent frames. Each residue receives a $16$-d intra-monomer $\mathrm{SE}(3)$-invariant patch vector $\mathbf{s}_i$ (coordination counts within $\{6,8,10,12,15\}\text{ \AA}$, half-sphere exposure along $\hat{\mathbf{u}}_i = \mathrm{unit}(\mathbf{x}_i^{\mathrm{C}\beta} - \mathbf{x}_i^{\mathrm{C}\alpha})$, $12\text{ \AA}$ protrusion, normal alignment, virtual bond/dihedral angles, radial histogram, and 3D indicator), concatenated with $20$-d amino-acid one-hots, $14$-d physicochemical scales, $4$-d Fourier positions, $2$-d scale flags, and $64$-d L2-normalized ESM-2-150M~\cite{lin2023evolutionary} residue projections, plus $6$ chain/CDR flags on the binder ($\mathbf{X}^{(t)} \in \mathbb{R}^{L_t \times 120}$, $\mathbf{X}^{(b)} \in \mathbb{R}^{L_b \times 126}$).
+
+Because conformational epitopes span sequence-distant residues ($|j - i| \gg 10$) folded into a contiguous tertiary patch, each monomer carries a sparse $k$-NN ($k=16$) spatial graph $\mathcal{N}_k^{\mathrm{3D}}(i)$ over $\mathrm{C}\alpha$ atoms with $\mathrm{SE}(3)$-invariant edge features $\mathbf{e}_{ij} \in \mathbb{R}^8$: four Gaussian RBFs of $\|\mathbf{x}_j^{\mathrm{C}\alpha} - \mathbf{x}_i^{\mathrm{C}\alpha}\|_2$ at $\{4,8,12,16\}\text{ \AA}$, $\mathrm{clip}((j - i)/32, -1, 1)$, $\mathbb{I}[|j-i| \le 4]$, normal dot product $\hat{\mathbf{u}}_i^\top \hat{\mathbf{u}}_j$, and directional protrusion. During training, 3D modality dropout ($p_{\mathrm{drop}} = 0.30$) zeros binder 3D node/edge features and falls back to 1D sequence neighbors for seamless 1D sequence inference.
+
+\subsection{Latent-Context Encoders and Asymmetric Sinkhorn Transport}
+\label{sec:methods_transport}
+
+To maintain linear complexity across large proteins and repertoires, each encoder combines EdgeConv $\mathcal{O}(L \cdot k)$ 3D $k$-NN message passing ($\mathbf{v}_j - \mathbf{v}_i$) and dilated 1D convolutions with a Perceiver-style latent bottleneck ($d = 128$, $K = 16$ tokens) that broadcasts global monomer context, yielding unit patch embeddings $\bm{\Psi}_\theta(g) \in \mathbb{R}^{L_t \times d}$ cached \emph{once} per target. Subtracting each binder's conserved framework mean removes fold background before $M = 8$ CDR-anchored prototypes extract mode queries $\bm{\Phi}_\theta(b) = [\bm{\phi}_1(b),\dots,\bm{\phi}_M(b)]^\top \in \mathbb{R}^{M \times d}$, paratope weights $q_\theta(u \mid b)$, and isometric PLM-fused $\bar{\bm{\phi}}_\theta(b) \in \mathbb{S}^{d-1}$, regularized by $\mathcal{L}_{\mathrm{orth}}(b) = \frac{1}{M(M-1)}\|\bm{\Phi}_\theta(b)\bm{\Phi}_\theta(b)^\top - \mathbf{I}_M\|_F^2$.
+
+To prevent unengaged loops and non-epitope surface area from forcing uniform boxcar marginals across $g$, we form cosine affinities $\mathbf{S}_{m,r} = \bm{\phi}_m(b)^\top \bm{\psi}_r(g) / \varepsilon$ and append two-sided learnable dustbin slack row and column channels governed by $\alpha_\theta \in \mathbb{R}$~\cite{cuturi2013sinkhorn, sarlin2020superglue}:
+\begin{equation}
+    \widetilde{\mathbf{S}} = \begin{bmatrix} \mathbf{S} & \alpha_\theta \mathbf{1}_M / \varepsilon \\ \alpha_\theta \mathbf{1}_{L_t}^\top / \varepsilon & 0 \end{bmatrix} \in \mathbb{R}^{(M+1)\times(L_t+1)}, \qquad
+    p_\theta(r \mid b, g) = \frac{\sum_{m=1}^M T_{m,r} + \delta}{\sum_{r'=1}^{L_t} \big(\sum_{m=1}^M T_{m,r'} + \delta\big)},
+    \label{eq:sinkhorn}
+\end{equation}
+where target columns carry capacity $\nu_r = \kappa_t / L_t$ ($\kappa_t = 0.85$), active query mass $\rho_b = \mathrm{clip}(14\kappa_t / L_t,\, 0.015,\, 0.45)$ matches a $\sim 14$-residue physical epitope patch regardless of $L_t$, slack channels carry $1 - \rho_b$ and $1 - \kappa_t$, and $\mathbf{T} = \mathbf{P}^{\star}_{1:M,1:L_t}$ is obtained via log-domain Sinkhorn scaling ($8$ steps, $\varepsilon = 0.15$).
+
+\begin{proposition}[$\mathrm{SE}(3) \times \mathrm{SE}(3)$ Invariance and Physical Patch Bounds]
+\label{prop:invariance}
+Under any independent rigid transformations $(\mathbf{R}_b, \mathbf{t}_b), (\mathbf{R}_t, \mathbf{t}_t) \in \mathrm{SE}(3)$ applied separately to binder and target monomers, $\bm{\Phi}_\theta(b)$, $\bm{\Psi}_\theta(g)$, $\mathbf{T}$, and $p_\theta(r \mid b, g)$ are strictly invariant, with active marginals bounded by $\sum_{r=1}^{L_t} T_{m,r} \le \rho_b w_m$ and $\sum_{m=1}^M T_{m,r} \le \kappa_t / L_t$. (Proof in Appendix~\ref{app:proof}.)
+\end{proposition}
+
+\subsection{Prior-Deconfounded 3D Steric Mode Kernel and Training Objective}
+\label{sec:methods_dual}
+
+Comparing predicted footprints via raw pointwise overlap $\widehat{K}_{\mathrm{surf}}(b_1, b_2 \mid g) = \sum_{r=1}^{L_t} \sqrt{p_\theta(r \mid b_1, g)\, p_\theta(r \mid b_2, g)}$ suffers from two opposing physical distortions: (i) protruding antigen loops carry high partner-marginal contact propensity $p_0(r \mid g) = \mathbb{E}_b[p_\theta(r \mid b, g)]$, creating a false-positive overlap floor between disjoint binders, and (ii) pointwise indexing ($r = r'$) assigns zero overlap when a compact VHH contacts a cleft residue $5\text{ \AA}$ adjacent to an IgG's rim despite direct steric competition. To estimate $p_0(r \mid g)$ on unseen targets, $M$ partner-blind null queries $\mathbf{Q}_{\mathrm{null}}$ transport onto detached $\bm{\Psi}_\theta(g)$. Applying prior-tilted PMI $\tilde{p}_{\theta,\gamma}(r \mid b, g) \propto p_\theta(r \mid b, g)\, p_0(r \mid g)^{-\gamma}$ followed by the symmetric doubly-stochastic 3D steric operator $\mathbf{K}_\sigma = \mathrm{SinkhornSym}(\exp(-\mathbf{D}_g^2 / 2\sigma^2))$ ($\sigma = 9.0\text{ \AA}$) over intra-target $\mathrm{C}\alpha$ distances $\mathbf{D}_g$ yields $\bar{p}_{\theta,\gamma,\sigma} = \mathbf{K}_\sigma \tilde{p}_{\theta,\gamma} \in \Delta^{L_t-1}$.
+
+\begin{proposition}[Immunodominance Floor and Doubly-Stochastic Steric PMI]
+\label{prop:pmi}
+If $p_\theta(r \mid b_i, g) = (1 - \alpha) e_i(r) + \alpha p_0(r \mid g)$ for disjoint true epitopes $\mathrm{supp}(e_1) \cap \mathrm{supp}(e_2) = \emptyset$, uncentered overlap satisfies $\widehat{K}_{\mathrm{surf}}(b_1, b_2 \mid g) \ge \alpha$. Conversely, at $\gamma = 1$, pure immunodominant bleed-through ($p_\theta = p_0$) maps to the uniform distribution $\tilde{p}_{\theta,1} = \frac{1}{L_t}\mathbf{1}$, which doubly-stochastic $\mathbf{K}_\sigma$ preserves ($\mathbf{K}_\sigma \tilde{p}_{\theta,1} = \frac{1}{L_t}\mathbf{1}$) without re-introducing protrusion bias while remaining $\mathrm{SE}(3)$-invariant. (Proof in Appendix~\ref{app:proof}.)
+\end{proposition}
+
+Coupling pooled paratope queries $\bar{\bm{\phi}}_\theta(b) \in \mathbb{S}^{d-1}$ with steric surface overlap defines our \textbf{Dual-Space Binding-Mode Kernel} ($\lambda_g = 1$ across distinct scaffolds $\text{IgG}\leftrightarrow\text{VHH}$; $\lambda_g = 0.25$ within a scaffold; $\gamma = 0.20$):
+\begin{equation}
+    K_{\mathrm{mode}}(b_1, b_2 \mid g) = (1 - \lambda_g)\,\frac{\bar{\bm{\phi}}_\theta(b_1)^\top \bar{\bm{\phi}}_\theta(b_2) + 1}{2} + \lambda_g \sum_{r=1}^{L_t} \sqrt{\bar{p}_{\theta,\gamma,\sigma}(r \mid b_1, g)\, \bar{p}_{\theta,\gamma,\sigma}(r \mid b_2, g)}.
+    \label{eq:dual_kernel}
+\end{equation}
+Models are trained end-to-end without discrete mode labels via target footprint KL + binary contact BCE loss, binder paratope KL, null-prior KL, multi-positive contrastive margin + surface overlap supervision, cross-modal paratope--epitope patch InfoNCE, and query orthogonality (hyperparameters in Appendix Table~\ref{tab:app_hparams}), across three seeds $\{42, 43, 44\}$ against sequence, 3D Fv, PLM, and contrastive baselines~\cite{richardson2021computational, wong2021ab, spoendlin2023space2, lin2023evolutionary, ruffolo2021deciphering, holt2025ablangpdb}.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Surface transport localizes unseen epitopes and aligns divergent scaffolds}
+\label{sec:res_localization}
+
+We first evaluated $<5.0\text{ \AA}$ crystal epitope localization and stratified convergence on held-out SAbDab2 antigens ($<45\%$ identity; $N=210$ test complexes; Figure~\ref{fig:suite12}a,b and Table~\ref{tab:main_s1}; full ablations and classic splits in Appendix Tables~\ref{tab:app_ablation}--\ref{tab:app_classic}). EdgeConv 3D $k$-NN message passing achieved $\text{AUROC} = 0.6482$ ($\text{AUPR} = 0.1832$, exceeding 3D monomer protrusion by $+28.4\%$ in AUPR and 1D-Conv BindMode at $0.6295$), while on ESM-2-150M, 3D $k$-NN significantly improved localization over sequence convolutions ($0.6210$ vs.\ $0.6062$, $p = 0.0426$; $\text{AUPR} = 0.1775$ vs.\ $0.1520$; Appendix Figure~\ref{fig:app_v2}b).
+
+\begin{figure}[t]
+    \centering
+    \includegraphics{Figures/fig2_convergence_and_ppi_transfer.pdf}
+    \caption{\textbf{Unseen-antigen localization, stratified convergence, PPI scaling, and TCR--pMHC transfer.} \textbf{a}, Precision--recall ($\text{AUPR}$) for $<5.0\text{ \AA}$ epitope localization on $N=210$ unseen test complexes ($<45\%$ identity). \textbf{b}, Pairwise epitope binning stratified across clonotype mimicry ($\ge 50\%$ CDR-H3), non-homologous convergence ($<30\%$ CDR-H3), and cross-modality $\text{IgG}\leftrightarrow\text{VHH}$ pairs. \textbf{c}, Convergent binning AUROC across subsampled fractions of SAbDab2 training clusters ($0\%$ zero-shot PPI to $100\%$). \textbf{d}, Zero-shot and few-shot transfer to $165$ crystal TCR--pMHC complexes in TCR3d.}
+    \label{fig:suite12}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Unseen-antigen ($<45\%$ sequence identity) $<5.0\text{ \AA}$ epitope localization ($N=210$) and stratified binding-mode convergence.} Binning evaluated across All Test ($n=954$), Clonotype Mimicry ($\ge 50\%$ H3, $n=74$), Non-Homologous ($<30\%$ H3, $n=1{,}008$), and Cross-Modality $\text{IgG}\leftrightarrow\text{VHH}$ ($n=215$). Receptor-only baselines cannot localize target residues (`---`).}
+\label{tab:main_s1}
+\small
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabular}{l cc c c cc cc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Unseen Loc}} & \textbf{All} & \textbf{Mimic} & \multicolumn{2}{c}{\textbf{$<$30\% H3}} & \multicolumn{2}{c}{\textbf{$\text{IgG}\leftrightarrow\text{VHH}$}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-4} \cmidrule(lr){5-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9}
+\textbf{Method} & \textbf{AUC$\uparrow$} & \textbf{AUPR$\uparrow$} & \textbf{AUC$\uparrow$} & \textbf{AUC$\uparrow$} & \textbf{AUC$\uparrow$} & \textbf{$\bm{\rho}\uparrow$} & \textbf{AUC$\uparrow$} & \textbf{$\bm{\rho}\uparrow$} \\
+\midrule
+CDRdist / 3D Protrusion$^{\dagger}$ & 0.6177$^{\dagger}$ & 0.1427$^{\dagger}$ & 0.6771 & 0.9527 & 0.5936 & 0.142 & 0.5009 & 0.010 \\
+Paratype~\cite{richardson2021computational} & --- & --- & 0.6097 & 0.9280 & 0.5742 & 0.083 & 0.4061 & $-0.071$ \\
+Ab-Ligity (3D)~\cite{wong2021ab} & --- & --- & 0.5576 & 0.8030 & 0.5324 & 0.081 & 0.5762 & 0.153 \\
+SPACE2 (3D Fv)~\cite{spoendlin2023space2} & --- & --- & 0.6678 & 0.8561 & 0.6439 & 0.249 & \textbf{0.6059} & \underline{0.173} \\
+ESM-2-150M~\cite{lin2023evolutionary} & --- & --- & \textbf{0.7732} & 0.8920 & \textbf{0.7043} & \textbf{0.353} & 0.4684 & $-0.032$ \\
+AntiBERTy~\cite{ruffolo2021deciphering} & --- & --- & 0.6054 & 0.7169 & 0.5855 & 0.101 & 0.5867 & 0.101 \\
+AbLang-SupCon~\cite{holt2025ablangpdb} & --- & --- & \underline{0.7547} & \underline{0.9545} & 0.6623 & 0.248 & 0.5229 & 0.045 \\
+Bilinear-CrossAttn & --- & --- & 0.7322 & 0.9451 & 0.6606 & 0.248 & 0.4499 & $-0.047$ \\
+\midrule
+BindMode + 3D $k$-NN (8M) & \textbf{0.6482} & \textbf{0.1832} & 0.6950 & \textbf{0.9621} & 0.6970 & 0.308 & 0.5590 & 0.172 \\
+BindMode (Pointwise, $\sigma=0$) & \underline{0.6210} & \underline{0.1775} & 0.7144 & 0.9527 & 0.6946 & 0.337 & 0.4823 & 0.055 \\
+BindMode (Unified, Ours) & \underline{0.6210} & \underline{0.1775} & 0.7070 & \underline{0.9545} & \underline{0.6994} & \underline{0.339} & \underline{0.5988} & \textbf{0.236} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Stratifying pairwise binning across sequence and scaffold boundaries clarified where surface transport complements receptor embeddings (Table~\ref{tab:main_s1}). Within conserved clonotypes ($\ge 50\%$ CDR-H3), BindMode reached $\text{AUROC} = 0.9545\text{--}0.9621$, outperforming \text{ESM-2-150M} ($0.8920$) and \text{SPACE2} ($0.8561$). Below $30\%$ CDR-H3 identity ($n=1{,}008$), unified BindMode achieved $\text{AUROC} = 0.6994$ ($\rho = 0.339$) and the highest precision--recall overall ($\text{AUPR} = 0.5870$ vs.\ $0.5578$ for \text{AbLang-SupCon} and $0.5264$ for \text{ESM-2-150M}). Across distinct scaffolds ($\text{IgG}\leftrightarrow\text{VHH}$, $n=215$), sequence and PLM baselines collapsed (\text{Paratype} $0.4061$, \text{ESM-2-150M} $0.4684$, \text{AbLang-SupCon} $0.5229$), whereas our 3D steric operator $\mathbf{K}_\sigma$ ($\sigma = 9.0\text{ \AA}$) lifted cross-modality AUROC by $+11.7$ points over pointwise overlap ($0.4823 \to 0.5988$; $\rho = 0.236$, highest overall). Increasing $\gamma \in [0, 1]$ monotonically lowered disjoint-binder false overlap ($0.9473 \to 0.9189$) while raising pure surface AUROC ($0.6286 \to 0.6388$; Appendix Figure~\ref{fig:app_v2}a), confirming Proposition~\ref{prop:pmi}.
+
+\subsection{Asymmetric PPIs transfer to TCR--pMHC and resist unbound loop drift}
+\label{sec:res_transfer_apo}
+
+Subsampling SAbDab2 clusters ($0\%$ to $100\%$) confirmed scarce-data transfer (Figure~\ref{fig:suite12}c, Appendix Table~\ref{tab:app_scarcity}): at $10\text{--}25\%$ of clusters, \text{Heterodimer-PT} beat scratch on localization ($0.6254$ vs.\ $0.5993$) and binning ($0.6327$ vs.\ $0.6250$), while zero-shot PPI reached $0.5848\text{--}0.6234$. On GPU with \text{ESM-2-650M}, $N=1{,}384$ heterodimers ($d=256$) achieved our highest unseen-antigen localization ($\text{AUROC}=0.6431$, $\text{AUPR}=0.1937$) and $\text{IgG}\leftrightarrow\text{VHH}$ alignment ($0.6147$), while scaling to $N=17{,}269$ heterodimers with full-rank $1{,}280$-d \text{ESM-2-650M} ($26.5\text{M}$ params, BindMode-Large) lifted All-Test binning to $0.7508$ ($0.7354$ zero-shot) and Top-$3$ 3D patch recall to $45.7\%$ (Appendix Table~\ref{tab:app_gpu}). On $165$ crystal TCR--pMHC complexes in TCR3d~\cite{gowthaman2019tcr3d} (Figure~\ref{fig:suite12}d, Table~\ref{tab:tcr_apo}), \text{TCRdist} failed ($0.4674$), whereas zero-shot BindMode reached $0.7078$ ($\rho=0.5641$) and few-shot \text{Heterodimer-PT} achieved $0.7148$ ($\rho=0.5661$) with $0.9510$ pMHC localization.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Cross-receptor TCR3d transfer ($165$ complexes) and unbound (\emph{apo}) / asymmetric repertoire stress test ($N=210$ SAbDab2 test complexes).} Bottom rows degrade antibody CDR coordinates from crystal \emph{holo} ($0.0\text{ \AA}$) to $2.96\text{ \AA}$ and $4.94\text{ \AA}$ $\mathrm{C}\alpha$ RMSD or pure $1\text{D}$ sequence.}
+\label{tab:tcr_apo}
+\small
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{ll cccc}
+\toprule
+\textbf{Suite} & \textbf{Transfer / Coordinate Regime} & \textbf{Loc AUC$\uparrow$} & \textbf{Loc AUPR$\uparrow$} & \textbf{Bin AUC$\uparrow$} & \textbf{Bin $\bm{\rho}\uparrow$} \\
+\midrule
+\multirow{4}{*}{TCR3d} & TCRdist (CDR3$\beta$ Sequence) & --- & --- & 0.4674 & 0.0735 \\
+ & Zero-Shot Heterodimer-PT & 0.5085 & 0.1466 & 0.6778 & 0.5296 \\
+ & Zero-Shot BindMode (AbAg) & 0.4622 & 0.1330 & \underline{0.7078} & \underline{0.5641} \\
+ & Few-Shot TCR3d (from PPI-PT) & \textbf{0.9510} & \textbf{0.7655} & \textbf{0.7148} & \textbf{0.5661} \\
+\midrule
+\textbf{Apo Test} & \textbf{Input Coordinates (CDR RMSD)} & \textbf{Loc AUC$\uparrow$} & \textbf{BindMode$\uparrow$} & \textbf{SPACE2$\uparrow$} & \textbf{Ab-Ligity$\uparrow$} \\
+\midrule
+Bound \emph{Holo} & Crystal monomers ($0.00\text{ \AA}$) & \textbf{0.6210} & \underline{0.7070} & 0.6678 & 0.5576 \\
+Realistic \emph{Apo} & $1.0\text{ \AA}$ FR / $2.96\text{ \AA}$ CDR / $1.2\text{ \AA}$ Ag & \underline{0.6167} & \underline{0.7084} & 0.6648 & 0.4831 \\
+Severe Loop & $2.0\text{ \AA}$ FR / $4.94\text{ \AA}$ CDR / $2.0\text{ \AA}$ Ag & 0.6147 & 0.7082 & 0.6590 & 0.4778 \\
+Asymmetric & $3\text{D}$ Ag ($1.2\text{ \AA}$) + Pure $1\text{D}$ Seq Ab & 0.6164 & \textbf{0.7085} & N/A & N/A \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+To verify that crystal evaluations do not exploit bound (\emph{holo}) induced-fit loops, we tested controlled coordinate perturbations ($2.96\text{ \AA}$ and $4.94\text{ \AA}$ CDR RMSD~\cite{ruffolo2023fast}; Table~\ref{tab:tcr_apo}, Appendix Figure~\ref{fig:app_v2}c) and $355$ held-out complexes folded directly from sequence into unbound (\emph{apo}) monomers via ABodyBuilder2/NanoBodyBuilder2 and ESMFold~\cite{lin2023evolutionary} (Appendix Table~\ref{tab:app_gpu}). At $\sim 3\text{ \AA}$ loop error, \text{Ab-Ligity} fell below random ($0.5576 \to 0.4831$) and \text{SPACE2} degraded before failing on 1D sequences, whereas BindMode preserved localization ($0.6210 \to 0.6164$) and $\text{IgG}\leftrightarrow\text{VHH}$ alignment ($0.5988 \to 0.6134$). On the $355$ sequence-folded \emph{apo} monomers, BindMode showed zero degradation on $<30\%$ CDR-H3 convergence ($0.7196$ vs.\ $0.7190$ \emph{holo}; $+8.1$ over \text{SPACE2} at $0.6383$, $+18.7$ over \text{Ab-Ligity} at $0.5322$) and reached $0.7198$ from 1D antibody sequences paired with ESMFold antigens (localization $0.5618$ vs.\ $0.5950$ \emph{holo}).
+
+\subsection{Rapid repertoire screening enriches hits and escape-orthogonal cocktails}
+\label{sec:res_repertoire}
+
+Caching $\bm{\Psi}_\theta(g)$ once per target enables CPU screening at $313.8$ paired-Fv antibodies per second ($\sim 3.2\text{ ms}$ per binder; $>10^4\times$ faster than co-folding; Figure~\ref{fig:overview}c). Across $1{,}417$ SARS-CoV-2 RBD antibodies with experimental DMS profiles~\cite{greaney2021mapping, greaney2022antibody} evaluated strictly out-of-fold ($<45\%$ unseen RBD; Figure~\ref{fig:suite34}a,b and Table~\ref{tab:repertoire}), zero-shot PPI-pretrained and sequence BindMode localized single-antibody escape sites ($\text{AUROC} = 0.5501\text{--}0.5652$), while OOF BindMode-PPI led non-homologous ($<30\%$ CDR-H3) Barnes Class 1--4 discrimination ($0.5339$ vs.\ $0.5142$ for \text{ESM-2-150M} and $0.5042$ for \text{CDRdist}). Selecting Top-200 orthogonal two-antibody cocktails by minimizing $K_{\mathrm{mode}}$ paired distinct Barnes classes in $77.5\%$ of combinations (vs.\ $66.0\%$ random and $62.5\%$ \text{AbLang-SupCon}), lowering worst single-mutation joint escape from $0.2248$ to $0.2032\text{--}0.2037$ (vs.\ $0.2643$ for \text{ESM-2-150M}).
+
+\begin{figure}[t]
+    \centering
+    \includegraphics{Figures/fig3_repertoire_and_escape_cocktails.pdf}
+    \caption{\textbf{Viral escape, cocktail design, repertoire discovery, and HIV-1 mode binning.} \textbf{a}, Out-of-fold ($<45\%$ unseen RBD) Barnes Class AUROC across $35{,}000$ non-homologous ($<30\%$ CDR-H3) pairs ($1{,}417$ DMS antibodies). \textbf{b}, Worst single-mutation joint escape ($\downarrow$) and cross-class rate of Top-200 two-antibody cocktails. \textbf{c}, Top-$5\%$ hit enrichment ($\text{EF@5\%}$) in $<40\%$ CDR-H3 paired-Fv mining for OVA ($791$) and Spike ($631$). \textbf{d}, Non-homologous ($<30\%$ CDR-H3) HIV-1 gp120/gp41 epitope-mode binning AUROC across $513$ CATNAP bNAbs ($30{,}000$ pairs).}
+    \label{fig:suite34}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Viral escape ($1{,}417$ RBD DMS Abs), cocktail design, CoV-AbDab ($2{,}906$ Abs), paired-Fv OVA mining ($<40\%$ H3), and HIV-1 mode binning ($513$ bNAbs).} SARS-CoV-2 models are strictly OOF.}
+\label{tab:repertoire}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{l cc cc c c c}
+\toprule
+ & \multicolumn{2}{c}{\textbf{RBD DMS}} & \multicolumn{2}{c}{\textbf{RBD Cocktails}} & \textbf{CoV} & \textbf{OVA} & \textbf{HIV-1} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-6} \cmidrule(lr){7-7} \cmidrule(lr){8-8}
+\textbf{Method} & \textbf{Loc$\uparrow$} & \textbf{Barnes$\uparrow$} & \textbf{Jt Esc$\downarrow$} & \textbf{$\neq$Cls \%$\uparrow$} & \textbf{AUC$\uparrow$} & \textbf{EF@5\%$\uparrow$} & \textbf{Mode$\uparrow$} \\
+\midrule
+Random / Control & 0.5000 & 0.5000 & 0.2248 & 66.0\% & 0.5000 & $1.00\times$ & 0.5000 \\
+CDRdist & --- & 0.5042 & 0.2308 & 67.5\% & 0.5045 & $0.65\times$ & 0.4825 \\
+Paratype~\cite{richardson2021computational} & --- & 0.5003 & \textbf{0.1829} & 64.0\% & 0.5046 & $0.65\times$ & 0.5494 \\
+ESM-2-150M~\cite{lin2023evolutionary} & --- & 0.5142 & 0.2643 & 66.0\% & \textbf{0.5309} & --- & 0.5238 \\
+AbLang-SupCon~\cite{holt2025ablangpdb} & --- & 0.5095 & 0.2217 & 62.5\% & 0.5172 & $1.96\times$ & 0.5028 \\
+\midrule
+BindMode-Seq (1D) & \underline{0.5613} & \underline{0.5266} & \underline{0.2032} & \underline{74.0\%} & --- & --- & --- \\
+BindMode-AbOnly & \textbf{0.5652} & 0.5218 & 0.2123 & 69.5\% & 0.5214 & \underline{3.93$\times$} & \underline{0.5778} \\
+BindMode-PPI (Ours) & 0.5501$^{\ddagger}$ & \textbf{0.5339} & 0.2037 & \textbf{77.5\%} & \underline{0.5302} & \textbf{4.58$\times$} & \textbf{0.5853} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Across external pathogen cohorts, BindMode-PPI matched \text{ESM-2-150M} on CoV-AbDab Spike domain binning ($0.5302$ vs.\ $0.5309$), achieved $4.58\times$ Top-$5\%$ hit enrichment ($\text{AUROC} = 0.7745$, $\text{AUPR} = 0.2234$) on $<40\%$ CDR-H3 OVA discovery where \text{CDRdist} and \text{Paratype} fell below random ($0.65\times$; Figure~\ref{fig:suite34}c), and ranked first on non-homologous ($<30\%$ CDR-H3) HIV-1 gp120/gp41 epitope-mode binning across $513$ CATNAP bNAbs ($\text{AUROC} = 0.5853$, $+10.3$ points over \text{CDRdist} at $0.4825$; Figure~\ref{fig:suite34}d) while pairing distinct HIV-1 epitope classes in $100\%$ of Top-50 orthogonal cocktails ($^{\ddagger}$zero-shot PPI in Table~\ref{tab:repertoire}).
+
+\subsection{Epitope hallucination dominates co-folding failures across 13,600 poses}
+\label{sec:res_cofolding}
+
+Auditing $13{,}600$ crystal-verified poses ($340$ SAbDab2 complexes $\times$ four co-folding architectures $\times 10$ poses) under strict OOF splits uncovered a universal failure mechanism (Figure~\ref{fig:suite5}a and Table~\ref{tab:cofolding}; IgG/VHH breakdown in Appendix Table~\ref{tab:app_suite5}): $73.3\%$ of failed AlphaFold~3 poses ($\text{DockQ} < 0.23$), $77.5\%$ of Boltz-2 poses, $74.6\%$ of Chai-1 poses, and $74.9\%$ of Protenix poses were complete epitope hallucinations ($\text{Crystal IoU} < 0.10$) placed on the wrong face of the antigen, whereas fewer than $11\%$ contacted the true epitope ($\text{IoU} \ge 0.25$) with a local orientation error.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics{Figures/fig4_cofolding_pose_reranking.pdf}
+    \caption{\textbf{Co-folding failure anatomy and out-of-fold pose selection across $13{,}600$ crystal-verified poses.} \textbf{a}, Breakdown of failed poses ($\text{DockQ} < 0.23$) by crystal epitope overlap: $73\text{--}78\%$ are complete epitope hallucinations ($\text{IoU} < 0.10$). \textbf{b}, Top-1 mean DockQ on the 40-pose pool across all $340$ complexes, $249$ IgGs, and $91$ VHHs. \textbf{c}, Out-of-fold Top-1 acceptable rate ($\text{DockQ} \ge 0.23$) across single-model and 40-pose pools (red bars: pool Oracle ceilings).}
+    \label{fig:suite5}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Out-of-fold ($<45\%$ unseen-antigen) Top-1 co-folding pose selection across $340$ complexes ($13{,}600$ poses).} Acceptable: $\text{DockQ} \ge 0.23$; Med+: $\ge 0.49$; High: $\ge 0.80$~\cite{basu2016dockq}.}
+\label{tab:cofolding}
+\small
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{ll cccc c}
+\toprule
+\textbf{Pool ($N=340$)} & \textbf{Selection Criterion} & \textbf{DockQ$\uparrow$} & \textbf{Acc \%$\uparrow$} & \textbf{Med+ \%$\uparrow$} & \textbf{High \%$\uparrow$} & \textbf{Regret$\downarrow$} \\
+\midrule
+\multirow{2}{*}{AF3 (10)} & Default score & 0.3392 & \textbf{43.53} & 38.24 & 20.88 & 0.0758 \\
+ & BindMode + Conf & \textbf{0.3394} & 43.24 & \textbf{38.82} & \textbf{21.76} & \textbf{0.0757} \\
+\midrule
+\multirow{2}{*}{Chai-1 (10)} & Default score & 0.3958 & 50.29 & 46.18 & 28.24 & 0.0438 \\
+ & BindMode + Conf & \textbf{0.4002} & \textbf{50.88} & \textbf{46.47} & \textbf{29.71} & \textbf{0.0394} \\
+\midrule
+\multirow{2}{*}{Boltz-2 (10)} &Calibrated ipTM & 0.5497 & 65.88 & 63.24 & 42.94 & 0.0481 \\
+ & BindMode + Conf & \textbf{0.5522} & \textbf{66.18} & \textbf{63.53} & \textbf{43.24} & \textbf{0.0456} \\
+\midrule
+\multirow{3}{*}{4-Model (40)} & Default score & 0.5775 & 69.12 & 65.88 & \textbf{45.59} & 0.0992 \\
+ & BindMode + Conf & \textbf{0.5812} & \textbf{70.29} & \textbf{66.47} & \underline{45.29} & \textbf{0.0955} \\
+ & \textit{40-Pose Oracle} & \textit{0.6767} & \textit{77.94} & \textit{73.53} & \textit{57.06} & \textit{0.0000} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Pooling all $40$ poses raised the Oracle acceptable ceiling from $43.53\text{--}67.35\%$ to $77.94\%$ ($\text{Mean DockQ} = 0.6767$; Figure~\ref{fig:suite5}c). Combining BindMode's $69\text{ ms}$ monomer prior with calibrated confidence significantly improved Top-1 selection on Chai-1 ($\text{DockQ}$ $0.3958 \to 0.4002$, $p = 4.7 \times 10^{-4}$ vs.\ default, $p = 4.0 \times 10^{-5}$ vs.\ ipTM), improved AlphaFold~3 ($p = 0.042$ vs.\ ipTM), Protenix ($47.94\%$), and Boltz-2 over ipTM ($66.18\%$), and lifted the 40-pose pool to $70.29\%$ acceptable ($71.89\%$ on IgGs; $p = 0.041$ vs.\ ipTM).
+
+\section{Discussion}
+\label{sec:discussion}
+
+Reformulating binding modes as continuous partial optimal transport over 3D monomer surfaces reconciles receptor language models~\cite{lin2023evolutionary, holt2025ablangpdb} with target geometry. While receptor PLMs and 3D Fv aligners~\cite{spoendlin2023space2} excel within conserved clonotypes, once sequence homology vanishes ($<30\%$ CDR-H3), when screening 1D repertoires, or when bridging scaffolds ($\text{IgG}\leftrightarrow\text{VHH}$, $\text{Ab}\to\text{TCR--pMHC}$), PMI-deconfounded steric transport onto the shared target monomer yields a coordinate frame invariant to unbound loop drift. Our ablations further show that asymmetric heterodimers encode transferable complementarity where $C_2$ homodimers favor self-patches, and sparse 3D surface graphs unlock larger PLMs on discontinuous epitopes.
+
+\paragraph{Limitations and scope boundaries.}
+BindMode uses static monomer backbones: on glycosylated HIV-1 Env trimers~\cite{west2014structural, chuang2019structural}, monomer footprints show moderate separation ($\text{AUROC} = 0.5853$), and de novo localization ($0.643\text{--}0.648$) remains harder than few-shot pMHC ($0.951$). In a compute-matched Boltz-2~\cite{passaro2025boltz2} test ($11$ vs.\ $11$ samples, $N=109$ paired complexes; Appendix Table~\ref{tab:app_gpu}), pooling $3$ contiguous $14.9\text{ \AA}$ BindMode patches ($3\times 2$) with $5$ unguided samples lifted Best-of-$11$ ($63.3\% \to 65.1\%$; Best-of-$17$ $67.0\%$) and Top-1 High ($28.4\% \to 29.4\%$), but not Top-1 acceptable ($51.4\% \to 49.5\%$, $p = 0.76$), as pocket conditioning biases Boltz-2's confidence head upward on off-target patches ($4$ rescued vs.\ $6$ hurt).
+
+\paragraph{Implications and next steps.}
+Because $73\text{--}78\%$ of failed poses hallucinate a wrong epitope ($\text{IoU} < 0.10$) while pocket conditioning confounds Boltz-2's confidence ranking, realizing Best-of-$K$ gains from fast transport priors requires an unconfounded interface scorer, alongside scaled PPI pretraining~\cite{kovtun2024pinder} and glycan-aware ensembles.
+
+\bibliographystyle{unsrtnat}
+\bibliography{biblio}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newpage
+\appendix
+
+\section{Proofs of Propositions~\ref{prop:invariance} and~\ref{prop:pmi}}
+\label{app:proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:invariance}]
+Let $(\mathbf{R}_b, \mathbf{t}_b) \in \mathrm{SE}(3)$ and $(\mathbf{R}_t, \mathbf{t}_t) \in \mathrm{SE}(3)$ be arbitrary, independent proper rigid-body transformations ($\mathbf{R}_b^\top \mathbf{R}_b = \mathbf{R}_t^\top \mathbf{R}_t = \mathbf{I}_3$, $\det \mathbf{R}_b = \det \mathbf{R}_t = +1$) acting separately on binder monomer coordinates $\tilde{\mathbf{x}}_u = \mathbf{R}_b \mathbf{x}_u + \mathbf{t}_b$ and target monomer coordinates $\tilde{\mathbf{x}}_r = \mathbf{R}_t \mathbf{x}_r + \mathbf{t}_t$. Every coordinate-dependent feature in $\mathbf{s}_i \in \mathbb{R}^{16}$ and in the 3D $k$-nearest-neighbor edge attributes $\mathbf{e}_{ij} \in \mathbb{R}^8$ is a function solely of intra-monomer Euclidean distances $\|\tilde{\mathbf{x}}_j - \tilde{\mathbf{x}}_i\|_2 = \|\mathbf{R}(\mathbf{x}_j - \mathbf{x}_i)\|_2 = \|\mathbf{x}_j - \mathbf{x}_i\|_2$ (which also preserves the $k$-NN adjacency $\mathcal{N}_k^{\mathrm{3D}}(i)$), inner products of intra-monomer unit vectors $(\tilde{\mathbf{v}}_1)^\top (\tilde{\mathbf{v}}_2) = \mathbf{v}_1^\top \mathbf{R}^\top \mathbf{R} \mathbf{v}_2 = \mathbf{v}_1^\top \mathbf{v}_2$, and signed virtual backbone torsions $\mathrm{atan2}\!\left(\det([\hat{\mathbf{b}}_1, \hat{\mathbf{b}}_2, \hat{\mathbf{b}}_3]),\, (\hat{\mathbf{b}}_1 \times \hat{\mathbf{b}}_2)\cdot(\hat{\mathbf{b}}_2 \times \hat{\mathbf{b}}_3)\right)$. Because proper rotations preserve determinants and commute with cross products, both $\mathbf{s}_i$ and $\mathbf{e}_{ij}$ are strictly $\mathrm{SE}(3)$-invariant within each monomer. Primary sequence, physicochemical, positional, and PLM features do not depend on 3D coordinates; hence $\mathbf{X}^{(b)}$, $\mathbf{X}^{(t)}$, $\bm{\Phi}_\theta(b)$, $\bm{\Psi}_\theta(g)$, the augmented Sinkhorn matrix $\widetilde{\mathbf{S}}$, all dual scaling updates, and $p_\theta(r \mid b, g)$ are strictly invariant under $\mathrm{SE}(3) \times \mathrm{SE}(3)$.
+
+For the marginal bounds, let $\mathbf{P} = \exp(\widetilde{\mathbf{S}} + \mathbf{u}\mathbf{1}^\top + \mathbf{1}\mathbf{v}^\top) \in \mathbb{R}_+^{(M+1)\times(L_t+1)}$ denote the Sinkhorn plan normalized against source and target marginals $\bm{\mu} = (\rho_b \mathbf{w}^\top, 1-\rho_b)^\top$ ($\mathbf{w} \in \Delta^{M-1}$) and $\bm{\nu} = (\frac{\kappa_t}{L_t}\mathbf{1}_{L_t}^\top, 1-\kappa_t)^\top$. Because all slack entries $P_{M+1,r} \ge 0$ and $P_{m,L_t+1} \ge 0$ are non-negative, column normalization enforces $\sum_{m=1}^M T_{m,r} = \nu_r - P_{M+1,r} \le \kappa_t / L_t$ exactly, and at Sinkhorn convergence row normalization enforces $\sum_{r=1}^{L_t} T_{m,r} = \mu_m - P_{m,L_t+1} \le \rho_b w_m$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:pmi}]
+Let $p_i(r) = (1 - \alpha) e_i(r) + \alpha p_0(r)$ for $i \in \{1, 2\}$ with $\mathrm{supp}(e_1) \cap \mathrm{supp}(e_2) = \emptyset$ and $e_i, p_0 \in \Delta^{L_t-1}$. Because $e_i(r) \ge 0$ for every $r \in \{1,\dots,L_t\}$, each product satisfies $p_1(r) p_2(r) \ge \alpha^2 p_0(r)^2$. Summing square roots over the simplex yields the immunodominance floor:
+\begin{equation*}
+    \widehat{K}_{\mathrm{surf}}(b_1, b_2 \mid g) = \sum_{r=1}^{L_t} \sqrt{p_1(r)\, p_2(r)} \ge \sum_{r=1}^{L_t} \alpha\, p_0(r) = \alpha,
+\end{equation*}
+even though $\sum_r \sqrt{e_1(r) e_2(r)} = 0$. Under prior-tilting $\tilde{p}_{i,\gamma}(r) = Z_i(\gamma)^{-1} p_i(r) p_0(r)^{-\gamma}$ with $p_0(r) > 0$ and $Z_i(\gamma) = \sum_{r=1}^{L_t} p_i(r) p_0(r)^{-\gamma}$, setting $p_i = p_0$ and $\gamma = 1$ gives $p_0(r) p_0(r)^{-1} = 1$, $Z_i(1) = L_t$, and $\tilde{p}_{i,1} = \frac{1}{L_t}\mathbf{1}$. Because the steric operator $\mathbf{K}_\sigma = \mathrm{SinkhornSym}\big(\exp(-\mathbf{D}_g^2 / 2\sigma^2)\big)$ is symmetric doubly stochastic ($\mathbf{K}_\sigma \mathbf{1} = \mathbf{1}$, $\mathbf{1}^\top \mathbf{K}_\sigma = \mathbf{1}^\top$) and constructed strictly from intra-target Euclidean distances $(D_g)_{r,r'} = \|\mathbf{x}_r^{\mathrm{C}\alpha} - \mathbf{x}_{r'}^{\mathrm{C}\alpha}\|_2$, it is strictly $\mathrm{SE}(3)$-invariant, maps $\Delta^{L_t-1} \to \Delta^{L_t-1}$, and satisfies $\mathbf{K}_\sigma \big(\frac{1}{L_t}\mathbf{1}\big) = \frac{1}{L_t}(\mathbf{K}_\sigma \mathbf{1}) = \frac{1}{L_t}\mathbf{1}$, preserving exact uniformity without re-introducing protrusion bias. Finally, on $V_0 = \{r \notin \mathrm{supp}(e_1) \cup \mathrm{supp}(e_2)\}$ at $\gamma = 1$, $p_i(r)p_0(r)^{-1} = \alpha$ and $Z_i(1) = \alpha L_t + (1 - \alpha)\sum_{r \in \mathrm{supp}(e_i)} e_i(r)/p_0(r)$, so whenever $\sum_{r \in \mathrm{supp}(e_i)} e_i(r)/p_0(r) > L_t$, $\sum_{r \in V_0} \sqrt{\tilde{p}_{1,1}(r)\tilde{p}_{2,1}(r)} = \frac{\alpha |V_0|}{\sqrt{Z_1(1)Z_2(1)}} < \alpha \frac{|V_0|}{L_t} < \alpha$.
+\end{proof}
+
+\section{Supplementary Figures, Ablations, and Benchmark Tables}
+\label{app:tables}
+
+Figure~\ref{fig:app_v2} illustrates the empirical verification of Proposition~\ref{prop:pmi}, the non-additive synergy between sparse 3D $k$-NN surface message passing and ESM-2-150M on unseen-antigen localization, and the four-regime unbound (\emph{apo}) and asymmetric repertoire stress test. Tables~\ref{tab:app_datasets}--\ref{tab:app_gpu} report the complete dataset curation summary, model hyperparameters, full architectural and data-scarcity ablations, classic SAbDab2 evaluation splits, modality-stratified 40-pose co-folding selection metrics, and standalone GPU scaling, sequence-folded \emph{apo} monomer, and pocket-guided Boltz-2 experiments.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics{Figures/fig5_v2_pmi_knn_and_apo.pdf}
+    \caption{\textbf{Prior-deconfounded PMI sweep, 3D surface-graph localization synergy, and unbound monomer robustness.} \textbf{a}, Sweeping the PMI exponent $\gamma \in [0, 1]$ monotonically lowers disjoint-binder background overlap ($\text{IoU} < 0.05$, red dashed) while raising unseen-antigen pure surface binning AUROC and AUPR. \textbf{b}, Unseen-antigen $<5.0\text{ \AA}$ localization AUROC ($N=210$; $p = 0.043$ for 150M with vs.\ without 3D $k$-NN; $0.648$ for 8M + 3D $k$-NN). \textbf{c}, Unseen-antigen binning AUROC across crystal \emph{holo} ($0.0\text{ \AA}$), realistic \emph{apo} ($2.96\text{ \AA}$ CDR), severe loop ($4.94\text{ \AA}$ CDR), and asymmetric ($3\text{D}$ Ag $+$ $1\text{D}$ Ab) regimes.}
+    \label{fig:app_v2}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Curated structural, functional escape, repertoire, and co-folding datasets.} All immune test splits enforce $<45\%$ target sequence-identity separation from all pretraining and training complexes.}
+\label{tab:app_datasets}
+\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{llrl}
+\toprule
+\textbf{Cohort} & \textbf{Dataset} & \textbf{Size} & \textbf{Quality Control \& Holdout Protocol} \\
+\midrule
+PPI Pretrain & Heterodimer-PPI & $258$ ($516$ pairs) & X-ray $\le 3.0\text{ \AA}$, $<35\%$ intra, $<45\%$ test \\
+PPI Control & Homodimer-PPI & $307$ ($C_2$ sym.) & X-ray $\le 3.0\text{ \AA}$, $\ge 90\%$ intra, $<45\%$ test \\
+Ab/VHH--Ag & SAbDab2 (IgG/VHH) & $1{,}050$ ($166$ clust.) & $\le 3.5\text{ \AA}$, $<45\%$ split ($682/158/210$ + OOF) \\
+TCR--pMHC & TCR3d ($\alpha\beta$ TCR) & $309$ ($3{,}575$ pairs) & Crystal $92$ train / $52$ val / $165$ test \\
+Viral Escape & Bloom RBD DMS & $1{,}417$ ($35\text{k}$ pairs) & Out-of-fold ($<45\%$ RBD), $<30\%$ H3 \\
+Repertoires & CoV / HIV / OVA & $3{,}515$ ($104\text{k}$ pairs) & $<30\%$ H3 binning; $<40\%$ H3 mining \\
+Co-Folding & 4-Model Ensemble & $340$ ($13{,}600$ poses) & $249$ IgG + $91$ VHH $\times 40$ poses, OOF \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{BindMode architecture hyperparameters and optimization settings.}}
+\label{tab:app_hparams}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{llp{5.5cm}}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Role} \\
+\midrule
+Input $(d_{\mathrm{in}}^{(t)}, d_{\mathrm{in}}^{(b)})$ & $(120,\, 126)$ & Sequence, physicochemical, 16-d 3D patch, ESM-2-150M, CDRs \\
+Latent dimension $d$ & $128$ & Shared hidden width across encoders and Sinkhorn space \\
+3D surface graph & $k=16$, $d_e=8$ & Sparse $\mathcal{O}(L \cdot k)$ $\mathrm{SE}(3)$-invariant gated message passing \\
+Dilated Conv1D stack & $\{1, 3, 7\}$ & Multi-scale residual blocks with GELU and LayerNorm \\
+Global latent tokens $K$ & $16$ & Linear $\mathcal{O}(L \cdot K)$ Perceiver cross-attention ($4$ heads) \\
+Mode queries $M$ & $8$ (+ $8$ null) & Orthogonal paratope queries + partner-blind prior $p_0(r \mid g)$ \\
+Sinkhorn $(\varepsilon, \kappa_t, T_{\mathrm{sink}})$ & $(0.15, 0.85, 8)$ & Two-sided partial entropic OT with physical patch capacity $\rho_b$ \\
+Steric PMI $(\sigma, \gamma)$ & $(9.0\text{ \AA}, 0.20)$ & Doubly-stochastic 3D steric operator $\mathbf{K}_\sigma$ + PMI tilt \\
+3D modality dropout & $0.30$ & Zeros 3D binder features for seamless 1D sequence inference \\
+Optimizer \& seeds & AdamW & $\text{lr}=8.5\times 10^{-4}$, wd $10^{-4}$, batch $32$, seeds $\{42, 43, 44\}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Full component ablation ladder on unseen SAbDab2 antigens ($<45\%$ identity; $N=210$).}}
+\label{tab:app_ablation}
+\small
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{l ccc ccc}
+\toprule
+\textbf{Ablation Variant} & \textbf{Loc$\uparrow$} & \textbf{AUPR$\uparrow$} & \textbf{P@15$\uparrow$} & \textbf{All$\uparrow$} & \textbf{$<$30\% H3$\uparrow$} & \textbf{$\text{IgG}\leftrightarrow\text{VHH}\uparrow$} \\
+\midrule
+BM-AbOnly (8M, no PPI) & \underline{0.6421} & 0.1772 & \underline{0.1581} & \underline{0.7097} & \textbf{0.7025} & 0.5131 \\
+BM-Homodimer-PT ($C_2$) & 0.6344 & 0.1762 & 0.1568 & 0.7055 & 0.6948 & 0.5039 \\
+BM-1DConv (8M, Hetero) & 0.6295 & 0.1774 & \textbf{0.1660} & 0.7033 & 0.6979 & 0.5049 \\
+BM + ESM-150M (no $k$-NN) & 0.6062 & 0.1520 & 0.1251 & 0.7044 & 0.6893 & 0.5343 \\
+BM + 3D $k$-NN (8M) & \textbf{0.6482} & \textbf{0.1832} & 0.1537 & 0.6950 & 0.6970 & \underline{0.5590} \\
+BM (Pointwise, $\sigma=0$) & 0.6210 & \underline{0.1775} & 0.1521 & \textbf{0.7144} & 0.6946 & 0.4823 \\
+BM-SurfOnly (Steric) & 0.6210 & \underline{0.1775} & 0.1521 & 0.6034 & 0.5592 & \textbf{0.5988} \\
+\textbf{BindMode (Unified, Ours)} & 0.6210 & \underline{0.1775} & 0.1521 & 0.7070 & \underline{0.6994} & \textbf{0.5988} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Immune data-scarcity scaling on unseen antigens.} Convergent binning AUROC ($\rho$ in parentheses) across subsampled training cluster fractions.}
+\label{tab:app_scarcity}
+\small
+\setlength{\tabcolsep}{4.4pt}
+\begin{tabular}{l ccccc}
+\toprule
+\textbf{Pretraining} & \textbf{0\% (ZS)} & \textbf{10\%} & \textbf{25\%} & \textbf{50\%} & \textbf{100\%} \\
+\midrule
+AbOnly (Scratch) & 0.5000 (.000) & 0.6185 (.190) & 0.6250 (.200) & 0.6336 (.209) & \textbf{0.6325} (\textbf{.209}) \\
+Homodimer-PT ($C_2$) & \textbf{0.6234} (\textbf{.249}) & \textbf{0.6248} (\textbf{.194}) & 0.6271 (\textbf{.203}) & \textbf{0.6342} (\textbf{.211}) & 0.6257 (.200) \\
+Heterodimer-PT (Ours) & 0.5848 (.156) & 0.6094 (.165) & \textbf{0.6327} (.201) & 0.6258 (.189) & 0.6277 (.196) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Pairwise epitope binning on classic Balanced ($n=1{,}062$), Mode-Held-Out ($n=1{,}328$), and Antigen-Held-Out ($n=954$) splits.}}
+\label{tab:app_classic}
+\small
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{l cc cc cc}
+\toprule
+ & \multicolumn{2}{c}{\textbf{Balanced}} & \multicolumn{2}{c}{\textbf{Mode-Held-Out}} & \multicolumn{2}{c}{\textbf{Antigen-Held-Out}} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7}
+\textbf{Method} & \textbf{AUROC $\uparrow$} & \textbf{$\bm{\rho} \uparrow$} & \textbf{AUROC $\uparrow$} & \textbf{$\bm{\rho} \uparrow$} & \textbf{AUROC $\uparrow$} & \textbf{$\bm{\rho} \uparrow$} \\
+\midrule
+CDRdist & 0.6045 & 0.2047 & 0.5712 & 0.1228 & 0.6771 & 0.3364 \\
+Paratype~\cite{richardson2021computational} & 0.5704 & 0.1322 & 0.5457 & 0.0613 & 0.6097 & 0.1892 \\
+Ab-Ligity~\cite{wong2021ab} & 0.5267 & 0.0747 & 0.5309 & 0.0718 & 0.5576 & 0.1487 \\
+SPACE2~\cite{spoendlin2023space2} & 0.6303 & 0.2681 & 0.6257 & \underline{0.2294} & 0.6678 & 0.3233 \\
+ESM-2-150M~\cite{lin2023evolutionary} & \textbf{0.6729} & \textbf{0.3496} & \textbf{0.6682} & \textbf{0.3028} & \textbf{0.7732} & \textbf{0.4978} \\
+AbLang-SupCon~\cite{holt2025ablangpdb} & \underline{0.6489} & \underline{0.3016} & \underline{0.6387} & 0.2241 & \underline{0.7547} & \underline{0.4246} \\
+Bilinear-CrossAttn & 0.6347 & 0.2718 & 0.6254 & 0.2064 & 0.7322 & 0.3766 \\
+\midrule
+BindMode-SurfOnly (Steric) & 0.5755 & 0.1876 & 0.5626 & 0.1678 & 0.6034 & 0.2273 \\
+BindMode-1DConv (8M) & 0.6350 & 0.2280 & 0.6279 & 0.1974 & 0.7033 & 0.3426 \\
+BindMode (Unified, Ours) & 0.6437 & 0.2524 & 0.6297 & 0.2121 & 0.7070 & 0.3600 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Modality-stratified 40-pose co-folding ensemble selection across Paired IgGs ($N=249$, $9{,}960$ poses) and Single-Domain VHH Nanobodies ($N=91$, $3{,}640$ poses).}}
+\label{tab:app_suite5}
+\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{ll cccc c}
+\toprule
+\textbf{Modality} & \textbf{Selection Criterion} & \textbf{DockQ$\uparrow$} & \textbf{Acc \%$\uparrow$} & \textbf{Med+ \%$\uparrow$} & \textbf{High \%$\uparrow$} & \textbf{Ep IoU$\uparrow$} \\
+\midrule
+\multirow{5}{*}{IgG ($249$)} & Default score & 0.5794 & 70.28 & 66.27 & \textbf{44.98} & 0.2926 \\
+ & Calibrated \text{ipTM} & 0.5731 & 70.68 & 66.67 & 42.97 & 0.2935 \\
+ & BindMode-AbOnly + Conf & \textbf{0.5846} & \textbf{71.89} & \textbf{67.07} & \underline{44.18} & \textbf{0.2972} \\
+ & BindMode-PPI + Conf & 0.5774 & \underline{71.08} & 66.27 & 43.37 & 0.2936 \\
+ & \textit{40-Pose Oracle} & \textit{0.6831} & \textit{78.71} & \textit{75.10} & \textit{57.83} & \textit{0.3435} \\
+\midrule
+\multirow{5}{*}{VHH ($91$)} & Default score & 0.5722 & 65.93 & 64.84 & 47.25 & 0.3091 \\
+ & Calibrated \text{ipTM} & \textbf{0.5768} & \textbf{68.13} & \textbf{65.93} & 47.25 & \textbf{0.3120} \\
+ & BindMode-AbOnly + Conf & 0.5730 & 65.93 & 64.84 & \textbf{48.35} & 0.3079 \\
+ & BindMode-PPI + Conf & 0.5728 & 65.93 & 64.84 & \textbf{48.35} & 0.3068 \\
+ & \textit{40-Pose Oracle} & \textit{0.6591} & \textit{75.82} & \textit{69.23} & \textit{54.95} & \textit{0.3592} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Standalone GPU experiments (single NVIDIA A100 40GB):} (Top) Scaling leak-free heterodimer PPI pretraining ($N \in \{250, 1000, 1384, 17269\}$) with projected and full-rank \text{ESM-2-650M} ($d \in \{256, 384\}$; BindMode-Large, $26.5\text{M}$ params; $^{\dagger}$All-Test binning AUROC, val loc $0.7132$, Top-3 patch recall $45.7\%$); (Middle) Sequence-folded unbound (\emph{apo}) monomers ($n=355$ held-out complexes via ABodyBuilder2/NanoBodyBuilder2 + ESMFold); (Bottom) Compute-matched contiguous 3D NMS multi-patch BindMode-guided Boltz-2 evaluation across $N=109$ paired unseen-antigen complexes where both arms completed ($11$ unguided vs.\ $5 + 3\times 2 = 11$ pooled trajectories; $p = 0.76$ Top-1 Wilcoxon vs.\ Unguided-11).}
+\label{tab:app_gpu}
+\small
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{ll cccc}
+\toprule
+\textbf{GPU Suite} & \textbf{Setting / Arm} & \textbf{Loc AUC$\uparrow$} & \textbf{Loc AUPR$\uparrow$} & \textbf{$<$30\% H3$\uparrow$} & \textbf{$\text{IgG}\leftrightarrow\text{VHH}\uparrow$} \\
+\midrule
+\multirow{8}{*}{PPI + 650M} & $N=250$ (Zero-Shot) & 0.5440 & 0.1495 & 0.7158 & 0.5689 \\
+ & $N=250$ (Fine-Tuned) & 0.6120 & 0.1776 & \textbf{0.7397} & 0.5785 \\
+ & $N=1{,}000$ (Zero-Shot) & 0.5929 & 0.1667 & 0.7189 & 0.5403 \\
+ & $N=1{,}000$ (Fine-Tuned) & 0.5990 & 0.1655 & 0.7381 & 0.5115 \\
+ & $N=1{,}384$ (Zero-Shot) & 0.5344 & 0.1272 & 0.7054 & 0.4673 \\
+ & $N=1{,}384$ (Fine-Tuned) & \textbf{0.6431} & \textbf{0.1937} & 0.7333 & \textbf{0.6147} \\
+ & $N=17{,}269$ (Zero-Shot, 26.5M) & 0.5256 & 0.1292 & 0.7354$^{\dagger}$ & 0.4788 \\
+ & $N=17{,}269$ (BindMode-Large) & 0.5873 & 0.1783 & 0.7508$^{\dagger}$ & 0.5142 \\
+\midrule
+\textbf{Folded \emph{Apo}} & \textbf{Monomer Source ($n=355$)} & \textbf{Loc AUC$\uparrow$} & \textbf{BindMode$\uparrow$} & \textbf{SPACE2$\uparrow$} & \textbf{Ab-Ligity$\uparrow$} \\
+\midrule
+Crystal & Bound \emph{Holo} Monomers & \textbf{0.5950} & 0.7190 & \textbf{0.6396} & 0.5165 \\
+Folded 3D & ImmuneBuilder + ESMFold & 0.5618 & 0.7196 & 0.6383 & \textbf{0.5322} \\
+Asymmetric & ESMFold Ag + 1D Seq Ab & 0.5616 & \textbf{0.7198} & N/A & N/A \\
+\midrule
+\textbf{Boltz-2 ($109$)} & \textbf{Co-Folding Arm} & \textbf{Top-1 Acc$\uparrow$} & \textbf{High \%$\uparrow$} & \textbf{DockQ$\uparrow$} & \textbf{Best-$K$ Acc$\uparrow$} \\
+\midrule
+Unguided-5 & Standard Boltz-2 ($5$) & \textbf{51.4\%} & 28.4\% & \textbf{0.4067} & 59.6\% \\
+Unguided-11 & Compute-Matched ($11$) & \textbf{51.4\%} & 28.4\% & \textbf{0.4067} & 63.3\% \\
+Guided-Only & Top-3 BindMode ($3\times 2$) & 45.9\% & 24.8\% & 0.3564 & 56.9\% \\
+Pooled-11 & Matched ($5 \cup 3\times 2$) & 49.5\% & \textbf{29.4\%} & 0.3947 & 65.1\% \\
+Pooled-17 & Full Pool ($11 \cup 3\times 2$) & 49.5\% & \textbf{29.4\%} & 0.3947 & \textbf{67.0\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\clearpage
+\section*{NeurIPS Paper Checklist}
+
+\begin{enumerate}
+
+\item {\bf Claims}
+    \item[] Question: Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: All claims regarding unseen-antigen localization, cross-modality and TCR--pMHC transfer, unbound monomer robustness, repertoire enrichment, cocktail selection, and co-folding failure taxonomy match the theoretical results in Section~\ref{sec:methods} and empirical benchmarks in Section~\ref{sec:results}, with explicit scope boundaries detailed in Section~\ref{sec:discussion}.
+
+\item {\bf Limitations}
+    \item[] Question: Does the paper discuss the limitations of the work performed by the authors?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Section~\ref{sec:discussion} (\emph{Limitations and scope boundaries}) discusses static monomer assumptions on glycosylated quaternary trimers, de novo antigen localization difficulty, and steric clash sensitivity when ranking raw decoys without physical interface confidence.
+
+\item {\bf Theory assumptions and proofs}
+    \item[] Question: For each theoretical result, does the paper provide the full set of assumptions and a complete (and correct) proof?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Propositions~\ref{prop:invariance} and~\ref{prop:pmi} state all mathematical assumptions explicitly in Sections~\ref{sec:methods_transport}--\ref{sec:methods_dual}, with complete proofs provided in Appendix~\ref{app:proof}.
+
+\item {\bf Experimental result reproducibility}
+    \item[] Question: Does the paper fully disclose all the information needed to reproduce the main experimental results of the paper to the extent that it affects the main claims and/or conclusions of the paper (regardless of whether the code and data are provided or not)?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Section~\ref{sec:methods}, Appendix Table~\ref{tab:app_datasets}, and Appendix Table~\ref{tab:app_hparams} specify all dataset filtering criteria, $<45\%$ homology-clustered splits, model dimensions, hyperparameters, and random seeds $\{42, 43, 44\}$.
+
+\item {\bf Open access to data and code}
+    \item[] Question: Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results, as described in supplemental material?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: End-to-end curation, training, evaluation, figure generation, standalone GPU scaling scripts, benchmark split manifests, and pretrained checkpoints are provided in the repository linked in Section~\ref{sec:intro}.
+
+\item {\bf Experimental setting/details}
+    \item[] Question: Does the paper specify all the training and test details (e.g., data splits, hyperparameters, how they were chosen, type of optimizer, etc.) necessary to understand the results?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Sections~\ref{sec:methods_data} and~\ref{sec:methods_dual} and Appendix Tables~\ref{tab:app_datasets}--\ref{tab:app_hparams} document all splits, OOF cross-validation folds, baselines, and optimization details.
+
+\item {\bf Experiment statistical significance}
+    \item[] Question: Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Multi-seed ensembles, $1{,}000$-resample antigen-cluster bootstrap $95\%$ confidence intervals, and paired Wilcoxon signed-rank $p$-values are reported across localization, binning, and pose selection benchmarks.
+
+\item {\bf Experiments compute resources}
+    \item[] Question: For each experiment, does the paper provide sufficient information on the computer resources (type of compute workers, memory, time of execution) needed to reproduce the experiments?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Multi-core CPU training/inference throughput ($313.8$ antibodies/s; $69.3\text{ ms}$ per co-folding target) and single-NVIDIA A100 40GB GPU runtimes ($4.6\text{ h}$ BindMode-Large 20k PPI pretraining, $3.3\text{ h}$ ESM-2-650M PPI scaling, $1.4\text{ h}$ sequence-folded \emph{apo} monomers, $8.8\text{ h}$ multi-patch Boltz-2 rescue) are documented in Section~\ref{sec:results}, Appendix Table~\ref{tab:app_gpu}, and the repository documentation.
+
+\item {\bf Code of ethics}
+    \item[] Question: Does the research conducted in the paper conform, in every respect, with the NeurIPS Code of Ethics?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: All experiments use publicly deposited macromolecular structures and published non-identifiable in vitro mutational scanning and neutralization datasets.
+
+\item {\bf Broader impacts}
+    \item[] Question: Does the paper discuss both potential positive societal impacts and negative societal impacts of the work performed?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: Accelerating therapeutic antibody discovery and escape-resistant viral cocktail design offers positive biomedical impact; computational screening predictions require standard wet-lab validation before clinical use and pose minimal dual-use risk as BindMode scores binding modes rather than synthesizing pathogens or toxins.
+
+\item {\bf Safeguards}
+    \item[] Question: Does the paper describe safeguards that have been put in place for responsible release of data or models that have a high risk for misuse (e.g., pretrained language models, image generators, or scraped datasets)?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: BindMode is a small geometric surface-transport scorer trained on public structural biology databases and poses no high-risk misuse profile.
+
+\item {\bf Licenses for existing assets}
+    \item[] Question: Are the creators or original owners of assets (e.g., code, data, models), used in the paper, properly credited and are the license and terms of use explicitly mentioned and properly respected?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: SAbDab, SAbDab-nano, RCSB PDB, TCR3d, Bloom Lab DMS, CoV-AbDab, CATNAP, ESM-2, and all baseline methods are cited under their respective open academic/CC/MIT licenses.
+
+\item {\bf New assets}
+    \item[] Question: Are new assets introduced in the paper well documented and is the license provided alongside the assets?
+    \item[] Answer: \answerYes{}
+    \item[] Justification: The BindMode package, benchmark split manifests, and pretrained checkpoints are documented and released under the MIT License.
+
+\item {\bf Crowdsourcing and research with human subjects}
+    \item[] Question: For crowdsourcing experiments and research with human subjects, does the paper include the full text of instructions given to participants and screenshots, if applicable, as well as details about compensation (if any)?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: No crowdsourcing or human-subjects experiments were conducted.
+
+\item {\bf Institutional review board (IRB) approvals or equivalent for research with human subjects}
+    \item[] Question: Does the paper describe potential risks incurred by study participants, whether such risks were disclosed to the subjects, and whether Institutional Review Board (IRB) approvals (or an equivalent approval/review based on the requirements of your country or institution) were obtained?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: Not applicable; no human subjects were involved.
+
+\item {\bf Declaration of LLM usage}
+    \item[] Question: Does the paper describe the usage of LLMs if it is an important, original, or non-standard component of the core methods in this research?
+    \item[] Answer: \answerNA{}
+    \item[] Justification: Protein language models (ESM-2, AntiBERTy, AbLang) are standard domain encoders/baselines cited in Section~\ref{sec:methods}; general text LLMs are not a component of the method.
+
+\end{enumerate}
+
+\end{document}

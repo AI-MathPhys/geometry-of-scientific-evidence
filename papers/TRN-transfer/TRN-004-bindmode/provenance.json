@@ -1,0 +1,101 @@
+{
+  "programme": "The Geometry of Scientific Evidence",
+  "manuscript": {
+    "id": "GSE-TRN-004",
+    "title": "BindMode: Dual-Space Asymmetric Binding-Mode Transport Across General Protein and Immune Interfaces",
+    "version": null,
+    "authors": [
+      "Aurelien Pelissier",
+      "Akshay Nuthanapati",
+      "María Rodríguez Martínez"
+    ],
+    "venue_candidate": null,
+    "status": "manuscript"
+  },
+  "question": "When a model moves to a new population, how much of the change in its performance comes from a change in what can be observed?",
+  "inputs": [
+    {
+      "role": "proposal",
+      "path": "programme/Foundations.md",
+      "sha256": "224c86d6173ca129dd78d2a8ca534260ccee062da9763290daece72b18cef3ae"
+    },
+    {
+      "role": "related_work",
+      "repo": "AI-SysBio/BindMode",
+      "commit": "b484ae0b4ff85a7f05957f8c6602c13c8f39a48e",
+      "path": "README.md"
+    },
+    {
+      "role": "original_document",
+      "repo": "AI-SysBio/BindMode",
+      "commit": "b484ae0b4ff85a7f05957f8c6602c13c8f39a48e",
+      "path": "manuscript/BindMode_manuscript.pdf",
+      "blob": "8aa8df608676cece7256658c8fa98349599aea76",
+      "source_sha256": "1b87427884ec4c797feb622a6bd8490f6260a76bcdeb98d0f80a7cc5cf2fbf54",
+      "local_path": "paper/main.pdf",
+      "sha256": "1b87427884ec4c797feb622a6bd8490f6260a76bcdeb98d0f80a7cc5cf2fbf54"
+    }
+  ],
+  "orchestrator": {
+    "repository": "https://github.com/AI-MathPhys/paper-writer-orchestrator",
+    "profile": "machine-learning",
+    "commit": null,
+    "mode": null,
+    "cycle": null,
+    "verdict": null
+  },
+  "models": [],
+  "contributions": [],
+  "publication": {
+    "ai_use": null,
+    "code_url": "https://github.com/AI-SysBio/BindMode",
+    "prior_reference": null
+  },
+  "review": {
+    "automated": {
+      "report": null,
+      "responses": null,
+      "model_overlap": null,
+      "open_issues": []
+    },
+    "human": {
+      "required": true,
+      "status": "pending",
+      "reviewer": null,
+      "capacity": null,
+      "date": null,
+      "scope": "Next programme revision only. Earlier publications and bylines remain as recorded at the source.",
+      "source_commit": null,
+      "pdf_sha256": null,
+      "record": "review/human.md"
+    }
+  },
+  "verification": {
+    "record": null,
+    "lean": {
+      "status": "undetermined",
+      "toolchain": null,
+      "coverage": []
+    }
+  },
+  "release": {
+    "version": null,
+    "url": null,
+    "report_url": null,
+    "archive_url": null,
+    "sha256": {}
+  },
+  "latex": {
+    "entry": "paper/tex/main.tex",
+    "source": {
+      "repo": "Aurelien-Pelissier/abmod-latex",
+      "commit": "13841de77a297ab974221b73586756950e408de6",
+      "path": "main.tex"
+    },
+    "bibliography": "BibTeX",
+    "import_notes": [
+      "The archived PDF matches main.pdf at the pinned LaTeX revision byte for byte.",
+      "The editable project includes the five original figures, bibliography and style file. Text files use LF with trailing whitespace removed."
+    ]
+  }
+}

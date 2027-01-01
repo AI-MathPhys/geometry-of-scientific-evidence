@@ -2,7 +2,7 @@
 
 [Programme](../README.md) · [Foundations](../programme/Foundations.md) · [Shared tests](../programme/Evaluation.md) · [Sources](../companions/) · [Registry](../registry.json)
 
-**30 papers and proposals in six series** · 16 have a manuscript PDF and 14 are proposals. Open an ID for the research question, history and sources. Select PDF to read a paper or LaTeX to open its editable source. See [how to compile a paper](../tools/README.md#editing-a-manuscript).
+**31 papers and proposals in six series** · 17 have a manuscript PDF and 14 are proposals. Open an ID for the research question, history and sources. Select PDF to read a paper or LaTeX to open its editable source. See [how to compile a paper](../tools/README.md#editing-a-manuscript).
 
 **Authorship and target journals** · Open an ID for the full byline and the reason for the journal choice. **AI planned** is a tentative drafting plan. A name followed by **(proposal)** credits the original proposal only. Journals are prospective. See the [publication guide](../PUBLICATION_GUIDE.md#authorship-and-target-journals) for how to read these labels.
 
@@ -10,7 +10,7 @@
 
 Each work keeps one ID across versions and research areas, including work released before the programme began. IDs follow catalogue order. Cite each work under its original authorship and publication date. Earlier drafts stay with the current paper.
 
-[FND (2)](FND-foundations/) · [OBS (7)](OBS-measurement/) · [COH (6)](COH-consistency/) · [IDN (6)](IDN-identifiability/) · [BED (6)](BED-experimental-design/) · [TRN (3)](TRN-transfer/)
+[FND (2)](FND-foundations/) · [OBS (7)](OBS-measurement/) · [COH (6)](COH-consistency/) · [IDN (6)](IDN-identifiability/) · [BED (6)](BED-experimental-design/) · [TRN (4)](TRN-transfer/)
 
 ## [FND · Operational foundations of scientific evidence](FND-foundations/)
 
@@ -30,6 +30,8 @@ Each work keeps one ID across versions and research areas, including work releas
 | [GSE-OBS-006](OBS-measurement/OBS-006-calibrated-logica/) | **Calibrated-LogiCA** · Calibration-Preserving Logit-Space Contrastive Alignment under Long-Tailed Imbalance and Positive-Unlabeled Mismatches | [Proposal](OBS-measurement/OBS-006-calibrated-logica/paper/proposal.md) | Research proposal | Aurélien Pélissier (proposal) | Unverified | [TMLR](https://www.jmlr.org/tmlr/) |
 | [GSE-OBS-001](OBS-measurement/OBS-001-reference-data/) | How Much Reference Data Makes an Aligned Score Portable? | [Plan](OBS-measurement/OBS-001-reference-data/) | Proposal | AI planned | Unverified | [JRSS B](https://academic.oup.com/jrsssb/pages/about) |
 | [GSE-OBS-002](OBS-measurement/OBS-002-graph-context/) | When Is Graph Context Worth Acquiring? | [Plan](OBS-measurement/OBS-002-graph-context/) | Proposal | AI planned | Unverified | [TMLR](https://www.jmlr.org/tmlr/) |
+
+Also in this series · [GSE-TRN-004 · BindMode](TRN-transfer/TRN-004-bindmode/)
 
 ## [COH · Geometry and consistency of conditional predictions](COH-consistency/)
 
@@ -74,6 +76,7 @@ Also in this series · [GSE-IDN-007 · ClockCert](IDN-identifiability/IDN-007-cl
 | --- | --- | --- | --- | --- | --- | --- |
 | [GSE-TRN-002](TRN-transfer/TRN-002-phenotype-logica/) | Phenotype-LogiCA: Spatially Grounded Counterfactual-Contrastive Conditioning for Phenotype-Selective Variant Prediction | [PDF](TRN-transfer/TRN-002-phenotype-logica/paper/main.pdf) · [LaTeX](TRN-transfer/TRN-002-phenotype-logica/paper/tex/main.tex) | Anonymous draft | Anonymous | Unverified | [Bioinformatics](https://academic.oup.com/bioinformatics/pages/About) |
 | [GSE-TRN-003](TRN-transfer/TRN-003-abrank/) | AbRank: A Benchmark for Generalizable Antibody–Antigen Binding Prediction | [PDF](TRN-transfer/TRN-003-abrank/paper/main.pdf) · [LaTeX](TRN-transfer/TRN-003-abrank/paper/tex/main.tex) | Preprint | Aurelien Pelissier et al. | [Human-verified](https://doi.org/10.5281/zenodo.25510667) | [PLOS Comput. Biol.](https://journals.plos.org/ploscompbiol/s/submission-guidelines) |
+| [GSE-TRN-004](TRN-transfer/TRN-004-bindmode/) | BindMode: Dual-Space Asymmetric Binding-Mode Transport Across General Protein and Immune Interfaces | [PDF](TRN-transfer/TRN-004-bindmode/paper/main.pdf) · [LaTeX](TRN-transfer/TRN-004-bindmode/paper/tex/main.tex) | Manuscript | Aurelien Pelissier et al. | Unverified | [Bioinformatics](https://academic.oup.com/bioinformatics/pages/About) |
 | [GSE-TRN-001](TRN-transfer/TRN-001-ranking-transfer/) | When Can an Old Ranking Answer a New Question? | [Plan](TRN-transfer/TRN-001-ranking-transfer/) | Proposal | AI planned | Unverified | [JRSS B](https://academic.oup.com/jrsssb/pages/about) |
 
 Also in this series · [BED-005 · Remember What Matters](BED-experimental-design/BED-005-cert-memory/) · [BED-006 · Objective Discovery](BED-experimental-design/BED-006-objective-discovery/)

@@ -12,7 +12,7 @@ The programme asks what must survive when observations become a model and a mode
 
 ## Research programme
 
-[All 30 papers and proposals](papers/) · 16 manuscripts with [editable LaTeX projects](tools/README.md#editing-a-manuscript) and PDFs, plus 14 proposals. Each work has one permanent ID, including earlier publications.
+[All 31 papers and proposals](papers/) · 17 manuscripts with [editable LaTeX projects](tools/README.md#editing-a-manuscript) and PDFs, plus 14 proposals. Each work has one permanent ID, including earlier publications.
 
 | Series | Research area | Existing foundations |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ The programme asks what must survive when observations become a model and a mode
 | [**COH**](papers/COH-consistency/) | Geometry and consistency of conditional predictions | [GSE-COH-004](papers/COH-consistency/COH-004-hodge-mlm/) · Hodge-MLM<br>[GSE-COH-005](papers/COH-consistency/COH-005-logica-indel/) · LogiCA-Indel<br>[GSE-COH-006](papers/COH-consistency/COH-006-diff-logica/) · Diff-LogiCA |
 | [**IDN**](papers/IDN-identifiability/) | Identifiability, mechanisms and interventions | [GSE-IDN-003](papers/IDN-identifiability/IDN-003-causal-tin/) · Causal-TIN<br>[GSE-IDN-004](papers/IDN-identifiability/IDN-004-memdyn/) · MemDyn<br>[GSE-IDN-006](papers/IDN-identifiability/IDN-006-differentiable-renewal-networks/) · Differentiable Renewal Networks<br>[GSE-IDN-007](papers/IDN-identifiability/IDN-007-clockcert/) · ClockCert |
 | [**BED**](papers/BED-experimental-design/) | Experimental design and decision certification | [BED-001](papers/BED-experimental-design/BED-001-dag-cert/) · DAG-Cert<br>[BED-002](papers/BED-experimental-design/BED-002-bayesian-calibration/) · Question reuse under selective measurement<br>[BED-003](papers/BED-experimental-design/BED-003-discovery-cert/) · Discovery-Cert<br>[BED-004](papers/BED-experimental-design/BED-004-policy-cert/) · Policy-Cert<br>[BED-005](papers/BED-experimental-design/BED-005-cert-memory/) · Remember What Matters<br>[BED-006](papers/BED-experimental-design/BED-006-objective-discovery/) · Objective Discovery |
-| [**TRN**](papers/TRN-transfer/) | Evidence transfer, memory and scientific discovery | [GSE-TRN-002](papers/TRN-transfer/TRN-002-phenotype-logica/) · Phenotype-LogiCA<br>[GSE-TRN-003](papers/TRN-transfer/TRN-003-abrank/) · AbRank<br>[BED-005](papers/BED-experimental-design/BED-005-cert-memory/) · Remember What Matters<br>[BED-006](papers/BED-experimental-design/BED-006-objective-discovery/) · Objective Discovery |
+| [**TRN**](papers/TRN-transfer/) | Evidence transfer, memory and scientific discovery | [GSE-TRN-002](papers/TRN-transfer/TRN-002-phenotype-logica/) · Phenotype-LogiCA<br>[GSE-TRN-003](papers/TRN-transfer/TRN-003-abrank/) · AbRank<br>[GSE-TRN-004](papers/TRN-transfer/TRN-004-bindmode/) · BindMode<br>[BED-005](papers/BED-experimental-design/BED-005-cert-memory/) · Remember What Matters<br>[BED-006](papers/BED-experimental-design/BED-006-objective-discovery/) · Objective Discovery |
 
 ![For a low reading price, three internally consistent models with matching marginal rates recommend following the light, skipping it or reversing it. Above 20 points, all recommend skipping.](assets/price-of-evidence.svg)
 
@@ -65,11 +65,11 @@ In [From Grand Tensor Theory to Scientific Evidence](papers/FND-foundations/FND-
 
 **When do forecasts hide mechanisms?** [Causal-TIN](papers/IDN-identifiability/IDN-003-causal-tin/) separates predictive dependence from intervention response. [MemDyn](papers/IDN-identifiability/IDN-004-memdyn/) studies how memory and interaction strength can lead to similar observations. [Differentiable Renewal Networks](papers/IDN-identifiability/IDN-006-differentiable-renewal-networks/) distinguishes preserving a trajectory from preserving its parameter sensitivity. [The observation-time study](papers/IDN-identifiability/IDN-002-observation-times/) asks which of those distinctions a decision requires.
 
-**What is worth measuring again?** [Phenotype-LogiCA](papers/TRN-transfer/TRN-002-phenotype-logica/) and [AbRank](papers/TRN-transfer/TRN-003-abrank/) motivate tests across changed objectives and measurement formats. [GSE-TRN-001](papers/TRN-transfer/TRN-001-ranking-transfer/) investigates what the old ranking still determines. [BED-005](papers/BED-experimental-design/BED-005-cert-memory/) asks how much later verification a stored record saves. [BED-006](papers/BED-experimental-design/BED-006-objective-discovery/) asks which new question repays its cost.
+**What is worth measuring again?** [Phenotype-LogiCA](papers/TRN-transfer/TRN-002-phenotype-logica/) and [AbRank](papers/TRN-transfer/TRN-003-abrank/) motivate tests across changed objectives and measurement formats. [BindMode](papers/TRN-transfer/TRN-004-bindmode/) asks what carries over when both the population and the available measurements change. [GSE-TRN-001](papers/TRN-transfer/TRN-001-ranking-transfer/) investigates what the old ranking still determines. [BED-005](papers/BED-experimental-design/BED-005-cert-memory/) asks how much later verification a stored record saves. [BED-006](papers/BED-experimental-design/BED-006-objective-discovery/) asks which new question repays its cost.
 
 ## Human-verified preprints
 
-The programme maintainer designates the six linked preprints as **Human-verified**. The label applies to the deposit shown here. All other [catalogue entries](papers/) are **Unverified**. Review of a later draft is recorded separately. The [catalogue](papers/) lists authorship and prospective journals for all 30 studies. Open a paper ID for the full byline and journal rationale.
+The programme maintainer designates the six linked preprints as **Human-verified**. The label applies to the deposit shown here. All other [catalogue entries](papers/) are **Unverified**. Review of a later draft is recorded separately. The [catalogue](papers/) lists authorship and prospective journals for all 31 studies. Open a paper ID for the full byline and journal rationale.
 
 | Paper ID | Work | Preprint | Authorship | Verification | Target journal |
 | --- | --- | --- | --- | --- | --- |

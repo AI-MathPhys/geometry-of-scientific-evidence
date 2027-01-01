@@ -124,6 +124,14 @@ The archived benchmark distinguishes fixed-budget selection and transfer across 
 
 [GSE-TRN-001](../papers/TRN-transfer/TRN-001-ranking-transfer/)
 
+### BindMode
+
+[GSE-TRN-004](../papers/TRN-transfer/TRN-004-bindmode/) · [PDF](../papers/TRN-transfer/TRN-004-bindmode/paper/main.pdf) · [AI-SysBio/BindMode](https://github.com/AI-SysBio/BindMode) · Private · [Source b484ae0](https://github.com/AI-SysBio/BindMode/tree/b484ae0b4ff85a7f05957f8c6602c13c8f39a48e) · [Manuscript](https://github.com/AI-SysBio/BindMode/blob/b484ae0b4ff85a7f05957f8c6602c13c8f39a48e/manuscript/BindMode_manuscript.pdf) · [LaTeX 13841de](https://github.com/Aurelien-Pelissier/abmod-latex/tree/13841de77a297ab974221b73586756950e408de6)
+
+The study connects evidence transfer across populations to the availability of structural measurements. The source and LaTeX repositories contain the same manuscript PDF.
+
+[GSE-OBS-002](../papers/OBS-measurement/OBS-002-graph-context/) · [GSE-TRN-001](../papers/TRN-transfer/TRN-001-ranking-transfer/)
+
 ### Thermal chamber
 
 [AI-MathPhys/thermal-chamber-bench](https://github.com/AI-MathPhys/thermal-chamber-bench) · Private · [Source 23105c7](https://github.com/AI-MathPhys/thermal-chamber-bench/tree/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7)
