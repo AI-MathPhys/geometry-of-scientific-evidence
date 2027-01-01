@@ -1,0 +1,337 @@
+\documentclass{article}
+\usepackage{iclr2027_conference,times}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,citecolor=blue!60!black,linkcolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\iclrfinalcopy
+\lhead{Preprint}
+
+\renewcommand{\topfraction}{0.90}
+\renewcommand{\bottomfraction}{0.85}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.82}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+
+\setlength{\textfloatsep}{6.0pt plus 1.5pt minus 1.5pt}
+\setlength{\floatsep}{5.0pt plus 1.5pt minus 1.5pt}
+\setlength{\intextsep}{6.0pt plus 1.5pt minus 1.5pt}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\KL}{D_{\mathrm{KL}}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\risk}{\mathcal{R}_{\pi}}
+\newcommand{\Id}{\mathrm{Id}}
+
+% Uniform table typography macro: every table is typeset at \small and scaled by an
+% identical factor (0.91) via \resizebox so that font size is strictly uniform across
+% narrow and wide tables alike; any table exceeding \textwidth fails compilation loudly.
+\newsavebox{\clocktabbox}
+\newlength{\clocktabtargetw}
+\newcommand{\clockcerttable}[1]{%
+  \begingroup
+  \sbox{\clocktabbox}{%
+    \small
+    \setlength{\tabcolsep}{4.6pt}%
+    \renewcommand{\arraystretch}{1.08}%
+    #1%
+  }%
+  \setlength{\clocktabtargetw}{0.91\wd\clocktabbox}%
+  \ifdim\clocktabtargetw>\textwidth
+    \PackageError{clockcert}{Table wider than textwidth; remove or split columns}{}%
+  \fi
+  \resizebox{\clocktabtargetw}{!}{\usebox{\clocktabbox}}%
+  \endgroup
+}
+
+\title{ClockCert: Anytime-Valid Certification and Non-Markovian\\Bridge Design for Discrete Diffusion}
+
+\author{Aur\'elien P\'elissier \\
+\texttt{aurelien.pelissier.38@gmail.com} \\
+\texttt{https://github.com/Aurelien-Pelissier/clock-cert}
+}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Non-Markovian discrete diffusion models expose random site clocks and event histories to sharpen denoising, yet two foundational questions remain unresolved: when do non-Markovian schedules genuinely improve clean generation over retimed Markov chains across $q$-ary replacement and absorbing-mask channels, and how can clean distributional gains be certified directly from corrupted holdouts without intractable global normalizers? We introduce \textbf{ClockCert}, a unified spectral theory and certification framework for discrete diffusion. First, across binary flips, $q$-ary Potts replacement, and absorbing masks, one clock eigenvalue governs minimax unbiased moment risk, Hellinger testing limits, and terminal mixing. Second, we prove a universal $q$-ary and absorbing-mask generation dichotomy: i.i.d.\ site clocks collapse to leading order onto retimed Markov schedules obeying a $1/K$ pair-collision floor, whereas clean-data-free $q$-ary temporal bridge dynamic programming ($b_j^\star$) and strided anti-colliding schedules strictly cut clean error without retraining frozen neural denoisers, achieving over $4\times$ step reduction on real English text Transformers despite higher path NELBO. Third, pairing betting supermartingales with ferromagnetic bounds, separator-pinned frustrated patches, and basis-invariant spectral Maximum Mean Discrepancy streams certifies lattices, $\mathsf{\#P}$-hard digit graphs, and neural samplers with zero wrong calls.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Discrete diffusion models learn generative distributions by inverting a forward corruption process whose schedule balances informative intermediate supervision against fast mixing to a tractable terminal prior \citep{ho2020,austin2021,campbell2022}. Recent approaches introduce non-Markovian waiting times, absorbing masks, and site-specific random clocks whose event records condition the reverse denoiser \citep{chen2024,sahoo2024,zhang2025,yang2026,wang2026}. Yet non-Markovian discrete diffusion presents a fundamental paradox: conditioning denoisers on auxiliary counts lowers per-step reconstruction loss, while trajectory variational bounds (NELBO) can favor memoryless transitions even when non-Markovian bridges produce sharper multi-site samples. Whenever clean holdouts are scarce or observations arrive through a noisy sensor channel, selecting among normalized graphical models or neural inference schedules requires an exact statistical guarantee on clean distributional fidelity without global partition evaluation.
+
+\paragraph{Prior work on non-Markovian diffusion, noisy evaluation, and partition bounds.}
+In continuous diffusion, non-Markovian bridges such as DDIM and dynamic-programming step solvers accelerate sampling by varying adjacent-step correlations at fixed single-time marginals \citep{song2021ddim,watson2022}. In discrete spaces, recent work studies concrete score matching, density ratios, masked language diffusion, confidence-sorted parallel unmasking, and factorized reverse-head bounds \citep{meng2022,chang2022,lou2024,sahoo2024,hayakawa2025,lavenant2025}, leaving open which non-Markovian mechanisms escape memoryless baselines across $q$-ary Potts and absorbing-mask channels. Independently, known-channel denoising \citep{weissman2005}, noisy-label learning \citep{natarajan2013,vanrooyen2018,iacovissi2026}, blind self-supervision \citep{lehtinen2018,batson2019}, and noisy Ising recovery \citep{polyanskiy2017,goel2019} establish statistical baselines without certifying normalized model rankings. Graphical models are typically fitted via pseudolikelihood or interaction screening \citep{besag1975,ravikumar2010,lokhov2018}, whereas ranking normalized KL requires log-partition differences: Kac--Ward determinants require planar zero-field graphs \citep{kac1952,cimasoni2010}, external fields and crossing diagonals are $\mathsf{\#P}$-complete \citep{barahona1982}, and approximate Mean-Field or Loopy Belief Propagation free energies \citep{yedidia2005} provide no formal enclosure. Local ferromagnetic and variational bounds \citep{griffiths1967,kelly1968,leisink2003,wainwright2005} have remained separate from anytime-valid inference \citep{maurer2009,howard2021,ramdas2023,waudby2024}.
+
+\paragraph{Unifying non-Markovian bridge design with anytime-valid noisy certification.}
+Addressing both generation and validation requires resolving three coupled obstacles. First, forward mixing toward a factorized prior simultaneously erases validation Fisher information across replacement and masking channels. Second, separating which non-Markovian structures escape memoryless generation reveals training-free upgrades whose gains are invisible to single-time denoising loss and penalized by path NELBO. Third, certifying graphical refinements and black-box neural samplers from corrupted holdouts requires anytime-valid tests paired with sign-free local normalizer brackets and vocabulary-invariant moment contrasts.
+
+We resolve all three challenges in \textbf{ClockCert} (Figure~\ref{fig:overview}):
+\begin{itemize}[leftmargin=1.5em,itemsep=1pt,topsep=1.5pt]
+    \item \textbf{Unified $q$-ary and absorbing-mask spectral duality:} Theorem~\ref{thm:spectrum} and Corollary~\ref{cor:testing} prove that one eigenvalue $K_h$ governs minimax risk and $\chi^2$ prior mixing across binary, Potts, and mask clocks, explaining why counts sharpen Potts decoding yet are redundant for masks.
+    \item \textbf{Universal $q$-ary and absorbing-mask generation dichotomy:} Proposition~\ref{prop:training} and Theorem~\ref{thm:nonmarkov} prove that i.i.d.\ clocks collapse to leading order onto retimed Markov schedules with a $1/K$ pair floor across all $q \ge 2$, derive an exact clean-data-free $q$-ary bridge DP ($b_j^\star(\hat{e})$), prove temporal rigidity of monotone absorbing masks without remasking, and show stride-$c$ anti-colliding unmasking eliminates all distance-$< c$ collisions at fixed NFE.
+    \item \textbf{Anytime-valid GKS, separator-pinned frustrated patches, and neural racing:} Theorems~\ref{thm:anytime}--\ref{thm:transfer} and Corollary~\ref{cor:budget} pair $\delta/(M-1)$ betting races with GKS enclosures, sign-free \texttt{CoupledPatch} brackets on frustrated non-planar graphs, and basis-invariant operator-norm Spectral-MMD streams for black-box neural samplers.
+    \item \textbf{Zero-error certification across lattices, digits, $\mathsf{\#P}$-hard spin glasses, and $27$-ary text Transformers:} Across $768$ torus fits, $1{,}728$ disordered grids, $80$ non-planar digit upgrades (outperforming Hoeffding-stitching, Mean-Field, and Loopy BP), $4{,}096$-spin lattices, ConvNet digit models, and bidirectional Transformers on $20$ Newsgroups English text ($q=27$), ClockCert makes zero wrong calls while delivering over $4\times$ training-free NFE speedups.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_clockcert_overview.pdf}
+\caption{\textbf{ClockCert unifies clock-channel spectral theory with anytime-valid local and neural certification.} \textbf{(a)} Site clocks corrupt $Z \sim P$; eigenvalue $K_h$ governs minimax moment risk $(n K_h)^{-1}$ and $\chi^2$ prior divergence. \textbf{(b)} Betting sequences $[\ell_n, u_n]$ test decoded contrasts against nested local normalizer brackets $[\tau_-, \tau_+]$ or spectral-MMD contrasts.}
+\label{fig:overview}
+\end{figure}
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Benchmark Suites, Corruption Protocols, and Quality Control}
+\label{sec:data_qc}
+
+Every benchmark strictly separates training, offline calibration, and held-out noisy validation, with SHA-256 verification across all $34$ result archives and configuration manifests.
+
+\paragraph{Clock schedules, $q$-ary channels, and exact oracle suites.}
+Each site $i \in \{1,\dots,d\}$ runs an exogenous clock from age zero over $64$ ticks with per-event survival $r = 3/4$. The renewal clock uses age hazards $(1/4, 2/3, 1)$, while its matched Markov control matches $M(t) = \E[r^{N_t}]$ within $10^{-14}$ over $t_j \in \{0,1,\dots,13,15,18,64\}$. Exact $64$-state $4$-ary enumeration, $16$-state binary retiming grids ($d \in \{2,3,4\}$), $q^2$-state Potts pair DP oracles ($q \in \{2,3,4,6,12,27\}$), frustrated triangles, and $256$ multi-step chains verify all spectral, retiming, bridge DP, covariance, and path-KL identities to machine precision. A two-tick suite ($r=1/2, p=3/4, q \in \{1/4, 7/8\}$) pairs $4{,}096$ two-spin datasets, while $4\times 4$ tori ($65{,}536$ states enumerated for evaluation only) test interval design ($64$ datasets, $512$ fits), sequential validation ($768$ pairs up to $16{,}384$ rows), $40{,}000$ exact-tie trials, and $4{,}096$ posterior-transfer settings.
+
+\paragraph{Lattices, handwritten digits, $\mathsf{\#P}$-hard graphs, baselines, and $20$ Newsgroups text Transformers.}
+Open ferromagnetic grids ($15^2, 31^2, 63^2$) at weak ($\beta_0 \approx 0.203$) and strong ($\beta_0 \approx 0.424$) asymmetric couplings test $1{,}728$ nested fits and $18$ held-out dynamic-programming routing grids ($864$ fits). UCI Handwritten Digits ($1{,}797$ $8\times 8$ images, classes $0$--$9$; \citealp{alpaydin1998}) are evaluated binarized ($\ge 8$) and $4$-ary ($\{0,1,2,3\}^{64}$) under stratified $60$/remaining splits per class: (i) $25$ pooled and $80$ class-conditional King's-graph ($8$-neighbor) upgrades ($n=1{,}024$ noisy rows), benchmarked against Hoeffding-stitching \citep{howard2021}, Empirical-Bernstein \citep{maurer2009}, Mean-Field, and Loopy BP \citep{yedidia2005}, scaled to $64^2$ ($4{,}096$-spin) sheets and $63^2$ $\pm J$ spin glasses; (ii) $120$ ConvNet/MLP multi-step samplers ($n=2{,}048$ noisy rows); and (iii) $12$ splits ($600$ train / $1{,}197$ test) plus surrogate-$e$ and $\mathrm{NFE} \in \{2,4,5,8,16\}$ ablations on one frozen convolutional denoiser ($n=3{,}072$ noisy rows). For discrete sequences, we extract $L = 32$ character windows ($q = 27$: \texttt{a}--\texttt{z} plus space; $10{,}000$ train / $5{,}000$ test windows, official document split) from $20$ Newsgroups (\texttt{sci.space}, \texttt{sci.med}; \citealp{lang1995}), training $3$-layer bidirectional Transformers ($d_{\mathrm{model}}=128$, $4$ heads, $3$ seeds/channel) on single-time corrupted text and certifying absorbing-mask ($\mathrm{NFE} \in \{4,8,16\}$) and $27$-ary Potts ($\mathrm{NFE}=5$) bridges from $n=4{,}096$ corrupted test windows. Outward IEEE-754 transfers match $50$-digit arithmetic within $10^{-10}\,\mathrm{nats}$.
+
+\subsection{Unified Clock Spectral Duality Across Flip, Potts, and Mask Channels}
+\label{sec:spectrum}
+
+Let clean discrete states $Z \sim P$ lie in $\{0, \dots, q-1\}^d$ ($q \ge 2$) with uniform reference $\mu_q^{\otimes d}$, and fix an orthonormal basis $\{\phi_0 \equiv 1, \phi_1, \dots, \phi_{q-1}\}$ of $L^2(\mu_q)$ (Walsh characters $|\phi_u| \equiv 1$ for $q \in \{2, 4\}$, normalized Helmert contrasts for general $q$). Each non-zero multi-index $\alpha \in \{0,\dots,q-1\}^d$ of order $h = |\mathrm{supp}(\alpha)| \ge 1$ defines character $\psi_\alpha(z) = \prod_{i : \alpha_i > 0} \phi_{\alpha_i}(z_i)$ and moment $\mu_\alpha = \E_P[\psi_\alpha(Z)]$. Drawing shared interval $J=j$ ($\nu_j$) and independent site counts $N_i$ gives survival $c_i = r^{N_i}$ under $q$-ary Potts replacement ($\Prb(X_i = x \mid Z_i = z, N_i) = c_i \mathbf{1}\{x=z\} + (1-c_i)/q$) or absorbing masking ($X_i = Z_i$ w.p.\ $c_i$, else $\mathsf{M}$). Setting $g_\alpha(O) = \prod_{i : \alpha_i > 0} W_{i,\alpha_i}(O)$ with
+\begin{equation}
+\label{eq:validation_spectrum}
+\bigl(W_{i,u},\, a_j\bigr) =
+\begin{cases}
+\bigl(c_i \phi_u(X_i),\ \E[c_i^2 \mid J=j]\bigr), & \text{Potts, counts observed}, \\
+\bigl(M_j \phi_u(X_i),\ M_j^2\bigr),\ M_j = \E[c_i \mid J=j], & \text{Potts, counts hidden}, \\
+\bigl(\mathbf{1}\{X_i \ne \mathsf{M}\}\,\phi_u(X_i),\ M_j\bigr), & \text{absorbing mask (counts or hidden)},
+\end{cases}
+\end{equation}
+and eigenvalue $K_h = \sum_j \nu_j a_j^h$, Theorem~\ref{thm:spectrum} unifies unbiased risk and prior mixing (Appendix~\ref{app:proofs_spectrum}).
+
+\begin{theorem}[Unified $q$-ary and absorbing-mask spectral duality]
+\label{thm:spectrum}
+Assume $K_h > 0$ for $h = |\mathrm{supp}(\alpha)| \ge 1$. Across $n$ independent rows, $\widehat{\mu}_\alpha = n^{-1}\sum_{\ell=1}^{n} g_\alpha(O_\ell) / K_h$ is uniformly unbiased for $\mu_\alpha$ under every clean law $P$ on $\{0,\dots,q-1\}^d$, attains minimax unbiased risk $\inf_{\widehat{\mu}} \sup_P \E_P[(\widehat{\mu} - \mu_\alpha)^2] \ge (n K_h)^{-1}$ (exact at $\mu_q^{\otimes d}$ and global upper bound $(n K_h)^{-1}$ whenever $\|\psi_\alpha\|_\infty = 1$), and satisfies
+\begin{equation}
+\label{eq:prior_chi2}
+\chi^2\!\bigl(P^O \,\|\, Q_{\mathrm{noise}}\bigr) = \sum_{\alpha \ne 0} K_{|\mathrm{supp}(\alpha)|}\,\mu_\alpha^2.
+\end{equation}
+Under matched survival $M_j \in (0, 1)$, $K_h^{\mathrm{mask}} > K_h^{\mathrm{Potts,cnt}} \ge K_h^{\mathrm{Potts,hid}}$: counts $N_i$ strictly reduce nondegenerate Potts variance by Jensen's inequality, whereas $K_h^{\mathrm{mask}}$ is invariant to $N_i$ since $\mathbf{1}\{X_i \ne \mathsf{M}\}$ is sufficient for $Z_i$.
+\end{theorem}
+
+\begin{corollary}[Mixing--identifiability obstruction]
+\label{cor:testing}
+For clean alternatives $P_{\pm} = (1 \pm \epsilon\,\psi_\alpha)\mu_q^{\otimes d}$ ($0 < \epsilon < 1$, $\|\psi_\alpha\|_\infty = 1$, $|\mathrm{supp}(\alpha)|=h$), let $\rho = \E_{Q_{\mathrm{noise}}}\bigl[\sqrt{1 - \epsilon^2 g_\alpha(O)^2}\bigr] \ge 1 - \epsilon^2 K_h / (1 + \sqrt{1 - \epsilon^2})$. Every $n$-row selector incurs Bayes error at least $\tfrac{1}{2}\bigl(1 - \sqrt{1 - \rho^{2n}}\bigr)$, whereas $\operatorname{sign}\bigl(\sum_{\ell=1}^n g_\alpha(O_\ell)\bigr)$ achieves error at most $\exp\!\bigl(-n\epsilon^2 K_h / [2(1 + 2\epsilon/3)]\bigr)$, fixing sample complexity at $\Theta\bigl((\epsilon^2 K_h)^{-1}\bigr)$.
+\end{corollary}
+
+\subsection{Anytime-Valid Local and Black-Box Neural Certification}
+\label{sec:certificate}
+
+For normalized exponential-family candidates $q_\theta(z) = \exp\{\theta^\top T(z) - A(\theta)\}$ with $v = \theta_1 - \theta_0$, $b = v^\top \E_P[T(Z)]$, and $\tau = A(\theta_1) - A(\theta_0)$, Bregman cancellation \citep{banerjee2005} yields $\Delta = \KL(P \| Q_0) - \KL(P \| Q_1) = b - \tau$. Multilinearity of $Y(O) = \sum_\alpha v_\alpha g_\alpha(O)/K_{|\alpha|}$ attains its exact range $[L, U]$ on $[-1, 1]^{|V(v)|}$ at binary corners via Bauer's principle. Rescaling $Y(O_\ell)$ to $V_\ell \in [0, 1]$, mixture betting supermartingales $E_n^+(s) = \sum_{f \in \mathcal{F}} w_f \prod_{\ell=1}^n (1 - f + f V_\ell / s)$ and $E_n^-(s) = \sum_{f \in \mathcal{F}} w_f \prod_{\ell=1}^n (1 - f + f (1 - V_\ell)/(1 - s))$ \citep{waudby2024} form anytime confidence sequences $[\ell_n, u_n]$ and multi-candidate races (Appendix~\ref{app:proofs_anytime}).
+
+\begin{theorem}[Anytime-valid adaptive certification and $M$-candidate racing]
+\label{thm:anytime}
+If $\Prb(b \in [\ell_n, u_n] \ \forall n \ge 1) \ge 1 - \delta$ and at any data-dependent look $n$ we pick a valid bracket $[\tau_-^{(n)}, \tau_+^{(n)}] \ni \tau$, declaring $Q_1 \succ Q_0$ when $\ell_n > \tau_+^{(n)}$ or $Q_0 \succ Q_1$ when $u_n < \tau_-^{(n)}$ incurs false-declaration probability at most $\delta$. Across $M \ge 2$ candidates with optimal arm $a^\star \in \arg\min_a \mathcal{D}(P, Q_a)$, eliminating arm $b$ whenever some active arm $a$ crosses one-sided betting threshold $(M - 1)/\delta$ against $[\tau_-^{(b,a)}, \tau_+^{(b,a)}]$ retains $a^\star$ in the survivor set for all $n \ge 1$ with probability at least $1 - \delta$.
+\end{theorem}
+
+On zero-field ferromagnets perturbed on a width-$s$ patch $B$ ($\|v\|_1 = D$), GKS monotonicity \citep{griffiths1967,kelly1968} encloses $\tau$ via free and wired row transfers (Appendices~\ref{app:local_proofs}--\ref{app:budget_and_spatial}).
+
+\begin{theorem}[Local GKS normalizer enclosure]
+\label{thm:patch}
+Writing $e^{v^\top T(z)} = \sum_S c_S(v)\chi_S(z)$ modulo $z_i^2 = 1$, free and wired patch expectations satisfy $e^\tau \in \bigl(\sum_S c_S(v)[m_S^{\mathrm{free}}, m_S^{\mathrm{wired}}]\bigr) \cap [e^{-D}, e^D]$, and integrating monotone ferromagnetic paths inside $B$ encloses $\tau$ in $O(s^2 2^s)$ operations independently of lattice size.
+\end{theorem}
+
+\begin{corollary}[Variance-sensitive budget and boundary obstruction]
+\label{cor:budget}
+For bond updates with KL gap $g = |b - \tau| > w = \tau_+ - \tau_-$, fixed-sample certification at level $\delta$ succeeds once $n > \max\bigl\{32 D^2 \log(2/\delta)/[K_2(g - w)^2],\, 16 D \log(2/\delta)/[3 K_2(g - w)]\bigr\}$, whereas $b \in [\tau_-, \tau_+]$ obstructs resolution at any $n$ and interior contraction $\max_{i \in B^\circ}\sum_{j \sim i}\tanh J_{ij} \le \alpha < 1$ at buffer $R$ gives $w \le 4 D \alpha^R$.
+\end{corollary}
+
+For general models with external fields $h_i \in \mathbb{R}$, frustrated couplings $J_{ij} \in \mathbb{R}$, and crossing diagonals where GKS fails and global partitions are $\mathsf{\#P}$-complete \citep{barahona1982}, let $\Psi(u) = A_B(\theta_1, u) - A_B(\theta_0, u)$ over $u \in \mathcal{U} = \prod_{i \in \partial B}[-H_i^{\mathrm{ext}}, H_i^{\mathrm{ext}}]$ ($H_i^{\mathrm{ext}} = \sum_{k \notin B}|J_{ik}|$). Positive $(W+1)$-bit frontier transfer computes $\Psi(0)$, while concavity of $\min(1, x)$ and conditioning on active support $K = V(v)$ ($\Delta_v = \max_{z_K} v^\top T(z_K) - \min_{z_K} v^\top T(z_K)$) yield a tightened sign-free bracket (Appendix~\ref{app:coupled_patch_proof}).
+
+\begin{theorem}[Separator-pinned primal--dual enclosure for frustrated MRFs]
+\label{thm:coupled}
+Conditioning $Q_0$ on $Z_{V \setminus B}$ traps $\tau \in [\min_{u \in \mathcal{U}}\Psi(u), \max_{u \in \mathcal{U}}\Psi(u)]$. Under shift $\eta \ge 0$ and field-polarized matrix $C_{ij} = \max_{x \in [L_{ij}, U_{ij}]} \tfrac{1}{2}[\tanh(x + |J_{ij}|) - \tanh(x - |J_{ij}|)]$, $F(p) = \min(1, \eta + C p)$ has a greatest fixed point $p^\star \in [0, 1]^{|B|}$ bounding disagreement without requiring $\rho(C) < 1$. Moreover, $\TV(\pi_{1,u}(Z_K), \pi_{0,u}(Z_K)) \le \tanh(\Delta_v / 4)$, and propagating single-spin flips $k \in K$ across punctured $B \setminus K$ ($r^{(k)}$) bounds $|\tau - \Psi(0)| \le \min(\mathrm{hw}_{\mathrm{primal}}, \mathrm{hw}_{\mathrm{dual}}, \mathrm{hw}_{\mathrm{sep}})$ with $\mathrm{hw}_{\mathrm{sep}} = 2\tanh(\Delta_v / 4)\sum_{i \in \partial B} H_i^{\mathrm{ext}} \min\bigl(1, \sum_{k \in K} r_i^{(k)}\bigr)$.
+\end{theorem}
+
+Theorem~\ref{thm:transfer} connects posterior reversal $\widetilde{Q}(z) = \sum_o \eta(o) Q(z \mid o)$ ($h_Q = \eta / q_O$) to black-box neural samplers $\widetilde{Q}_m$: path KL obeys $\KL(\mathbb{P} \| \widetilde{\mathbb{Q}}_m) = \KL(P \| \widetilde{Q}_m) + \E_P[\KL(C(\cdot \mid Z) \| \widetilde{\mathbb{Q}}_m(\cdot \mid Z))]$, allowing denoising loss to invert clean fidelity, whereas spectral MMD $D_w^2(P, Q) = \sum_{\alpha \in \mathcal{A}} w_\alpha(\mu_\alpha(P) - \mu_\alpha(Q))^2$ cancels $\mu_\alpha(P)^2$ identically (Appendix~\ref{app:endpoint_proofs}).
+
+\begin{theorem}[Observable posterior transfer and basis-invariant spectral-MMD cancellation]
+\label{thm:transfer}
+Under $P_O = P C$, $-\log \E_{P_O}[h_Q(O)] \le \KL(P \| \widetilde{Q}) - \KL(P \| Q) \le \E_{P_O}[-\log h_Q(O)]$. For black-box samplers $\widetilde{Q}_0, \widetilde{Q}_1$, pairing each noisy validation row $O_\ell \sim P_O$ with disjoint generator mini-batch means $\overline{\psi}_\ell^{(m)}$ and unbiased U-statistics $\widehat{U}_\ell^{(m)}$ forms i.i.d.\ contrasts $S_\ell = \sum_{\alpha \in \mathcal{A}} 2 w_\alpha (\overline{\psi}_{\ell,\alpha}^{(1)} - \overline{\psi}_{\ell,\alpha}^{(0)}) g_\alpha(O_\ell)/K_{|\alpha|} - (\widehat{U}_\ell^{(1)} - \widehat{U}_\ell^{(0)})$ with $\E[S_\ell] = D_w^2(P, \widetilde{Q}_0) - D_w^2(P, \widetilde{Q}_1)$ and zero slack ($\tau = 0$). For offline sample banks $\widehat{Q}_0, \widehat{Q}_1$ on arbitrary alphabet $q \ge 2$ with normalized site/edge weights ($1/(q-1)$ and $1/(q-1)^2$), $\|W_{\ell,i}\|_2 \le \sqrt{q-1}$ yields a vocabulary-independent operator-norm bound $|W_{\ell,i}^\top \Delta M_e W_{\ell,h}| / (q-1)^2 \le \|\Delta M_e\|_{\mathrm{op}} / (q-1)$ computable in $O(q^2 |E|)$ time.
+\end{theorem}
+
+\subsection{Non-Markovian Training Spectra, Unified \texorpdfstring{$q$}{q}-ary/Mask Dichotomy, and Bridge DP}
+\label{sec:training_and_routing}
+
+During binary bridge training on $[s, t]$ ($n = N_s, k = N_t - N_s > 0$), clean spins are revealed independently with gate probability $B(n, k) = r^n(1 - r^{2k})/(1 - r^{2(n+k)})$, separating matched-marginal clocks for interaction learning and guiding $4\times 4$ torus interval design via $16/\lambda_1 + 32/\lambda_2$ (Appendix~\ref{app:replay_proofs}).
+
+\begin{proposition}[Bridge training Fisher spectrum and matched-marginal separation]
+\label{prop:training}
+At $\mu$, distinct Walsh scores are orthogonal with eigenvalue $\lambda_h = \sum_j \pi_j \{(a_j + b_j)^h - a_j^h\}$, $a_j = \E[r^{2N_t}]$, $b_j = \E[r^{N_s}(1 - r^{2(N_t - N_s)})]$, and $m$-view variance $v_h = 1 + (\lambda_h^{-1} - 1)/m$. Under matched two-tick marginals, $\lambda_1$ ties, while refractory renewal ($q < p$) strictly raises $\lambda_h$ ($h \ge 2$) at lower query cost $\E[B]$ (reversing for $q > p$).
+\end{proposition}
+
+During $K$-step generation on clean-to-step attenuations $a_0 = 1 \ge a_1 \ge \dots \ge a_K \ge 0$, Theorem~\ref{thm:nonmarkov} unifies non-Markovian generation across arbitrary $q$-ary Potts replacement and absorbing-mask diffusion under factorized reverse heads (Appendix~\ref{app:nonmarkov_proofs}).
+
+\begin{theorem}[Unified $q$-ary Potts and absorbing-mask generation dichotomy]
+\label{thm:nonmarkov}
+Consider $K$-step factorized product-head reversal on $\{0,\dots,q-1\}^d$ ($q \ge 2$):
+\begin{enumerate}[leftmargin=1.5em,itemsep=0.5pt,topsep=1pt,label=(\roman*)]
+    \item \textbf{Universal i.i.d.\ retiming collapse and $1/K$ floor:} Under i.i.d.\ site clocks for either $q$-ary Potts (weights $v_j = (a_{j-1} - b_j a_j)\prod_{\ell < j} b_\ell$, $\tau = a_K \prod_{\ell \le K} b_\ell$) or absorbing masks ($v_j = a_{j-1} - a_j$, $\tau = a_K$), setting $w_j = \E[v_j]$ and $R_j = \bar{\tau} + \sum_{\ell > j} w_\ell$ defines a retimed Markov schedule ($a_{\star,j} = \sqrt{R_j}$ for Potts; $a_{\star,j} = R_j$ for masks) reproducing the leading clean character endpoint $\bar{\tau}^h + h\sum_{j=1}^K w_j R_j^{h-1}$ across all orders $h \ge 1$ and obeying $d_{\mathrm{pair}} = \bar{\tau}^2 + \sum_{j=1}^K w_j^2 \ge \bar{\tau}^2 + (1 - \bar{\tau})^2/K$.
+    \item \textbf{Training-free $q$-ary Potts bridge DP vs.\ absorbing-mask rigidity:} For $q$-ary Potts, adjacent overlaps $b_j \in [b_{\min}^{(q)}, 1 - a_s + a_t]$ with $b_{\min}^{(q)} = \max\bigl(0, [a_s(1 + (q-1)a_t) - (1 - a_t^2)]/(q - 1 + a_t)\bigr)$ leave every $Q(X_t \mid Z)$ invariant, allowing any frozen clean predictor $\hat{p}_i \in \Delta^{q-1}$ to run valid transitions
+    \begin{equation}
+    \label{eq:qary_bridge}
+    \Prb(X_{s,i} = k \mid X_t) = A\,\mathbf{1}\{X_{t,i} = k\} + B\,\hat{p}_{i,k} + \frac{1 - A - B}{q}, \quad A = \frac{b_j - a_s a_t}{1 - a_t^2},\ B = \frac{a_s - b_j a_t}{1 - a_t^2}.
+    \end{equation}
+    On a symmetric $q$-ary Potts pair ($e \in (-1/(q-1), 1)$), clean endpoint KL is globally minimized in $O(K)$ backward time by an exact quadratic recurrence ($b_j^\star = \operatorname{clip}(\frac{a_s a_t[D + 2e^2 a_t^2 d_t]}{a_t^2 D + d_t(1 + e^2 a_t^4)}, b_{\min}, b_{\max})$ at $q=2$, $D = 1 - e^2 a_t^4$), deployable clean-data-free using Theorem~\ref{thm:spectrum}'s unbiased plug-in $\hat{e}$. Conversely, monotone absorbing masks uniquely lock temporal coupling to $(a_s, a_t)$, leaving zero temporal non-Markovian freedom without remasking.
+    \item \textbf{Universal spatially anti-colliding clocks:} Correlating site schedules shifts edge deficits by $D_{ih} - D_{ih}^{\mathrm{ind}} = \Cov(\tau_i, \tau_h) + \sum_{j=1}^K \Cov(V_{ji}, V_{jh})$ for both Potts and absorbing masks ($D_{ih}^{\mathrm{mask}} = \Prb(U_i = U_h)$). On $1\mathrm{D}$ sequences, randomized stride-$c$ chromatic unmasking ($c \le K$) preserves uniform $1/K$ per-token marginals while driving all distance-$< c$ parallel collisions to zero ($D_{ih}^{\mathrm{mask}} = 0$ for $0 < |i - h| < c$).
+\end{enumerate}
+\end{theorem}
+
+On planar $63\times 63$ batches of $B$ updates sharing a background grid, two dynamic programs coordinate cold-start patches ($s \in \{9, 13, 17\}$) with an amortized Kac--Ward factorization ($s=63$) via clearance score $R = \max_\ell(|\bar{Y}_\ell - m| - 3\,\mathrm{SE}(\bar{Y}_\ell))/(w/2)$ and a $32$-nearest-neighbor Bellman entry planner.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Unified Clock Spectra Govern Flip, Potts, and Mask Validation}
+\label{sec:res_validation}
+
+Exhaustive enumeration verified Theorem~\ref{thm:spectrum} within $7.1 \times 10^{-15}$ on binary chains and $6.7 \times 10^{-16}$ across $64$-state $4$-ary Potts and absorbing-mask channels, while confirming on $4$-ary real digits at tick $4$ that counts sharpen Potts decoding ($K_2$: $0.1342 \to 0.1428$) whereas mask $K_2 = 0.3664$ is count-invariant. Across $4{,}096$ two-point trials at $n = 128$ rows (Figure~\ref{fig:validation}a; Appendix Table~\ref{tab:app_identifiability}), multi-interval validation ($K_2^{\mathrm{cnt}} \approx 0.11$) achieves $5.98\%$ Markov and $6.52\%$ renewal error, tick $8$ degrades to $26.42\%$ and $28.69\%$, and terminal tick-$64$ mixing ($\chi^2 \le 5.3 \times 10^{-16}$) forces every selector above $49.99998\%$ error ($> 10^{15}$ rows needed for $90\%$ accuracy).
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_spectrum_and_validation.pdf}
+\caption{\textbf{Validation eigenvalues control horizon identifiability, finite-replay rankings, and sequential certification.} \textbf{(a)} Selection error ($\pm 1.96\,\mathrm{SE}$, $4{,}096$ trials, $n=128$ count rows) and Corollary~\ref{cor:testing} lower bounds across observation schedules. \textbf{(b)} Predicted versus measured ($95\%$ CIs, $768$ torus fits) full-minus-projected clean KL gap. \textbf{(c)} Cumulative sequential certifications ($0$ wrong calls).}
+\label{fig:validation}
+\end{figure}
+
+\begin{table}[tb]
+\centering
+\caption{\textbf{Finite-replay KL crossover and sequential validation across $768$ periodic $4\times 4$ Ising fits.} Forward KL (nats; $\Delta = \KL(P\|Q_{\mathrm{full}}) - \KL(P\|Q_{\mathrm{proj}}) < 0$ favors the $48$-parameter model), $1{,}024$-row count-decoded interpolation KL, and sequential certifications up to $16{,}384$ rows ($0$ wrong calls).}
+\label{tab:validation_crossover}
+\vspace{2pt}
+\clockcerttable{\input{tables/tab1_validation_crossover.tex}}
+\end{table}
+
+Across $768$ full-versus-projected Ising pairs on $4\times 4$ tori (Figure~\ref{fig:validation}b and Table~\ref{tab:validation_crossover}), our finite-replay variance formula predicts the exact clean KL sign in all $24$ cells: at heterogeneity $0.08$, parameter variance favors projection at one view ($\Delta = +0.065\,\mathrm{nats}$) before flipping to the full model at eight views ($\Delta = -0.050\,\mathrm{nats}$). Betting intervals tighten $1{,}024$-row line-interpolation regret bounds from $0.402$ to $0.0516\,\mathrm{nats}$ ($0.00366\,\mathrm{nats}$ excess KL; $767/768$ coverage) and sequentially certify $673/768$ rankings with counts ($667$ hidden; median $3{,}072$ rows; Figure~\ref{fig:validation}c) with \textbf{zero} wrong calls, while $40{,}000$ exact-tie trials hold false declarations at $0.29$--$1.00\%$ versus $33.0$--$35.4\%$ for repeated normal CIs (Appendix Table~\ref{tab:app_calibration}).
+
+\subsection{Non-Markovian Clocks Separate Training, \texorpdfstring{$q$}{q}-ary Bridge DP, and NFE Scaling}
+\label{sec:res_training}
+
+Across $4{,}096$ paired two-spin datasets under identical forward marginals ($p = 3/4, r = 1/2$; Figure~\ref{fig:training}a), refractory renewal ($q = 1/4 < p$) lifts $\lambda_2$ ($0.2135$ vs.\ $0.1990$) with $5.0\%$ fewer clean queries, yielding a renewal-to-Markov clean KL ratio of $0.9345 \pm 0.0182$ at one view ($0.9321$ predicted) and $0.9623 \pm 0.0123$ at eight views ($0.9716$ predicted), reversing when $q = 7/8 > p$. Optimizing $16/\lambda_1 + 32/\lambda_2$ on the $48$-parameter $4\times 4$ torus concentrates weight onto $[0,1]$, $[3,4]$, and $[12,13]$; across $64$ datasets (Table~\ref{tab:training_design}), selected schedules cut converged KL by $7.4$--$15.0\%$ (all Holm $p \le 0.0192$) and CPU time by $41$--$66\%$.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_training_information.pdf}
+\caption{\textbf{Non-Markovian clocks separate interaction training, $q$-ary bridge DP, and frozen-denoiser NFE scaling.} \textbf{(a)} Matched-marginal renewal-to-Markov KL ratio ($\pm 1.96\,\mathrm{SE}$, $4{,}096$ pairs) and Proposition~\ref{prop:training} predictions (diamonds). \textbf{(b)} Exact $q$-ary bridge DP vs.\ Markov on $(1.0, 0.80, 0.70, 0.60, 0.55, 0.0)$: clean KL drops up to $22.6\%$ ($q=2$) and $28.5\%$ ($q=27$) despite higher path NELBO. \textbf{(c)} Real-digit frozen-denoiser NFE scaling ($K=2$--$16$): clean-data-free DP($\hat{e}$) and checkerboard+DP beat Markov and maximal persistence ($b_{\max}$), matching $16$-step Markov in $4$ steps.}
+\label{fig:training}
+\end{figure}
+
+\begin{table}[tb]
+\centering
+\caption{\textbf{Theory-selected training intervals on the $48$-parameter $4\times 4$ periodic Ising grid.} Mean full-state KL (nats), paired change, Holm-adjusted $p$-values, and fitting time across $64$ datasets ($512$ fits).}
+\label{tab:training_design}
+\vspace{2pt}
+\clockcerttable{\input{tables/tab2_training_design.tex}}
+\end{table}
+
+During generation, exact enumeration verifies Theorem~\ref{thm:nonmarkov}(i)--(ii) within $7.8 \times 10^{-9}$ across $d \in \{2,3,4\}$ mixed modes and within $1.1 \times 10^{-15}$ across $q \in \{2,3,4,6\}$ Potts pairs, confirming sharp $1/K$ attainment. Notably, non-Markovian bridge DP gains deepen monotonically with vocabulary size $q$ (Figure~\ref{fig:training}b): on $(1.0, 0.80, 0.70, 0.60, 0.55, 0.0)$, DP cuts clean endpoint KL by $14.6$--$22.6\%$ at $q=2$ and $17.5$--$28.5\%$ at $q=27$, even as path NELBO rises $3.6$--$6.7\%$ and DDIM-like maximal persistence ($b_{\max}$) worsens clean KL by $+7.6$--$13.4\%$. Spatially anti-colliding clocks break the $1/K$ floor outright: triangle $2$-colorings cut leading KL by $33.3\%$ ($1/6$ vs.\ $1/4$), $8\times 8$ checkerboards ($\overline{\Cov} = -0.0725$) cut leading grid KL by $56.8\%$, and stride-$4$ absorbing masks drive distance-$<4$ collisions from $1/K$ to $0.0$.
+
+On real UCI handwritten digits across $12$ stratified splits with one frozen convolutional clean denoiser per split at $\mathrm{NFE} = 5$ ($185$--$193\,\mathrm{ms}/1\mathrm{k}$ samples; Appendix Table~\ref{tab:app_nonmarkov_bridges}), temporal DP ($b_j^\star$) lowers clean $\mathrm{MMD}^2$ from $0.00969$ to $0.00927$ ($-4.3\%$, beating Markov in $12/12$ splits) and checkerboard + DP drops it to $0.00679$ ($-29.9\%$, winning $12/12$ splits); from $n=3{,}072$ noisy digits alone, ClockCert certifies $10/12$ DP gains, $12/12$ checkerboard gains, and $12/12$ four-arm races with \textbf{zero} wrong calls. Ablations (Figure~\ref{fig:training}c; Appendix Figure~\ref{fig:app_baselines}c) confirm that Theorem~\ref{thm:spectrum}'s clean-data-free plug-in $\hat{e} = 0.468$ accurately recovers true $e = 0.472$, DP beats Markov across the entire surrogate sweep $e \in [0.10, 0.90]$ ($-3.5$--$6.2\%$), maximal $b_{\max}$ degrades quality, and $4$-step checkerboard + DP ($\mathrm{MMD}^2 = 0.00474$) matches $16$-step Markov ($0.00463$) at $4\times$ lower NFE.
+
+\subsection{Local GKS Enclosures and Cache-Aware Routing Accelerate Planar Certification}
+\label{sec:res_local}
+
+Across $15^2, 31^2,$ and $63^2$ ferromagnetic grids ($576$ homogeneous and $1{,}152$ symmetry-broken disordered fits; Figure~\ref{fig:local} and Appendix Tables~\ref{tab:app_local_scaling}--\ref{tab:app_multibond_local}), outward $9\times 9$ GKS transfer matches integer arithmetic within $6.85\times 10^{-13}\,\mathrm{nats}$, recovers $167/167$ homogeneous and $187/188$ disordered weak-coupling verdicts ($0$ wrong) at exterior-invariant $15.8$--$18.6\times$ cold-start throughput ($121.9$--$135.1$ vs.\ $8.7$ Kac--Ward decisions/s at $63^2$), and diagnoses critical boundaries at $\beta_0 \approx 0.424$ ($125/230$ abstentions trap $b \in [\tau_-, \tau_+]$, with $9^2 \to 21^2$ widening recovering $54/70$ eight-bond verdicts). Across $18$ held-out strong-coupling grids, dynamic-programming fallback and upfront Bellman routers preserve $100\%$ of global verdicts ($287/287$ and $363/363$), cut singleton latency $1.12\times$, save $7.2\%$ two-fit renewal CPU, and dispatch batches $B \ge 3$ directly to cached Kac--Ward solves (Appendix Figure~\ref{fig:app_routing_transfer} and Table~\ref{tab:app_routing}).
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig4_local_patch_certification.pdf}
+\caption{\textbf{Local GKS transfer accelerates weak-coupling certification and diagnoses critical boundaries.} \textbf{(a)} Cold-start throughput across grid sizes ($\beta_0 = 0.203$). \textbf{(b)} Fresh local-over-global speedup ($95\%$ CIs) on disordered $63\times 63$ grids. \textbf{(c)} Strong-coupling ($\beta_0 = 0.424$) $8$-bond recovery versus CPU under patch widening.}
+\label{fig:local}
+\end{figure}
+
+\subsection{Separator-Pinned Coupled Patches Certify Real Digits and Outperform Baselines}
+\label{sec:res_digits}
+
+Upgrading scalar contraction ($\alpha < 1$: $10/96$ weak $8$-bond grids) to matrix spectral contraction ($\rho(C) < 1$: $86/96$) and Theorem~\ref{thm:coupled}'s sign-free bounds resolves $95/96$ grids without GKS. On real UCI handwritten digits, nonzero fields ($h_i \in [-1.08, +0.69]$), frustrated bonds, and crossing King's-graph diagonals invalidate both GKS and Kac--Ward: $6\times 6$ \texttt{CoupledPatch} brackets reach $0.00115\,\mathrm{nats}$ median width on $25$ pooled junctions ($24/25$ resolved) and $0.0495\,\mathrm{nats}$ across $80$ class-conditional comparisons (Figure~\ref{fig:nonplanar}a,b and Table~\ref{tab:nonplanar_digits}), where adaptive $6\times 6 \to 8\times 8$ escalation certifies $63$--$67/80$ ($79$--$84\%$, median stop $128$--$256$ images) with \textbf{zero} wrong calls, while tick-$64$ certifies $0/80$ and noisy pseudolikelihood misranks $18$--$22/80$ ($22.5$--$27.5\%$). On $\mathsf{\#P}$-hard $64\times 64$ ($4{,}096$-spin) digit sheets and $63\times 63$ $\pm J$ spin glasses ($2^{64}$--$2^{65}$ global frontiers; Figure~\ref{fig:nonplanar}c), $6^2 \to 12^2$ patches tighten median widths to $0.0101$ and $0.0754\,\mathrm{nats}$. Direct baseline comparisons on the same $80$ real digit pairs (Appendix Figure~\ref{fig:app_baselines}a,b and Table~\ref{tab:app_baselines}) show ClockCert betting certifies $62/80$ ($0$ wrong, median stop $256$ rows; $0.35\%$ exact-tie FP) versus $12/80$ for anytime Hoeffding-stitching (median stop $704$) and $49/80$ for fixed Empirical-Bernstein ($1{,}024$ rows; repeated normal incurs $18.65\%$ tie FP), while approximate point normalizers break reliability: Mean-Field ($\max|\hat{\tau}-\tau| = 0.171\,\mathrm{nats}$) causes $4/80$ wrong rankings and Loopy BP ($\max 0.081\,\mathrm{nats}$) causes $1/80$ wrong ranking versus $0/80$ for \texttt{CoupledPatch}.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig6_nonplanar_digits.pdf}
+\caption{\textbf{Separator-pinned coupled patches certify non-planar frustrated models on real digits and $\mathsf{\#P}$-hard lattices.} \textbf{(a)} Median clean KL gain $|\Delta|$ versus $6\times 6$ width across digits $0$--$9$. \textbf{(b)} Adaptive certifications ($0$ wrong) versus noisy-pseudolikelihood errors ($80$ pairs). \textbf{(c)} Median width decay ($6^2$--$12^2$) on $4{,}096$-spin sheets and $3{,}969$-spin $\pm J$ glasses.}
+\label{fig:nonplanar}
+\end{figure}
+
+\begin{table}[tb]
+\centering
+\caption{\textbf{Non-planar King's-graph certification across $80$ real handwritten digit comparisons.} Fixed $6\times 6$ and adaptive $6\times 6 \to 8\times 8$ certifications, wrong calls, median stop ($n \le 1{,}024$), tick-$64$ controls, and naive corrupted-holdout pseudolikelihood errors.}
+\label{tab:nonplanar_digits}
+\vspace{2pt}
+\clockcerttable{\input{tables/tab6_nonplanar_digits.tex}}
+\end{table}
+
+\subsection{Spectral-MMD Racing Certifies Neural Inversions and Frozen Text Transformers}
+\label{sec:res_neural}
+
+Across $4{,}096$ prior-initialized posterior settings, terminal mismatch flips clean rankings in $657$ cases while Theorem~\ref{thm:transfer} encloses all shifts and certifies $823/1{,}024$ tick-$8$ pairs ($0$ wrong; Appendix Table~\ref{tab:app_endpoint_transfer}), and posterior slack inverts multi-step path NELBO in $225/256$ ($87.9\%$) chains. On real handwritten digits (Figure~\ref{fig:neural}a; Appendix Table~\ref{tab:app_neural_qary}), count-conditioned \texttt{ClockFactorizedMLP} wins binary Potts noisy validation loss over \texttt{SpatialConvDenoiser} in $10/10$ classes ($0.410$ vs.\ $0.734$, picking the $6$-arm winner $0/10$ times) despite $10.3\times$ worse clean samples ($\mathrm{MMD}^2 = 0.356$ vs.\ $0.035$), whereas $4$-ary masks eliminate this shortcut ($0/10$ inversions). ClockCert certifies $10/10$ pairwise winners ($0$ wrong) and retains the true winner in $10/10$ six-arm races while saving $20$--$39\%$ of queries.
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\textwidth]{figures/fig7_neural_qary_diffusion.pdf}
+\caption{\textbf{Black-box neural discrete diffusion certification and frozen Transformer text bridges ($q=27$).} \textbf{(a)} Clean Spectral-$\mathrm{MMD}^2$ of \texttt{ClockFactorizedMLP} (lower noisy loss in $10/10$ classes) vs.\ \texttt{SpatialConvDenoiser}. \textbf{(b)} Absorbing-mask Transformer on $20$ Newsgroups ($q=27, L=32$): $4$-step Strided-$4$ ($20.13$ PPL) beats $16$-step MDLM ($22.22$) and MaskGIT ($22.30$). \textbf{(c)} $27$-ary Potts ($\mathrm{NFE}=5$): DP($\hat{e}$) and Strided+DP cut bigram TV; $b_{\max}$ worsens Markov.}
+\label{fig:neural}
+\end{figure}
+
+\begin{table}[tb]
+\centering
+\caption{\textbf{Training-free bidirectional Transformer bridges on $20$ Newsgroups English text ($q=27, L=32$, $3$ seeds).} Frozen weights per channel evaluated on clean bigram/trigram TV, $3$-gram PPL, and ClockCert noisy certification ($n=4{,}096$, $0$ wrong).}
+\label{tab:transformer_text}
+\vspace{2pt}
+\clockcerttable{\input{tables/tab8_transformer_text.tex}}
+\end{table}
+
+Scaling to bidirectional Transformers on $20$ Newsgroups English prose ($q = 27, L = 32$; Figure~\ref{fig:neural}b,c; Table~\ref{tab:transformer_text}) validates Theorem~\ref{thm:nonmarkov} on discrete sequences. Under absorbing-mask diffusion at $\mathrm{NFE} = 4$, MDLM i.i.d.\ unmasking ($31.38$ PPL) and MaskGIT confidence sorting ($30.70$) incur severe parallel collisions, whereas stride-$4$ chromatic unmasking slashes bigram TV by $40.4\%$ ($0.1273 \to 0.0759$) and $3$-gram PPL by $35.8\%$ ($20.13$; $19.99$ with Strided+Conf.)---strictly beating $16$-step MDLM ($22.22$) and MaskGIT ($22.30$) for over $4\times$ NFE speedup. From masked test windows alone, ClockCert certifies $3/3$ seeds at $\mathrm{NFE}=4$ and $2/3$ at $\mathrm{NFE}=8$ ($3/3$ race retention, \textbf{zero} wrong). Under $27$-ary Potts diffusion ($\mathrm{NFE} = 5$), clean-data-free $\hat{e} = -0.022$ enables DP($\hat{e}$) to lower bigram TV ($0.1154 \to 0.1051$) and PPL ($29.94 \to 28.58$) while $b_{\max}$ degrades both ($0.1169$, $30.31$), and Strided+DP reaches $0.0900$ TV ($-22.0\%$) and $25.48$ PPL ($3/3$ retention, $0$ wrong).
+
+\section{Discussion}
+\label{sec:discussion}
+
+ClockCert unifies spectral channel theory, non-Markovian bridge design, and anytime-valid certification for discrete diffusion. One eigenvalue $K_h$ governs minimax decoding, testing limits, and prior mixing across binary, $q$-ary Potts, and absorbing-mask clocks (Theorem~\ref{thm:spectrum}), while Theorem~\ref{thm:nonmarkov} shows that i.i.d.\ clocks hit a universal $1/K$ collision floor whereas clean-data-free $q$-ary bridge DP ($b_j^\star(\hat{e})$) and stride-$c$ anti-colliding schedules deliver $>4\times$ training-free NFE speedups on real digits and $27$-ary text Transformers even when path NELBO rises. Pairing betting sequences with GKS bounds, separator-pinned \texttt{CoupledPatch} brackets, and operator-norm Spectral-MMD streams achieves zero wrong calls while beating Hoeffding-stitching, Mean-Field, Loopy BP, and noisy losses.
+
+\paragraph{Scope and operational boundaries.}
+Unbiased decoding assumes a known exogenous channel with site-independent corruption per row. Local GKS and $(W+1)$-bit transfers scale exponentially in patch width rather than global size, suiting local refinements over dense refits, and cached Kac--Ward solves overtake planar patches at $B \ge 3$. Our closed-form $q$-ary DP uses the exact two-site Potts deficit as a surrogate, while Spectral-MMD certifies black-box samplers in moment space rather than clean KL.
+
+\paragraph{Implications for future work and next steps.}
+Scaling Theorem~\ref{thm:nonmarkov}'s stride-$c$ anti-colliding schedules and clean-data-free $q$-ary bridge DP to billion-parameter masked language and biological sequence diffusion models offers a direct training-free lever against few-step decoding collapse. Combining \texttt{CoupledPatch} enclosures with convex tree-reweighted upper bounds and cavity propagation \citep{leisink2003,wainwright2005}, alongside learned spectral witness kernels and adaptive tick allocation, enables rigorous certification of large-scale discrete generative models under calibrated noisy channels.\label{main:end}
+\clearpage
+
+\section*{Reproducibility Statement}
+Complete source code for ClockCert, including rational, $50$-digit interval, $64$-state $q$-ary/mask, and unified $q$-ary/mask non-Markovian DP verifiers, outward-rounded GKS and King's-graph frontier solvers, separator-pinned \texttt{CoupledPatch} enclosures, PyTorch ConvNet/MLP and bidirectional $20$ Newsgroups Transformer trainers, training-free non-Markovian bridges, basis-invariant Spectral-MMD racers, sequential/MRF baseline harnesses, SHA-256 auditors across all $34$ result archives, $25$ unit tests, and deterministic figure and table builders, is available at \url{https://github.com/Aurelien-Pelissier/clock-cert}, with LaTeX sources at \url{https://github.com/Aurelien-Pelissier/clock-cert-latex}.
+
+\bibliographystyle{iclr2027_conference}
+\bibliography{references}
+
+\clearpage
+\appendix
+\input{appendix.tex}
+
+\end{document}

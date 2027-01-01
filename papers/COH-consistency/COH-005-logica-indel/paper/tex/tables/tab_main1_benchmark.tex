@@ -1,0 +1,25 @@
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Model} & \textbf{Regime} & \textbf{All-66 $\rho$} & \textbf{UC-56 [95\% CI]} & \textbf{Non-12 / Sel.} & \textbf{AUC} \\
+\midrule
+PROVEAN & MSA (ZS) & 0.341 & 0.330 [0.29, 0.37] & 0.373 / 0.347 & 0.731 \\
+Hidden Markov Model & MSA (ZS) & 0.363 & 0.356 [0.30, 0.41] & 0.358 / 0.389 & 0.738 \\
+RITA XL (1.2B) & AR (ZS) & 0.483 & 0.473 [0.42, 0.53] & 0.422 / 0.449 & 0.794 \\
+PoET (200M) & MSA-AR & 0.498 & 0.489 [0.44, 0.54] & \textbf{0.472} / \textbf{0.517} & 0.797 \\
+ProGen2 XL (6.4B) & AR (ZS) & 0.510 & 0.506 [0.46, 0.55] & 0.407 / 0.431 & 0.804 \\
+\midrule
+ESM-2 650M entropy & MLM (ZS) & 0.174 & 0.158 [0.11, 0.21] & 0.364 / 0.284 & 0.610 \\
+AF2 10\,\AA{} exposure & 3D (ZS) & 0.432 & 0.424 [0.38, 0.47] & 0.441 / 0.407 & 0.743 \\
+Length + sub control & Sup. & 0.044 & 0.055 [0.01, 0.10] & 0.065 / 0.162 & 0.524 \\
+\midrule
+\logicaindel{} Lin-Bern (650M) & 1-seq & 0.560$^{*}$ & 0.558 [0.51, 0.60] & 0.394 / 0.431 & 0.827 \\
+\logicaindel{} Lin-Logit (650M) & 1-seq & 0.569$^{**}$ & 0.568 [0.53, 0.61] & 0.430 / 0.448 & 0.826 \\
+\logicaindel{} ML-MLP (650M) & 1-seq & 0.588$^{**}$ & 0.585 [0.54, 0.63] & 0.432 / 0.460 & 0.831 \\
+12.6k MSA$\to$DMS (ESM-2 650M) & 1-seq & 0.595 & 0.595 [0.55, 0.64] & 0.463 / 0.478 & 0.833 \\
+12.6k MSA$\to$DMS (ESM-2 3B) & 1-seq & 0.593 & 0.592 [0.55, 0.63] & 0.448 / 0.470 & 0.836 \\
+12.6k MSA$\to$DMS (ESM-C 600M) & 1-seq & 0.590 & 0.591 [0.55, 0.63] & 0.462 / 0.491 & 0.834 \\
+\textbf{1-WT Ensemble (ESM-2 650M)} & 1-seq & \textbf{0.601}$^{***}$ & \textbf{0.600} [0.56, 0.64] & 0.457 / 0.477 & \textbf{0.836} \\
+\midrule
+\textbf{\logicaindel{} Tri+AF2 MLP} & 3D & \textbf{0.605}$^{***}$ & \textbf{0.606} [0.57, 0.64] & 0.465 / 0.488 & \textbf{0.842} \\
+\bottomrule
+\end{tabular}

@@ -57,7 +57,8 @@
       "companions": [
         "grand-tensor-theory"
       ],
-      "document": "paper/main.pdf"
+      "document": "paper/main.pdf",
+      "latex": "paper/tex/main.tex"
     },
     {
       "id": "GSE-OBS-001",
@@ -103,7 +104,8 @@
         "LogiCA"
       ],
       "reference_url": "https://arxiv.org/abs/2606.18703",
-      "document": "paper/main.pdf"
+      "document": "paper/main.pdf",
+      "latex": "paper/tex/main.tex"
     },
     {
       "id": "GSE-OBS-004",
@@ -118,7 +120,8 @@
         "POMA"
       ],
       "reference_url": "https://arxiv.org/abs/2611.40569",
-      "document": "paper/main.pdf"
+      "document": "paper/main.pdf",
+      "latex": "paper/tex/main.tex"
     },
     {
       "id": "GSE-OBS-005",
@@ -160,7 +163,8 @@
       "companions": [
         "Node-LogiCA"
       ],
-      "document": "paper/main.pdf"
+      "document": "paper/main.pdf",
+      "latex": "paper/tex/main.tex"
     },
     {
       "id": "GSE-COH-001",
@@ -220,7 +224,8 @@
       "companions": [
         "hodge-mlm"
       ],
-      "document": "paper/main.pdf"
+      "document": "paper/main.pdf",
+      "latex": "paper/tex/main.tex"
     },
     {
       "id": "GSE-COH-005",
@@ -234,7 +239,8 @@
       "companions": [
         "LogiCA-Indel"
       ],
-      "document": "paper/main.pdf"
+      "document": "paper/main.pdf",
+      "latex": "paper/tex/main.tex"
     },
     {
       "id": "GSE-COH-006",
@@ -248,7 +254,8 @@
       "companions": [
         "Diff-LogiCA"
       ],
-      "document": "paper/main.pdf"
+      "document": "paper/main.pdf",
+      "latex": "paper/tex/main.tex"
     },
     {
       "id": "GSE-IDN-001",
@@ -261,8 +268,7 @@
       "provenance": "papers/IDN-identifiability/IDN-001-intervention-menus/provenance.json",
       "companions": [
         "causal-tin",
-        "MemDyn",
-        "MemGRN"
+        "MemDyn"
       ]
     },
     {
@@ -277,7 +283,6 @@
       "companions": [
         "MemDyn",
         "diff-renewal-network",
-        "MemGRN",
         "non-markov-diffusion"
       ]
     },
@@ -308,21 +313,8 @@
         "MemDyn"
       ],
       "reference_url": "https://doi.org/10.5281/zenodo.25553088",
-      "document": "paper/main.pdf"
-    },
-    {
-      "id": "GSE-IDN-005",
-      "series": "IDN",
-      "name": "MemGRN",
-      "title": "MemGRN: Learning Regulatory Dynamics with Explicit Weights and Adaptive Memory",
-      "path": "papers/IDN-identifiability/IDN-005-memgrn",
-      "status": "Manuscript",
-      "human_review": "pending",
-      "provenance": "papers/IDN-identifiability/IDN-005-memgrn/provenance.json",
-      "companions": [
-        "MemGRN"
-      ],
-      "document": "paper/main.pdf"
+      "document": "paper/main.pdf",
+      "latex": "paper/tex/main.tex"
     },
     {
       "id": "GSE-IDN-006",
@@ -337,7 +329,8 @@
         "diff-renewal-network"
       ],
       "reference_url": "https://arxiv.org/abs/2612.16195",
-      "document": "paper/main.pdf"
+      "document": "paper/main.pdf",
+      "latex": "paper/tex/main.tex"
     },
     {
       "id": "GSE-IDN-007",
@@ -355,7 +348,8 @@
         "COH",
         "BED"
       ],
-      "document": "paper/main.pdf"
+      "document": "paper/main.pdf",
+      "latex": "paper/tex/main.tex"
     },
     {
       "id": "BED-001",
@@ -366,7 +360,8 @@
       "status": "Preprint and code",
       "human_review": "pending",
       "provenance": "papers/BED-experimental-design/BED-001-dag-cert/provenance.json",
-      "document": "paper/main.pdf"
+      "document": "paper/main.pdf",
+      "latex": "paper/tex/main.tex"
     },
     {
       "id": "BED-002",
@@ -380,7 +375,8 @@
       "candidate": "candidates/unified-9f48b28390fc2433",
       "question": "When can a full-access question be reused under selective measurement?",
       "human_record": "review/unified-human.md",
-      "document": "candidates/unified-9f48b28390fc2433/main.pdf"
+      "document": "candidates/unified-9f48b28390fc2433/main.pdf",
+      "latex": "paper/tex/main.tex"
     },
     {
       "id": "BED-003",
@@ -391,7 +387,8 @@
       "status": "Working draft",
       "human_review": "pending",
       "provenance": "papers/BED-experimental-design/BED-003-discovery-cert/provenance.json",
-      "document": "paper/main.pdf"
+      "document": "paper/main.pdf",
+      "latex": "paper/tex/main.tex"
     },
     {
       "id": "BED-004",
@@ -402,7 +399,8 @@
       "status": "Working draft",
       "human_review": "pending",
       "provenance": "papers/BED-experimental-design/BED-004-policy-cert/provenance.json",
-      "document": "paper/main.pdf"
+      "document": "paper/main.pdf",
+      "latex": "paper/tex/main.tex"
     },
     {
       "id": "BED-005",
@@ -458,7 +456,8 @@
       "companions": [
         "Phenotype-LogiCA"
       ],
-      "document": "paper/main.pdf"
+      "document": "paper/main.pdf",
+      "latex": "paper/tex/main.tex"
     },
     {
       "id": "GSE-TRN-003",
@@ -473,7 +472,8 @@
         "AbRank"
       ],
       "reference_url": "https://doi.org/10.5281/zenodo.25510667",
-      "document": "paper/main.pdf"
+      "document": "paper/main.pdf",
+      "latex": "paper/tex/main.tex"
     }
   ],
   "companions": [
@@ -637,19 +637,6 @@
       "paper_id": "GSE-IDN-006"
     },
     {
-      "name": "MemGRN",
-      "repository": "AI-SysBio/MemGRN",
-      "commit": "2ee32762d88d0814d8df0a1baaf8107c7ed4f70f",
-      "visibility": "private",
-      "manuscript": "manuscript/MemGRN_manuscript.pdf",
-      "studies": [
-        "GSE-IDN-001",
-        "GSE-IDN-002",
-        "GSE-IDN-005"
-      ],
-      "paper_id": "GSE-IDN-005"
-    },
-    {
       "name": "ClockCert",
       "repository": "AI-MathPhys/non-markov-diffusion",
       "commit": "64085e2c9df95e595608a2ce80678ebd29dbdfcd",
@@ -702,5 +689,8 @@
       ],
       "paper_id": "GSE-FND-002"
     }
+  ],
+  "retired_ids": [
+    "GSE-IDN-005"
   ]
 }

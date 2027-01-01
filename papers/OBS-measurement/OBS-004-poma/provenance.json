@@ -80,5 +80,17 @@
     "report_url": null,
     "archive_url": null,
     "sha256": {}
+  },
+  "latex": {
+    "entry": "paper/tex/main.tex",
+    "source": {
+      "repo": "AI-SysBio/POMA",
+      "commit": "43086ec15f1bafa08685be710fdfa2d964daee9d",
+      "path": "manuscript/main.tex"
+    },
+    "bibliography": "inline",
+    "import_notes": [
+      "Normalized line endings and trailing whitespace."
+    ]
   }
 }

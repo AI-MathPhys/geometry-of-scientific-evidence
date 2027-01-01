@@ -26,12 +26,6 @@
       "repo": "AI-MathPhys/MemDyn",
       "commit": "514ff419c58018c9862cde6e39a63e25869184ab",
       "path": "README.md"
-    },
-    {
-      "role": "related_work",
-      "repo": "AI-SysBio/MemGRN",
-      "commit": "2ee32762d88d0814d8df0a1baaf8107c7ed4f70f",
-      "path": "README.md"
     }
   ],
   "orchestrator": {

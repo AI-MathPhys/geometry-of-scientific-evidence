@@ -34,6 +34,6 @@ Give a necessary and sufficient condition on the intervention menu, or a strict 
 
 [GSE-IDN-002](../IDN-002-observation-times/) · [BED-003](../../BED-experimental-design/BED-003-discovery-cert/) · [GSE-FND-001](../../FND-foundations/FND-001-conditional-errors/)
 
-[Causal-TIN · GSE-IDN-003](../IDN-003-causal-tin/) · [MemDyn · GSE-IDN-004](../IDN-004-memdyn/) · [MemGRN · GSE-IDN-005](../IDN-005-memgrn/)
+[Causal-TIN · GSE-IDN-003](../IDN-003-causal-tin/) · [MemDyn · GSE-IDN-004](../IDN-004-memdyn/)
 
 The finite example motivates the study. No new empirical result or formal verification is claimed. See the [source map](../../../SOURCES.md) for prior work.

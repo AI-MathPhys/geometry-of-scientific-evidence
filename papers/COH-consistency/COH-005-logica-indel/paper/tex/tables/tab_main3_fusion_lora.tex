@@ -1,0 +1,19 @@
+\begin{tabular}{lcccccc}
+\toprule
+\multicolumn{7}{l}{\textit{A.\ Nested LOCO-56 complementarity fusion (66 assays; ESM-2 650M single-WT heads):}} \\
+\textbf{Model / Fusion} & \textbf{All-66} & \textbf{UC-56} & \textbf{Non-12} & \textbf{Sel.\ Mac.} & \textbf{Low (4)} & \textbf{AUC} \\
+\midrule
+\logicaindel{} ML-MLP (1-WT) & 0.588 & 0.585 & 0.432 & 0.460 & 0.476 & 0.831 \\
+1-WT Ensemble (ML-MLP + MSA-LME) & 0.601 & 0.600 & 0.457 & 0.477 & 0.493 & 0.836 \\
+3-way + ProGen2 XL (0 target MSA) & 0.611 & 0.611 & 0.501 & 0.522 & 0.493 & 0.845 \\
+\textbf{MSA$\to$DMS-LME + PoET (CV lin.)} & \textbf{0.616} & \textbf{0.614} & \textbf{0.536} & \textbf{0.541} & \textbf{0.556} & \textbf{0.853} \\
+\midrule
+\multicolumn{7}{l}{\textit{B.\ Top-25\% coarse-to-fine LoRA reranking ($4\times$ fewer mutant passes; 20\% train, $n{=}2{,}048$):}} \\
+\textbf{Epistatic Assay (S1 = 12.6k ZS)} & \textbf{S1 $\rho$} & \textbf{C2F $\rho$} & \textbf{Full $\rho$} & \textbf{S1 NDCG} & \textbf{C2F NDCG} & \textbf{Full / Rec10} \\
+\midrule
+\texttt{BLAT\_ECOLX} (20-AA) & 0.498 & 0.531 & \textbf{0.901} & 0.260 & \textbf{0.456} & 0.623 / 0.337 \\
+\texttt{CAPSD\_AAV2S} (designed) & 0.659 & 0.677 & \textbf{0.785} & 0.850 & \textbf{0.912} & 0.913 / 0.288 \\
+\texttt{CAPSD\_AAV2S} (library) & 0.442 & 0.472 & \textbf{0.575} & 0.591 & \textbf{0.759} & 0.712 / 0.410 \\
+\texttt{HIS7\_YEAST} (epistatic) & 0.514 & 0.548 & \textbf{0.693} & 0.652 & \textbf{0.849} & 0.883 / 0.380 \\
+\bottomrule
+\end{tabular}

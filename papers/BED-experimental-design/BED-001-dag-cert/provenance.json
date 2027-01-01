@@ -88,5 +88,30 @@
     "report_url": null,
     "archive_url": null,
     "sha256": {}
+  },
+  "latex": {
+    "entry": "paper/tex/main.tex",
+    "source": {
+      "repo": "AI-MathPhys/dag-cert",
+      "commit": "4ad9933337e2e5cfbd36c0c409bff8edc76a751b",
+      "path": "manuscript/dag_cert_manuscript.tex"
+    },
+    "bibliography": "inline",
+    "style_source": {
+      "repo": "Aurelien-Pelissier/dag-uct-latex",
+      "commit": "b3de74052067bca772b50ab0ed9fae90235e91ac",
+      "files": [
+        "algorithm.sty",
+        "algorithmic.sty",
+        "fancyhdr.sty",
+        "iclr2027_conference.bst",
+        "iclr2027_conference.sty"
+      ]
+    },
+    "import_notes": [
+      "Normalized line endings and trailing whitespace.",
+      "Named the entry point main.tex.",
+      "The conference, algorithm and header styles come from the companion LaTeX project. Its main_old.tex matches this manuscript."
+    ]
   }
 }

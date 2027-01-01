@@ -1,0 +1,27 @@
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Model} & \textbf{Regime} & \textbf{Raw AUC} & \textbf{AUC (/k)} & \textbf{PR (/k)} & \textbf{1-aa AUC} & \textbf{300g (/k)} \\
+\midrule
+HMM & MSA (ZS) & 0.6595 & --- & 0.7411 & 0.6395 & 0.6850 \\
+ProGen2 M (760M) & AR (ZS) & 0.8666 & --- & 0.9004 & 0.8857 & 0.8528 \\
+ProGen2 XL (6.4B) & AR (ZS) & 0.8735 & --- & 0.8959 & 0.8767 & 0.8572 \\
+Tranception L (ret.) & MSA+AR (ZS) & 0.8979 & --- & 0.9241 & 0.9066 & 0.8804 \\
+Tranception L (no ret.) & AR (ZS) & 0.9243 & --- & 0.9587 & 0.9323 & 0.9095 \\
+PROVEAN & MSA (ZS) & 0.9292 & --- & 0.9428 & 0.9245 & 0.9447 \\
+RITA XL (1.2B) & AR (ZS) & 0.9337 & --- & 0.9555 & 0.9317 & 0.9208 \\
+PoET (200M) & MSA-AR (ZS) & 0.9401 & --- & 0.9635 & 0.9424 & 0.9465 \\
+\midrule
+Neg.\ edit length & Control & 0.4655 & --- & --- & 0.5000 & --- \\
+LogiCA DMS Lin & 1-seq (DMS) & 0.6739 & 0.7889 & 0.8847 & 0.8149 & 0.8532 \\
+LogiCA DMS Occ-only & 1-seq (DMS) & 0.6917 & 0.8263 & 0.9016 & 0.8501 & 0.8790 \\
+LogiCA DMS MLP & 1-seq (DMS) & 0.6957 & 0.8396 & 0.9101 & 0.8545 & 0.8620 \\
+LogiCA MSA-ZS (with id) & 1-seq (0 DMS) & 0.6722 & 0.6732 & 0.7852 & 0.6139 & 0.6926 \\
+\textbf{LogiCA MSA-ZS occ-only} & 1-seq (0 DMS) & \textbf{0.8617} & \textbf{0.8704} & \textbf{0.9187} & \textbf{0.8608} & \textbf{0.8804} \\
+LogiCA MSA$\to$DMS ($\lambda{=}0.01$) & 1-seq (2-stg) & 0.7410 & 0.8670 & 0.9258 & 0.8788 & 0.9104 \\
+\textbf{LogiCA MSA$\to$DMS ($\lambda{=}0.1$)} & 1-seq (2-stg) & \textbf{0.8042} & \textbf{0.8997} & \textbf{0.9418} & \textbf{0.8998} & \textbf{0.9123} \\
+\midrule
+\textbf{LogiCA 12.6k MSA-ZS occ}$^\ddagger$ & 1-seq (0 DMS) & 0.8644 & \textbf{0.8710} & \textbf{0.9249} & 0.8665 & --- \\
+LogiCA 12.6k MSA$\to$DMS ($\lambda{=}0.1$)$^\ddagger$ & 1-seq (2-stg) & 0.7728 & 0.8853 & 0.9355 & 0.8928 & --- \\
+ESM-2 3B DMS Occ-only$^\ddagger$ & 1-seq (0 MSA) & 0.7082 & 0.8616 & 0.9217 & 0.8737 & --- \\
+\bottomrule
+\end{tabular}

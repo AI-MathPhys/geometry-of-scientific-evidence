@@ -1,0 +1,17 @@
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Model} & \textbf{Regime} & \textbf{Raw AUC} & \textbf{AUC (/k)} & \textbf{PR (/k)} & \textbf{1-aa / $k{\ge}2$} \\
+\midrule
+ProGen2 XL (6.4B) & AR (ZS) & 0.873 & --- & 0.896 & 0.877 / 0.868 \\
+Tranception L (ret.) & MSA+AR & 0.898 & --- & 0.924 & 0.907 / 0.886 \\
+PROVEAN & MSA (ZS) & 0.929 & --- & 0.943 & 0.924 / 0.941 \\
+PoET (200M) & MSA-AR & \textbf{0.940} & --- & \textbf{0.963} & \textbf{0.942} / 0.938 \\
+\midrule
+Neg.\ edit length & Control & 0.466 & --- & --- & 0.500 / --- \\
+\logicaindel{} DMS ML-MLP & 1-seq & 0.696 & 0.840 & 0.910 & 0.855 / 0.819 \\
+ESM-2 3B DMS occ-only$^\ddagger$ & 1-seq & 0.708 & 0.862 & 0.922 & 0.874 / 0.840 \\
+12.6k-MSA ZS occ-only$^\ddagger$ & 0 DMS & \textbf{0.864} & 0.871 & 0.925 & 0.867 / 0.888 \\
+12.6k-MSA$\to$DMS ($\lambda{=}0.1$)$^\ddagger$ & 2-stage & 0.773 & 0.885 & 0.936 & 0.893 / 0.874 \\
+\textbf{366-MSA$\to$DMS ($\lambda{=}0.1$)} & 2-stage & 0.804 & \textbf{0.900} & \textbf{0.942} & \textbf{0.900} / \textbf{0.900} \\
+\bottomrule
+\end{tabular}

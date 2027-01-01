@@ -4,6 +4,7 @@ __pycache__/
 .env
 .work/
 **/build/
+papers/*/*/paper/tex/main.pdf
 *.aux
 *.bbl
 *.blg

@@ -1,5 +1,7 @@
 # Certify the Decision, Not the Outcome
 
+[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · References in `main.tex` · [Build instructions](../../../tools/README.md#editing-a-manuscript)
+
 *Bayesian Experimental Design on Search Graphs*
 
 [BED series](../) · [All studies](../../README.md) · **BED-001** · [Manuscript (PDF)](paper/main.pdf) · [Programme, p. 5](../../../draft_notes/Research_Programme.pdf#page=5) · [LaTeX passage](../../../draft_notes/Research_Programme.tex#L234-L258) · [Closest comparison](../../../draft_notes/Research_Programme.tex#L155-L157)

@@ -14,9 +14,9 @@ A model can produce a sharper score after receiving context even when a change o
 
 | Paper ID | Work | Read | Status |
 | --- | --- | --- | --- |
-| [GSE-OBS-003](OBS-003-logica/) | **LogiCA** · Contextualizing Biological Language Models Across Modalities via Logit-Space Contrastive Alignment | [PDF](OBS-003-logica/paper/main.pdf) | Preprint · [arXiv](https://arxiv.org/abs/2606.18703) |
-| [GSE-OBS-004](OBS-004-poma/) | **POMA** · Probabilistic Output-Space Multimodal Alignment for Biological Foundation Models | [PDF](OBS-004-poma/paper/main.pdf) | Preprint · [arXiv](https://arxiv.org/abs/2611.40569) |
-| [GSE-OBS-007](OBS-007-node-logica/) | **Node-LogiCA** · NodeLogiCA: Node-Preserving Graph Conditioning of Foundation Models in Native Logit Space | [PDF](OBS-007-node-logica/paper/main.pdf) | Anonymous draft |
+| [GSE-OBS-003](OBS-003-logica/) | **LogiCA** · Contextualizing Biological Language Models Across Modalities via Logit-Space Contrastive Alignment | [PDF](OBS-003-logica/paper/main.pdf) · [LaTeX](OBS-003-logica/paper/tex/main.tex) | Preprint · [arXiv](https://arxiv.org/abs/2606.18703) |
+| [GSE-OBS-004](OBS-004-poma/) | **POMA** · Probabilistic Output-Space Multimodal Alignment for Biological Foundation Models | [PDF](OBS-004-poma/paper/main.pdf) · [LaTeX](OBS-004-poma/paper/tex/main.tex) | Preprint · [arXiv](https://arxiv.org/abs/2611.40569) |
+| [GSE-OBS-007](OBS-007-node-logica/) | **Node-LogiCA** · NodeLogiCA: Node-Preserving Graph Conditioning of Foundation Models in Native Logit Space | [PDF](OBS-007-node-logica/paper/main.pdf) · [LaTeX](OBS-007-node-logica/paper/tex/main.tex) | Anonymous draft |
 | [GSE-OBS-005](OBS-005-mixed-measure-mlm/) | **Mixed-Measure MLM** · Measure-Invariant Masked Probabilistic Modeling for Heterogeneous Discrete–Continuous Scientific Data | [Proposal](OBS-005-mixed-measure-mlm/paper/proposal.md) | Research proposal |
 | [GSE-OBS-006](OBS-006-calibrated-logica/) | **Calibrated-LogiCA** · Calibration-Preserving Logit-Space Contrastive Alignment under Long-Tailed Imbalance and Positive-Unlabeled Mismatches | [Proposal](OBS-006-calibrated-logica/paper/proposal.md) | Research proposal |
 | [GSE-OBS-001](OBS-001-reference-data/) | How Much Reference Data Makes an Aligned Score Portable? | [Plan](OBS-001-reference-data/) | Proposal |

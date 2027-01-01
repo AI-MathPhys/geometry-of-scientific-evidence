@@ -79,5 +79,17 @@
     "report_url": null,
     "archive_url": null,
     "sha256": {}
+  },
+  "latex": {
+    "entry": "paper/tex/main.tex",
+    "source": {
+      "repo": "Aurelien-Pelissier/phenotype-logica-latex",
+      "commit": "408028bc2acb6e1408d946285bbecfe77937d4cc",
+      "path": "main.tex"
+    },
+    "bibliography": "BibTeX",
+    "import_notes": [
+      "Normalized line endings and trailing whitespace."
+    ]
   }
 }

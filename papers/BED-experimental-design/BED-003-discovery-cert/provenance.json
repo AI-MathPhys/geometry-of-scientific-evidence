@@ -94,5 +94,20 @@
     "report_url": null,
     "archive_url": null,
     "sha256": {}
+  },
+  "latex": {
+    "entry": "paper/tex/main.tex",
+    "source": {
+      "repo": "AI-MathPhys/discovery-cert",
+      "commit": "ea9c10e513759b7e5d63c13951c8b24877b3b85b",
+      "path": "manuscript/discovery_cert_manuscript.tex"
+    },
+    "bibliography": "BibTeX",
+    "import_notes": [
+      "Normalized line endings and trailing whitespace.",
+      "Named the entry point main.tex.",
+      "Made figure references relative to the local figures directory.",
+      "Escaped the ampersand in the heading on causal and symbolic model discovery."
+    ]
   }
 }

@@ -79,5 +79,18 @@
     "report_url": null,
     "archive_url": null,
     "sha256": {}
+  },
+  "latex": {
+    "entry": "paper/tex/main.tex",
+    "source": {
+      "repo": "AI-MathPhys/grand-tensor-theory",
+      "commit": "93b95cba341a1f27d3d9a36ddd5454781d47ed10",
+      "path": "draft_notes/Grand_Tensor_Monograph_V163.tex"
+    },
+    "bibliography": "inline",
+    "import_notes": [
+      "Normalized line endings and trailing whitespace.",
+      "Named the entry point main.tex."
+    ]
   }
 }

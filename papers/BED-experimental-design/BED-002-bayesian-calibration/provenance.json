@@ -263,5 +263,17 @@
     "followup_pdf_sha256": "92904897cb39106a0eedd946e5f2f8fa43c0a5b5c7dd4849a700fa78de96b614",
     "followup": "Focused manuscript reassessment after transfer and fixed-rate proof. No submission authorization."
   },
-  "prior_candidate_commit": "8d8dba572225da56b8d371f19bec9cda3690f0b9"
+  "prior_candidate_commit": "8d8dba572225da56b8d371f19bec9cda3690f0b9",
+  "latex": {
+    "entry": "paper/tex/main.tex",
+    "source": {
+      "repo": "AI-MathPhys/geometry-of-scientific-evidence",
+      "commit": "4c846543ae848592103b37bc86e0d0a8ea31f5be",
+      "path": "papers/BED-experimental-design/BED-002-bayesian-calibration/candidates/unified-9f48b28390fc2433/main.tex"
+    },
+    "bibliography": "inline",
+    "import_notes": [
+      "Copied the unified candidate for editing. Protected one trailing TeX space with a comment. The original candidate and earlier draft retain their separate source files."
+    ]
+  }
 }

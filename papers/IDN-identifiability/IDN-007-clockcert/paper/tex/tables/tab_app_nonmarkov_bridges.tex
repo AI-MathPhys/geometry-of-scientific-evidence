@@ -1,0 +1,16 @@
+\begin{tabular}{llcccc}
+\toprule
+Non-Markovian setting & Metric & Markov / Ind. & Non-Markovian $\downarrow$ & Change & NELBO / Cert. \\
+\midrule
+Pair DP ($e=0.05$) & Endpoint KL & $8.71\times 10^{-5}$ & $\mathbf{6.74\times 10^{-5}}$ & $-22.6\%$ & NELBO $+5.8\%$ \\
+Pair DP ($e=0.35$) & Endpoint KL & 0.00463 & \textbf{0.00368} & $-20.7\%$ & NELBO $+5.6\%$ \\
+Pair DP ($e=0.70$) & Endpoint KL & 0.02651 & \textbf{0.02263} & $-14.6\%$ & NELBO $+4.7\%$ \\
+Pair DP ($e=0.95$) & Endpoint KL & 0.10394 & \textbf{0.09573} & $-7.9\%$ & NELBO $+3.6\%$ \\
+\midrule
+Triangle ($2$-color) & Lead.\ KL/$\epsilon^2$ & 0.2500 & \textbf{0.1667} & $-33.3\%$ & $\Cov < 0$ exact \\
+$8\times 8$ checkerboard & Lead.\ KL coeff. & 2.5044 & \textbf{1.0817} & $-56.8\%$ & $\overline{\Cov}=-0.072$ \\
+\midrule
+Digits: Temporal DP $b^\star$ & Clean $\mathrm{MMD}^2$ & 0.00969 & \textbf{0.00927} & $-4.3\%$ & 10/12 (0 wrong) \\
+Digits: Checker + DP & Clean $\mathrm{MMD}^2$ & 0.00969 & \textbf{0.00679} & $-29.9\%$ & 12/12 (0 wrong) \\
+\bottomrule
+\end{tabular}

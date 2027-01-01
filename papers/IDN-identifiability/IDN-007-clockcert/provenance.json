@@ -79,5 +79,17 @@
     "report_url": null,
     "archive_url": null,
     "sha256": {}
+  },
+  "latex": {
+    "entry": "paper/tex/main.tex",
+    "source": {
+      "repo": "Aurelien-Pelissier/clock-cert-latex",
+      "commit": "d3ba8944a93d7cb72764c3ce1ba3eaf7877b0c1e",
+      "path": "main.tex"
+    },
+    "bibliography": "BibTeX",
+    "import_notes": [
+      "Normalized line endings and trailing whitespace."
+    ]
   }
 }

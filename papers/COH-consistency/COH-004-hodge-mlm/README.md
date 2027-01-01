@@ -1,5 +1,7 @@
 # GSE-COH-004 · Hodge-MLM
 
+[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../tools/README.md#editing-a-manuscript)
+
 [**Read the PDF**](paper/main.pdf) · [COH series](../) · [All papers](../../) · [Source document](https://github.com/AI-MathPhys/hodge-mlm/blob/8f5bceb6b1461b8d3aadc4bda5661b61d9ded328/manuscript/hodge_mlm_manuscript.pdf) · [Project](https://github.com/AI-MathPhys/hodge-mlm/tree/8f5bceb6b1461b8d3aadc4bda5661b61d9ded328)
 
 ## The Hodge Geometry of Masked Language Models: Integrability Defects, Path-Dependent Evolutionary Velocity, and Exact Coupling Recovery

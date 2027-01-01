@@ -80,5 +80,17 @@
     "report_url": null,
     "archive_url": null,
     "sha256": {}
+  },
+  "latex": {
+    "entry": "paper/tex/main.tex",
+    "source": {
+      "repo": "AI-MathPhys/MemDyn",
+      "commit": "514ff419c58018c9862cde6e39a63e25869184ab",
+      "path": "manuscript/main.tex"
+    },
+    "bibliography": "inline",
+    "import_notes": [
+      "Normalized line endings and trailing whitespace."
+    ]
   }
 }

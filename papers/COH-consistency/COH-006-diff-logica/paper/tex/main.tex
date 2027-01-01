@@ -1,0 +1,438 @@
+\documentclass{article}
+
+% NeurIPS 2026 submission style (anonymous double-blind by default; pass [preprint] or [final] to deanonymize)
+\usepackage{neurips_2026}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage{nicefrac}
+\usepackage[expansion=false]{microtype}
+\usepackage{xcolor}
+\usepackage{graphicx}
+\usepackage{caption}
+
+% 9pt figure captions (\small), sitting just above the 7.6--8.5pt figure typography
+\captionsetup{font=small,labelfont=bf,skip=4pt}
+\setlength{\textfloatsep}{7pt plus 2pt minus 1pt}
+\setlength{\floatsep}{5pt plus 2pt minus 1pt}
+\setlength{\intextsep}{6pt plus 2pt minus 1pt}
+
+% Uniform 8.0pt (\footnotesize) typography across every table without resizebox distortion
+\newcommand{\tablesize}{\footnotesize\setlength{\tabcolsep}{4.4pt}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\title{Diff-LogiCA: Any-Time Logit-Space Contrastive and Probabilistic Alignment of Masked Discrete Diffusion Models for \emph{De Novo} Molecular and Peptide Design}
+
+% Real author list preserved for camera-ready / preprint builds:
+% \author{%
+%   Yundi Chen \quad Aurelien Pelissier \quad Mar\'ia Rodr\'iguez Mart\'inez \\
+%   Department of Biomedical Informatics and Data Science \\
+%   Yale School of Medicine, New Haven, CT, USA \\
+% }
+\author{Anonymous Authors}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Comparative binding screens, including DNA-encoded libraries, affinity selection mass spectrometry, and phage display, provide rich molecular recognition contrasts, yet machine learning still treats them mainly as noisy filters rather than engines for \emph{de novo} design. Repurposing $15\%$-masked language models via Gibbs sampling fails under heavy masking, while inference-time search incurs growing high-noise Jensen bias and unregularized preference optimization collapses three-dimensional pose quality. We introduce \textbf{Diff-LogiCA}, recasting comparative screens as continuous-time path-measure control over a frozen, grammar-complete discrete diffusion prior. Conditioning enters as a zero-initialized, time-gated logit shift driven by apo-only pocket graphs, proven via Doob $h$-transforms to match optimal twisted generation while canceling the prior under counterfactual guidance. Second-order cumulant marginalization yields a noise-aware multi-assay potential requiring zero external oracles. Across kinase docking, nineteen mass-spectrometry targets, and unseen phosphopeptide readers, one checkpoint unifies generation, inpainting, and scoring, achieving native-level affinity, $11.7\times$ faster sampling than SVDD, and $72.2\%$ modification specificity.
+\end{abstract}
+
+% ==============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Early hit discovery increasingly relies on high-throughput comparative selection assays such as DNA-encoded chemical libraries (DELs) \citep{chen2024kindel}, enantioselective affinity selection mass spectrometry (E-ASMS) \citep{wang2025easms}, and proteome-scale phage display of linear and post-translationally modified (PTM) peptides \citep{benz2022proppd,kliche2023phospho,madhu2026ashi}. Raw enrichment counts from these platforms are notoriously noisy due to amplification bias, matrix carryover, and synthesis attrition. What makes comparative screens uniquely informative is not any single absolute reading, but the relative contrast between enriched binders, structurally matched inactives, and counter-screened off-targets. Recent contrastive frameworks such as LogiCA \citep{shao2026logica} and DrugCLIP \citep{jia2026drugclip} demonstrated that combining pretrained protein and chemical language models \citep{lin2023evolutionary,yuksel2023selformer,chen2025pepmlm} with comparative ranking yields strong zero-shot virtual screening. Even so, these models remain discriminative: they can score existing catalogs, but they cannot invent new chemical matter or modified peptides outside the screened library.
+
+\paragraph{Why existing generative paradigms fall short on comparative screens.}
+Turning a masked language model (MLM) \citep{devlin2019bert} directly into a \emph{de novo} generator via Metropolis-within-Gibbs sampling \citep{johnson2021generating,mccarter2026make} exposes a fundamental training--inference mismatch. Standard biomolecular MLMs mask only $15\%$ to $20\%$ of tokens during training, calibrating their conditionals only near intact molecules. When sampling begins from a fully masked canvas, almost all contextual tokens are absent, causing predictive calibration to break down; resampling small blocks around a seed traps chains near starting scaffolds, while raw SMILES strings fail syntactically whenever ring closures or branches are edited independently. Continuous-time masked discrete diffusion models \citep{austin2021structured,campbell2022continuous,lou2024discrete,sahoo2024simple,shi2024simplified} restore calibration across all masking rates $t \in (0, 1]$ and now power biomolecular generators for proteins \citep{wang2024dplm,wang2025dplm2}, small molecules \citep{lee2025genmol}, and peptides \citep{tang2025peptune}, alongside pocket-conditioned three-dimensional (3D) generators \citep{peng2022pocket2mol,guan2023targetdiff}. Yet steering these generators from noisy comparative assays reveals three recurring failure modes. Single-pocket 3D generators condition solely on an isolated binding cavity without off-target contrast and frequently struggle with drug-likeness or steric validity under physical PoseBusters audits \citep{buttenschoen2024posebusters}. Inference-time search methods such as Soft Value-Based Decoding (SVDD) \citep{li2024svdd}, Feynman--Kac sequential Monte Carlo (FK-SMC) \citep{singhal2025fk}, and tree search \citep{tang2025peptune} impute clean completions from heavily masked states to query external clean-data predictors, paying heavy oracle costs while ignoring uncertainty across the unseen tokens. Conversely, adapting Direct Preference Optimization to diffusion trajectories \citep{rafailov2023direct,wallace2024diffusion} without prior decoupling and an ancestral Kullback--Leibler (KL) trust region pulls trajectories off the chemical manifold, degrading 3D pose quality and causing seed-to-seed mode collapse.
+
+\paragraph{A unified path-measure perspective.}
+We propose \textbf{Diff-LogiCA}, a framework that treats comparative binding assays not as post-hoc filters, but as direct control signals over a continuous-time masked discrete diffusion process. Rather than fine-tuning an entire generator or querying external oracles at every denoising step, Diff-LogiCA freezes a grammar-complete Motif-SELFIES \citep{krenn2020self} or stereochemical PTM-peptide foundation prior $\pi_0$ and learns a zero-initialized, time-gated additive logit shift conditioned on \texttt{ESM-2} representations and SE(3)-invariant apo-only 3D pocket graphs \citep{dauparas2023atomic}. This architectural choice carries exact theoretical meaning. Using continuous-time Doob $h$-transforms, we prove that additive logit shifting over $\pi_0$ is the exact functional family of KL-regularized optimal path-measure control, while coupled common-random-numbers masking removes subset-sampling variance and preserves exact prior cancellation during counterfactual off-target guidance \citep{ho2022classifier}. To steer correlated biochemical properties such as drug-likeness, synthetic accessibility \citep{bickerton2012quantifying,ertl2009estimation}, and solubility without external oracles, we attach a noise-aware Probabilistic Output-Space Multi-Assay (POMA) Gaussian head \citep{pelissier2026poma} directly to noisy tokens $x_t$. We prove that second-order cumulant marginalization recovers our closed-form POMA twisting potential while quantifying the strictly positive high-noise Jensen distortion incurred by deterministic lookahead search. Validated across ZINC-pretrained kinase 3D AutoDock Vina (\texttt{smina}) \citep{koes2013smina} and PoseBusters audits, nineteen E-ASMS targets, and unseen phosphopeptide readers, a single checkpoint unifies \emph{de novo} design ($t = 1 \to 0$), fragment or motif inpainting ($t = 0.45 \to 0$), and zero-shot scoring ($t \to 0$).
+
+% ==============================================================================
+\section{Diff-LogiCA}
+\label{sec:diff_logica}
+
+We formulate molecular and peptide generation as an absorbing-state continuous-time Markov chain (CTMC) whose reverse transitions are tilted by both comparative target recognition and uncertainty-aware multi-property control (Figure~\ref{fig:arch_cal}a).
+
+\subsection{Grammar-Complete Masked Discrete Diffusion Priors}
+\label{sec:diff_logica_prior}
+
+Discrete generative modeling over raw SMILES strings wastes model capacity on fragile syntax constraints such as paired parentheses and ring-closure indices. For small molecules, we construct a bracket-preserving Motif-SELFIES vocabulary by running byte-pair encoding over SELFIES symbols \citep{krenn2020self} while forbidding merges across unmatched brackets (up to twelve symbols per motif). Every finite token sequence decodes deterministically into a valence-valid RDKit molecular graph, decoupling chemical semantics from string syntax. For linear and modified peptides, we define a unified $31$-token stereochemical grammar covering the $20$ canonical L-amino acids, six post-translational modifications (\texttt{[pS]}, \texttt{[pT]}, \texttt{[pY]}, \texttt{[E7P]}, \texttt{[acK]}, and \texttt{[OSE]}), and special control symbols, each mapped to a stereospecific residue SMILES block for exact atomic assembly.
+
+Let $x_0 = (x_{0,1}, \dots, x_{0,L})$ denote a clean token sequence framed by \texttt{[BOS]} and \texttt{[EOS]}. Continuous-time absorbing diffusion \citep{sahoo2024simple,shi2024simplified} independently masks each active position at rate $t \in [0, 1]$:
+\begin{equation}
+q(x_{t,i} \mid x_{0,i}) = (1 - t)\,\delta_{x_{0,i}}(x_{t,i}) + t\,\delta_{\texttt{[MASK]}}(x_{t,i}), \qquad i \in \{1, \dots, L\}.
+\label{eq:forward_mask}
+\end{equation}
+We parameterize the unconditional foundation prior $\pi_0(x_{0,i} \mid x_t, t) = \mathrm{softmax}(\ell_0(x_t, t)_i)$ as a bidirectional Transformer equipped with log-SNR ($\log((1-t)/t)$) \texttt{AdaLN-Zero} conditioning blocks \citep{peebles2023scalable} under SUBS parameterization \citep{sahoo2024simple}, trained across the full corruption interval $t \in [0.02, 1.0]$ to minimize the continuous-time negative evidence lower bound (NELBO).
+
+\subsection{Any-Time Logit-Space Contrastive Alignment and Apo-3D Conditioning}
+\label{sec:diff_logica_align}
+
+A central requirement for realistic target-conditioned design is avoiding structural leakage from bound (holo) protein--ligand complexes, which are unavailable during prospective discovery. Given target $y$, we extract per-residue \texttt{ESM-2} states $H_y$ \citep{lin2023evolutionary} and pair them with a sanitized apo-only 3D residue graph $\mathcal{G}_y^{\mathrm{apo}}$ built strictly from unbound coordinates and apo pocket probabilities. Our SE(3)-invariant \textbf{Node-LogiCA} adapter performs radial message passing over local $\mathrm{C}_\alpha$--$\mathrm{C}_\beta$ frames and distance encodings to produce pocket-aware target representations $Z_y$.
+
+To align the generator to comparative binding screens without eroding the chemical manifold learned by $\pi_0$, we freeze all parameters of $\pi_0$ and predict an additive, time-gated cross-attention residual in logit space:
+\begin{equation}
+\ell_\theta(v \mid x_t, t, y, \mathcal{G}_y^{\mathrm{apo}})_i = \ell_0(v \mid x_t, t)_i + \tanh(g_\theta(t))\,\Delta\ell_\theta(v \mid x_t, t, y, \mathcal{G}_y^{\mathrm{apo}})_i.
+\label{eq:diff_logica_logits}
+\end{equation}
+Zero-initializing the linear output projection of $\Delta\ell_\theta$ \citep{hu2022lora} while leaving the upstream cross-attention blocks randomly initialized and the time gate open guarantees $\pi_\theta \equiv \pi_0$ at initialization while preserving non-zero first-step gradients through the cross-attention stack. For any masked index set $M_t \subseteq \{1, \dots, L\}$, we define the any-time masked log-likelihood ratio
+\begin{equation}
+\mathcal{S}_t(x_0; x_t, y) = \frac{1}{|M_t|} \sum_{i \in M_t} \Big[\log \pi_\theta(x_{0,i} \mid x_t, t, y, \mathcal{G}_y^{\mathrm{apo}}) - \log \pi_0(x_{0,i} \mid x_t, t)\Big].
+\label{eq:anytime_llr}
+\end{equation}
+During contrastive training, each active pair $(x_0^+, y_{\mathrm{on}})$ is contrasted against an experimental inactive $x_0^-$ on the same target and against a counter-screened off-target $y_{\mathrm{off}}$ using coupled common-random-numbers masking $q_{\mathrm{cpl}}$ (sharing uniform mask draws $u \sim \mathcal{U}(0, 1)^L$ across $x_0^+$ and $x_0^-$). With logistic loss $\psi(u) = \log(1 + e^{-\tau u})$ and bounded NELBO scaling $\alpha_t = \min(1/t, \alpha_{\max})$, we minimize
+\begin{align}
+\mathcal{L}_{\mathrm{DL}}(\theta) = \mathbb{E}_{t, q_{\mathrm{cpl}}} \Big[
+& w_{\mathrm{m}}\,\psi\!\big(\alpha_t(\mathcal{S}_t(x_0^+; x_t^+, y_{\mathrm{on}}) - \mathcal{S}_t(x_0^-; x_t^-, y_{\mathrm{on}}) - m)\big) \nonumber \\
+& + \lambda_{\mathrm{off}}\,\psi\!\big(\alpha_t(\mathcal{S}_t(x_0^+; x_t^+, y_{\mathrm{on}}) - \mathcal{S}_t(x_0^+; x_t^+, y_{\mathrm{off}}) - \tfrac{m}{2})\big)
++ \beta\, D_{\mathrm{KL}}(\pi_\theta \parallel \pi_0) \Big],
+\label{eq:diff_logica_loss}
+\end{align}
+where $w_{\mathrm{m}}$ weights pairs by empirical assay enrichment and $\beta > 0$ enforces an ancestral KL trust region around the frozen foundation prior.
+
+\begin{proposition}[Zero-noise limit, coupled variance cancellation, and exact prior cancellation]
+\label{prop:t0_limit}
+Under Eq.~\eqref{eq:forward_mask}--\eqref{eq:diff_logica_logits}: (i) conditioned on $|M_t| \ge 1$, $\lim_{t \to 0^+} \mathbb{E}[\mathcal{S}_t(x_0; x_t, y)]$ recovers the exact leave-one-out pseudo-log-likelihood ratio of static LogiCA \citep{shao2026logica}; (ii) for matched pairs $(x_0^+, x_0^-)$ differing at activity-cliff positions, coupled masking $q_{\mathrm{cpl}}$ eliminates the $\Omega((1-t)/(tL))$ subset-sampling variance incurred by independent masks across shared scaffolds; and (iii) counterfactual off-target guidance
+\begin{equation}
+\ell_{\mathrm{cf}}(x_t, t; y_{\mathrm{on}}, y_{\mathrm{off}}) = \ell_0(x_t, t) + \tanh(g_\theta(t))\big[\gamma_+ \Delta\ell_\theta(y_{\mathrm{on}}) - \gamma_- \Delta\ell_\theta(y_{\mathrm{off}})\big]
+\label{eq:cf_guidance}
+\end{equation}
+cancels $\ell_0$ identically inside the contrast, keeping unit prior weight on $\ell_0$ for every guidance pair $(\gamma_+, \gamma_-)$.
+\end{proposition}
+
+Proposition~\ref{prop:t0_limit} (proved in Appendix~\ref{app:proofs}) explains why a single checkpoint spans all inference regimes: evaluating $\mathcal{S}_t$ near $t \to 0^+$ yields a deterministic zero-shot affinity scorer and residue-contact attribution map, starting reverse sampling from $t \in (0.2, 0.6)$ performs scaffold or flanking-motif inpainting, and starting from $t = 1$ generates novel selective ligands \emph{de novo} without distorting the underlying chemical prior even under strong off-target repulsion $\gamma_-$.
+
+\subsection{Continuous-Time Doob \texorpdfstring{$h$}{h}-Transforms and Noise-Aware POMA Steering}
+\label{sec:diff_logica_poma}
+
+Real discovery campaigns require balancing target selectivity against correlated continuous properties $\mathbf{z}(x_0) \in \mathbb{R}^M$ (such as drug-likeness, synthetic ease, lipophilicity, solubility, and non-hemolytic safety) whose labels are often only partially observed across chemical libraries. Given a specificity reward $R_{\mathrm{spec}}(x_0)$ and target property vector $\mathbf{z}^*$ with precision $\boldsymbol{\Lambda} = \mathrm{diag}(\lambda_1, \dots, \lambda_M)$, consider the KL-regularized path-measure control objective
+\begin{equation}
+\max_{\mathbb{P}} \; \mathbb{E}_{\mathbb{P}}\!\left[R_{\mathrm{spec}}(X_0) - \frac{\beta}{2}\|\mathbf{z}^* - \mathbf{z}(X_0)\|_{\boldsymbol{\Lambda}}^2\right] - \beta\, D_{\mathrm{KL}}(\mathbb{P} \parallel \mathbb{P}_{\pi_0}),
+\label{eq:path_control}
+\end{equation}
+where $\mathbb{P}_{\pi_0}$ is the reverse CTMC induced by the frozen prior. Extending Probabilistic Output-Space Multi-Assay alignment \citep{pelissier2026poma} to noisy diffusion states, we attach a lightweight noise-conditioned Gaussian head $p_\phi(\mathbf{z} \mid x_t, t, y) = \mathcal{N}(\boldsymbol{\mu}_\phi(x_t, t, y), \boldsymbol{\Sigma}_\phi(t))$ directly to the intermediate hidden states of Diff-LogiCA and train it by exact marginalization over whichever assays are observed for each compound.
+
+\begin{theorem}[Optimal additive logit shift and second-order cumulant recovery of POMA]
+\label{thm:doob_poma}
+Let $\mathbb{P}_{\pi_0}$ be the reverse absorbing CTMC with jump rates $Q_t^{\pi_0}(x_t \to x_t^{(i \leftarrow v)}) = \eta_t \pi_0(v \mid x_t, t)$ on masked positions $i \in M_t$.
+\begin{enumerate}
+  \item \textbf{(Optimal logit-space shift)} The unique maximizer $\mathbb{P}^*$ of Eq.~\eqref{eq:path_control} is Markovian with categorical unmasking logits $\ell^*(v \mid x_t, t)_i = \ell_0(v \mid x_t, t)_i + \log h_t(x_t^{(i \leftarrow v)}) - Z_i(x_t, t)$, where $h_t(x) = \mathbb{E}_{\mathbb{P}_{\pi_0}}[\exp(R_{\mathrm{spec}}(X_0)/\beta - \tfrac{1}{2}\|\mathbf{z}^* - \mathbf{z}(X_0)\|_{\boldsymbol{\Lambda}}^2) \mid X_t = x]$.
+  \item \textbf{(Cumulant recovery vs.\ clean-lookahead Jensen gap)} Under the conditional second-order cumulant law $\mathbf{z}(X_0) \mid (X_s = x_s) \sim \mathcal{N}(\boldsymbol{\mu}_\phi(x_s, s, y_{\mathrm{on}}), \boldsymbol{\Sigma}_\phi(s))$, integrating over $\mathbf{z}$ yields, up to a proposal-independent normalizer, the closed-form twisting potential
+  \begin{equation}
+  \Psi_{\mathrm{POMA}}(x_s, s, y_{\mathrm{on}}) = -\frac{1}{2}\big(\mathbf{z}^* - \boldsymbol{\mu}_\phi(x_s, s, y_{\mathrm{on}})\big)^\top \big(\boldsymbol{\Sigma}_\phi(s) + \boldsymbol{\Lambda}^{-1}\big)^{-1} \big(\mathbf{z}^* - \boldsymbol{\mu}_\phi(x_s, s, y_{\mathrm{on}})\big).
+  \label{eq:poma_potential}
+  \end{equation}
+  By contrast, clean-data lookahead search $\hat{\Psi}_{\mathrm{clean}}(x_s) = -\tfrac{1}{2}\|\mathbf{z}^* - \mathbf{z}(\hat{x}_0(x_s))\|_{\boldsymbol{\Lambda}}^2$ \citep{li2024svdd,singhal2025fk} drops $\boldsymbol{\Sigma}_\phi(s)$ and incurs a strictly positive distortion at $\mathbf{z}^* = \boldsymbol{\mu}_\phi$ of magnitude
+  \begin{equation}
+  \mathcal{E}_{\mathrm{lookahead}}(x_s, s) = \tfrac{1}{2}\log\det(I + \boldsymbol{\Lambda}\boldsymbol{\Sigma}_\phi) + \tfrac{1}{2}\|\mathbf{z}(\hat{x}_0) - \boldsymbol{\mu}_\phi\|_{\boldsymbol{\Lambda}}^2 = \Omega(\|\boldsymbol{\Sigma}_\phi(s)\|_F).
+  \label{eq:jensen_gap}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:doob_poma} (proved in Appendix~\ref{app:proofs}) provides a geometric intuition for why POMA avoids over-committing early in generation. When masking noise $s$ is high, the learned covariance $\boldsymbol{\Sigma}_\phi(s)$ inflates, softening $(\boldsymbol{\Sigma}_\phi(s) + \boldsymbol{\Lambda}^{-1})^{-1}$ so proposals explore diverse drug-like scaffolds freely; as $s \to 0$ and the molecule crystallizes, $\boldsymbol{\Sigma}_\phi(s)$ shrinks and sharpens multi-property selection. At inference time, we draw $K$ parallel unmasking proposals from Eq.~\eqref{eq:cf_guidance}, reweight them by $\Psi_{\mathrm{POMA}}$ (adding an off-target penalty toward $z^*_{\mathrm{off},1} = 0$ when counter-screening), and apply late-stage ($s < 0.5$) entropy remasking to revise low-confidence tokens—all with zero external oracle evaluations.
+
+% ==============================================================================
+\section{Experiments and Results}
+\label{sec:results}
+
+We evaluate Diff-LogiCA across four experimental questions designed to reveal not only quantitative gains over baselines, but also the mechanisms governing high-noise calibration, foundation-prior capacity, counterfactual control, apo-3D structural transfer, and inference efficiency. All metrics are five-seed means and standard deviations (\texttt{seeds 42--46}, or three seeds for the 20-point control sweep) executed on NVIDIA A100 GPUs.
+
+\subsection{Datasets, Quality Control, and Experimental Protocol}
+\label{sec:res_data}
+
+All small molecules were standardized in RDKit by removing counter-ions, normalizing valences, preserving stereochemistry, and verifying SHA-256 manifests. Automated assertions verify zero scaffold, target-family, or domain overlap between training and evaluation sets, and complete removal of bound ligand coordinates (\texttt{holo\_ligand\_coords} and holo pocket masks) from all protein graph inputs.
+
+\paragraph{Benchmarks and physical docking audits.}
+For kinase selectivity, we curate on-DNA enrichment counts and off-DNA dissociation constants ($\mathrm{p}K_d = -\log_{10} K_d$) from \textbf{KinDEL} \citep{chen2024kindel} for DDR1 (\texttt{Q08345}) and MAPK14 (\texttt{Q16539}), capped as off-DNA methylamides under a zero-Murcko-scaffold-overlap split ($596$ training vs.\ $381$ out-of-distribution test ligands), paired with a scaffold-disjoint \textbf{ZINC-250k} foundation pretraining corpus \citep{irwin2012zinc} ($0\%$ overlap with KinDEL test or WDR91 scaffolds). Crystallographic receptors for DDR1 (\texttt{4BKJ}), MAPK14 (\texttt{3GCP}), and WDR91 (\texttt{8SHJ}) were stripped of all ligands, waters, and ions prior to AutoDock Vina (\texttt{smina}) \citep{koes2013smina} docking and six-criteria \textbf{PoseBusters} audits \citep{buttenschoen2024posebusters}. For cross-family generalization, we partition \textbf{AIRCHECK E-ASMS} \citep{wang2025easms} ($169{,}147$ pairs across $19$ targets, sampled to $15{,}394$ balanced target--ligand pairs) into three non-overlapping superfamilies under Leave-One-Target-Family-Out (LOTFO) with $14$ WDR91 co-crystals (\texttt{8SHJ}--\texttt{9MK7}) held out. For modified peptides, we split $340$ domain--peptide pairs from \textbf{ProP-PD} and \textbf{ASHI} \citep{benz2022proppd,madhu2026ashi} ($80\%/20\%$ domain-disjoint) alongside phospho-switch triads \citep{kliche2023phospho} and $217$ TCR--phosphopeptide $K_d$ complexes \citep{patskovsky2023phospho}, pairing targets with \texttt{ESM-2} (\texttt{650M} and \texttt{35M}) and apo-3D graphs.
+
+\paragraph{Baselines.}
+We compare against matched-backbone baselines spanning every major paradigm: fixed-$15\%$ \textbf{MLM LogiCA Gibbs} (and \textbf{PepMLM} \citep{chen2025pepmlm}), \textbf{Positive-Only Conditional MDLM}, single-pocket 3D diffusion without off-target contrast (\textbf{Single-Pocket 3D Diff} \citep{peng2022pocket2mol,guan2023targetdiff}), clean-lookahead search via \textbf{SVDD} \citep{li2024svdd} and \textbf{FK-SMC} / \textbf{PepTune-SMC} \citep{singhal2025fk,tang2025peptune}, and unregularized \textbf{D$^2$-DPO} \citep{wallace2024diffusion}. Complete architectural and docking protocols appear in Appendix~\ref{app:repro}.
+
+\subsection{Decoupling Syntactic Validity from High-Noise Calibration}
+\label{sec:res_exp1}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_architecture_and_calibration.pdf}
+  \caption{\textbf{Diff-LogiCA architecture and five-seed noise calibration.} \textbf{(a)} A frozen grammar-complete prior $\pi_0$ is tilted by a zero-initialized, time-gated apo-3D contrastive shift and a noise-aware POMA head, unifying \emph{de novo} design, inpainting, and scoring in one checkpoint. \textbf{(b)} Out-of-distribution masked negative log-likelihood ($\text{mean} \pm \text{SD}$, $5$ seeds) across masking rates $t \in [0.15, 1.0]$; shaded bands show cross-seed SD.}
+  \label{fig:arch_cal}
+\end{figure}
+
+Crossing molecular representation (raw SMILES vs.\ Motif-SELFIES) against corruption schedule ($15\%$-MLM vs.\ any-time MDLM) on $1{,}800$ training and $400$ scaffold-disjoint test molecules isolates two distinct sources of Gibbs failure (Figure~\ref{fig:arch_cal}b and Table~\ref{tab:exp1}). Raw SMILES collapses syntactically from a fully masked canvas under both schedules ($0.6\%$ and $1.1\%$ valid), whereas Motif-SELFIES guarantees $100.0\%$ RDKit validity and $100.0\%$ clash-free 3D conformers. Meanwhile, fixed-$15\%$ training loses calibration steadily as corruption rises above $t = 0.5$, trailing any-time MDLM at $t = 1.0$ ($3.914 \pm 0.047$ vs.\ $3.747 \pm 0.023$ nats). Combining Motif-SELFIES with any-time MDLM and remasking delivers $100.0\%$ validity, top scaffold diversity ($0.953$), higher QED ($0.497$), and the tightest synthetic accessibility variance ($\text{SA} = 4.69 \pm 0.03$).
+
+\begin{table}[!htbp]
+  \centering
+  \caption{\textbf{Decoupling syntax and noise calibration ($t = 1 \to 0$ \emph{de novo} generation, $5$ seeds).} Mean $\pm$ SD across seeds \texttt{42}--\texttt{46} on scaffold-disjoint test evaluation; NLL$_{t=1.0}$ reports masked cross-entropy at full corruption.}
+  \label{tab:exp1}
+  {\tablesize
+  \begin{tabular}{lccccc}
+    \toprule
+    Generator & Valid~(\%) & Scaf.\ Div. & QED~($\uparrow$) & SA~($\downarrow$) & NLL$_{t=1.0}$~($\downarrow$) \\
+    \midrule
+    $15\%$-MLM Gibbs (SMILES) & $0.6{\pm}0.4$ & $0.800{\pm}0.400$ & $0.504{\pm}0.255$ & $5.90{\pm}2.06$ & $2.358{\pm}0.022$ \\
+    Any-Time MDLM (SMILES) & $1.1{\pm}0.2$ & $\mathbf{1.000{\pm}0.000}$ & $\mathbf{0.696{\pm}0.051}$ & $\mathbf{4.66{\pm}0.36}$ & $\mathbf{2.202{\pm}0.014}$ \\
+    $15\%$-MLM Gibbs (SELFIES) & $\mathbf{100.0{\pm}0.0}$ & $0.948{\pm}0.019$ & $0.486{\pm}0.017$ & $4.70{\pm}0.10$ & $3.914{\pm}0.047$ \\
+    \textbf{MDLM + Remask (SELFIES)} & $\mathbf{100.0{\pm}0.0}$ & $0.953{\pm}0.019$ & $0.497{\pm}0.015$ & $4.69{\pm}0.03$ & $3.747{\pm}0.023$ \\
+    \bottomrule
+  \end{tabular}
+  }
+\end{table}
+
+\subsection{3D Physically Valid Kinase Design, Cumulant Steering, and Prior Cancellation}
+\label{sec:res_exp2}
+
+We next evaluate bidirectional kinase selectivity between DDR1 (\texttt{4BKJ}) and MAPK14 (\texttt{3GCP}) anchored to the ZINC-250k foundation prior, auditing docked poses with \texttt{smina} and PoseBusters (Figure~\ref{fig:kindel_3d} and Table~\ref{tab:exp2}; extended metrics, paired tests, and ZINC-vs-scratch comparisons in Appendix~\ref{app:repro}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_3d_docking_and_control.pdf}
+  \caption{\textbf{Five-seed 3D kinase docking, Theorem~\ref{thm:doob_poma} Jensen gap, and Proposition~\ref{prop:t0_limit} counterfactual control.} \textbf{(a)} On-target 3D AutoDock Vina strength ($-\Delta G_{\mathrm{on}}$) vs.\ PoseBusters validity ($\text{mean} \pm \text{SD}$, $5$ seeds) across DDR1 $\leftrightarrow$ MAPK14. \textbf{(b)} Learned POMA posterior trace $\mathrm{Tr}(\boldsymbol{\Sigma}_\phi(t))$ and clean-lookahead Jensen distortion $\mathcal{E}_{\mathrm{lookahead}}(t)$ across $t \in [0.1, 1.0]$. \textbf{(c)} Sweeping off-target guidance $\gamma_-$ monotonically lifts selectivity $\Delta\mathrm{p}K_d$ while exact prior cancellation keeps QED anchored above $0.54$ ($3$ seeds).}
+  \label{fig:kindel_3d}
+\end{figure}
+
+\textbf{Diff-LogiCA + POMA} anchors the upper-right Pareto frontier of 3D physical quality and affinity (Figure~\ref{fig:kindel_3d}a). It reaches the strongest AutoDock Vina affinity ($-7.06 \pm 0.51$~kcal/mol, with unsteered \textbf{Diff-LogiCA} second at $-7.01 \pm 0.28$~kcal/mol), ties for the highest PoseBusters validity ($88.1\% \pm 5.3\%$), delivers the largest off-DNA kinase selectivity ($\Delta\mathrm{p}K_d = +0.167 \pm 0.189$), and sustains consistently positive 3D docking selectivity ($\Delta\Delta G_{\mathrm{sel}} = +0.06 \pm 0.07$~kcal/mol) with drug-like synthetic ease ($\text{SA} = 4.14 \pm 0.13$, $\text{QED} = 0.479$). Paired five-seed $t$-tests confirm statistically significant improvements ($p < 0.05$) against every baseline family: stronger 3D selectivity than $15\%$-MLM Gibbs ($p = 0.023$, whose $\Delta\Delta G_{\mathrm{sel}}$ falls to $-0.11$), stronger affinity than Single-Pocket 3D Diff ($p = 0.004$) and D$^2$-DPO ($p = 0.024$, which collapses to $66.2\%$ PoseBusters validity and $\text{SA} = 5.26$), higher validity than FK-SMC ($p = 0.029$), and both stronger affinity ($p = 0.009$) and higher validity ($p = 0.020$) than SVDD. Under \texttt{ESM2-650M} target conditioning, ZINC-prior Diff-LogiCA + POMA lifts the KinDEL selective lead hit rate $3.5\times$ over a narrow $596$-ligand scratch prior ($8.1\%$ vs.\ $2.3\%$, beating FK-SMC at $3.3\%$ and SVDD at $3.2\%$; Table~\ref{tab:app_kindel}) while reaching $+0.125 \pm 0.075$ selectivity and $0.506$ QED in $t = 0.45 \to 0$ scaffold inpainting.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{\textbf{Five-seed ZINC-prior kinase selectivity and 3D AutoDock Vina (\texttt{smina}) + PoseBusters audit.} Mean $\pm$ SD ($5$ seeds) over DDR1 (\texttt{4BKJ}) $\leftrightarrow$ MAPK14 (\texttt{3GCP}). $\Delta\mathrm{p}K_d$: off-DNA selectivity oracle; $\Delta G_{\mathrm{on}}$: on-target Vina score (kcal/mol); $\Delta\Delta G_{\mathrm{sel}} = \Delta G_{\mathrm{off}} - \Delta G_{\mathrm{on}}$; PB-Valid: PoseBusters 3D pass rate.}
+  \label{tab:exp2}
+  {\tablesize
+  \begin{tabular}{lccccc}
+    \toprule
+    Method & QED~($\uparrow$) & $\Delta\mathrm{p}K_d$~($\uparrow$) & $\Delta G_{\mathrm{on}}$~($\downarrow$) & $\Delta\Delta G_{\mathrm{sel}}$~($\uparrow$) & PB-Valid~(\%) \\
+    \midrule
+    $15\%$-MLM LogiCA Gibbs & $\mathbf{0.582{\pm}0.009}$ & $+0.052{\pm}0.023$ & $-6.80{\pm}0.37$ & $-0.11{\pm}0.09$ & $\mathbf{88.1{\pm}5.5}$ \\
+    Single-Pocket 3D Diff & $0.395{\pm}0.172$ & $+0.056{\pm}0.111$ & $-4.08{\pm}1.10$ & $-0.04{\pm}0.13$ & $79.7{\pm}25.2$ \\
+    Cond.\ MDLM + FK-SMC & $0.378{\pm}0.030$ & $+0.094{\pm}0.046$ & $-6.06{\pm}0.68$ & $+0.00{\pm}0.13$ & $76.2{\pm}9.6$ \\
+    Cond.\ MDLM + SVDD & $0.383{\pm}0.041$ & $+0.086{\pm}0.032$ & $-6.23{\pm}0.55$ & $\mathbf{+0.18{\pm}0.38}$ & $81.6{\pm}6.4$ \\
+    D$^2$-DPO & $0.427{\pm}0.080$ & $+0.009{\pm}0.233$ & $-5.44{\pm}0.85$ & $+0.02{\pm}0.22$ & $66.2{\pm}14.9$ \\
+    \textbf{Diff-LogiCA} & $0.484{\pm}0.036$ & $+0.142{\pm}0.126$ & $-7.01{\pm}0.28$ & $+0.06{\pm}0.13$ & $86.9{\pm}3.6$ \\
+    \textbf{Diff-LogiCA + POMA} & $0.479{\pm}0.027$ & $\mathbf{+0.167{\pm}0.189}$ & $\mathbf{-7.06{\pm}0.51}$ & $+0.06{\pm}0.07$ & $\mathbf{88.1{\pm}5.3}$ \\
+    \bottomrule
+  \end{tabular}
+  }
+\end{table}
+
+Two mechanistic diagnostics directly verify our theory. First, probing the POMA head across $t \in [0.1, 1.0]$ confirms Theorem~\ref{thm:doob_poma} (Figure~\ref{fig:kindel_3d}b): posterior covariance $\mathrm{Tr}(\boldsymbol{\Sigma}_\phi(t))$ grows $8.3\times$ ($0.281 \to 2.332$), driving the clean-lookahead Jensen distortion $\mathcal{E}_{\mathrm{lookahead}}(t)$ $7.0\times$ higher ($0.265 \to 1.846$~nats). Second, sweeping $(\beta, \gamma_-)$ over $20$ configurations (Figure~\ref{fig:kindel_3d}c; full grid in Table~\ref{tab:app_easms}) validates Proposition~\ref{prop:t0_limit}: at $\beta = 0.10$, increasing $\gamma_-$ from $0$ to $1.50$ monotonically dials kinase selectivity from $+0.062$ to $+0.155 \pm 0.023$ (and $+0.007 \to +0.233 \pm 0.028$ at $\beta = 0.25$) while exact prior cancellation keeps $\text{QED} \ge 0.543$, $\text{SA} \le 4.30$, and scaffold diversity $\ge 0.901$.
+
+\subsection{Cross-Family E-ASMS Generalization and Native-Level WDR91 Recovery}
+\label{sec:res_exp3}
+
+On the $19$-target AIRCHECK E-ASMS benchmark under strict three-fold LOTFO splits ($15{,}394$ balanced pairs with \texttt{ESM2-650M} and the ZINC-250k prior; zero superfamily or hit-scaffold overlap), Diff-LogiCA demonstrates clear cross-family generalization (Figure~\ref{fig:easms_wdr91} and Table~\ref{tab:exp3}). Both \textbf{Diff-LogiCA (Seq-Only)} ($+0.602 \pm 0.229$) and \textbf{Diff-LogiCA (Apo-3D + POMA)} ($+0.547 \pm 0.188$, with tighter cross-seed variance, $\text{QED} = 0.577$, and $0.185$ hit Tanimoto) outperform every baseline on unseen-superfamily log-odds selectivity, ahead of FK-SMC ($+0.407 \pm 0.448$), $15\%$-MLM Gibbs ($+0.383$), SVDD ($+0.363$), and D$^2$-DPO ($+0.164$, $\text{SA} = 5.60$; Figure~\ref{fig:easms_wdr91}a). At $t = 0.45 \to 0$, unmasking WDR91 cores achieves $0.440 \pm 0.000$ max co-crystal Tanimoto across every seed versus $0.299 \pm 0.011$ for $15\%$-MLM Gibbs ($+47\%$), while $t \to 0$ scoring matches $15\%$-MLM LogiCA ($0.561$ vs.\ $0.564$ AUROC).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_easms_and_wdr91_docking.pdf}
+  \caption{\textbf{Cross-family E-ASMS generalization and held-out WDR91 (\texttt{8SHJ}) 3D docking ($5$ seeds).} \textbf{(a)} Unseen-superfamily log-odds selectivity across $19$ E-ASMS targets ($15{,}394$ pairs, ZINC-250k prior + \texttt{ESM2-650M}): both Diff-LogiCA variants lead all baselines. \textbf{(b)} Held-out \texttt{WDR91} (\texttt{8SHJ}) 3D top-3 AutoDock Vina affinity (dashed line: native co-crystals at $-7.37$~kcal/mol) annotated with max co-crystal Tanimoto.}
+  \label{fig:easms_wdr91}
+\end{figure}
+
+When docked into sanitized apo \texttt{WDR91} (\texttt{8SHJ}) across five seeds (Table~\ref{tab:exp3} and Figure~\ref{fig:easms_wdr91}b), \textbf{Diff-LogiCA + POMA} achieves the strongest top-3 AutoDock Vina energy ($-7.53 \pm 0.26$~kcal/mol)—surpassing the $-7.37$~kcal/mol redocked reference of native WDR91 co-crystals—alongside $0.562 \pm 0.198$ max co-crystal Tanimoto ($1.8\times$ $15\%$-MLM Gibbs and $2.6\times$ Single-Pocket 3D Diff) and the highest drug-likeness ($\text{QED} = 0.616$) at $86.7\%$ PoseBusters validity.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{\textbf{Five-seed E-ASMS LOTFO generalization and held-out \texttt{WDR91} (\texttt{8SHJ}) 3D \texttt{smina} docking.} Native WDR91 co-crystals (\texttt{8SHJ}--\texttt{9MK7}) redock at $-7.37$~kcal/mol. LOTFO Sel.: unseen-superfamily log-odds selectivity; WDR91 columns report five-seed 3D docking in apo \texttt{8SHJ}.}
+  \label{tab:exp3}
+  {\tablesize
+  \begin{tabular}{lccccc}
+    \toprule
+    Method & LOTFO Sel.~($\uparrow$) & Top-3 $\Delta G$~($\downarrow$) & PB-Valid~(\%) & Max Tan.~($\uparrow$) & QED~($\uparrow$) \\
+    \midrule
+    $15\%$-MLM LogiCA Gibbs & $+0.383{\pm}0.060$ & $-7.28{\pm}0.30$ & $91.7{\pm}10.5$ & $0.306{\pm}0.046$ & $0.582{\pm}0.029$ \\
+    Single-Pocket 3D Diff & --- & $-6.02{\pm}0.56$ & $\mathbf{100.0{\pm}0.0}$ & $0.219{\pm}0.048$ & $0.473{\pm}0.130$ \\
+    Cond.\ MDLM + FK-SMC & $+0.407{\pm}0.448$ & --- & --- & --- & $0.575{\pm}0.025$ \\
+    D$^2$-DPO & $+0.164{\pm}0.344$ & $-7.26{\pm}0.52$ & $75.0{\pm}16.7$ & $0.377{\pm}0.122$ & $0.533{\pm}0.057$ \\
+    \textbf{Diff-LogiCA + POMA} & $\mathbf{+0.547{\pm}0.188}^\ddagger$ & $\mathbf{-7.53{\pm}0.26}$ & $86.7{\pm}10.0$ & $\mathbf{0.562{\pm}0.198}$ & $\mathbf{0.616{\pm}0.054}$ \\
+    \bottomrule
+  \end{tabular}
+  }
+\end{table}
+
+\subsection{Unseen-Domain Phosphopeptide Design and A100 Inference Efficiency}
+\label{sec:res_exp4}
+
+Finally, we evaluated domain-disjoint peptide design across unseen ASHI/ProP-PD domains under our $31$-token stereochemical PTM grammar with \texttt{ESM2-650M} target embeddings and a compact real-peptide prior (Figure~\ref{fig:peptides_eff}a and Table~\ref{tab:exp4}), alongside exact A100 inference throughput and external oracle budgets (Figure~\ref{fig:peptides_eff}b; full VRAM table in Table~\ref{tab:app_kindel}).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_peptides_ptm_and_efficiency.pdf}
+  \caption{\textbf{Five-seed unseen-domain PTM peptide specificity and A100 inference efficiency.} \textbf{(a)} PTM reader specificity ($\text{mean} \pm \text{SD}$, $5$ seeds) across baselines and ablations: Diff-LogiCA + POMA leads at $72.2\% \pm 1.3\%$ with monotonic degradation upon removing each component. \textbf{(b)} Exact NVIDIA A100-40GB wall-clock latency per $1{,}000$ generated ligands ($12$-layer $d{=}512$ ZINC prior) and raw external oracle queries.}
+  \label{fig:peptides_eff}
+\end{figure}
+
+Every peptide method attains $100.0\%$ stereochemical RDKit validity, and \textbf{Diff-LogiCA + POMA} leads all baselines on PTM reader specificity at $72.2\% \pm 1.3\%$ ($99.3\% \pm 0.9\%$ uniqueness, $84.7\% \pm 3.0\%$ developability)—outperforming $15\%$-MLM LogiCA ($69.4\% \pm 4.9\%$), Pos-Only MDLM ($55.7\% \pm 10.2\%$), PepMLM ($53.4\%$), PepTune-SMC ($47.8\%$), and SVDD ($47.8\%$). While unregularized D$^2$-DPO over-concentrates logits to inflate $t \to 0$ discrimination ($0.756$ AUROC), it suffers severe generative collapse ($44.6\% \pm 14.6\%$ developability, $0.148$ SLiM similarity, $55.6\%$ specificity). Controlled ablations confirm every component monotonically: removing off-target guidance cuts PTM specificity by $10.5$ points ($61.7\% \pm 8.7\%$), removing the KL trust region or apo-3D graph degrades both specificity and cross-seed stability ($70.1\% \pm 5.4\%$ and $70.8\% \pm 3.7\%$), and removing POMA twisting or remasking lowers developability to $78.0\%$ and $73.0\%$. Operating the same checkpoint at $t = 0.45 \to 0$ recovers $0.578 \pm 0.016$ flanking SLiM similarity, while $t \to 0$ scoring reaches $0.583 \pm 0.040$ AUROC ($0.591$ Seq-Only; vs.\ $0.425$ PepMLM and $0.447$ Pos-Only MDLM), $53.6\%$--$56.8\%$ phospho-switch accuracy (vs.\ $28.8\%$ PepMLM), and Spearman $\rho = -0.416 \pm 0.030$ on held-out TCR--phosphopeptide $K_d$.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{\textbf{Five-seed unseen-domain PTM peptide design ($t = 1 \to 0$), ablations, and $t \to 0$ scoring.} All methods attain $100.0\%$ stereochemical RDKit validity ($^\ddagger$Seq-Only Diff-LogiCA achieves $+0.602$ LOTFO Sel.\ in Table~\ref{tab:exp3} and $0.591$ peptide $\text{AUC}_{t\to 0}$; TCR--phosphopeptide $K_d$ Spearman $\rho = -0.416 \pm 0.030$).}
+  \label{tab:exp4}
+  {\tablesize
+  \begin{tabular}{lccccc}
+    \toprule
+    Method & Uniq.~(\%) & SLiM Max & PTM Spec.~(\%) & Dev.~(\%) & $\text{AUC}_{t\to 0}$ \\
+    \midrule
+    PepMLM ($15\%$-Gibbs) & $95.4{\pm}6.1$ & $0.277{\pm}0.045$ & $53.4{\pm}7.7$ & $86.4{\pm}7.9$ & $0.425{\pm}0.028$ \\
+    $15\%$-MLM LogiCA Gibbs & $\mathbf{99.9{\pm}0.2}$ & $0.300{\pm}0.019$ & $69.4{\pm}4.9$ & $89.3{\pm}5.1$ & --- \\
+    Pos-Only Cond.\ MDLM & $97.9{\pm}1.6$ & $0.274{\pm}0.013$ & $55.7{\pm}10.2$ & $92.4{\pm}5.4$ & $0.447{\pm}0.023$ \\
+    PepTune-SMC (FK) & $84.5{\pm}2.8$ & $0.288{\pm}0.006$ & $47.8{\pm}1.5$ & $94.2{\pm}1.4$ & --- \\
+    Cond.\ MDLM + SVDD & $\mathbf{99.9{\pm}0.1}$ & $\mathbf{0.308{\pm}0.017}$ & $47.8{\pm}1.5$ & $\mathbf{94.3{\pm}2.0}$ & --- \\
+    D$^2$-DPO & $89.6{\pm}5.5$ & $0.148{\pm}0.027$ & $55.6{\pm}0.0$ & $44.6{\pm}14.6$ & $\mathbf{0.756{\pm}0.013}$ \\
+    \textbf{Diff-LogiCA + POMA} & $99.3{\pm}0.9$ & $0.255{\pm}0.021$ & $\mathbf{72.2{\pm}1.3}$ & $84.7{\pm}3.0$ & $0.583{\pm}0.040^\ddagger$ \\
+    \midrule
+    \quad $-$ KL Trust Region & $99.3{\pm}0.6$ & $0.265{\pm}0.021$ & $70.1{\pm}5.4$ & $88.0{\pm}4.9$ & --- \\
+    \quad $-$ Apo-3D (Seq-Only) & $99.6{\pm}0.4$ & $0.267{\pm}0.012$ & $70.8{\pm}3.7$ & $87.9{\pm}3.2$ & $0.591{\pm}0.032$ \\
+    \quad $-$ Off-Target Guidance & $99.7{\pm}0.3$ & $0.249{\pm}0.011$ & $61.7{\pm}8.7$ & $84.4{\pm}3.9$ & --- \\
+    \quad $-$ POMA Twisting & $99.1{\pm}1.4$ & $0.262{\pm}0.012$ & $71.5{\pm}2.8$ & $78.0{\pm}6.1$ & $0.583{\pm}0.040$ \\
+    \quad $-$ Remasking Corrector & $97.2{\pm}3.5$ & $0.234{\pm}0.016$ & $72.0{\pm}1.4$ & $73.0{\pm}3.1$ & $0.583{\pm}0.040$ \\
+    \bottomrule
+  \end{tabular}
+  }
+\end{table}
+
+Benchmarking inference cost on an NVIDIA A100-40GB with the full $12$-layer ($d{=}512$) ZINC prior quantifies the practical advantage of internal cumulant twisting (Figure~\ref{fig:peptides_eff}b). \textbf{Diff-LogiCA} generates $1{,}000$ selective ligands in $26.6$~s ($37.7$~mol/s, $2.79$~GB VRAM) with \textbf{zero external oracle calls}—$11.7\times$ faster than SVDD ($311.0$~s, $80{,}000$ raw / $29{,}828$ unique oracle evaluations) and $1.9\times$ faster than FK-SMC ($50.0$~s, $5{,}000$ oracle evaluations)—while \textbf{Diff-LogiCA + POMA} runs $4.3\times$ faster than SVDD ($71.8$~s, $2.90$~GB VRAM, zero external oracles).
+
+% ==============================================================================
+\section{Discussion}
+\label{sec:discussion}
+
+This work reframes high-throughput comparative binding screens—long treated as noisy discriminative filters—as principled continuous-time control signals over discrete generative priors. Viewing conditional unmasking through CTMC Doob $h$-transforms clarifies why existing paradigms fail in complementary ways and provides a unified framework for molecular discrimination and \emph{de novo} design within one checkpoint.
+
+\paragraph{What Diff-LogiCA reveals about generative alignment.}
+Three broader lessons emerge from our theory and five-seed audits. First, frozen-prior logit shifting scales directly with the breadth and fidelity of $\pi_0$: swapping a narrow $596$-ligand scratch prior for a ZINC-250k foundation prior lifts kinase selective hit rates $3.5\times$ and unlocks native-level 3D docking without altering the target assay data, while keeping the peptide prior anchored to real biological sequences rather than diluted synthetic noise simultaneously achieves $72.2\%$ PTM specificity, $99.3\%$ uniqueness, and strong $t \to 0$ affinity correlation ($\rho = -0.416$). Second, separating chemistry from target contrast via zero-initialized additive residuals and ancestral KL trust regions eliminates the physical pose collapse of D$^2$-DPO and lets practitioners tune off-target selectivity smoothly via $\gamma_-$ while preserving drug-likeness and scaffold diversity. Third, internal noise-aware cumulant steering (POMA) resolves both the $\Omega(\|\boldsymbol{\Sigma}_\phi(t)\|_F)$ high-noise Jensen distortion and the $5{,}000$--$80{,}000$ external oracle bottleneck of clean-lookahead search, running $4.3\times$--$11.7\times$ faster than SVDD with zero external predictors.
+
+\paragraph{Limitations and future directions.}
+While apo-only 3D pocket graphs eliminate holo structural leakage and stabilize cross-family and PTM selectivity, rigid apo snapshots cannot capture large induced-fit rearrangements; coupling Diff-LogiCA with all-atom co-folding diffusion \citep{abramson2024alphafold3,passaro2025boltz2,wang2025dplm2} offers a natural path toward flexible pocket conditioning. Pretraining peptide priors on proteome-scale natural disordered regions, extending Motif-SELFIES to macrocyclic topologies \citep{lee2025genmol}, and prospective wet-lab DEL or E-ASMS synthesis of top selective leads represent immediate next steps.
+
+% ==============================================================================
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\newpage
+\appendix
+
+% ==============================================================================
+\section{Mathematical Proofs}
+\label{app:proofs}
+
+\subsection{Proof of Theorem~\ref{thm:doob_poma} (\texorpdfstring{CTMC Doob $h$-Transform}{CTMC Doob h-Transform} and Cumulant Bound)}
+\begin{proof}
+\textbf{Part 1 (Optimal additive logit-space shift).}
+Let $\mathbb{P}_{\pi_0}$ denote the path measure of the reverse continuous-time Markov chain on $[0, 1]$ (parameterized in reverse time $\tau = 1 - t \in [0, 1]$) with generator $\mathcal{Q}_t^{\pi_0}$ acting on masked positions $i \in M_t$ at rate $Q_t^{\pi_0}(x_t \to x_t^{(i \leftarrow v)}) = \eta_t \pi_0(v \mid x_t, t)$, where $\eta_t = 1/t$. For terminal functional $F(X_0) = \frac{1}{\beta}R_{\mathrm{spec}}(X_0) - \frac{1}{2}\|\mathbf{z}^* - \mathbf{z}(X_0)\|_{\boldsymbol{\Lambda}}^2$, consider the Gibbs path measure $\mathrm{d}\mathbb{P}^*(\omega) = \frac{1}{Z_1}\exp(F(X_0(\omega)))\,\mathrm{d}\mathbb{P}_{\pi_0}(\omega)$, which uniquely maximizes Eq.~\eqref{eq:path_control} by the Donsker--Varadhan variational principle. Defining the backward harmonic value function $h_t(x) := \mathbb{E}_{\mathbb{P}_{\pi_0}}[e^{F(X_0)} \mid X_t = x] > 0$, Doob's $h$-transform for pure-jump CTMCs implies that $\mathbb{P}^*$ is Markovian with tilted jump rates
+\[
+Q_t^*(x_t \to x_t^{(i \leftarrow v)}) = Q_t^{\pi_0}(x_t \to x_t^{(i \leftarrow v)}) \frac{h_t(x_t^{(i \leftarrow v)})}{h_t(x_t)} = \eta_t \frac{\exp\!\big(\ell_0(v \mid x_t, t)_i + \log h_t(x_t^{(i \leftarrow v)})\big)}{\sum_{u} \exp(\ell_0(u \mid x_t, t)_i)\, h_t(x_t)}.
+\]
+Conditioned on unmasking site $i \in M_t$, normalizing over vocabulary symbols $v \in \mathcal{V}$ yields exact categorical logits $\ell^*(v \mid x_t, t)_i = \ell_0(v \mid x_t, t)_i + \log h_t(x_t^{(i \leftarrow v)}) - Z_i(x_t, t)$. Thus the frozen-prior plus additive time-dependent residual parameterization in Eq.~\eqref{eq:diff_logica_logits} matches the exact functional family of optimal twisted CTMC denoisers.
+
+\textbf{Part 2 (Second-order cumulant recovery of POMA and clean-lookahead Jensen gap).}
+At intermediate state $x_s$, suppose the conditional property distribution obeys the second-order cumulant (Gaussian) law $\mathbf{z}(X_0) \mid (X_s = x_s) \sim \mathcal{N}(\boldsymbol{\mu}, \boldsymbol{\Sigma})$ with $\boldsymbol{\mu} = \boldsymbol{\mu}_\phi(x_s, s, y_{\mathrm{on}})$ and $\boldsymbol{\Sigma} = \boldsymbol{\Sigma}_\phi(s) \succ 0$. Evaluating the conditional moment-generating integral of the quadratic multi-property utility yields
+\begin{align*}
+&\log \mathbb{E}\!\left[\exp\!\Big(-\tfrac{1}{2}(\mathbf{z}^* - \mathbf{z})^\top \boldsymbol{\Lambda} (\mathbf{z}^* - \mathbf{z})\Big) \,\Big|\, X_s = x_s\right] \\
+&\quad = \log \int_{\mathbb{R}^M} \frac{\exp\!\big(-\tfrac{1}{2}(\mathbf{z}^* - \mathbf{z})^\top \boldsymbol{\Lambda}(\mathbf{z}^* - \mathbf{z}) - \tfrac{1}{2}(\mathbf{z} - \boldsymbol{\mu})^\top \boldsymbol{\Sigma}^{-1}(\mathbf{z} - \boldsymbol{\mu})\big)}{(2\pi)^{M/2}|\boldsymbol{\Sigma}|^{1/2}}\,\mathrm{d}\mathbf{z} \\
+&\quad = -\frac{1}{2}(\mathbf{z}^* - \boldsymbol{\mu})^\top \big(\boldsymbol{\Sigma} + \boldsymbol{\Lambda}^{-1}\big)^{-1} (\mathbf{z}^* - \boldsymbol{\mu}) - \frac{1}{2}\log\det(I + \boldsymbol{\Lambda}\boldsymbol{\Sigma}),
+\end{align*}
+by the Woodbury identity $\boldsymbol{\Lambda} - \boldsymbol{\Lambda}(\boldsymbol{\Lambda} + \boldsymbol{\Sigma}^{-1})^{-1}\boldsymbol{\Lambda} = (\boldsymbol{\Sigma} + \boldsymbol{\Lambda}^{-1})^{-1}$. Because $\boldsymbol{\Sigma}_\phi(s)$ depends on noise level $s$ rather than the candidate token proposal at fixed step $s$, the $-\frac{1}{2}\log\det(I + \boldsymbol{\Lambda}\boldsymbol{\Sigma}_\phi(s))$ constant cancels across proposals at step $s$, recovering $\Psi_{\mathrm{POMA}}(x_s, s, y_{\mathrm{on}})$ in Eq.~\eqref{eq:poma_potential} identically. Conversely, evaluating clean-data utility on a deterministic point imputation $\hat{\mathbf{z}} = \mathbf{z}(\hat{x}_0(x_s))$ produces $\hat{\Psi}_{\mathrm{clean}}(x_s) = -\frac{1}{2}(\mathbf{z}^* - \hat{\mathbf{z}})^\top \boldsymbol{\Lambda}(\mathbf{z}^* - \hat{\mathbf{z}})$. At $\mathbf{z}^* = \boldsymbol{\mu}$ (where the true conditional mean matches the target), subtracting the exact log-marginal from $\hat{\Psi}_{\mathrm{clean}}$ yields
+\[
+\mathcal{E}_{\mathrm{lookahead}}(x_s, s) = \frac{1}{2}\log\det\!\big(I + \boldsymbol{\Lambda}\boldsymbol{\Sigma}_\phi(s)\big) + \frac{1}{2}(\hat{\mathbf{z}} - \boldsymbol{\mu})^\top \boldsymbol{\Lambda}(\hat{\mathbf{z}} - \boldsymbol{\mu}) > 0,
+\]
+which scales as $\Omega(\mathrm{Tr}(\boldsymbol{\Lambda}\boldsymbol{\Sigma}_\phi(s))) = \Omega(\|\boldsymbol{\Sigma}_\phi(s)\|_F)$ for positive-definite precision $\boldsymbol{\Lambda}$ and non-degenerate high-noise covariance $\boldsymbol{\Sigma}_\phi(s)$.
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:t0_limit} (Zero-Noise Limit, Coupled Masking, and Prior Cancellation)}
+\begin{proof}
+Under Eq.~\eqref{eq:forward_mask}, $\mathbb{P}(M_t = M \mid |M_t| \ge 1) = t^{|M|}(1-t)^{L-|M|}/(1 - (1-t)^L)$. Since $1 - (1-t)^L = Lt + O(t^2)$ as $t \to 0^+$, singleton masks $|M| = 1$ carry probability $1/L + O(t)$ while $|M| \ge 2$ carries $O(t^{|M|-1}) \to 0$, yielding the leave-one-out average $\frac{1}{L}\sum_{i=1}^L [\log \pi_\theta(x_{0,i} \mid x_{0,-i}, 0^+, y, \mathcal{G}_y^{\mathrm{apo}}) - \log \pi_0(x_{0,i} \mid x_{0,-i}, 0^+)]$. For equal-length sequences differing at $|\Delta| \le 1$, independent masks $M_t^+ \perp M_t^-$ sample two independent subsets of heterogeneous per-site log-ratios $\{r_1, \dots, r_L\}$ with variance $\sigma_r^2 > 0$, incurring $\mathrm{Var} = \Omega(\sigma_r^2 \frac{1-t}{tL})$, whereas coupled draws $u \sim \mathcal{U}(0, 1)^L$ enforce $M_t^+ = M_t^-$ and cancel $\sigma_r^2$ identically across conserved sites. Finally, substituting $\ell_\theta(y) = \ell_0 + \tanh(g_\theta(t))\Delta\ell_\theta(y)$ into $\ell_0 + \gamma_+(\ell_\theta(y_{\mathrm{on}}) - \ell_0) - \gamma_-(\ell_\theta(y_{\mathrm{off}}) - \ell_0)$ cancels $\ell_0$ inside both target residuals, leaving unit weight on $\ell_0$ for all $(\gamma_+, \gamma_-)$.
+\end{proof}
+
+% ==============================================================================
+\section{Implementation, 3D Docking Protocol, and Extended Multi-Seed Results}
+\label{app:repro}
+
+\paragraph{Architecture and optimization.}
+Foundation Motif-SELFIES priors use $12$-layer bidirectional Transformers ($d_{\mathrm{model}} = 512$, $8$ heads, \texttt{bfloat16} AMP, $25{,}000$ steps on ZINC-250k); compact real-peptide and scratch-prior ablation suites use $4$ layers ($d_{\mathrm{model}} \in \{144, 168\}$) conditioned on log-SNR through \texttt{AdaLN-Zero} blocks. Target encoders combine \texttt{ESM-2} (\texttt{facebook/esm2\_t33\_650M\_UR50D} in upgraded KinDEL/E-ASMS/peptide suites and \texttt{esm2\_t12\_35M\_UR50D} in the 3D docking suite) with $2$-layer SE(3)-invariant apo pocket message passing (\texttt{ApoPocketGraphAdapter}), paired with $2$ target cross-attention blocks and a zero-initialized output head (\texttt{delta\_head}) trained with AdamW ($\text{lr} \in \{8 \times 10^{-4}, 1.5 \times 10^{-3}\}$, $\tau = 2.0$, $m = 0.15$, $\beta = 0.10$) and \texttt{NoiseAwarePOMAHead}. Forward and multi-step backward unit tests verify strictly non-zero finite gradients across every target encoder, apo-3D MPNN, cross-attention, gate, and POMA parameter while keeping $\pi_0$ bit-for-bit frozen.
+
+\paragraph{Orthogonal 3D AutoDock Vina (\texttt{smina}) and PoseBusters evaluation.}
+Crystallographic receptors for DDR1 (\texttt{4BKJ}, chain \texttt{A}), MAPK14 (\texttt{3GCP}, chain \texttt{A}), and WDR91 (\texttt{8SHJ}, chain \texttt{A}) were stripped of all \texttt{HETATM}, water, and ion records. Generated SMILES were embedded in 3D via RDKit ETKDGv3 + MMFF94 relaxation and docked into $18\,\text{\AA}$ cubic boxes centered on the native pockets using \texttt{smina} \citep{koes2013smina} (\texttt{exhaustiveness=3}, $32$ ligands per direction per seed across $5$ seeds = $320$ docked poses per method per pocket pair). Each pose was audited against six PoseBusters-aligned \citep{buttenschoen2024posebusters} physical criteria: RDKit valence sanitization, single connected component, bond lengths within $[0.85, 2.25]\,\text{\AA}$, internal non-bonded steric clearance $\ge 1.30\,\text{\AA}$, MMFF94 internal strain $\le 6.5$~kcal/mol/HA, and intermolecular protein--ligand heavy-atom clearance $\ge 1.75\,\text{\AA}$.
+
+\begin{table}[!htbp]
+  \centering
+  \caption{\textbf{Extended five-seed KinDEL docking, prior-scaling ablation, and A100 inference efficiency.} Top: SA, 4D Pareto HV, 3D selective hit rate, and paired $t$-test $p$-values (Diff-LogiCA + POMA vs.\ baseline on $\Delta G_{\mathrm{on}}$ / $\Delta\Delta G_{\mathrm{sel}}$ / PB-Valid). Middle: ZINC-250k vs.\ scratch prior (\texttt{ESM2-650M}, $5$ seeds). Bottom: NVIDIA A100-40GB speed, external oracle calls, and VRAM ($12$-layer $d{=}512$ prior).}
+  \label{tab:app_kindel}
+  {\tablesize
+  \begin{tabular}{lcccc}
+    \toprule
+    ZINC-Prior 3D Docking (5 seeds) & SA~($\downarrow$) & HV$_{\mathrm{4D}}$~($\uparrow$) & 3D-Hit~(\%) & $p_{\mathrm{Vina}}$ / $p_{\Delta\Delta G}$ / $p_{\mathrm{PB}}$ \\
+    \midrule
+    $15\%$-MLM LogiCA Gibbs & $4.42{\pm}0.07$ & $\mathbf{0.069{\pm}0.019}$ & $\mathbf{12.5}$ & $0.105$ / $\mathbf{0.023}$ / $1.000$ \\
+    Single-Pocket 3D Diff & $\mathbf{3.73{\pm}1.13}$ & $0.003{\pm}0.005$ & $0.5$ & $\mathbf{0.004}$ / $0.071$ / $0.482$ \\
+    Cond.\ MDLM + FK-SMC & $4.41{\pm}0.10$ & $0.053{\pm}0.025$ & $9.1$ & $0.066$ / $0.434$ / $\mathbf{0.029}$ \\
+    Cond.\ MDLM + SVDD & $4.42{\pm}0.08$ & $0.052{\pm}0.014$ & $7.2$ & $\mathbf{0.009}$ / $0.465$ / $\mathbf{0.020}$ \\
+    D$^2$-DPO & $5.26{\pm}0.69$ & $0.018{\pm}0.021$ & $1.6$ & $\mathbf{0.024}$ / $0.770$ / $0.061$ \\
+    \textbf{Diff-LogiCA} / \textbf{+ POMA} & $4.22$ / $4.14$ & $0.065$ / $0.065$ & $12.2$ / $10.9$ & reference \\
+    \midrule
+    Prior Scaling on KinDEL (5 seeds) & QED~($\uparrow$) & $\Delta\mathrm{p}K_d$~($\uparrow$) & HV$_{\mathrm{4D}}$~($\uparrow$) & Sel.\ Hit~(\%) \\
+    \midrule
+    Diff-LogiCA+POMA (Scratch $\pi_0$) & $0.288{\pm}0.055$ & $+0.003{\pm}0.146$ & $0.045{\pm}0.020$ & $2.3{\pm}1.3$ \\
+    MDLM + SVDD (ZINC $\pi_0$) & $0.378{\pm}0.023$ & $+0.028{\pm}0.026$ & $0.043{\pm}0.017$ & $3.2{\pm}0.6$ \\
+    MDLM + FK-SMC (ZINC $\pi_0$) & $0.365{\pm}0.036$ & $+0.032{\pm}0.042$ & $0.045{\pm}0.018$ & $3.3{\pm}1.6$ \\
+    \textbf{Diff-LogiCA+POMA (ZINC $\pi_0$)} & $\mathbf{0.424{\pm}0.049}$ & $\mathbf{+0.145{\pm}0.195}$ & $\mathbf{0.072{\pm}0.024}$ & $\mathbf{8.1{\pm}2.7}$ \\
+    \midrule
+    A100-40GB Inference Cost & s / 1k mols & mol/s & Oracles / 1k & VRAM \\
+    \midrule
+    Cond.\ MDLM + SVDD & $311.0$ & $3.2$ & $80{,}000$ ($29.8$k u.) & $2{,}522$~MB \\
+    Cond.\ MDLM + FK-SMC & $50.0$ & $20.0$ & $5{,}000$ ($4.5$k u.) & $2{,}575$~MB \\
+    \textbf{Diff-LogiCA} & $\mathbf{26.6}$ & $\mathbf{37.7}$ & $\mathbf{0}$ & $2{,}791$~MB \\
+    \textbf{Diff-LogiCA + POMA} & $71.8$ & $13.9$ & $\mathbf{0}$ & $2{,}897$~MB \\
+    \bottomrule
+  \end{tabular}
+  }
+\end{table}
+
+\begin{table}[!htbp]
+  \centering
+  \caption{\textbf{Extended five-seed E-ASMS LOTFO table and three-seed $(\beta_{\mathrm{KL}}, \gamma_-)$ control sweep.} Top: $19$-target AIRCHECK E-ASMS LOTFO ($15{,}394$ pairs, ZINC-250k prior + \texttt{ESM2-650M}). Bottom: counterfactual guidance sweep confirming smooth selectivity control with anchored QED and scaffold diversity.}
+  \label{tab:app_easms}
+  {\tablesize
+  \begin{tabular}{lccccc}
+    \toprule
+    E-ASMS LOTFO (5 seeds) & Cross-Fam.\ Sel. & Hit Tan. & QED~($\uparrow$) & SA~($\downarrow$) & $\text{AUC}_{t\to 0}$ \\
+    \midrule
+    $15\%$-MLM LogiCA Gibbs & $+0.383{\pm}0.060$ & $0.184{\pm}0.017$ & $\mathbf{0.581{\pm}0.013}$ & $4.72$ & $\mathbf{0.564{\pm}0.019}$ \\
+    Pos-Only Cond.\ MDLM & $+0.380{\pm}0.260$ & $0.173{\pm}0.016$ & $0.534{\pm}0.025$ & $4.52$ & $0.500{\pm}0.024$ \\
+    Cond.\ MDLM + SVDD & $+0.363{\pm}0.169$ & $\mathbf{0.191{\pm}0.010}$ & $0.580{\pm}0.019$ & $\mathbf{4.17}$ & --- \\
+    Cond.\ MDLM + FK-SMC & $+0.407{\pm}0.448$ & $0.165{\pm}0.012$ & $0.575{\pm}0.025$ & $4.20$ & --- \\
+    D$^2$-DPO & $+0.164{\pm}0.344$ & $0.153{\pm}0.007$ & $0.430{\pm}0.079$ & $5.60$ & $0.554{\pm}0.016$ \\
+    \textbf{Diff-LogiCA (Seq-Only)} & $\mathbf{+0.602{\pm}0.229}$ & $0.178{\pm}0.010$ & $0.570{\pm}0.032$ & $4.66$ & $0.561{\pm}0.018$ \\
+    \textbf{Diff-LogiCA (3D+POMA)} & $+0.547{\pm}0.188$ & $0.185{\pm}0.009$ & $0.577{\pm}0.029$ & $4.54$ & $0.559{\pm}0.018$ \\
+    \midrule
+    Sweep ($\beta_{\mathrm{KL}}, \gamma_-$) & QED~($\uparrow$) & SA~($\downarrow$) & $\Delta\mathrm{p}K_d$~($\uparrow$) & Hit~(\%) & Scaf.\ Div. \\
+    \midrule
+    $\beta{=}0.00,\; \gamma_-{=}0.0/0.95$ & $0.60/0.55$ & $4.53/4.40$ & $+0.06/+0.20$ & $13.7/11.8$ & $0.95/0.90$ \\
+    $\beta{=}0.10,\; \gamma_-{=}0.0/0.45$ & $\mathbf{0.61}/0.56$ & $4.34/4.29$ & $+0.06/+0.08$ & $11.6/10.9$ & $\mathbf{0.96}/0.93$ \\
+    $\beta{=}0.10,\; \gamma_-{=}0.95/1.5$ & $0.58/0.54$ & $4.24/4.30$ & $+0.13/+0.16$ & $10.8/10.6$ & $0.93/0.90$ \\
+    $\beta{=}0.25,\; \gamma_-{=}0.95/1.5$ & $0.56/0.51$ & $4.30/\mathbf{4.19}$ & $+0.10/\mathbf{+0.23}$ & $9.4/10.4$ & $0.92/0.88$ \\
+    \bottomrule
+  \end{tabular}
+  }
+\end{table}
+
+\end{document}

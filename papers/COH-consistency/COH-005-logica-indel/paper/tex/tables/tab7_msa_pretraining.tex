@@ -1,0 +1,25 @@
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Model (394 disjoint MSAs)} & \textbf{Stage / Note} & \textbf{All 66} & \textbf{UC-56} & \textbf{Non-12} & \textbf{Sel.\ Mac.} & \textbf{BLAT} \\
+\midrule
+ESM-2 650M Soft-BCE occ-only & ZS (0 DMS) & 0.3009 & 0.3038 & 0.3983 & 0.3389 & 0.513 \\
+ESM-2 650M Ridge ($\alpha{=}100$, CV) & ZS (logit, occ) & 0.3423 & 0.3362 & 0.4334 & 0.3810 & 0.538 \\
+ESM-2 650M Ridge ($\alpha{=}100$, CV) & ZS ($\log\sigma$, occ) & 0.3375 & 0.3305 & 0.4444 & 0.3784 & 0.538 \\
+ESM-2 650M 0-HP covariance & ZS (0 hyperparam.) & 0.4358 & 0.4201 & 0.3836 & 0.4106 & 0.704 \\
+ESM-2 650M Ridge ($\alpha{=}5{,}000$) & ZS (diag.\ sweep) & 0.4637 & 0.4528 & 0.4556 & 0.4366 & 0.702 \\
+ESM-2 650M Ridge ($\alpha{=}20{,}000$) & ZS (diag.\ sweep) & 0.4712 & 0.4587 & 0.4541 & 0.4385 & 0.715 \\
+\midrule
+ESM-2 650M random init & DMS-only (matched) & 0.5715 & 0.5694 & 0.3922 & 0.4225 & 0.331 \\
+ESM-2 Soft-BCE $\to$ DMS ($\lambda{=}0$) & 2-stage (wd=0.01) & 0.5385 & 0.5399 & 0.4047 & 0.4098 & 0.355 \\
+\textbf{ESM-2 Ridge $\to$ DMS ($\lambda{=}0$)} & 3-sd: 0.5907$\pm$.001 & \textbf{0.5923} & 0.5920 & 0.4547 & 0.4701 & 0.523 \\
+\textbf{ESM-2 Ridge $\to$ DMS ($\lambda{=}0.01$)} & 3-sd: 0.5912$\pm$.001 & \textbf{0.5922} & 0.5922 & 0.4559 & 0.4705 & 0.516 \\
+\textbf{ESM-2 Ridge $\to$ DMS + LME} & $\lambda{=}0$ / $0.01$ (+shift) & \textbf{0.5935} & \textbf{0.5932} & 0.4569 & \textbf{0.4715} & --- \\
+ESM-2 Ridge $\to$ DMS ($\lambda{=}0.1$) & 2-stage (L2-SP) & 0.5774 & 0.5769 & 0.4663 & 0.4697 & 0.534 \\
+ESM-2 Ridge $\to$ DMS ($\lambda{=}1.0$) & 2-stage (L2-SP) & 0.4775 & 0.4742 & \textbf{0.4680} & 0.4306 & \textbf{0.537} \\
+\midrule
+DPLM 150M random init & DMS-only (diff.) & 0.5621 & 0.5640 & 0.3958 & 0.4158 & 0.244 \\
+DPLM 150M Ridge $\to$ DMS & $\alpha{=}100$, $\lambda{=}0.01$ & 0.5722 & 0.5741 & 0.4388 & 0.4513 & 0.391 \\
+ESM-C 300M random init & DMS-only (MLM) & 0.5718 & 0.5722 & 0.3393 & 0.4244 & 0.228 \\
+ESM-C 300M Ridge $\to$ DMS & $\alpha{=}10$, $\lambda{=}0.01$ & 0.5418 & 0.5407 & 0.3766 & 0.4346 & 0.449 \\
+\bottomrule
+\end{tabular}

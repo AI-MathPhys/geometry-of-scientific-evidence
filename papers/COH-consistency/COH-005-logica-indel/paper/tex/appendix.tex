@@ -1,0 +1,541 @@
+\renewcommand{\thetable}{A\arabic{table}}
+\renewcommand{\theHtable}{A\arabic{table}}
+\setcounter{table}{0}
+\renewcommand{\thefigure}{A\arabic{figure}}
+\renewcommand{\theHfigure}{A\arabic{figure}}
+\setcounter{figure}{0}
+
+% =============================================================================
+\section{Extended Related Work}
+\label{app:related-work}
+% =============================================================================
+
+Computational prediction of insertion and deletion (indel) effects spans five
+broad methodological traditions, each making distinct assumptions about
+evolutionary context, sequence length, and computational cost.
+
+\paragraph{Alignment-based and classical evolutionary predictors.}
+Early indel-effect predictors compare a mutant directly against homologous
+sequences retrieved for the target protein. PROVEAN \citep{choi2012predicting}
+aggregates pairwise alignment score deltas across clustered sequence homologs,
+SIFT Indel \citep{hu2013sift} trains decision trees on conservation and
+sequence-feature heuristics, and profile hidden Markov models (HMMs) score
+variable-length mutants via explicit match, insertion, and deletion transition
+states. Deep generative family models such as EVE \citep{frazer2021disease} and
+alignment-conditioned sequence models improve representation capacity, yet every
+inference-time alignment method depends critically on homologous depth and
+alignment quality---degrading sharply on orphan, viral, de novo designed, or
+fast-evolving proteins where reliable MSAs are scarce.
+
+\paragraph{Autoregressive and retrieval-augmented protein language models.}
+Causal protein language models---including UniRep \citep{alley2019unified},
+ProtGPT2 \citep{ferruz2022protgpt2}, ProGen / ProGen2
+\citep{madani2023large,nijkamp2023progen2}, RITA \citep{hesslow2022rita},
+Tranception \citep{notin2022tranception}, and hybrid TranceptEVE
+\citep{notin2022trancepteve}---factorize sequence probability left-to-right and
+therefore naturally assign log-likelihoods to arbitrary-length mutants
+\citep{shin2021protein}. Retrieval-augmented models such as PoET and PoET-2
+\citep{truong2023poet,truong2025poet2} condition an autoregressive transformer on
+a prompt of homologous family members, achieving strong zero-shot accuracy on
+conserved proteins. However, autoregressive scoring requires at least one full
+forward pass per mutant ($\mathcal{O}(N)$), cannot attend bidirectionally to
+downstream context during token generation, and can incur sequence-length
+normalization biases across multi-residue indels.
+
+\paragraph{Masked encoders, pseudo-log-likelihood, and edit-aware diffusion.}
+Bidirectional masked language models such as ESM-1v \citep{meier2021language},
+ESM-2 \citep{lin2023evolutionary}, and ESM-C \citep{hayes2025esm3} excel at
+single-pass wild-type-marginal substitution scoring \citep{brandes2023genome},
+yet lack native insertion or deletion tokens. Scoring variable-length variants
+with a masked encoder therefore falls back to exact masked pseudo-log-likelihood
+\citep{salazar2020masked}, which requires $\mathcal{O}(NL)$ forward passes per
+library. Discrete diffusion protein models such as DPLM \citep{wang2024dplm}
+and edit-aware DPLM-Evo \citep{wang2026towards} introduce explicit length-changing
+transitions for generative design, but evaluating variant likelihoods still
+scales with library size $N$. Structure-aware encoders such as SaProt
+\citep{su2024saprot} (using Foldseek 3Di tokens; \citealp{vankempen2024foldseek})
+and inverse-folding models such as ESM-IF1 \citep{hsu2022learning} supply
+strong structural priors for fixed-backbone substitutions, yet similarly lack a
+native single-pass indel readout.
+
+\paragraph{Logit-space alignment and supervised mutational transfer.}
+\logica{} \citep{shao2026logica} demonstrated that aligning frozen language
+model logits directly to downstream biophysical assays yields compact,
+interpretable transfer for substitutions. \logicaindel{} generalizes this
+paradigm to length-changing edits by introducing a missing edit-logit interface
+over frozen representations, offline $N_{\mathrm{msa}}$-normalized evolutionary
+distillation from OpenProteinSet \citep{ahdritz2023openproteinset}, anchored
+$L^2$-SP adaptation \citep{li2018explicit}, and a principled $\mathcal{O}(1)$
+to $\mathcal{O}(N)$ bridge via LoRA reranking \citep{hu2022lora}.
+
+% =============================================================================
+\section{Extended Theory and Mathematical Proofs}
+\label{app:theory}
+% =============================================================================
+
+This section establishes four algebraic and statistical properties underlying
+the \logicaindel{} formulation in Section~\ref{sec:methods}.
+
+\begin{proposition}[Wild-type anchoring and non-saturating log-odds gradients]
+\label{prop:anchoring}
+Under wild-type-referenced substitution scoring and unbounded log-odds
+occurrence scoring ($\psi(u) = u$ in \eqref{eq:sub-del-score} and the
+insertion score in Section~\ref{sec:methods-arch}), the wild-type sequence satisfies
+$s_\theta(x; x) = 0$. Moreover, a single-residue deletion at position $i$
+scores strictly above wild type ($s_\theta(x'; x) > 0$) whenever the implied
+deletion odds exceed unity ($\sigma(u_i^{\mathrm{del}}) > \tfrac{1}{2}$),
+whereas under bounded Bernoulli scoring ($\psi(u) = \log \sigma(u)$), every
+pure indel satisfies $s_\theta(x'; x) < 0$.
+\end{proposition}
+
+\begin{proof}
+At $x' = x$, all three edit sets $\mathcal{E}_{\mathrm{sub}}$,
+$\mathcal{E}_{\mathrm{del}}$, and $\mathcal{E}_{\mathrm{ins}}$ are empty, so
+$s_\theta(x; x) = 0$. For Bernoulli scoring, $\sigma(u) \in (0, 1)$ implies
+$\log \sigma(u) < 0$ for all finite $u \in \R$, precluding positive indel
+scores. In contrast, $u = \log[\sigma(u)/(1 - \sigma(u))]$ maps
+$\sigma(u) > \tfrac{1}{2}$ to $u > 0$, and its derivative
+$\partial \psi / \partial u = 1$ never vanishes as $u \to +\infty$, unlike
+$\partial \log \sigma(u) / \partial u = 1 - \sigma(u) \to 0$.
+\end{proof}
+
+\noindent
+Inside a pairwise Bradley--Terry loss comparing two deletions $i$ and $j$, the
+score margin under Bernoulli mode equals
+$\log \sigma(u_i) - \log \sigma(u_j) = (u_i - u_j) - \log\frac{1 + e^{u_i}}{1 + e^{u_j}}$,
+compressing separation across the high-tolerance upper tail ($u_i, u_j \gg 0$)
+typical of surface loops and disordered termini. Unbounded log-odds removes
+this upper-tail compression and consistently outperforms Bernoulli scoring
+across every backbone scale (Table~\ref{tab:main-benchmark},
+Table~\ref{tab:scaling}).
+
+\paragraph{Terminal-safe gap padding invariance.}
+Consider any sequence $x$ of length $L$ embedded inside a padded batch tensor
+of length $L_{\max} \ge L$ with special BOS token at index $0$, residue tokens
+at indices $1, \dots, L$, EOS at index $L{+}1$, and PAD tokens thereafter. The
+$L{+}1$ gap bank~\eqref{eq:gap-bank} is constructed exclusively from the
+unpadded residue slice $h_{1:L}$: $g_0 = h_1$, $g_j = \frac{1}{2}(h_j + h_{j+1})$
+for $1 \le j \le L{-}1$, and $g_L = h_L$. Because attention masks zero out PAD
+tokens inside the frozen transformer and $g_{0:L}$ never indexes BOS, EOS, or
+PAD positions, every gap vector is strictly independent of $L_{\max}$.
+
+\paragraph{Repeat-shift invariance and multiplicity bias.}
+Let $\mathcal{S}(x')$ be the set of all single-block placements mapping $x$ to
+the exact mutant string $x'$. Since $\mathcal{S}(x')$ depends solely on the
+string pair $(x, x')$ and never on dynamic-programming tie-breaking, both
+$s_{\mathrm{LME}}(x'; x)$ in~\eqref{eq:shift-marg} and unnormalized
+$s_{\mathrm{LSE}}(x'; x) = \log \sum_{e \in \mathcal{S}(x')} \exp(s_\theta(e; x))$
+are strictly alignment-invariant. However, consider a uniform-tolerance region
+where every placement $e \in \mathcal{S}(x')$ receives identical score $c$.
+Normalized \texttt{logmeanexp} yields $s_{\mathrm{LME}}(x'; x) = c$ regardless
+of repeat multiplicity $|\mathcal{S}(x')|$, whereas unnormalized
+\texttt{logsumexp} yields $s_{\mathrm{LSE}}(x'; x) = c + \log |\mathcal{S}(x')|$.
+In pairwise ranking between a repeat indel ($|\mathcal{S}| \ge 2$) and a
+unique-placement indel ($|\mathcal{S}| = 1$), that unnormalized
+$+\log|\mathcal{S}|$ bonus artificially elevates repeat edits, explaining why
+\texttt{logsumexp} degrades assay-macro Spearman while \texttt{logmeanexp}
+improves it (Table~\ref{tab:indel-ops}).
+
+\paragraph{Gram-matrix scaling and $N_{\mathrm{msa}}$-normalized Ridge.}
+Let $G_N = \sum_{m=1}^{N_{\mathrm{msa}}} \frac{1}{L_m} H_m^\top H_m \in \R^{D \times D}$
+and $b_N = \sum_{m=1}^{N_{\mathrm{msa}}} \frac{1}{L_m} H_m^\top z_m \in \R^D$
+denote the length-normalized sufficient statistics in~\eqref{eq:ridge-msa}.
+Suppose rows of $H_m$ are LayerNorm-normalized with expected empirical
+covariance $\Sigma = \mathbb{E}[\frac{1}{L_m} H_m^\top H_m]$ and signal
+cross-covariance $c = \mathbb{E}[\frac{1}{L_m} H_m^\top z_m]$. By the law of
+large numbers, $G_N = N_{\mathrm{msa}}\,\Sigma + \mathcal{O}_p(\sqrt{N_{\mathrm{msa}}})$
+and $b_N = N_{\mathrm{msa}}\,c + \mathcal{O}_p(\sqrt{N_{\mathrm{msa}}})$.
+Substituting $\alpha = \tilde{\alpha}\,N_{\mathrm{msa}}$ into~\eqref{eq:ridge-msa}
+yields
+\begin{equation}
+  \hat{w}_{\mathrm{MSA}}
+  \;=\;
+  \left(\frac{1}{N_{\mathrm{msa}}} G_N + \tilde{\alpha}\, I\right)^{-1}
+  \left(\frac{1}{N_{\mathrm{msa}}} b_N\right)
+  \;\xrightarrow{\;p\;}\;
+  (\Sigma + \tilde{\alpha}\, I)^{-1} c,
+\end{equation}
+holding the spectral shrinkage factor $\sigma_k^2 / (\sigma_k^2 + \tilde{\alpha})$
+of every principal direction invariant as $N_{\mathrm{msa}}$ grows from
+hundreds to tens of thousands of families. Conversely, keeping a fixed
+$\alpha = \alpha_0$ shrinks the effective penalty as $\alpha_0 / N_{\mathrm{msa}} \to 0$,
+amplifying tiny noisy eigenvalues $\sigma_k^2 \ll 1$---an effect especially
+severe in high-dimensional backbones such as ESM-2 3B ($D_{\mathrm{ML}} = 7{,}680$),
+directly explaining the collapse at fixed $\alpha = 100$ and recovery under
+$\tilde{\alpha} \in [1, 10]$ in Figure~\ref{fig:msa-clinical}a.
+
+% =============================================================================
+\section{Reproducibility, Datasets, Preprocessing, and Quality Control}
+\label{app:reproducibility}
+% =============================================================================
+
+\subsection{Datasets, Preprocessing, and Quality Control}
+\label{app:datasets-qc}
+
+All experiments draw exclusively from public, versioned benchmarks with
+deterministic preprocessing and zero silent record drops.
+Table~\ref{tab:dataset-summary} profiles the primary ProteinGym v1.3 indel
+corpus.
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{ProteinGym v1.3 indel benchmark profile.} Every assay and
+  variant is retained (zero dropped). Note the severe insertion-identity skew
+  between Tsuboyama mini-protein scans (only \texttt{A} and \texttt{G}) and
+  full-length non-Tsuboyama assays (all 20 amino acids).}
+  \label{tab:dataset-summary}
+  \logicatable{\input{tables/tab1_dataset_summary.tex}}
+\end{table}
+
+\paragraph{ProteinGym v1.3 indel DMS benchmark (66 assays, 287,207 variants).}
+We use the complete ProteinGym v1.3 indel benchmark
+\citep{notin2023proteingym}, comprising 66 deep mutational scans across 64
+unique UniProt proteins spanning mega-scale folding stability screens
+\citep{tsuboyama2023megascale} (54 assays) and 12 full-length assays across
+Activity (3), Expression (2), OrganismalFitness (6), and Stability (1;
+\texttt{A4\_HUMAN}), including enzyme catalysis, viral capsid viability,
+transporter abundance, tumor suppression, and amyloid aggregation
+\citep{mighell2018pten,gonzalez2019fitness,sinai2021generative,seuma2022atlas,
+kotler2018systematic,pokusaeva2019experimental,russ2020evolution,
+campbell2022determinants,macdonald2023dimple,yee2023oct1}. Wild-type lengths
+range from $37$ to $770$ residues (median $62$), so all 66 wild-type sequences
+fit cleanly inside the $1{,}022$-token context window of ESM-2 with zero
+truncation. Every mutant string is canonicalized to uppercase 20-AA alphabet,
+validated against wild type via deterministic affine alignment
+(Section~\ref{sec:methods-arch}), and retained without dropping a single variant
+(287,207/287,207 scored). Official zero-shot baseline predictions for all 24
+published models are loaded directly from the ProteinGym v1.3 release and
+scored through the identical evaluation pipeline.
+
+\paragraph{Evolutionary MSA pretraining corpora (394 and 12,595 alignments).}
+For controlled ablations, we curate 394 ProteinGym substitution-benchmark MSAs
+that share $<30\%$ pairwise sequence identity with all 66 indel assays via
+MMseqs2 \citep{steinegger2017mmseqs2}. For large-scale pretraining, we pool
+OpenProteinSet \citep{ahdritz2023openproteinset} UniClust30 alignments with
+ProteinGym alignments and filter aggressively with MMseqs2 easy-search at
+$<30\%$ sequence identity simultaneously against \emph{all 66 ProteinGym indel
+wild types and all 1,139 human clinical indel genes}. We require sequence
+length $30 \le L_m \le 1{,}022$ and at least 10 aligned homologs per family,
+retaining $12{,}595$ non-redundant alignments spanning $2.96 \times 10^6$
+query-aligned residues. Every alignment undergoes three mandatory QC steps:
+(1)~discarding sequences containing non-standard amino acids outside the
+canonical 20-AA set plus gap symbols, (2)~computing Henikoff position-based
+sequence weights \citep{henikoff1994position} to remove clade redundancy, and
+(3)~masking every leading and trailing gap run in every homolog before counting
+sitewise deletions so sequencing-truncation fragments cannot masquerade as
+biological deletions.
+
+\paragraph{External clinical indel benchmark (1,139 genes, 1,730 variants).}
+We evaluate zero-target clinical pathogenicity on the complete ProteinGym v1.3
+clinical indel dataset, combining ClinVar \citep{landrum2020clinvar} pathogenic
+in-frame indels and gnomAD \citep{chen2024gnomad} benign variants across 1,139
+human genes (1,730 variants: single-residue and $k \ge 2$ multi-residue
+in-frame indels). Sequences exceeding the 1,022-residue ESM-2 limit are scored
+using a centered 1,022-residue window anchored on the edited locus, preserving
+local structural context with zero variants dropped. To guarantee zero leakage
+in two-stage models, we apply strict MMseqs2 $<30\%$ deduplication removing any
+training MSA or DMS protein sharing $\ge 30\%$ identity with any of the 1,139
+clinical genes (retaining 366/394 MSAs in the compact set, all 12,595 MSAs in
+the globally deduplicated set, and 22/66 DMS assays under the strictest global
+clinical mask).
+
+\paragraph{External saturated 20-AA benchmark (\texttt{GSE244096}, 11,995 variants).}
+We download the processed deep indel mutagenesis fitness tables of
+\citet{topolska2025deep} (\texttt{GSE244096}), covering 9 abundance-PCA
+(\texttt{aPCA}) domains and 2 binding-PCA (\texttt{bPCA}) domains ($11{,}995$
+unique variants including 1-, 2-, and 3-aa deletions, 1- and 3-aa tandem
+insertions, and 2,013 saturated all-20-AA single insertions in
+\texttt{GRB2-SH3} and \texttt{PSD95-PDZ3}). Per-domain MMseqs2 $<30\%$
+deduplication excludes any homologous training DMS assay or pretraining MSA
+prior to zero-target inference.
+
+\paragraph{AlphaFold2 structural geometries.}
+For structural interpretability (Section~\ref{sec:exp-interpretability}) and
+3D-augmented models (\textsc{Tri+AF2 MLP}), we obtain AlphaFold2
+\citep{jumper2021highly} predicted PDB structures from the ProteinGym v1.3
+structure release for all 66 proteins, extracting per-residue 10\,\AA{}
+$\mathrm{C}_\beta$ ($\mathrm{C}_\alpha$ for glycine) neighbor burial counts,
+8\,\AA{} contact counts, pLDDT confidence scores, and 3-state secondary
+structure assignments (helix $H$, strand $E$, coil $C$).
+
+\subsection{Zero-Leakage Homology Splits and Evaluation Protocol}
+\label{app:splits}
+
+To prevent remote-homolog leakage across cross-validation folds, we construct
+three nested ProteinGym splits: \textsc{LOPO-64} (leave-one-UniProt-ID-out),
+\textsc{LOCO-57} (MMseqs2 $<30\%$ sequence-identity clustering at default
+sensitivity), and our primary strict benchmark \textsc{LOCO-56} (56 clusters
+formed by the union of MMseqs2 $<30\%$ clusters and manual domain-family
+grouping). Every model is trained strictly out-of-fold on the other 55 clusters
+with zero access to held-out protein sequences, MSAs, or labels. We report
+unweighted 66-assay macro Spearman $\rho$, cluster-averaged \textsc{UC-56}
+Spearman with 10,000-resample cluster bootstrap 95\% confidence intervals,
+non-Tsuboyama 12-assay macro Spearman, 4-way equal-weight selection-type macro
+Spearman, and binary ROC-AUC / MCC / NDCG@10 / Top-10\% Recall using official
+ProteinGym binarization thresholds. Statistical significance is assessed via
+two-sided paired Wilcoxon signed-rank tests over the 56 independent clusters.
+
+\subsection{Implementation, Hyperparameters, Compute, and Open-Source Release}
+\label{app:impl}
+
+\paragraph{Encoders and edit-head architectures.}
+Single-sequence models use frozen ESM-2 (8M, 35M, 150M, 650M, 3B;
+\citealp{lin2023evolutionary}), ESM-1v 650M \citep{meier2021language}, ESM-C
+(300M, 600M; \citealp{hayes2025esm3}), and discrete-diffusion DPLM 150M
+\citep{wang2024dplm}. Multi-layer heads concatenate representations from three
+evenly spaced upper layers (for ESM-2 650M: layers 21, 27, 33; $D_{\mathrm{ML}}
+= 3{,}840$; for 3B: layers 24, 30, 36; $D_{\mathrm{ML}} = 7{,}680$) with input
+LayerNorm. Linear edit heads (\textsc{Lin-Logit}) contain $28{,}182$ linear
+weights ($35{,}862$ with LayerNorm, $0.0043\%$ of ESM-2 650M); multi-layer
+residual MLPs (\textsc{ML-MLP}, hidden width 128, GELU, dropout $0.2$) contain
+$502{,}038$ trainable parameters ($0.077\%$ of ESM-2 650M). Structure-augmented
+\textsc{Tri+AF2 MLP} ($509$k trainable weights) concatenates single-WT features
+from frozen ESM-2 650M, SaProt 650M \citep{su2024saprot}, ESM-IF1
+\citep{hsu2022learning}, and AlphaFold2 scalar geometry.
+
+\paragraph{Optimization, hardware, and verification.}
+Stage-2 Bradley--Terry calibration uses AdamW (learning rate $10^{-3}$, weight
+decay $0.01$ or $L^2$-SP $\lambda \in \{0, 0.01, 0.1\}$, temperature
+$\tau = 1.0$, 15 epochs, 256 sampled pairs per assay per epoch; 3-seed stability
+verified with seeds $\{42, 43, 44\}$). Stage-1 Ridge pretraining runs in
+streaming float64 precision on CPU or single GPU; coarse-to-fine LoRA reranking
+attaches rank-$8$ adapters ($\alpha = 16$) to query/key/value/output projections
+of the top 8 ESM-2 650M layers plus a learned \texttt{SequenceEditContextHead}
+($4.56$M total trainable parameters, 5 epochs, 20\% random train split,
+$n = 2{,}048$ held-out variants). CPU wall-clock timings are measured in
+\texttt{float32} on a 64-core CPU; GPU timings use \texttt{bfloat16} on a
+single NVIDIA CUDA GPU. The full codebase is verified by 52 automated unit
+tests covering alignment round-tripping, terminal-safe gap padding invariance,
+repeat-shift equivalence, and zero-leakage split verification. Code and
+reproduction scripts are released at
+\texttt{https://github.com/AI-SysBio/LogiCA-Indel}, and trained single-pass,
+12.6k-MSA, and LoRA checkpoints are archived on Hugging Face at
+\texttt{AI-SysBio/LogiCA-Indel}.
+
+% =============================================================================
+\section{Extended Benchmarks, Ablations, Per-Assay Tables, and Figures}
+\label{app:extended}
+% =============================================================================
+
+This section collects the full 24-baseline ProteinGym comparison, paired
+Wilcoxon significance tests, homology-split audits, selection-type and MSA-depth
+stratifications, backbone scaling curves, complete ablation matrices,
+cross-family and per-mutant baselines, indel-specific operations, external
+Topolska et al.\ (2025) and MSA pretraining ablations, per-assay scores across
+all 66 assays, and supplementary figures.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_scaling_and_efficiency.pdf}
+  \caption{\textbf{Backbone scaling across ESM-2 (8M--650M) and CPU throughput.}
+  Log-odds occurrence scoring consistently outperforms Bernoulli scoring across
+  every encoder size while maintaining $>10{,}000\times$ CPU wall-clock speedup
+  over per-mutant evaluation.}
+  \label{fig:scaling-eff}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_ablations_and_layers.pdf}
+  \caption{\textbf{Controlled ablation deltas and 11-layer ESM-2 650M probing.}
+  Penultimate layer 31 maximizes overall \textsc{LOCO-56} accuracy while final
+  layer 33 specializes in full-length non-Tsuboyama proteins.}
+  \label{fig:ablations-layers}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig6_splits_and_nontsu.pdf}
+  \caption{\textbf{Homology-split hygiene (\textsc{LOPO-64} vs.\
+  \textsc{LOCO-56}) and per-assay non-Tsuboyama performance.} Strict union
+  clustering removes remote-homolog inflation while preserving strong
+  cross-regime transfer.}
+  \label{fig:splits-nontsu}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig8_extensions_suite.pdf}
+  \caption{\textbf{Extended engineering suite: repeat-shift marginalization,
+  block kernels, complementarity fusion, and adaptive $L^2$-SP few-shot
+  curves.} Annealing $\lambda(k)=32/k$ eliminates the $k=8$ small-sample dip
+  across 29 ProteinGym assays ($N \ge 250$).}
+  \label{fig:extensions}
+\end{figure}
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig9_topolska_and_scaling.pdf}
+  \caption{\textbf{MSA corpus scaling curve (25 to 394 alignments) and
+  per-category breakdown on \citet{topolska2025deep}.} Both zero-shot and
+  two-stage accuracy grow monotonically with disjoint alignment count, while
+  1-, 2-, and 3-aa deletions delineate the multi-residue additivity boundary.}
+  \label{fig:topolska-scaling}
+\end{figure}
+
+\clearpage
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Complete set of 24 official ProteinGym v1.3 zero-shot indel
+  baselines.} Models are ordered by unweighted 66-assay macro Spearman $\rho$.}
+  \label{tab:full-zs}
+  \logicatable{\input{tables/tabA1_full_zeroshot.tex}}
+\end{table}
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Two-sided paired Wilcoxon signed-rank tests on strict
+  \textsc{LOCO-56}.} $\Delta\rho$ and win counts are computed over the 56
+  cluster-averaged Spearman scores; both cluster-level ($n=56$) and assay-level
+  ($n=66$) $p$-values are reported.}
+  \label{tab:wilcoxon}
+  \logicatable{\input{tables/tabA2_wilcoxon.tex}}
+\end{table}
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Homology-split hygiene and cross-regime generalization.}
+  Comparison of \textsc{LOPO-64}, \textsc{LOCO-57}, strict \textsc{LOCO-56},
+  and zero-shot \texttt{Tsu$\to$Non12} transfer.}
+  \label{tab:splits}
+  \logicatable{\input{tables/tab3_stratified_splits.tex}}
+\end{table}
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Stratification by functional selection type and MSA depth
+  (\texttt{Low}/\texttt{Med}/\texttt{High}) under strict \textsc{LOCO-56}.}}
+  \label{tab:selection-neff}
+  \logicatable{\input{tables/tab4_selection_neff.tex}}
+\end{table}
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{ESM-2 backbone scaling (8M--650M) and CPU wall-clock timing
+  across all 287,207 ProteinGym v1.3 indel variants.}}
+  \label{tab:scaling}
+  \logicatable{\input{tables/tab5_scaling_pll.tex}}
+\end{table}
+
+\clearpage
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Controlled single-factor ablation matrix on strict
+  \textsc{LOCO-56} (reference: \textsc{ML-Lin}, ESM-2 650M, BT $\tau=1.0$).}}
+  \label{tab:ablations}
+  \logicatable{\input{tables/tab6_ablations.tex}}
+\end{table}
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{AdamW weight-decay sensitivity (left) and 11-layer ESM-2
+  650M probing results (right) under \textsc{LOCO-56}.}}
+  \label{tab:wd-layers}
+  \logicatable{\input{tables/tabA4_wd_and_layers.tex}}
+\end{table}
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Cross-family single-pass backbones, supervised
+  delta-embedding controls, and exact masked $\mathcal{O}(NL)$ PLL benchmarks.}
+  CPU runtimes are measured in \texttt{float32} on a 64-core CPU; GPU runtimes
+  use \texttt{bfloat16} on a single CUDA GPU.}
+  \label{tab:cross-family}
+  \logicatable{\input{tables/tabA6_cross_family_and_baselines.tex}}
+\end{table}
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Indel-specific scoring extensions on strict \textsc{LOCO-56}
+  (ESM-2 650M).} Target slices report mean Spearman over 57 assays with
+  $\ge 5$ ambiguous repeat indels (top), pure $k \ge 2$ deletions ($n=3$) /
+  insertions ($n=2$) (middle), and overall cross-type concordance across 60
+  multi-category assays (bottom).}
+  \label{tab:indel-ops}
+  \logicatable{\input{tables/tabA7_indel_ops.tex}}
+\end{table}
+
+\clearpage
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Stage-1 MSA pretraining summary over 394 $<30\%$-disjoint
+  alignments on strict \textsc{LOCO-56}.}}
+  \label{tab:msa-pretrain}
+  \logicatable{\input{tables/tab7_msa_pretraining.tex}}
+\end{table}
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Stage-1 MSA pretraining shrinkage, phylogenetic weighting,
+  ragged-gap masking, and neural MLP ablations on 394 disjoint alignments.}}
+  \label{tab:msa-ablations}
+  \logicatable{\input{tables/tabA9_msa_ablations.tex}}
+\end{table}
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Large-scale 12,595-MSA pretraining ($N_{\mathrm{msa}}$-normalized
+  Ridge and neural MLP) and coarse-to-fine LoRA reranking (GPU).}}
+  \label{tab:gpu-scaling}
+  \logicatable{\input{tables/tabA10_gpu_scaling_and_lora.tex}}
+\end{table}
+
+\clearpage
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Complete complementarity fusion matrix on strict
+  \textsc{LOCO-56} (all 66 ProteinGym assays).}}
+  \label{tab:fusion}
+  \logicatable{\input{tables/tab8_fusion.tex}}
+\end{table}
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Complete zero-target human clinical indel benchmark across
+  1,139 genes (1,730 variants) and the 300-gene strict subset.}}
+  \label{tab:clinical-full}
+  \logicatable{\input{tables/tab9_clinical_indels.tex}}
+\end{table}
+
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Zero-target Spearman $\rho$ on the independent deep indel
+  mutagenesis dataset of \citet{topolska2025deep} (\texttt{GSE244096}).}
+  \texttt{Del 1/2/3} reports 1-, 2-, and 3-aa deletions; \texttt{Ins 1/3}
+  reports tandem duplications; \texttt{allins20} covers 2,013 saturated
+  20-AA single insertions; \texttt{wPos20} averages within-position 20-AA
+  identity Spearman. Rows marked $^\ddagger$ use the 12,595-MSA checkpoints.}
+  \label{tab:topolska}
+  \logicatable{\input{tables/tabA8_topolska2025.tex}}
+\end{table}
+
+\clearpage
+\begin{table}[ht]
+  \centering
+  \caption{\textbf{Per-assay Spearman $\rho$ on the 12 full-length
+  non-Tsuboyama ProteinGym v1.3 indel assays.} Bold marks the highest score per
+  row. Abbreviations: \textsc{PG2-XL}, ProGen2 XL; \textsc{Lin-L},
+  \textsc{Lin-Logit}; \textsc{MLP-L}, \textsc{MLP-Last}.}
+  \label{tab:nontsu}
+  \logicatable{\input{tables/tabA3_nontsu_per_assay.tex}}
+\end{table}
+
+\begin{table}[p]
+  \centering
+  \caption{\textbf{Per-assay Spearman $\rho$ on all 66 ProteinGym v1.3 indel
+  assays (Part 1 of 2, assays 1--33 alphabetically).} Asterisk (*) marks
+  single-sequence ESM-2 650M \textsc{ML-MLP}; dagger ($\dagger$) marks
+  structure-augmented \textsc{Tri+AF2 MLP}.}
+  \label{tab:all66-1}
+  \logicatable{\input{tables/tabA5_all66_part1.tex}}
+\end{table}
+
+\begin{table}[p]
+  \centering
+  \caption{\textbf{Per-assay Spearman $\rho$ on all 66 ProteinGym v1.3 indel
+  assays (Part 2 of 2, assays 34--66 alphabetically).} Asterisk (*) marks
+  single-sequence ESM-2 650M \textsc{ML-MLP}; dagger ($\dagger$) marks
+  structure-augmented \textsc{Tri+AF2 MLP}.}
+  \label{tab:all66-2}
+  \logicatable{\input{tables/tabA5_all66_part2.tex}}
+\end{table}

@@ -1,5 +1,7 @@
 # GSE-FND-002 · Grand Tensor Theory
 
+[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · References in `main.tex` · [Build instructions](../../../tools/README.md#editing-a-manuscript)
+
 [**Read the PDF**](paper/main.pdf) · [FND series](../) · [All papers](../../) · [Source document](https://github.com/AI-MathPhys/grand-tensor-theory/blob/93b95cba341a1f27d3d9a36ddd5454781d47ed10/draft_notes/Grand_Tensor_Monograph_V163.pdf) · [Project](https://github.com/AI-MathPhys/grand-tensor-theory/tree/b14174beb8a816555fc8d4aa868ce5ef07882686)
 
 ## The Renewal Grand Tensor

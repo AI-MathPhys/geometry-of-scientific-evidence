@@ -1,0 +1,28 @@
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Model} & \textbf{Regime} & \textbf{$\rho$ (66) $\uparrow$} & \textbf{UC-56 [95\% CI]} & \textbf{AUC $\uparrow$} & \textbf{MCC $\uparrow$} & \textbf{NDCG $\uparrow$} & \textbf{Top10 $\uparrow$} \\
+\midrule
+PROVEAN & MSA (ZS) & 0.341 & 0.330 [0.29, 0.37] & 0.731 & 0.240 & 0.821 & 0.426 \\
+Hidden Markov Model & MSA (ZS) & 0.363 & 0.356 [0.30, 0.41] & 0.738 & 0.305 & 0.691 & 0.268 \\
+TranceptEVE L & MSA+AR & 0.303 & 0.276 [0.21, 0.34] & 0.681 & 0.226 & 0.721 & 0.306 \\
+Tranception L (no ret.) & AR (ZS) & 0.458 & 0.440 [0.38, 0.49] & 0.770 & 0.332 & 0.749 & 0.334 \\
+RITA XL (1.2B) & AR (ZS) & 0.483 & 0.473 [0.42, 0.53] & 0.794 & 0.345 & 0.800 & 0.409 \\
+ProGen2 M (760M) & AR (ZS) & 0.487 & 0.488 [0.43, 0.54] & 0.786 & 0.343 & 0.813 & 0.405 \\
+PoET (200M) & MSA-AR & 0.498 & 0.489 [0.44, 0.54] & 0.797 & 0.377 & 0.794 & 0.364 \\
+ProGen2 XL (6.4B) & AR (ZS) & 0.510 & 0.506 [0.46, 0.55] & 0.804 & 0.352 & 0.845 & 0.449 \\
+\midrule
+ESM-2 650M entropy & MLM (ZS) & 0.174 & 0.158 [0.11, 0.21] & 0.610 & 0.142 & 0.605 & 0.208 \\
+AF2 10\,\AA{} exposure & 3D (ZS) & 0.432 & 0.424 [0.38, 0.47] & 0.743 & 0.302 & 0.740 & 0.353 \\
+Length + sub control & Sup. & 0.044 & 0.055 [0.01, 0.10] & 0.524 & 0.008 & 0.709 & 0.615 \\
+\midrule
+LogiCA-Indel Lin-Bern & 1-seq & 0.560$^{*}$ & 0.558 [0.51, 0.60] & 0.827 & 0.392 & 0.847 & 0.436 \\
+LogiCA-Indel Lin-Logit & 1-seq & 0.569$^{**}$ & 0.568 [0.53, 0.61] & 0.826 & 0.398 & 0.847 & 0.432 \\
+LogiCA-Indel ML-Lin & 1-seq & 0.576$^{**}$ & 0.572 [0.53, 0.61] & 0.824 & 0.393 & 0.842 & 0.440 \\
+LogiCA-Indel MLP-Last & 1-seq & 0.580 & 0.579 [0.54, 0.62] & 0.832 & 0.404 & 0.856 & 0.438 \\
+\textbf{LogiCA-Indel ML-MLP} & 1-seq & \textbf{0.588}$^{**}$ & \textbf{0.585} [0.54, 0.63] & \textbf{0.831} & \textbf{0.400} & \textbf{0.845} & \textbf{0.448} \\
+\midrule
+LogiCA-Indel + AF2 geom & 3D & 0.577$^{**}$ & 0.573 [0.53, 0.62] & 0.825 & 0.396 & 0.843 & 0.441 \\
+LogiCA-Indel Tri+AF2 Lin & 3D & 0.592$^{**}$ & 0.591 [0.55, 0.63] & 0.835 & 0.407 & 0.850 & 0.450 \\
+\textbf{LogiCA-Indel Tri+AF2 MLP} & 3D & \textbf{0.605}$^{***}$ & \textbf{0.606} [0.57, 0.64] & \textbf{0.842} & \textbf{0.412} & \textbf{0.855} & \textbf{0.461} \\
+\bottomrule
+\end{tabular}

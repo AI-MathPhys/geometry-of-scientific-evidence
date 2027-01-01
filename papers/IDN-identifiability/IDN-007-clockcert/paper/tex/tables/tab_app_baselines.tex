@@ -1,0 +1,14 @@
+\begin{tabular}{llcccc}
+\toprule
+Method & Guarantee & Tie FP ($\delta=5\%$) & Cert.\ (/80) & Wrong $\downarrow$ & Stop / Err. \\
+\midrule
+\textbf{ClockCert Betting CS} & Anytime & \textbf{0.35\%} & \textbf{62/80} & \textbf{0} & \textbf{256} \\
+Hoeffding-Stitching & Anytime & 0.00\% & 12/80 & 0 & 704 \\
+Empirical-Bernstein & Fixed $n$ & 0.00\% & 49/80 & 0 & 1024 \\
+Repeated Normal CI & Invalid & 18.65\% & 70/80 & 0 & --- \\
+\midrule
+\textbf{CoupledPatch ($6\times 6$)} & Valid bracket & --- & \textbf{62/80} & \textbf{0} & w=0.043 \\
+Loopy BP (Bethe) & Point approx. & --- & 71/80 & 1 & max 0.081 \\
+Mean-Field & Point approx. & --- & 78/80 & 4 & max 0.171 \\
+\bottomrule
+\end{tabular}

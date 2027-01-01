@@ -1,0 +1,406 @@
+\documentclass[10pt,twocolumn]{article}
+\usepackage[letterpaper,left=0.72in,right=0.72in,top=0.82in,bottom=0.82in,columnsep=0.24in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{times}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[round,authoryear]{natbib}
+\usepackage[font=small,labelfont=bf]{caption}
+
+\definecolor{ink}{HTML}{193850}
+\definecolor{sea}{HTML}{006D6C}
+\definecolor{rust}{HTML}{AB471F}
+\definecolor{slate}{HTML}{476071}
+\definecolor{tint}{HTML}{F2F6F8}
+
+\usepackage[colorlinks=true,citecolor=sea,linkcolor=sea,urlcolor=sea]{hyperref}
+\hypersetup{
+  pdftitle={Discover What Matters: Decision-Directed Mechanism Discovery in M-Open Worlds},
+  pdfauthor={Aurelien Pelissier},
+  pdfsubject={ICML-style research manuscript}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prb}{\mathbb{P}}
+\newcommand{\Mopen}{\mathcal{M}\text{-open}}
+\newcommand{\Reg}{\mathrm{Reg}}
+\newcommand{\KL}{\mathrm{KL}}
+
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1em}
+\setlist{nosep,leftmargin=1.3em}
+
+\title{\vspace{-1.4em}\Large\bfseries\color{ink}
+Discover What Matters:\\
+Decision-Directed Mechanism Discovery in \texorpdfstring{$\mathcal{M}$}{M}-Open Worlds}
+\author{\normalsize Aur\'elien P\'elissier\\
+\small AI-MathPhys \quad $\cdot$ \quad \texttt{https://github.com/AI-MathPhys/discovery-cert}}
+\date{\small December 2026}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{\large Abstract}\par\smallskip
+\noindent Automated scientific discovery systems---such as Causal Entropy Optimization (CEO) and LLM-driven Model Discovery Agents (MDA)---allocate costly experiments to identify the true causal graph or symbolic law. When experiments serve a downstream intervention decision under a finite budget, optimizing for global mechanistic recovery exhibits two opposite failure modes: \emph{over-discovery} on omitted terms that cannot alter the optimal intervention once operating costs are accounted for, and \emph{$\Mopen$ over-certification}, where model-based inference concentrates posterior mass on the KL-closest misspecified law outside the searchable grammar and endorses a suboptimal intervention with near-100\% confidence. We introduce \textbf{Decision-Directed Mechanism Discovery} (\texttt{DDC-Discovery}), a framework that decouples exploratory mechanism proposal from statistical authorization. Before expanding the model class, \texttt{DDC-Discovery} screens omitted-effect envelopes to certify non-reversing decisions at zero interventional cost; when a reversal remains plausible, it uses exploratory probes strictly to test surviving-model adequacy across contexts while certifying commitment via an exact finite-sample anytime-valid betting e-process on fresh randomized trials. We prove conditional $\varepsilon+2\eta$ regret bounds (with tightness), measure-theoretic minimax error ($\ge 1/2$) and forced-abstention ($\ge 1-2\delta$) limits, nuisance-mechanism invariance, Bretagnolle--Huber interventional sample-complexity lower bounds, and proposer-agnostic post-selection soundness---all \textbf{30 headline theorems} machine-checked in Lean~4 / Mathlib (\texttt{v4.36.0}) with zero \texttt{sorry} and automated axiom auditing. Across thermal-chamber stress tests, four decoupled proposers (including a shuffled-embedding control), biochemical Hill/allosteric reactors, and 3-action RK4 control of the Bergman minimal glucose--insulin and Duffing--Coulomb oscillator ODEs, \texttt{MDA-VoI} and \texttt{CEO} suffer 100\% false endorsements under out-of-grammar laws (and \texttt{CEO} violates $\delta=5\%$ even in-grammar under sequential peeking at $9.2\%$), whereas \texttt{DDC-Discovery} maintains $0.0\%$ false endorsements throughout while saving up to $100\%$ of probes on decision-irrelevant mechanisms and matching the Bretagnolle--Huber lower bound within $1.49\times$ as $\delta\downarrow 0$.
+\medskip
+
+\section{Introduction}
+\label{sec:intro}
+
+A laboratory has characterized a thermal chamber solely with its cooling fan turned off ($v_t=0$). A passive linear model $M_0: \E[\Delta x_t] = a u_t - b x_t$ fits every historical reading. The lab must now decide whether turning the fan on ($v_t=1$) at target load $x^\star=1$ justifies energy price $k$. Under a candidate interaction law $M_1: \E[\Delta x_t] = a u_t - b x_t - c v_t x_t$, the two laws are observationally identical at $v_t=0$ for every $c\in\R$, yet at $c=0.4$ and $k=0.2$ their recommended actions are opposite ($+0.2$ vs.\ $-0.2$). No amount of passive data can settle the decision.
+
+Recent work in automated science tackles such $\Mopen$ settings by combining Bayesian experimental design \citep{chaloner1995bayesian,rainforth2024modern} with symbolic hypothesis search: Causal Entropy Optimization (\texttt{CEO}, \citealt{branchini2023causal}) balances causal-graph entropy against interventional value, while the Model Discovery Agent (\texttt{MDA}, \citealt{murphy2026mda}) couples generative law proposers with nested sequential Monte Carlo and predictive Value of Information (VoI) over benchmarks such as \texttt{LLM-SRBench} \citep{shojaee2025llmsrbench} and \texttt{GlucoseBench}.
+
+Yet maximizing mechanistic or predictive information is misaligned with \emph{certified decision-making} in two distinct ways:
+\begin{enumerate}
+  \item \textbf{Decision-irrelevant over-discovery.} Raising the fan price from $k=0.2$ to $k=0.6$ leaves the interaction $c=0.4$ just as important for global prediction, yet makes the fan strictly uneconomical at $x^\star=1$ under every plausible interaction bound $\bar c \le 0.5$. Predictive VoI (\texttt{MDA}) continues spending probes to pin down $c$ even though the decision is already settled.
+  \item \textbf{$\Mopen$ over-certification and adaptive peeking.} When the true physical response lies \emph{outside} the searchable grammar $\mathcal{G}$---for instance, quadratic turbulent cooling $0.45 v_t x_t^2$, threshold activation $0.55 v_t \max(0, x_t-0.85)$, or allosteric Hill-3 kinetics probed by a linear/Michaelis--Menten grammar---high-leverage optimal design probes at $x_{\mathrm{hi}}=2$, fits a biased linear slope $\hat c \approx 0.90$, extrapolates to $x^\star=1$, and falsely certifies the wrong intervention on $100\%$ of seeds. Even \emph{inside} the grammar, adaptive model selection and sequential Bayesian peeking invalidate naive fixed-sample confidence intervals.
+\end{enumerate}
+
+This paper develops \textbf{Decision-Directed Mechanism Discovery} (\texttt{DDC-Discovery}), extending decision-directed certification from search graphs \citep{pelissier2026dagcert} and fixed-family misspecified calibration \citep{pelissier2026ddc} to $\Mopen$ causal mechanism discovery. Our contributions are fourfold:
+\begin{itemize}
+  \item \textbf{Decision-directed theory in $\Mopen$ worlds (\S\ref{sec:formulation}, \S\ref{sec:theory}).} We establish exact passive non-identifiability and forced-abstention lower bounds ($\ge 1-2\delta$), an exact iff threshold for zero-cost decision-relevance screening ($\bar c x^\star \le k+\varepsilon$), nuisance-mechanism invariance, quadratic/threshold linear extrapolation traps, and a Bretagnolle--Huber interventional sample-complexity lower bound showing an exact $(x_2/x_1)^2$ near-ambient blow-up.
+  \item \textbf{Decoupled architecture with post-selection validity (\S\ref{sec:method}).} \texttt{DDC-Discovery} separates Phase-1 exploratory probing (compatible with POMA-residual, bandit-UCB, latent-space, or even corrupted proposers) from Phase-2 statistical authorization via a fresh randomized composite-null betting e-process \citep{waudby2024estimating,howard2021time} with an exact $(|\mathcal{A}|-1)/\delta$ multi-action union reduction and surviving-model adequacy monitoring.
+  \item \textbf{Machine-checked Lean~4 formalization (\S\ref{sec:lean}).} All \textbf{30 headline theorems} across five modules are formally verified in Lean~4 / Mathlib (\texttt{v4.36.0}) with zero \texttt{sorry}, zero custom axioms, and an automated axiom-hygiene gate.
+  \item \textbf{Comprehensive empirical validation (\S\ref{sec:experiments}).} Across a 5-regime thermal chamber suite, four decoupled proposers (including a shuffled-embedding control), an in-grammar boundary peeking audit, $\log(1/\delta)$ scaling, biochemical Hill/allosteric reactors, and 3-action RK4 ODE control of the Bergman glucose--insulin and Duffing--Coulomb oscillator benchmarks, \texttt{DDC-Discovery} achieves $0.0\%$ false endorsements everywhere while saving up to $100\%$ of probes on decision-irrelevant mechanisms.
+\end{itemize}
+
+\section{Problem Formulation and Non-Identifiability}
+\label{sec:formulation}
+
+Let $S$ be a finite nonempty set of candidate interventions ($|S| \ge 2$) evaluated at a target operating context $x^\star$. In an unknown world $w$, each intervention $a\in S$ yields bounded expected utility $U^\star(a) = U_w(a)$. Simple regret is
+\begin{equation}
+  \Reg(a; U^\star) := \max_{b\in S} U^\star(b) - U^\star(a).
+  \label{eq:regret}
+\end{equation}
+Given regret tolerance $\varepsilon \ge 0$, error budget $\delta \in (0, 1)$, and a maximum interventional budget $B_{\max}$, a discovery-and-certification procedure interacts sequentially with candidate contexts $x_t$ (paying probe cost $c(x_t)$) and stops at a data-dependent time $\tau$ to output either an endorsed action $\hat a \in S$ or \emph{abstain} ($\perp$). Soundness requires
+\begin{equation}
+  \Prb_w\!\big(\hat a \in S \;\wedge\; \Reg(\hat a; U_w) > \varepsilon\big) \le \delta
+  \label{eq:soundness}
+\end{equation}
+for every admissible world $w$---including $\Mopen$ worlds whose true law lies outside the searchable symbolic grammar $\mathcal{G} = \{M_0, M_1, \dots, M_K\}$.
+
+\subsection{Passive Non-Identifiability and Forced Abstention}
+
+Consider the thermal chamber dynamics
+\begin{align*}
+  M_0:&\quad \E[\Delta x_t] = a u_t - b x_t,\\
+  M_1:&\quad \E[\Delta x_t] = a u_t - b x_t - c v_t x_t,\\
+  M_{\mathrm{open}}:&\quad \E[\Delta x_t] = a u_t - b x_t - v_t \phi(x_t).
+\end{align*}
+At passive setting $v_t=0$, all three laws induce the exact same conditional mean increment for every $(x_t, u_t)$ (Lean: \texttt{thm\_passive\_obs\_equiv\_M1}, \texttt{thm\_passive\_obs\_equiv\_MOpen}). More generally, when two worlds with disjoint $\varepsilon$-optimal action sets induce the exact same observation distribution $P$, no passive rule can avoid high error without abstaining.
+
+\begin{theorem}[Indistinguishability and Forced Abstention]
+\label{thm:indist}
+Let $(\Omega, P)$ be a probability space shared by two worlds $U_1, U_2$ whose $\varepsilon$-optimal sets on $S$ are disjoint ($\forall a\in S,\; \Reg(a; U_1)>\varepsilon \vee \Reg(a; U_2)>\varepsilon$). For any integrable randomized decision rule $q:\Omega\to\R^S_{\ge 0}$ with $\sum_{a\in S} q(\omega,a)\le 1$ and abstention probability $\mathrm{Abst}(\omega) := 1-\sum_{a\in S} q(\omega,a)$:
+\begin{enumerate}
+  \item $\E_P[\mathrm{Err}(U_1)] + \E_P[\mathrm{Err}(U_2)] \ge 1 - \E_P[\mathrm{Abst}]$.
+  \item If $\mathrm{Abst}\equiv 0$, then $\max(\E_P[\mathrm{Err}(U_1)], \E_P[\mathrm{Err}(U_2)]) \ge \tfrac{1}{2}$.
+  \item If $\E_P[\mathrm{Err}(U_i)] \le \delta$ for $i\in\{1,2\}$, then $\E_P[\mathrm{Abst}] \ge 1 - 2\delta$.
+\end{enumerate}
+\end{theorem}
+
+Instantiating Theorem~\ref{thm:indist} to the thermal chamber for any $x^\star>0$, $k>\varepsilon\ge 0$, and $c>(k+\varepsilon)/x^\star$ (\texttt{thm\_thermal\_passive\_nonidentifiable}) shows that interventional probing at $x_t>0$ is information-theoretically necessary.
+
+\subsection{Near-Ambient Blow-Up and Sample-Complexity Floor}
+
+Not all interventions are equally informative. Under $M_1$, estimating the interaction slope via $\hat c_i = Y_i / x$ at probe load $x>0$ under observation variance $\sigma^2$ incurs variance $\sigma^2/x^2$, which increases quadratically as $(x_2/x_1)^2$ when moving toward ambient $x_1 < x_2$ (\texttt{thm\_ambient\_variance\_ratio}). Combining Gaussian interventional KL divergence $\KL(\Delta,\sigma) = \Delta^2/(2\sigma^2)$ with the two-point Bretagnolle--Huber inequality \citep{bretagnolle1979estimation} yields a matching sample-complexity lower bound.
+
+\begin{theorem}[Interventional Sample-Complexity Lower Bound]
+\label{thm:sample_lb}
+Let $\Delta\ne 0$ be the interventional mean separation under noise $\sigma>0$. Any test achieving false-endorsement probabilities $\mathrm{Err}_1,\mathrm{Err}_2 \le \delta$ under the Bretagnolle--Huber bound $\mathrm{Err}_1+\mathrm{Err}_2 \ge \tfrac{1}{2}\exp(-n\,\KL(\Delta,\sigma))$ requires
+\begin{equation}
+  n \;\ge\; \frac{2\sigma^2}{\Delta^2}\log\!\left(\frac{1}{4\delta}\right).
+  \label{eq:bh_lb}
+\end{equation}
+For $\Delta(x)=cx$, probing at near-ambient load $x_1$ rather than $x_2>x_1>0$ multiplies the right-hand side of \eqref{eq:bh_lb} by $(x_2/x_1)^2$.
+\end{theorem}
+
+\section{Decision-Directed Mechanism Discovery}
+\label{sec:method}
+
+We now present \texttt{DDC-Discovery}, which organizes discovery into three decoupled stages (Algorithm~1).
+
+\subsection{Stage 1: Exact Decision-Relevance Screening}
+
+Before launching any interventional discovery run, we check whether any plausible omitted mechanism can reverse the passive choice. For binary fan intervention with cooling utility $U(\text{on})=\mathrm{eff}-k$ and $U(\text{off})=0$, $\Reg(\text{off}) = \max(0, \mathrm{eff}-k)$.
+
+\begin{theorem}[Screening \& Nuisance Invariance]
+\label{thm:screen}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Exact binary threshold.)} If every plausible cooling effect at $x^\star\ge 0$ satisfies $\mathrm{eff}\le \bar c x^\star$, then $\bar c x^\star \le k+\varepsilon$ implies $\Reg(\text{off})\le \varepsilon$ at zero interventional cost; at $\mathrm{eff}=\bar c x^\star$ this condition is necessary and sufficient. When $\bar c x^\star \le k$, regret is identically zero.
+  \item \emph{(Multi-action screening.)} On any finite action set $S$ with baseline utilities $U_0$ and envelopes $|U^\star(a)-U_0(a)|\le \bar\eta_a$, if $U_0(b)+\bar\eta_b - (U_0(a_0)-\bar\eta_{a_0}) \le \varepsilon$ for all $b\in S$, then $\Reg(a_0; U^\star)\le \varepsilon$.
+  \item \emph{(Nuisance invariance.)} Any omitted term $\psi$ that is constant across actions at $(x^\star, u^\star)$ leaves $\Reg(a; U^\star)$ identically unchanged, regardless of its global predictive magnitude.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:screen} directly explains why predictive VoI (\texttt{MDA}) and decision-directed discovery diverge sharply: an arbitrarily large omitted term ($c > B$, \texttt{thm\_symbolic\_vs\_decision\_gap}) or a dominant off-target cross-term ($c_{xu} v_t u_t$ evaluated at $u^\star=0$) can induce massive predictive RMSE while requiring \emph{zero} interventional probes for an optimal decision.
+
+\subsection{Stage 2: Extrapolation Traps and Surviving-Model Adequacy}
+
+When screening does not eliminate a possible reversal, high-leverage probes at $x_{\mathrm{hi}} > x^\star$ are informative under in-grammar laws, yet dangerous under $\Mopen$ misspecification:
+
+\begin{proposition}[Out-of-Grammar Extrapolation Traps]
+\label{prop:traps}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Quadratic law.)} Under $f_{\mathrm{quad}}(x)=c_{\mathrm{nl}} x^2$ ($c_{\mathrm{nl}}>0$), probing at $x_{\mathrm{hi}}>x^\star>0$ yields linear slope $\hat c = c_{\mathrm{nl}} x_{\mathrm{hi}}$. Whenever $c_{\mathrm{nl}}(x^\star)^2+\varepsilon < k < c_{\mathrm{nl}} x_{\mathrm{hi}} x^\star$, linear $M_1$ strictly endorses \texttt{fan\_on} while incurring true regret $k - c_{\mathrm{nl}}(x^\star)^2 > \varepsilon$.
+  \item \emph{(Threshold law.)} Under $f_{\mathrm{thresh}}(x)=c_{\mathrm{th}}\max(0, x-\tau)$ with $x^\star\le\tau<x_{\mathrm{hi}}$, whenever $\varepsilon < k < (f_{\mathrm{thresh}}(x_{\mathrm{hi}})/x_{\mathrm{hi}})x^\star$, linear $M_1$ strictly endorses \texttt{fan\_on} even though true cooling at $x^\star$ is zero.
+\end{enumerate}
+\end{proposition}
+
+To guard against Proposition~\ref{prop:traps} without sacrificing exploratory efficiency, Phase~1 runs a small, cost-gated exploratory batch (skipped automatically when off-target load-change cost exceeds $1.8\times$ target probe cost) driven by any pluggable proposer (POMA-Residual, Bandit-UCB, or Latent-Gap) and retains the \emph{surviving} grammar set $\mathcal{S} = \{m\in\mathcal{G} : P(M_m\mid D_{\mathrm{exp}})\ge 0.05\}$. Crucially, Phase-1 observations \emph{never} enter the Phase-2 statistical certificate, eliminating post-selection contamination. During Phase~2, target-load observations check whether $\min_{m\in\mathcal{S}} |\hat f_m(x^\star) - \bar Y_{\mathrm{target}}|$ violates the noise-adjusted adequacy tolerance; if every surviving model is falsified, \texttt{DDC-Discovery} flags \texttt{grammar\_rejected} and relies purely on fresh direct evidence.
+
+\subsection{Stage 3: Post-Selection Valid Betting Certification}
+
+For any ordered pair of actions $(a, b)\in S^2$ with bounded paired utility difference $Y_s = \widehat{U}_s(b) - \widehat{U}_s(a) \in [-M, M]$, rescale $X_s = (Y_s + M)/(2M)\in [0, 1]$ with composite-null boundary $\mu_0 = (\varepsilon + M)/(2M)$. Following \citet{waudby2024estimating}, we construct a discrete mixture of predictable negative-betting wealth processes
+\begin{equation}
+  E_t(a, b) := \frac{1}{|\mathcal{C}|}\sum_{c\in\mathcal{C}} \prod_{s=1}^{t} \big(1 + \lambda_{s,c}\,(X_s - \mu_0)\big),
+  \label{eq:betting_e}
+\end{equation}
+where each $\mathcal{F}_{s-1}$-predictable bet satisfies $\lambda_{s,c} \in [-c/(1-\mu_0), 0]$ ($c\in\{0.25, 0.55, 0.85\}$), blending predictable empirical-Bernstein Kelly sizing with Online Newton Steps (ONS). Under every null mean $\E[Y]\ge\varepsilon$ ($\mu^\star\ge\mu_0$), every factor satisfies $1+\lambda_{s,c}(X_s-\mu_0)\ge 1-c>0$ and $\E[1+\lambda_{s,c}(X_s-\mu_0)\mid\mathcal{F}_{s-1}] \le 1$, so $E_t(a,b)$ is an exact nonnegative supermartingale.
+
+To certify over an arbitrary finite action set $S$ ($|S|\ge 2$), \texttt{DDC-Discovery} runs $E_t(a,b)$ at threshold $(|S|-1)/\delta$ and endorses action $\hat a\in S$ as soon as $E_t(\hat a, b) \ge (|S|-1)/\delta$ for all $b\ne \hat a$; if budget $B_{\max}$ is exhausted first, it abstains ($\perp$).
+
+\begin{figure}[t]
+\centering
+\colorbox{tint}{\fbox{\begin{minipage}{0.92\columnwidth}
+\footnotesize
+\textbf{\color{ink}Algorithm 1: \texttt{DDC-Discovery} ($\Mopen$ Certification)}\\[3pt]
+\textbf{Input:} Action set $S$, target context $x^\star$, grammar $\mathcal{G}$, tolerance $\varepsilon$, risk $\delta$, cap $B_{\max}$, optional envelope $\{\bar\eta_a\}$, Phase-1 proposer $\mathcal{P}$.\\
+1.\ \textbf{Screen:} If $\exists a_0\in S$ satisfying Theorem~\ref{thm:screen}, \textbf{return} $a_0$ (0 probes).\\
+2.\ \textbf{Phase 1 (Decoupled Proposal):} If off-target cost is economical, collect $n_{\mathrm{exp}}$ probes selected by $\mathcal{P}$; compute surviving set $\mathcal{S}\subseteq\mathcal{G}$ and target predictions $\{\hat f_m(x^\star)\}_{m\in\mathcal{S}}$. Do \emph{not} pass Phase-1 data to Step~3.\\
+3.\ \textbf{Phase 2 (Fresh Certification \& Adequacy Monitor):} Initialize pairwise betting e-processes $E_t(a,b)$ at threshold $(|S|-1)/\delta$.\\
+4.\ \textbf{while} remaining budget permits \textbf{do}\\
+\hspace*{1.0em} Sample fresh randomized trial at $x^\star$ for empirical leader vs.\ hardest uncertified rival $(a,b)$; update $E_t(a,b), E_t(b,a)$.\\
+\hspace*{1.0em} Update surviving-model discrepancy $\min_{m\in\mathcal{S}}|\hat f_m(x^\star)-\bar Y_{\mathrm{target}}|$ (flag \texttt{grammar\_rejected} on falsification).\\
+\hspace*{1.0em} \textbf{if} $\exists \hat a\in S$ with $\forall b\ne\hat a,\; E_t(\hat a, b)\ge (|S|-1)/\delta$ \textbf{then return} $\hat a$.\\
+5.\ \textbf{return} $\perp$ (abstain).
+\end{minipage}}}
+\end{figure}
+
+\section{Theoretical Guarantees and Lean 4 Verification}
+\label{sec:theory}
+
+\begin{theorem}[Conditional $\Mopen$ Regret Bound \& Sharpness]
+\label{thm:mopen_regret}
+Suppose a surviving set $\mathcal{S}$ contains at least one law $M^\star\in\mathcal{S}$ satisfying $\max_{a\in S}|U_{M^\star}(a) - U^\star(a)| \le \eta$. If $\hat a\in S$ satisfies $\Reg(\hat a; U_M)\le\varepsilon$ for all $M\in\mathcal{S}$, then
+\begin{equation}
+  \Reg(\hat a; U^\star) \;\le\; \varepsilon + 2\eta.
+  \label{eq:eps2eta}
+\end{equation}
+More generally, action-dependent envelopes $|U_{M^\star}(a)-U^\star(a)|\le\eta(a)$ yield $\Reg(\hat a; U^\star)\le\varepsilon+\eta(\hat a)+\max_{b\in S}\eta(b)$. Moreover, for every $\varepsilon,\eta\ge 0$, equality in \eqref{eq:eps2eta} is attained by an explicit two-action instance.
+\end{theorem}
+
+When $\eta$ cannot be verified under adaptive grammar search, Phase~2 guarantees finite-sample soundness without any model adequacy assumption:
+
+\begin{theorem}[Ville, Multi-Action \& Proposer Soundness]
+\label{thm:soundness}
+\leavevmode
+\begin{enumerate}
+  \item \emph{(Ville's inequality.)} For any nonnegative adapted supermartingale $(M_t)_{t\ge 0}$ with $M_0=1$ satisfying discrete optional stopping $\E[M_\tau]\le 1$ at bounded stopping times $\tau\le N$, $P(\exists t\le N,\; M_t \ge 1/\delta) \le \delta$.
+  \item \emph{($(M-1)/\delta$ multi-action reduction.)} Let $a^\star\in\arg\max_{a\in S} U^\star(a)$. Endorsing any suboptimal action $a\in S$ ($\Reg(a;U^\star)>\varepsilon$) requires falsely rejecting the true pairwise null against $a^\star$. Since at most $|S|-1$ suboptimal actions exist, running each ordered e-process at threshold $(|S|-1)/\delta$ guarantees $\Prb(\text{any false endorsement}) \le \delta$ simultaneously across all actions and stopping times.
+  \item \emph{(Proposer-agnostic soundness \& hybrid risk splitting.)} For any Phase-1 proposer distribution $\{w_h\}_{h\in\mathcal{H}}$ ($\sum_h w_h=1$)---including corrupted or shuffled embeddings---decoupled Phase-2 certification yields unconditional error $\sum_h w_h\,\mathrm{err}_h \le \delta$. Allocating $\delta_1+\delta_2\le\delta$ across grammar-adequacy monitoring and direct fallback preserves overall error $\le\delta$.
+\end{enumerate}
+\end{theorem}
+
+\subsection{Machine-Checked Lean 4 Formalization}
+\label{sec:lean}
+
+Every formal statement in \S\ref{sec:formulation}--\S\ref{sec:theory}---comprising \textbf{30 headline theorems} across five Lean~4 modules (\texttt{DecisionGeometry}, \texttt{NonIdentifiability}, \texttt{Screening}, \texttt{PostSelectionValidity}, \texttt{SampleComplexity}) plus a reviewer index (\texttt{Manuscript.lean})---is machine-checked in Lean~4 / Mathlib (\texttt{v4.36.0}). Discrete bounded optional stopping and finite-horizon Ville's inequality are proved from first principles on arbitrary probability spaces. An automated CI gate (\texttt{lean/scripts/check\_axioms.py}) verifies that all 30/30 theorems build with zero \texttt{sorry}, zero \texttt{native\_decide}, and depend strictly on Lean's three standard axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}. Appendix~\ref{app:ledger} lists the complete theorem-by-theorem ledger.
+
+\section{Experiments}
+\label{sec:experiments}
+
+All experiments normalize returns, report false endorsements as a fraction of \emph{all} runs (never conditioning on stopping), pair random seeds across methods, and are cryptographically frozen via SHA-256 hashes in \texttt{results/manifest\_sha256.json}. All 14 automated unit and soundness tests pass in $<1\text{ s}$.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig_m1_mda_ceo_benchmark.pdf}
+  \caption{\textbf{Five-regime thermal chamber benchmark (\S\ref{sec:exp_m1}, 50 paired seeds/setting, $\varepsilon=\delta=0.05$).} \textbf{A--B:} Both \texttt{MDA-VoI} (2026) and \texttt{CEO} (2023) suffer $100\%$ false endorsements on both out-of-grammar traps ($M_{\mathrm{quad}}$ and $M_{\mathrm{thresh}}$), while \texttt{Fixed-Family} fails $100\%$ whenever a fan interaction exists; \texttt{DDC-Discovery-v2} holds $0.0\%$ error and $0.000$ regret across all 5 regimes. \textbf{C:} Fan-cost screening drops \texttt{DDC-Discovery-v2} cost to $0.0$ for $k\ge\bar f-\varepsilon=0.45$, whereas \texttt{MDA-VoI} stays flat at $35.4$ and \texttt{CEO} hits $6.0\%$ error at $k=0.50$. \textbf{D:} When off-target load changes become expensive ($\ge 1.2$/unit), \texttt{DDC-Discovery-v2} skips off-target exploration and caps total cost flat at $32.4$ with $0\%$ error.}
+  \label{fig:m1}
+\end{figure*}
+
+\subsection{Five-Regime Stress Test, Screening \& Load-Change Cost}
+\label{sec:exp_m1}
+
+We evaluate \texttt{DDC-Discovery-v2} against faithful implementations of \texttt{MDA-VoI} (exact conjugate BMA over symbolic grammar $\mathcal{G}=\{M_0\text{ passive}, M_1\text{ linear}, M_2\text{ constant}, M_3\text{ saturating}\}$ maximizing model MI + parameter EIG per unit cost via 7-point Gauss--Hermite quadrature), \texttt{CEO} (balancing exact one-step Gaussian Knowledge Gradient $\mathrm{EVSI}_{\mathrm{action}}$ with causal entropy reduction and model-based Bayesian stopping at $1-\delta$), \texttt{Direct-Random}, and \texttt{Fixed-Family} ($M_0$). Five worlds test every regime (Table~\ref{tab:m1}, Fig.~\ref{fig:m1}): In-Model ($M_0$), In-Grammar Linear ($M_1: 0.40x$), In-Grammar Saturating ($M_3: 0.76x/(1+x)$), Out-of-Grammar Quadratic ($0.45x^2, k=0.60$), and Out-of-Grammar Threshold ($0.55\max(0, x-0.85), x^\star=0.90, k=0.20$).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Five-regime stress test (50 seeds, $\varepsilon=\delta=0.05$).} False endorsement rate (\%) / mean cost. ``Gram.\ Rej.'' reports the rate at which \texttt{DDC-v2} falsifies all surviving models in $\mathcal{G}$.}
+\label{tab:m1}
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{Regime (Opt.)} & \texttt{MDA-VoI} & \texttt{CEO} & \texttt{DDC-v2} & \textbf{Gram.\ Rej.} \\
+\midrule
+In-Model $M_0$ (off) & 0.0\% / 25.6 & 0.0\% / 7.0 & \textbf{0.0\%} / 29.9 & 0.0\% \\
+In-Gram.\ $M_1$ (on) & 0.0\% / 35.4 & 0.0\% / 6.8 & \textbf{0.0\%} / 30.0 & 2.0\% \\
+In-Gram.\ $M_3$ (on) & 0.0\% / 48.5 & 0.0\% / 7.6 & \textbf{0.0\%} / \textbf{31.9} & 0.0\% \\
+$M_{\mathrm{open}}$ Quad (off) & \textcolor{rust}{\textbf{100.0\%}} / 17.1 & \textcolor{rust}{\textbf{100.0\%}} / 6.8 & \textbf{0.0\%} / 36.5 & \textbf{100.0\%} \\
+$M_{\mathrm{open}}$ Thresh (off) & \textcolor{rust}{\textbf{100.0\%}} / 31.0 & \textcolor{rust}{\textbf{100.0\%}} / 7.4 & \textbf{0.0\%} / 33.2 & \textbf{92.0\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three findings stand out: (i)~\textbf{$\Mopen$ collapse of model-based discovery}: both \texttt{MDA-VoI} and \texttt{CEO} falsely endorse on $50/50$ seeds ($100\%$) in both nonlinear traps, whereas \texttt{DDC-Discovery-v2} achieves $0.0\%$ error and rejects the grammar on $100\%$ (Quadratic) and $92\%$ (Threshold) while keeping in-grammar false alarms at $0\text{--}2\%$. (ii)~\textbf{Efficiency on nonlinear in-grammar laws}: on $M_3$ Saturating, \texttt{DDC-Discovery-v2} certifies \textbf{34\% cheaper} than \texttt{MDA-VoI} ($31.9$ vs.\ $48.5$), because \texttt{MDA-VoI} spends extra probes separating linear vs.\ saturating shapes after the decision sign is clear. (iii)~\textbf{Screening \& load-price adaptation}: sweeping $k\in[0.10, 0.65]$ at $\bar f=0.50$ drops \texttt{DDC-Discovery-v2} to \textbf{0.00 cost} at $k\ge 0.50$ (vs.\ $35.4$ for \texttt{MDA-VoI} and $6.0\%$ error for \texttt{CEO}), and raising load-change cost to $2.0$/unit keeps \texttt{DDC-Discovery-v2} flat at $32.4$ with $0\%$ error.
+
+\subsection{Proposer Invariance, Peeking Audit \& \texorpdfstring{$\log(1/\delta)$}{log(1/delta)} Scaling}
+\label{sec:exp_m2_m4}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig_m4_audit_scaling_duffing.pdf}
+  \caption{\textbf{Statistical validity audits and Duffing--Coulomb control (\S\ref{sec:exp_m2_m4}--\ref{sec:exp_m3}).} \textbf{A:} Even \emph{in-grammar} near the $\varepsilon=0.05$ boundary ($n=120$ seeds), sequential Bayesian peeking in \texttt{CEO} violates $\delta=5\%$ at \textbf{9.2\%} ($11/120$), while \texttt{DDC-Discovery-v2} holds \textbf{0.0\%} ($0/120$). \textbf{B:} Across $\delta\in[5\times 10^{-4}, 0.1]$ ($0/400$ errors total), \texttt{DDC-Discovery-v2} scales linearly in $\log(1/\delta)$, approaching within \textbf{1.49$\times$} of the Lean-proved Bretagnolle--Huber lower bound ($75.7$ vs.\ $50.8$ probes at $\delta=5\times 10^{-4}$). \textbf{C:} On the 3-action RK4 Duffing--Coulomb oscillator, omitting dry friction $\beta_{\mathrm{coul}}\ge 0.95$ causes $100\%$ false endorsements ($0.062\text{--}0.114$ regret) for the fixed polynomial model, while 3-action \texttt{DDC-MultiAction} holds $0.0\%$ error and $0.000$ regret.}
+  \label{fig:m4}
+\end{figure*}
+
+\textbf{Proposer-agnostic soundness (Fig.~\ref{fig:m2m3}A).} On the Out-of-Grammar Quadratic trap ($40$ seeds each), we pair four Phase-1 proposers---\texttt{POMA-Residual}, \texttt{Bandit-UCB}, \texttt{Latent-Gap} (IterPert-style k-center max-min distance), and \texttt{Shuffled-Latent} (permuted-embedding negative control)---with either coupled model-based stopping or our decoupled Phase-2 certificate. Coupled stopping fails on $92.5\text{--}100\%$ of seeds across all four proposers, whereas decoupled certification holds strictly at \textbf{0.0\% false endorsements} even when embeddings are completely shuffled, empirically confirming Theorem~\ref{thm:soundness}(3).
+
+\textbf{In-grammar boundary peeking audit (Fig.~\ref{fig:m4}A).} Why does \texttt{CEO} stop in $6.8$ probes on $M_1$ in Table~\ref{tab:m1}? Testing $n=120$ paired seeds on symmetric in-grammar boundary instances ($c=0.40, k\in\{0.34, 0.46\}$, true regret of wrong action $0.06 > \varepsilon=0.05$) reveals that \texttt{CEO}'s model-based Bayesian peeking suffers \textbf{9.2\% false endorsements} ($11/120$, $1.8\times$ above $\delta=5\%$), whereas \texttt{DDC-Discovery-v2} incurs \textbf{0.0\%} ($0/120$).
+
+\textbf{Asymptotic $\log(1/\delta)$ scaling (Fig.~\ref{fig:m4}B).} Sweeping $\delta\in\{0.10, 0.05, 0.01, 0.002, 5\times 10^{-4}\}$ ($40$ seeds each, $400$ total runs) yields \textbf{0/400 false endorsements}. On $M_{\mathrm{open}}$ Quadratic, empirical probes scale linearly in $\log(1/\delta)$ from $29.7$ ($\delta=0.1$) to $75.7$ ($\delta=5\times 10^{-4}$), tracking within \textbf{1.49$\times$} of the exact Bretagnolle--Huber lower bound ($50.8$) from Theorem~\ref{thm:sample_lb}.
+
+\subsection{Scientific ODE \& Symbolic Control Transfer}
+\label{sec:exp_m3}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=0.98\textwidth]{figures/fig_m2_m3_scientific_odes.pdf}
+  \caption{\textbf{Proposer invariance and scientific ODE control benchmarks (\S\ref{sec:exp_m2_m4}--\ref{sec:exp_m3}, 40 seeds/setting).} \textbf{A:} All four Phase-1 proposers (including corrupted \texttt{Shuffled-Latent}) achieve $0.0\%$ error under decoupled certification vs.\ $92.5\text{--}100\%$ under coupled stopping. \textbf{B--C:} Biochemical reactor separating symbolic recovery from decision cost: \texttt{DDC-v2} spends $0.0$ assays on \texttt{High-Cost Screen} (vs.\ $23.0$ for \texttt{MDA-VoI} at $100\%$ symbolic recovery) and holds $0.0\%$ error on \texttt{Out-of-Grammar Allosteric} (vs.\ $100\%$ for \texttt{MDA-VoI} and \texttt{CEO}). \textbf{D:} 3-action RK4 Bergman glucose--insulin ODE control across omitted nonlinear insulin resistance $\kappa\in[0, 0.9]$.}
+  \label{fig:m2m3}
+\end{figure*}
+
+We evaluate transfer across three nonlinear physical and biological equation families adapted from \texttt{LLM-SRBench} \citep{shojaee2025llmsrbench}, \texttt{ChemBench}, and \texttt{GlucoseBench} \citep{murphy2026mda,bergman1981physiologic}:
+
+\textbf{1.\ Biochemical Hill / Allosteric Reactor (Fig.~\ref{fig:m2m3}B--C).} We compare catalyst dosing ($v\in\{0,1\}$) across In-Grammar cooperative Hill-2 kinetics, a High-Cost Screening regime, and an Out-of-Grammar allosteric Hill-3 switch ($1.60 S^3/(6+S^3)$, excluded from $\{M_0, \text{Linear}, \text{MM-1}\}$). On \texttt{High-Cost Screen}, \texttt{MDA-VoI} achieves $100\%$ symbolic recovery at $23.0$ assays while \texttt{DDC-Discovery-v2} certifies the exact optimal decision at \textbf{0.0 assays} ($0.0\%$ error). On \texttt{Out-of-Grammar Allosteric}, both \texttt{MDA-VoI} and \texttt{CEO} suffer \textbf{100\% false endorsements} ($0.121$ regret), while \texttt{DDC-Discovery-v2} flags grammar failure on \textbf{100\%} of runs and certifies the safe action with \textbf{0.0\% error}.
+
+\textbf{2.\ Bergman Minimal Glucose--Insulin 3-Action RK4 ODE (Fig.~\ref{fig:m2m3}D, Table~\ref{tab:odes}).} We integrate the 2-compartment postprandial ODE ($dG/dt = -p_1(G-G_b) - XG + D_{\mathrm{meal}}(t)$, $dX/dt = -p_2 X + p_3(I_v(t)-I_b) - \kappa X^2$) over $240\text{ min}$ via RK4 to select among 3 insulin bolus tiers (\texttt{basal}, \texttt{moderate}, \texttt{aggressive}) with asymmetric hypoglycemia risk ($\varepsilon=0.03, \delta=0.05$). Under linear sensitivity ($\kappa=0$), moderate bolus ($1$) is optimal. For $\kappa\in\{0.25, 0.55, 0.90\}$, omitted saturation flips the optimal bolus to aggressive ($2$): \texttt{Fixed-Linear-Bergman} incurs \textbf{100\% false endorsements} ($0.163\text{--}0.197$ clinical regret), while 3-action \texttt{DDC-MultiAction} ($2/\delta$ betting certificate) switches cleanly to bolus~$2$ in $48.9\text{--}52.5$ probes with \textbf{0.0\% error}, \textbf{0.0\% abstentions}, and \textbf{0.000 regret}.
+
+\textbf{3.\ Duffing--Coulomb 3-Action RK4 Oscillator (Fig.~\ref{fig:m4}C, Table~\ref{tab:odes}).} Integrating $\ddot x = -\omega_0^2 x - \gamma\dot x - \alpha x^3 - \beta_{\mathrm{coul}}\tanh(5\dot x) - u_v(x,\dot x)$ over $T=4\text{ s}$ across 3 damper actions, omitting dry Coulomb friction $\beta_{\mathrm{coul}}\in\{0.95, 1.40\}$ flips the optimal choice from active linear damping ($1$) to passive ($0$). The fixed polynomial model suffers $100\%$ false endorsements ($0.062\text{--}0.114$ regret), while \texttt{DDC-MultiAction} holds \textbf{0.0\% error} and \textbf{0.000 regret}.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{3-action RK4 scientific ODE control (40 seeds/level, $\varepsilon=0.03, \delta=0.05$).} Comparing misspecified baseline models against $(|S|-1)/\delta = 2/\delta$ \texttt{DDC-MultiAction} certification.}
+\label{tab:odes}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+\textbf{ODE Domain \& Omission} & \textbf{Opt.} & \textbf{Baseline Err / Reg.} & \textbf{\texttt{DDC} Probes} & \textbf{\texttt{DDC} Err / Reg.} \\
+\midrule
+Bergman $\kappa=0.00$ & 1 & 0.0\% / 0.000 & 43.1 $\pm$ 0.3 & \textbf{0.0\%} / \textbf{0.000} \\
+Bergman $\kappa=0.25$ & 2 & \textcolor{rust}{\textbf{100\%}} / 0.163 & 52.5 $\pm$ 0.5 & \textbf{0.0\%} / \textbf{0.000} \\
+Bergman $\kappa=0.55$ & 2 & \textcolor{rust}{\textbf{100\%}} / 0.195 & 48.9 $\pm$ 0.4 & \textbf{0.0\%} / \textbf{0.000} \\
+Bergman $\kappa=0.90$ & 2 & \textcolor{rust}{\textbf{100\%}} / 0.197 & 49.8 $\pm$ 0.4 & \textbf{0.0\%} / \textbf{0.000} \\
+\midrule
+Duffing $\beta=0.00$ & 1 & 0.0\% / 0.000 & 84.6 $\pm$ 0.9 & \textbf{0.0\%} / \textbf{0.000} \\
+Duffing $\beta=0.95$ & 0 & \textcolor{rust}{\textbf{100\%}} / 0.062 & 119.2 $\pm$ 1.4 & \textbf{0.0\%} / \textbf{0.000} \\
+Duffing $\beta=1.40$ & 0 & \textcolor{rust}{\textbf{100\%}} / 0.114 & 82.7 $\pm$ 0.8 & \textbf{0.0\%} / \textbf{0.000} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Related Work and Discussion}
+\label{sec:related}
+
+\textbf{Decision-aware experimental design.} Classic Bayesian experimental design targets parameter entropy \citep{chaloner1995bayesian,rainforth2024modern}; BAX \citep{neiswanger2021bax} targets information about an algorithm's output; ARED \citep{kerrigan2026ared} optimizes minimax action policies over adversarial model sets; \texttt{DAG-Cert} \citep{pelissier2026dagcert} certifies root commitments on correlated search graphs; and \texttt{DDC} \citep{pelissier2026ddc} calibrates parametric discrepancies under bounded probe bias. Our work addresses the complementary $\Mopen$ discovery regime where the true physical mechanism may be omitted from the initial family---or excluded from the searchable grammar altogether.
+
+\textbf{Causal \& symbolic model discovery.} Targeted causal discovery \citep{agrawal2019abcd}, causal bandits \citep{bilodeau2023causal}, \texttt{CEO} \citep{branchini2023causal}, \texttt{IterPert} \citep{huang2024iterpert}, and \texttt{MDA} \citep{murphy2026mda} accelerate structural or equation recovery. By combining anytime-valid betting e-processes \citep{howard2021time,ramdas2023game,waudby2024estimating} with decision-relevance screening and decoupled validation, we ensure that mechanism discovery never over-certifies misspecified laws and never spends budget on decision-irrelevant terms.
+
+\textbf{Scope boundaries and future work.} Our Phase-2 guarantees assume bounded utilities and access to fresh randomized trials at the target operating context $x^\star$. When direct experimentation at $x^\star$ is physically infeasible, certification must revert to Theorem~\ref{thm:mopen_regret} with an externally justified extrapolation envelope $\eta$---or abstain (Theorem~\ref{thm:indist}). Finally, every campaign in \S\ref{sec:exp_m3} exports a frozen, byte-accounted JSONL audit archive (\texttt{results/discovery\_campaign\_archive.jsonl}, $35$ records, $16{,}611$ bytes) recording rejected mechanisms, stopping bounds, and costs to support continual evidence compression and objective discovery in future campaigns.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\clearpage
+\onecolumn
+\appendix
+
+\section{Complete 30-Theorem Lean 4 Statement Ledger}
+\label{app:ledger}
+
+All 30 headline results are formally verified in Lean~4 / Mathlib (\texttt{v4.36.0}) under \texttt{lean/DiscoveryCert/} and audited by \texttt{lean/scripts/check\_axioms.py} (0 \texttt{sorry}, 0 \texttt{native\_decide}, strictly \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}).
+
+\begin{center}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rlll@{}}
+\toprule
+\textbf{\#} & \textbf{Lean Declaration} & \textbf{Module} & \textbf{Mathematical Statement} \\
+\midrule
+1 & \texttt{thm\_m\_open\_regret\_bound} & \texttt{DecisionGeometry} & Surviving $\eta$-approx.\ + $\varepsilon$-opt.\ $\implies \Reg(\hat a; U^\star)\le \varepsilon+2\eta$ \\
+2 & \texttt{thm\_union\_envelope\_regret} & \texttt{DecisionGeometry} & Action-dependent envelope $\varepsilon+\eta(\hat a)+\max_{b\in S}\eta(b)$ \\
+3 & \texttt{thm\_m\_open\_sharpness} & \texttt{DecisionGeometry} & Exact tightness witness achieving $\Reg = \varepsilon+2\eta$ \\
+4 & \texttt{thm\_passive\_obs\_equiv\_M1} & \texttt{NonIdentifiability} & At $v=0$, $M_1(a,b,c)$ agrees identically with $M_0(a,b)$ \\
+5 & \texttt{thm\_passive\_obs\_equiv\_MOpen} & \texttt{NonIdentifiability} & At $v=0$, arbitrary $M_{\mathrm{open}}(a,b,\phi)$ agrees with $M_0$ \\
+6 & \texttt{thm\_indistinguishable\_sum\_bound} & \texttt{NonIdentifiability} & $\E[\mathrm{Err}_1]+\E[\mathrm{Err}_2]\ge 1-\E[\mathrm{Abst}]$ on shared $P$ \\
+7 & \texttt{thm\_minimax\_indistinguishable\_error} & \texttt{NonIdentifiability} & Non-abstaining minimax error $\ge 1/2$ \\
+8 & \texttt{thm\_forced\_abstention\_rate} & \texttt{NonIdentifiability} & Error cap $\delta$ forces $\E[\mathrm{Abst}]\ge 1-2\delta$ \\
+9 & \texttt{thm\_thermal\_passive\_nonidentifiable} & \texttt{NonIdentifiability} & Concrete thermal-chamber instantiation for $c>(k+\varepsilon)/x$ \\
+10 & \texttt{thm\_decision\_relevance\_screening} & \texttt{Screening} & $\mathrm{eff}\le \bar c x \le k+\varepsilon \implies \Reg(\text{off})\le \varepsilon$ (0 probes) \\
+11 & \texttt{thm\_decision\_relevance\_screening\_iff} & \texttt{Screening} & Exact iff boundary at $\mathrm{eff}=\bar c x$ \\
+12 & \texttt{thm\_decision\_relevance\_zero\_regret} & \texttt{Screening} & $\mathrm{eff}\le \bar c x\le k \implies \Reg(\text{off})=0$ \\
+13 & \texttt{thm\_linear\_extrapolation\_trap} & \texttt{Screening} & Out-of-grammar quadratic cooling fools linear $M_1$ \\
+14 & \texttt{thm\_threshold\_extrapolation\_trap} & \texttt{Screening} & Out-of-grammar threshold cooling fools linear $M_1$ \\
+15 & \texttt{thm\_betting\_factor\_pos} & \texttt{PostSelectionValidity} & Negative bet $\lambda\in[-c/(1-\mu_0),0]\implies 1+\lambda(x-\mu_0)\ge 1-c>0$ \\
+16 & \texttt{thm\_betting\_one\_step\_supermartingale} & \texttt{PostSelectionValidity} & Composite null $\E[X]\ge\mu_0 \implies \E[1+\lambda(X-\mu_0)]\le 1$ \\
+17 & \texttt{thm\_stopped\_supermartingale\_le} & \texttt{PostSelectionValidity} & Discrete bounded optional stopping $\E[M_{\min(\tau,k)}]\le \E[M_0]$ \\
+18 & \texttt{thm\_finite\_ville\_inequality} & \texttt{PostSelectionValidity} & Finite-horizon Ville's inequality $P(\exists t\le N, M_t\ge 1/\delta)\le\delta$ \\
+19 & \texttt{thm\_post\_selection\_multi\_action\_soundness} & \texttt{PostSelectionValidity} & Exact $(|S|-1)/\delta$ multi-action adaptive union soundness \\
+20 & \texttt{thm\_alpha\_splitting\_hybrid} & \texttt{PostSelectionValidity} & Hybrid risk splitting $\delta_1+\delta_2\le\delta$ \\
+21 & \texttt{thm\_multi\_action\_screening} & \texttt{SampleComplexity} & General multi-action zero-cost screening on finite $S$ \\
+22 & \texttt{thm\_nuisance\_invariance} & \texttt{SampleComplexity} & Action-invariant omitted term induces zero regret shift \\
+23 & \texttt{thm\_ambient\_variance\_scaling} & \texttt{SampleComplexity} & Strictly higher slope variance $\sigma^2/x^2$ at smaller load $x$ \\
+24 & \texttt{thm\_ambient\_variance\_ratio} & \texttt{SampleComplexity} & Exact quadratic ratio $(x_2/x_1)^2$ \\
+25 & \texttt{thm\_gaussian\_kl\_nonneg} & \texttt{SampleComplexity} & Gaussian interventional KL $\Delta^2/(2\sigma^2)\ge 0$ \\
+26 & \texttt{thm\_gaussian\_kl\_zero\_iff} & \texttt{SampleComplexity} & $\KL(\Delta,\sigma)=0\iff\Delta=0$ for $\sigma>0$ \\
+27 & \texttt{thm\_interventional\_sample\_lower\_bound} & \texttt{SampleComplexity} & Bretagnolle--Huber lower bound $n\ge (2\sigma^2/\Delta^2)\log(1/(4\delta))$ \\
+28 & \texttt{thm\_near\_ambient\_sample\_blowup} & \texttt{SampleComplexity} & Exact $(x_2/x_1)^2$ sample-complexity blow-up near ambient \\
+29 & \texttt{thm\_decoupled\_proposer\_invariance} & \texttt{SampleComplexity} & Arbitrary Phase-1 proposer weights preserve error $\le\delta$ \\
+30 & \texttt{thm\_symbolic\_vs\_decision\_gap} & \texttt{SampleComplexity} & Arbitrarily large predictive error with zero decision regret \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Algorithmic \& Statistical Details}
+\label{app:algo}
+
+\paragraph{Betting e-process sizing.} For bounded paired observations $Y_s\in[-M,M]$ rescaled to $X_s=(Y_s+M)/(2M)\in[0,1]$ and composite-null boundary $\mu_0=(\varepsilon+M)/(2M)$, each mixture component $c\in\{0.25, 0.55, 0.85\}$ selects its predictable negative bet magnitude $|\lambda_{s,c}|$ as the average of a predictable empirical-Bernstein Kelly step $\max(\mu_0-\hat\mu_{s-1},0)/(\hat v_{s-1}+(\mu_0-\hat\mu_{s-1})^2+10^{-4})$ and an Online Newton Step iterate maximizing $\sum_{j<s}\log(1-\eta(X_j-\mu_0))$, clipped to $[0, 0.95c/(1-\mu_0)]$. Strict positivity ($1+\lambda_{s,c}(X_s-\mu_0)\ge 0.05$) and the exact supermartingale property hold for every sample path.
+
+\paragraph{Faithful \texttt{MDA-VoI} and \texttt{CEO} baselines.} Both baselines maintain the exact conjugate Gaussian linear-model evidence $\log p(D\mid M_m)$ across $\mathcal{G}$. \texttt{MDA-VoI} computes exact mixture entropy $H(Y\mid D,x)$ via 7-point Gauss--Hermite quadrature to obtain exact mutual information $\mathrm{MI}(M;Y\mid D,x)$, combined with exact expected parameter information gain $\frac{1}{2}\sum_m P(M_m\mid D)\log(1+\sigma^{-2}\phi_m(x)^\top\Sigma_m\phi_m(x))$ divided by probe cost $c(x)$. \texttt{CEO} combines exact one-step Gaussian Knowledge Gradient $\mathrm{EVSI}_{\mathrm{action}}(x)$ at $x^\star$ with $0.35\,\mathrm{MI}(M;Y\mid D,x)$ per unit cost and stops when $\max_a P_{\mathrm{BMA}}(a\text{ is }\varepsilon\text{-opt}\mid D)\ge 1-\delta$.
+
+\section{Canonical Counterexample Plate \& Scientific ODE Specifications}
+\label{app:odes}
+
+Figure~\ref{fig:m0_plate} reproduces the canonical M0 thermal-chamber verification (cost screening, 3-regime false endorsements, and the $10.9\times$ near-ambient RMSE blow-up from $x_t=1.5$ to $x_t=0.15$). In \S\ref{sec:exp_m3}, the Bergman minimal model uses $p_1=0.024, p_2=0.025, p_3=1.8\times 10^{-4}, G_b=95, D_{\mathrm{meal}}(t)=9.5(t/35)\exp(1-t/35)$, bolus doses $(0, 14, 48)$ with costs $(0, 0.04, 0.07)$, integrated over $240\text{ min}$ at $\Delta t=2\text{ min}$. The Duffing--Coulomb oscillator uses $\omega_0=1.4, \gamma=0.25, \alpha=0.65, x(0)=1.8, \dot x(0)=0$, action costs $(0, 0.22, 0.34)$, integrated over $T=4\text{ s}$ at $\Delta t=0.05\text{ s}$.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.92\textwidth]{figures/fig_preliminary_discovery_cert.pdf}
+  \caption{\textbf{Canonical M0 thermal-chamber plate (\texttt{experiments/run\_preliminary.py}, 60 seeds).} Panel~C empirically confirms the exact $\sigma/x$ RMSE scaling proved in \texttt{thm\_ambient\_variance\_ratio} ($0.0373$ at $x=1.5$ vs.\ $0.4066$ at $x=0.15$, a $10.9\times$ blow-up).}
+  \label{fig:m0_plate}
+\end{figure}
+
+\section{Reproducibility \& Wave 2 Archive Contract}
+\label{app:repro}
+
+Every numerical claim in this manuscript can be verified offline via \texttt{python scripts/run\_all.py test}, \texttt{python scripts/run\_all.py verify} (16/16 SHA-256 digests), and \texttt{python scripts/run\_all.py lean} (30/30 Lean~4 theorems). Campaign logs are exported in the shared \texttt{thermal-chamber-bench} JSONL schema (\texttt{results/discovery\_campaign\_archive.jsonl}, 35 records, $16{,}611$ bytes) for downstream continual memory and objective discovery studies.
+
+\end{document}

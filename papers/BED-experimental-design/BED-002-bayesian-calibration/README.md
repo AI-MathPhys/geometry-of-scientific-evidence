@@ -1,5 +1,9 @@
 # The Cost of Reusing Questions Under Selective Measurement
 
+[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · References in `main.tex` · [Build instructions](../../../tools/README.md#editing-a-manuscript)
+
+The editable copy starts from the unified candidate. The earlier manuscript below has its own source.
+
 **BED-002 · Unified research draft** · [PDF](candidates/unified-9f48b28390fc2433/main.pdf) · [LaTeX](candidates/unified-9f48b28390fc2433/main.tex) · [NeurIPS style](candidates/unified-9f48b28390fc2433/neurips_2026.sty)
 
 When a system can afford to ask a question only occasionally, can it reuse the question it would ask with unlimited access? The paper separates the cost of retaining a question from the cost of retaining decision rules. Two systems with identical accuracy curves can pay different prices for reuse. The image and activity studies leave savings at matched accuracy unresolved.

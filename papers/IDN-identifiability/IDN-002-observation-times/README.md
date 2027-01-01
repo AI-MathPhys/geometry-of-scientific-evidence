@@ -12,7 +12,7 @@ Matching a trajectory on an observation grid may erase the timing information ne
 
 ## Starting point
 
-[Differentiable renewal networks](../IDN-006-differentiable-renewal-networks/) distinguish trajectory preservation from sensitivity preservation. [MemDyn](https://github.com/AI-MathPhys/MemDyn) and [MemGRN](https://github.com/AI-SysBio/MemGRN) motivate examples with competing explanations based on persistent memory and interaction strength. [ClockCert](../IDN-007-clockcert/) poses a related question when the observer can see a clock count as well as the current state.
+[Differentiable renewal networks](../IDN-006-differentiable-renewal-networks/) distinguish trajectory preservation from sensitivity preservation. [MemDyn](../IDN-004-memdyn/) motivates examples with competing explanations based on persistent memory and interaction strength. [ClockCert](../IDN-007-clockcert/) poses a related question when the observer can see a clock count as well as the current state.
 
 Construct two small simulated dynamical systems that fit the same observation grid. Contrast a representation optimized for prediction, one preserving parameter sensitivity and one preserving a specified intervention contrast. Charge for observation times and repeats. Include a case in which the mechanisms remain unknown but the preferred action is already identified.
 
@@ -34,6 +34,6 @@ Establish a strict separation among the three observation requirements in one co
 
 [GSE-IDN-001](../IDN-001-intervention-menus/) · [GSE-COH-003](../../COH-consistency/COH-003-diffusion-clocks/) · [BED-004](../../BED-experimental-design/BED-004-policy-cert/)
 
-[MemDyn · GSE-IDN-004](../IDN-004-memdyn/) · [Differentiable Renewal Networks · GSE-IDN-006](../IDN-006-differentiable-renewal-networks/) · [MemGRN · GSE-IDN-005](../IDN-005-memgrn/) · [ClockCert · GSE-IDN-007](../IDN-007-clockcert/)
+[MemDyn · GSE-IDN-004](../IDN-004-memdyn/) · [Differentiable Renewal Networks · GSE-IDN-006](../IDN-006-differentiable-renewal-networks/) · [ClockCert · GSE-IDN-007](../IDN-007-clockcert/)
 
 The finite example motivates the study. No new empirical result or formal verification is claimed. See the [source map](../../../SOURCES.md) for prior work.

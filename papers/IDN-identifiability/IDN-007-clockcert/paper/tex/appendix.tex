@@ -1,0 +1,213 @@
+\section{Proofs for Clock-Aware Validation and Testing Obstructions}
+\label{app:proofs_spectrum}
+
+Throughout the proofs below, clean state spaces $\{-1, +1\}^d$ are finite, attenuation factors $c_i = r^{N_i}$ take values in $(0, 1]$, and expectations over ancillary clock records exist unconditionally. Candidate models $(Q_0, Q_1)$ and the forward corruption schedule $(\nu_j)$ are fixed independently of the held-out noisy validation stream.
+
+\subsection{Proof of Theorem~\ref{thm:spectrum}: Unified \texorpdfstring{$q$}{q}-ary Potts and Absorbing-Mask Duality}
+Let $\{\phi_0 \equiv 1, \phi_1, \dots, \phi_{q-1}\}$ be any orthonormal basis of $L^2(\mu_q)$ on $\{0,\dots,q-1\}$ ($\E_{\mu_q}[\phi_u] = 0$ for $u \ge 1$, $\E_{\mu_q}[\phi_u \phi_v] = \delta_{uv}$). Under $q$-ary Potts replacement with per-site survival $c_i = r^{N_i} \in (0, 1]$, $\E[\phi_u(X_i) \mid Z_i, N_i] = c_i \phi_u(Z_i) + (1 - c_i)\E_{\mu_q}[\phi_u] = c_i \phi_u(Z_i)$. Thus when counts are observed, $W_{i,u} = c_i \phi_u(X_i)$ satisfies
+\begin{equation}
+\E[W_{i,u} \mid Z, J=j] = \E[c_i^2 \mid J=j]\,\phi_u(Z_i) = a_j \phi_u(Z_i),
+\quad
+\E_{Q_{\mathrm{noise}}}[W_{i,u} W_{i,v} \mid J=j] = a_j\,\delta_{uv}.
+\end{equation}
+When counts are hidden, marginalizing $N_i$ given $J=j$ yields effective survival $M_j = \E[c_i \mid J=j]$, so $W_{i,u} = M_j \phi_u(X_i)$ and $a_j = M_j^2$ satisfy the identical identities, with $a_j^{\mathrm{cnt}} = \E[c_i^2 \mid J=j] \ge M_j^2 = a_j^{\mathrm{hid}}$ by Jensen's inequality (strict whenever $\Var(c_i \mid J=j) > 0$). Under absorbing masking ($X_i = Z_i$ w.p.\ $c_i$, else $\mathsf{M}$), observing $X_i \ne \mathsf{M}$ deterministically fixes $Z_i = X_i$ whereas $X_i = \mathsf{M}$ yields uniform posterior $\mu_q$ regardless of $N_i$; hence $\mathbf{1}\{X_i \ne \mathsf{M}\}$ is sufficient for $Z_i$ given $O_i$, and $W_{i,u} = \mathbf{1}\{X_i \ne \mathsf{M}\}\phi_u(X_i)$ satisfies $\E[W_{i,u} \mid Z, J=j] = \E[c_i \mid J=j]\phi_u(Z_i) = M_j \phi_u(Z_i)$ and $\E_{Q_{\mathrm{noise}}}[W_{i,u} W_{i,v} \mid J=j] = M_j \delta_{uv}$, giving $a_j^{\mathrm{mask}} = M_j > \E[c_i^2 \mid J=j]$ whenever $c_i \in (0, 1)$.
+
+Conditional independence across sites given $(Z, J=j)$ yields $\E_P[g_\alpha(O)] = K_h \mu_\alpha$ ($h = |\mathrm{supp}(\alpha)|$) and $\E_{Q_{\mathrm{noise}}}[g_\alpha(O) g_\beta(O)] = K_h \delta_{\alpha\beta}$, while $\|\psi_\alpha\|_\infty = 1$ implies $\E_P[g_\alpha(O)^2] \le K_h \implies \Var_P(\widehat{\mu}_\alpha) \le (n K_h)^{-1}$ (with exact equality at $P = \mu_q^{\otimes d}$ for every $q \ge 2$). Along the clean submodel $dP_\epsilon / d\mu_q^{\otimes d} = 1 + \epsilon\,\psi_\alpha$ ($|\epsilon| < \|\psi_\alpha\|_\infty^{-1}$), linearity of the channel gives
+\begin{equation}
+\label{eq:submodel_likelihood}
+\frac{dP_\epsilon^O}{dQ_{\mathrm{noise}}}(O) = 1 + \epsilon\,g_\alpha(O),
+\end{equation}
+whose $n$-row score $H_n = \sum_{\ell=1}^n g_\alpha(O_\ell)$ has variance $\Var_{Q_{\mathrm{noise}}}(H_n) = n K_h$; differentiating $\E_{P_\epsilon}[\widehat{\mu}] = \epsilon$ at $\epsilon = 0$ gives $\E_{Q_{\mathrm{noise}}}[\widehat{\mu}\,H_n] = 1 \implies \Var_{Q_{\mathrm{noise}}}(\widehat{\mu}) \ge (n K_h)^{-1}$ by Cauchy--Schwarz. Expanding arbitrary $dP / d\mu_q^{\otimes d} = 1 + \sum_{\alpha \ne 0} \mu_\alpha \psi_\alpha$ gives $dP^O / dQ_{\mathrm{noise}} = 1 + \sum_{\alpha \ne 0} \mu_\alpha g_\alpha(O)$, and orthogonality $\E_{Q_{\mathrm{noise}}}[g_\alpha g_\beta] = K_{|\mathrm{supp}(\alpha)|}\delta_{\alpha\beta}$ proves Equation~\eqref{eq:prior_chi2} exactly. \qed
+
+\subsection{Proof of Corollary~\ref{cor:testing}: Hellinger Affinity and Sample Scaling}
+\label{app:proofs_testing}
+
+For $P_{\pm} = (1 \pm \epsilon\,\chi_S)\mu$, Equation~\eqref{eq:submodel_likelihood} gives observed densities $1 \pm \epsilon g_S(O)$ with respect to $Q_{\mathrm{noise}}$. Their single-observation Hellinger affinity is $\rho = \int \sqrt{(1 + \epsilon g_S)(1 - \epsilon g_S)}\,dQ_{\mathrm{noise}} = \E_{Q_{\mathrm{noise}}}\bigl[\sqrt{1 - \epsilon^2 g_S^2}\bigr]$, which tensorizes to $\rho^n$ across $n$ independent rows. By the Le Cam--Hellinger bound $\TV(P_+^{O,\otimes n}, P_-^{O,\otimes n}) \le \sqrt{1 - \rho^{2n}}$, the equal-prior Bayes testing error $\tfrac{1}{2}(1 - \TV)$ is at least $\tfrac{1}{2}(1 - \sqrt{1 - \rho^{2n}})$. Using $|g_S(O)| \le 1$,
+\begin{equation}
+1 - \rho = \E_{Q_{\mathrm{noise}}}\!\left[\frac{\epsilon^2 g_S^2}{1 + \sqrt{1 - \epsilon^2 g_S^2}}\right] \le \frac{\epsilon^2 \E_{Q_{\mathrm{noise}}}[g_S^2]}{1 + \sqrt{1 - \epsilon^2}} = \frac{\epsilon^2 K_h}{1 + \sqrt{1 - \epsilon^2}}.
+\end{equation}
+For the upper bound, under $P_+$, each summand $g_S(O_\ell)$ has mean $\epsilon K_h$, second moment $\E_{P_+}[g_S^2] = \E_{Q_{\mathrm{noise}}}[g_S^2(1 + \epsilon g_S)] = K_h$ (since $g_S^3$ has zero mean under symmetric signs), variance $K_h - \epsilon^2 K_h^2 \le K_h$, and one-sided deviation $\epsilon K_h - g_S(O_\ell) \le 1 + \epsilon \le 2$ (refined via $|g_S| \le 1$ to bounded range $[-1, 1]$, centered magnitude $\le 1 + \epsilon \le 2$). Applying Bernstein's one-sided inequality to $\sum_{\ell=1}^n (\epsilon K_h - g_S(O_\ell))$ with variance proxy $n K_h$ and scale $1 + \epsilon$ (or $2\epsilon/3$ term from $1 + \frac{1}{3}\cdot 2\epsilon$) yields $\Prb_{P_+}\bigl(\sum_{\ell=1}^n g_S(O_\ell) \le 0\bigr) \le \exp\!\bigl(-n\epsilon^2 K_h / [2(1 + 2\epsilon/3)]\bigr)$, and similarly under $P_-$ by sign symmetry. \qed
+
+\section{Anytime Stopping, Local GKS Enclosures, and Sampler Transfer}
+\label{app:proofs_anytime}
+
+\subsection{Proof of Theorem~\ref{thm:anytime} and Convex Line-Regret Bounds}
+For $V_\ell \in [0, 1]$ independent with $\E[V_\ell] = m \in [0, 1]$, each factor $1 - f + f V_\ell / s$ is strictly nonnegative for $f \in (0, 1)$ and $s \in (0, 1]$, and satisfies $\E[1 - f + f V_\ell / s \mid \mathcal{F}_{\ell-1}] \le 1$ whenever $m \le s$. Consequently, $E_n^+(s)$ is a nonnegative supermartingale for every $s \ge m$, and $E_n^-(s)$ is a nonnegative supermartingale for every $s \le m$. By Ville's maximal inequality \citep{ramdas2023,waudby2024}, $\Prb(\exists n \ge 1 : E_n^+(m) \ge 2/\delta) \le \delta/2$ and $\Prb(\exists n \ge 1 : E_n^-(m) \ge 2/\delta) \le \delta/2$. Monotonicity of $E_n^+(s)$ and $E_n^-(s)$ in $s$ ensures that the non-rejected set forms a closed interval at every $n$, whose affine image intersected with the physical range of $v^\top T(z)$ defines $C_n = [\ell_n, u_n]$ with $\Prb(\forall n \ge 1,\, b \in C_n) \ge 1 - \delta$.
+
+Now suppose the coverage event $\{\forall n \ge 1,\, b \in [\ell_n, u_n]\}$ holds, and at any data-dependent look $n$ an algorithm chooses a deterministic valid normalizer bracket $[\tau_-^{(n)}, \tau_+^{(n)}] \ni \tau$. If $\ell_n > \tau_+^{(n)}$, then $b \ge \ell_n > \tau_+^{(n)} \ge \tau$, so $\Delta = b - \tau > 0$ ($Q_1$ is strictly closer to $P$); symmetrically, $u_n < \tau_-^{(n)}$ implies $b \le u_n < \tau_-^{(n)} \le \tau$, so $\Delta < 0$. For an $M$-candidate pool $\{Q_1,\dots,Q_M\}$ with optimal arm $a^\star \in \arg\min_a \mathcal{D}(P, Q_a)$, arm $a^\star$ satisfies $\mathcal{D}(P, Q_b) - \mathcal{D}(P, Q_{a^\star}) \ge 0$ against every $b \ne a^\star$, so for each of the $M - 1$ ordered pairs $(b \succ a^\star)$, the one-sided betting process $E_n^{(b \succ a^\star)}$ is a nonnegative supermartingale with initial wealth $1$. By Ville's inequality and a union bound over the $M - 1$ challengers $b \in \{1,\dots,M\}\setminus\{a^\star\}$, $\Prb(\exists n \ge 1,\,\exists b \ne a^\star : E_n^{(b \succ a^\star)} \ge (M - 1)/\delta) \le \sum_{b \ne a^\star} \delta/(M - 1) = \delta$, guaranteeing $a^\star$ is never eliminated regardless of lazy pair querying. \qed
+
+\paragraph{Convex line-interpolation regret.}
+Along the exponential-family segment $q_\alpha = q_{\theta_0 + \alpha v}$ ($\alpha \in [0, 1]$) with $\psi(\alpha) = A(\theta_0 + \alpha v)$ and $\alpha^*(s) \in \arg\min_{\alpha \in [0, 1]}\{\psi(\alpha) - \alpha s\}$, the clean excess KL of any data-chosen $\widehat{\alpha} \in [0, 1]$ when $b = s$ equals $R(\widehat{\alpha}; s) = \sup_{\alpha \in [0, 1]}\{\psi(\widehat{\alpha}) - \psi(\alpha) - (\widehat{\alpha} - \alpha)s\}$. As a pointwise supremum of affine functions of $s$, $R(\widehat{\alpha}; s)$ is convex in $s$, so whenever $b \in [\ell_n, u_n]$, its maximum occurs at an endpoint $s \in \{\ell_n, u_n\}$.
+
+\subsection{Proof of Theorem~\ref{thm:patch}: Free/Wired GKS Monotonicity}
+\label{app:local_proofs}
+
+In any zero-field ferromagnetic Ising model ($J_e \ge 0$ for all edges $e$), the first and second Griffiths--Kelly--Sherman inequalities \citep{griffiths1967,kelly1968} give $\E[\chi_S(Z)] \ge 0$ and $\partial \E[\chi_S(Z)] / \partial J_e = \Cov(\chi_S(Z), Z_u Z_w) \ge 0$ for every even spin subset $S$ and every bond $e = (u, w)$. Decreasing all exterior bonds outside patch $B$ to zero yields the free-boundary patch law and therefore lowers $\E[\chi_S(Z)] \ge m_S^{\mathrm{free}}$. Conversely, introducing an auxiliary ghost spin $z_{\star} \in \{-1, +1\}$ coupled to every boundary vertex of $\partial B$ by ferromagnetic weight $H \to +\infty$ only increases even correlations while pinning all boundary spins of $\partial B$ to $z_{\star}$, conditionally decoupling $B$ from the exterior; global spin-flip symmetry equates the $+1$ and $-1$ pinned expectations for even $|S|$, yielding $\E[\chi_S(Z)] \le m_S^{\mathrm{wired}}$ for any nonnegative exterior. Expanding $e^{v^\top T(z)} = \prod_{e \in F}(\cosh v_e + Z_e \sinh v_e)$ into even characters and applying interval arithmetic proves the coefficient enclosure of Theorem~\ref{thm:patch}. Similarly, differentiating $A(\theta(u))$ along a coordinatewise nondecreasing ferromagnetic path gives $\frac{d}{du}A(\theta(u)) = \sum_{e} \dot{\theta}_e(u)\E_{\theta(u)}[Z_e] \in \bigl[\sum_e \dot{\theta}_e m_e^{\mathrm{free}}(u),\, \sum_e \dot{\theta}_e m_e^{\mathrm{wired}}(u)\bigr]$, while nonincreasing segments reverse the inequality; integrating both positive-first and negative-first two-leg paths and taking their intersection yields the monotone-path bracket. \qed
+
+\subsection{Proof of Corollary~\ref{cor:budget}: Bernstein Budget, Sharp Obstruction, and Dobrushin Decay}
+\label{app:budget_and_spatial}
+
+For a bond-only contrast $Y = \sum_{e \in F} v_e (g_e / K_2)$ with $\sum_{e} |v_e| = D$, each decoded bond satisfies $\E[(g_e / K_2)^2] = K_2 / K_2^2 = 1/K_2$. Applying Minkowski's inequality in $L^2(P^O)$ gives
+\begin{equation}
+\bigl(\E[Y^2]\bigr)^{1/2} \le \sum_{e \in F} |v_e|\,\bigl(\E[(g_e / K_2)^2]\bigr)^{1/2} = \frac{D}{\sqrt{K_2}},
+\end{equation}
+while $|Y| \le D / K_2$ and $|Y - b| \le 2 D / K_2$ (since $K_2 \le 1$). Applying the two-sided Bernstein inequality with variance proxy $\sigma^2 = D^2 / K_2$ and range bound $c = 2D / K_2$ guarantees $| \bar{Y}_n - b | \le D\sqrt{2\log(2/\delta)/(nK_2)} + 4D\log(2/\delta)/(3nK_2) \eqqcolon h_n$ with probability at least $1 - \delta$; requiring $2 h_n < g - w$ separates the confidence interval from $[\tau_-, \tau_+]$ on the correct side and yields the sample budget of Corollary~\ref{cor:budget}.
+
+For the reflected two-bond update $(t, -t)$ on $Z_a Z_b$ and $Z_b Z_c$, $(\cosh t + Z_a Z_b \sinh t)(\cosh t - Z_b Z_c \sinh t) = \cosh^2 t + (Z_a Z_b - Z_b Z_c)\sinh t \cosh t - Z_a Z_c \sinh^2 t$; reflection symmetry cancels the linear terms and leaves $1 + \sinh^2(t)(1 - \E_{Q_0}[Z_a Z_c])$, whose free and wired endpoints are achieved by the empty exterior and approached arbitrarily closely by strong ferromagnetic couplings to an exterior hub spin. Finally, under interior Dobrushin contraction $\max_{i \in B^\circ} \sum_{j \sim i} \tanh J_{ij} \le \alpha < 1$, coupling single-site Glauber dynamics under any two boundary configurations $\sigma, \sigma'$ on $\partial B$ yields stationary disagreement probabilities $p_i = \Prb(Z_i \ne Z_i')$ satisfying $p_i \le \sum_{j \in B^\circ} (\tanh J_{ij}) p_j + \sum_{j \in \partial B} \tanh J_{ij}$. The distance function $u_i = \alpha^{\mathrm{dist}(i, \partial B)}$ satisfies $\sum_{j \sim i} (\tanh J_{ij}) u_j \le \alpha \cdot \alpha^{\mathrm{dist}(i, \partial B)-1} = u_i$, so $(I - C_{B^\circ})^{-1} \ge 0$ implies $p_i \le \alpha^{\mathrm{dist}(i, \partial B)}$. Any bond $(a, b)$ at distance $\ge R$ from $\partial B$ satisfies $|\E_\sigma[Z_a Z_b] - \E_{\sigma'}[Z_a Z_b]| \le 2(p_a + p_b) \le 4\alpha^R$; integrating along the monotone bond path of total length $D$ bounds $w = \tau_+ - \tau_- \le 4 D \alpha^R$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:coupled} and Multilinear Contrast Extrema}
+\label{app:coupled_patch_proof}
+
+First, note that for each observation $O$, $g_S(O) = \prod_{i \in S} W_i$ contains at most degree one in each site variable $W_i \in [-1, 1]$. Thus $Y(O) = \sum_{S} (v_S / K_{|S|}) \prod_{i \in S} W_i$ is a multilinear polynomial on the compact hypercube $[-1, 1]^{|V(v)|}$; holding all coordinates except $W_i$ fixed makes $Y$ affine in $W_i$, so Bauer's maximum principle guarantees that both $\min_{W \in [-1,1]^m} Y(W)$ and $\max_{W \in [-1,1]^m} Y(W)$ are attained at binary vertices $\{-1, +1\}^{|V(v)|}$.
+
+Now let $q_\theta(z) \propto \exp\bigl(\sum_{i \in V} h_i z_i + \sum_{\{i,j\}\in E} J_{ij} z_i z_j\bigr)$ be any pairwise Markov random field with arbitrary fields $h_i \in \mathbb{R}$ and signed couplings $J_{ij} \in \mathbb{R}$, and suppose $v = \theta_1 - \theta_0 = (\Delta h, \Delta J)$ is supported strictly inside finite patch $B \subset V$. Conditioning $Q_0$ on any exterior spin assignment $Z_{V \setminus B} = \sigma_{\mathrm{ext}}$ induces boundary fields $u_i(\sigma_{\mathrm{ext}}) = \sum_{k \in V \setminus B} J_{ik}\sigma_{\mathrm{ext},k} \in [-H_i^{\mathrm{ext}}, H_i^{\mathrm{ext}}]$ on $i \in \partial B$, with $H_i^{\mathrm{ext}} = \sum_{k \in V \setminus B} |J_{ik}|$. By the law of total expectation,
+\begin{equation}
+e^\tau = \E_{Q_0}\bigl[e^{v^\top T(Z_B)}\bigr] = \sum_{\sigma_{\mathrm{ext}}} Q_0(Z_{V \setminus B} = \sigma_{\mathrm{ext}})\,\frac{Z_B(\theta_1, u(\sigma_{\mathrm{ext}}))}{Z_B(\theta_0, u(\sigma_{\mathrm{ext}}))} = \E_{\sigma_{\mathrm{ext}} \sim Q_0}\!\bigl[e^{\Psi(u(\sigma_{\mathrm{ext}}))}\bigr],
+\end{equation}
+which immediately implies $\tau \in \bigl[\min_{u \in \mathcal{U}} \Psi(u),\, \max_{u \in \mathcal{U}} \Psi(u)\bigr]$ for $\mathcal{U} = \prod_{i \in \partial B} [-H_i^{\mathrm{ext}}, H_i^{\mathrm{ext}}]$ without any assumption on exterior graph topology, fields, or coupling signs.
+
+Next, let $\pi$ and $\pi'$ be two Gibbs distributions on the finite patch $B$ whose conditional effective fields $u_i(z_{-i})$ and $u'_i(z'_{-i})$ differ at identical configurations by $|u'_i(z_{-i}) - u_i(z_{-i})| \le \delta_i$, while flipping neighbor $j \in N_B(i)$ changes $\pi'$'s effective field by $\pm |J'_{ij}|$ inside the reachable interval $[L_{ij}, U_{ij}]$ of the remaining neighbors. Because $x \mapsto \frac{1}{2}[\tanh(x + c) - \tanh(x - c)]$ ($c > 0$) is even and strictly unimodal with peak at $x = 0$, its exact maximum over any closed interval $[A, B]$ equals its value at $\operatorname{clip}(0, A, B)$, defining $C_{ij}$ (and similarly $\eta_i$ at $\operatorname{clip}(-\delta_i/2, A_i, B_i)$). Under any coupling $\gamma$ of $(\pi, \pi')$ on $\{-1, +1\}^B \times \{-1, +1\}^B$, resampling site $i$ from the maximal TV coupling of $\pi(\cdot \mid Z_{-i})$ and $\pi'(\cdot \mid Z'_{-i})$ preserves both Gibbs marginals and yields conditional disagreement bounded pointwise by $\min\bigl(1, \eta_i + \sum_{j \in N_B(i)} C_{ij}\,\mathbf{1}\{Z_j \neq Z'_j\}\bigr)$. Because $\varphi(x) = \min(1, x)$ is concave on $\mathbb{R}$, Jensen's inequality gives
+\begin{equation}
+\Prb(\widetilde{Z}_i \neq \widetilde{Z}'_i) \le \E_\gamma\!\Bigl[\min\!\Bigl(1,\, \eta_i + \sum_{j} C_{ij}\,\mathbf{1}\{Z_j \neq Z'_j\}\Bigr)\Bigr] \le \min\!\Bigl(1,\, \eta_i + \sum_{j} C_{ij}\,\Prb_\gamma(Z_j \neq Z'_j)\Bigr).
+\end{equation}
+Starting from the independent coupling ($p^{(0)} = \mathbf{1} \in [0, 1]^{|B|}$), iterating Gauss--Seidel site updates produces a coordinatewise nonincreasing sequence in $[0, 1]^{|B|}$ converging to the greatest fixed point $p^\star = \min(1, \eta + C p^\star)$ regardless of whether $\rho(C) < 1$ or $\rho(C) \ge 1$. Under the resulting stationary coupling, $|\E_{\pi'}[Z_i] - \E_\pi[Z_i]| \le 2 p_i^\star$ and $|\E_{\pi'}[Z_i Z_j] - \E_\pi[Z_i Z_j]| = 2|\Prb(Z'_i Z'_j = 1) - \Prb(Z_i Z_j = 1)| \le 2\min(1, p_i^\star + p_j^\star)$.
+
+Applying this fixed-point bound to $\Phi(s, u) = A_B(\theta_0 + s v, u)$ in two ways completes the proof: (i) coupling $(\theta(s), u)$ against $(\theta(s), 0)$ (boundary source $\delta_i = H_i^{\mathrm{ext}}$) and integrating $\partial_s[\Phi(s, u) - \Phi(s, 0)]$ over $s \in [0, 1]$ gives $|\Psi(u) - \Psi(0)| \le \mathrm{hw}_{\mathrm{primal}}$; and (ii) differentiating $\partial_{u_i}\Psi(u) = \E_{\theta_1, u}[Z_i] - \E_{\theta_0, u}[Z_i]$, coupling $(\theta_0, t u)$ against $(\theta_1, t u)$ (central source $\delta_i = |\Delta h_i| + \sum_j |\Delta J_{ij}|$), and integrating along $t \in [0, 1]$ gives $|\Psi(u) - \Psi(0)| \le 2\sum_{i \in \partial B} H_i^{\mathrm{ext}} q_i^\star = \mathrm{hw}_{\mathrm{dual}}$. Taking the minimum of both valid upper bounds and padding $\Psi(0)$ by the outward IEEE-754 interval error of positive $(W+1)$-bit frontier transfer yields the primal--dual bracket. Moreover, letting $K = V(v) \subset B$ be the vertex support of $v$, conditioning on $Z_K = z_K$ renders $Z_{B \setminus K}$ identically distributed under $(\theta_0, u)$ and $(\theta_1, u)$, with $f_i(z_K; u) = \E_{\theta_0, u}[Z_i \mid Z_K = z_K]$ and $\pi_{1,u}(z_K) \propto \pi_{0,u}(z_K) e^{v^\top T(z_K)}$. For any law $p_0$ tilted by $g \in [m_-, m_+]$ ($\Delta_v = m_+ - m_-$), $\TV(p_1, p_0) = \sum_{g(x) \ge \log Z} p_0(x)(e^{g(x)}/Z - 1)$ is maximized by two-point support $\{e^{m_-}, e^{m_+}\}$ at mass $t_\star = e^{m_-/2}/(e^{m_-/2} + e^{m_+/2})$, giving $\TV(\pi_{1,u}(Z_K), \pi_{0,u}(Z_K)) \le \tanh(\Delta_v / 4)$. Since $|\E_{\pi_1}[f_i] - \E_{\pi_0}[f_i]| \le \TV(\pi_1, \pi_0)(\max_{z_K} f_i - \min_{z_K} f_i)$ and flipping $k \in K$ across punctured $B \setminus K$ shifts $f_i$ by at most $2 r_i^{(k)}$, $|\partial_{u_i}\Psi(u)| \le 2\tanh(\Delta_v / 4)\min(1, \sum_{k \in K} r_i^{(k)})$, proving the tightened bound $\mathrm{hw}_{\mathrm{sep}}$ in Theorem~\ref{thm:coupled}. \qed
+
+\subsection{Proof of Theorem~\ref{thm:transfer}, Path-KL Slack, and Spectral-MMD Cancellation}
+\label{app:endpoint_proofs}
+
+By Bayes' rule, $Q(z \mid o) = Q(z) C(o \mid z) / q_O(o)$, so $\widetilde{Q}(z) = \sum_o \eta(o) Q(z \mid o) = Q(z)\,\E_{C(\cdot \mid z)}[h_Q(O)]$ with $h_Q(o) = \eta(o) / q_O(o)$. Writing $G(z) = \E_{C(\cdot \mid z)}[h_Q(O)]$, $\KL(P \| \widetilde{Q}) - \KL(P \| Q) = \E_P[-\log G(Z)]$; convexity of $-\log$ gives $-\log \E_{P_O}[h_Q(O)] = -\log \E_P[G(Z)] \le \E_P[-\log G(Z)] \le \E_{P_O}[-\log h_Q(O)]$. For a $T$-step trajectory $\mathbb{P}(x_{0:T}) = P(x_0) C(x_{1:T} \mid x_0)$ and reverse chain $\widetilde{\mathbb{Q}}(x_{0:T}) = \widetilde{Q}(x_0)\widetilde{\mathbb{Q}}(x_{1:T} \mid x_0)$, the chain rule of KL divergence gives $\KL(\mathbb{P} \| \widetilde{\mathbb{Q}}) = \KL(P \| \widetilde{Q}) + \E_{X_0 \sim P}[\KL(C(X_{1:T} \mid X_0) \| \widetilde{\mathbb{Q}}(X_{1:T} \mid X_0))]$, showing how trajectory posterior slack can invert path NELBO relative to $\KL(P \| \widetilde{Q})$. Finally, expanding $D_w^2(P, \widetilde{Q}_0) - D_w^2(P, \widetilde{Q}_1) = \sum_{\alpha \in \mathcal{A}} w_\alpha[(\mu_\alpha(P) - \mu_{0,\alpha})^2 - (\mu_\alpha(P) - \mu_{1,\alpha})^2]$ cancels $\sum_\alpha w_\alpha \mu_\alpha(P)^2$ identically, leaving $\sum_\alpha 2 w_\alpha(\mu_{1,\alpha} - \mu_{0,\alpha})\mu_\alpha(P) - \sum_\alpha w_\alpha(\mu_{1,\alpha}^2 - \mu_{0,\alpha}^2)$; by independence of $O_\ell \sim P_O$ and the two disjoint generator half-batches in $\widehat{U}_\ell^{(m)}$, $\E[S_\ell] = D_w^2(P, \widetilde{Q}_0) - D_w^2(P, \widetilde{Q}_1)$ exactly. For offline sample banks $\widehat{Q}_0, \widehat{Q}_1$ on alphabet $\{0,\dots,q-1\}$ with orthonormal non-constant basis rows $\Phi \in \mathbb{R}^{(q-1)\times q}$ ($\Phi^\top \Phi = q I_q - \mathbf{1}\mathbf{1}^\top$), every observed token $x$ satisfies $\|\Phi_{:,x}\|_2^2 = q - 1$, so $\|W_{\ell,i}\|_2 \le \sqrt{q - 1}$ unconditionally under both Potts and absorbing-mask clocks. Hence each normalized edge term satisfies $|W_{\ell,i}^\top \Delta M_e W_{\ell,h}| / (q - 1)^2 \le \|W_{\ell,i}\|_2 \|\Delta M_e\|_{\mathrm{op}} \|W_{\ell,h}\|_2 / (q - 1)^2 \le \|\Delta M_e\|_{\mathrm{op}} / (q - 1)$, giving a basis-invariant, vocabulary-independent deterministic range bound evaluable via BLAS in $O(q^2 |E|)$ operations. \qed
+
+\section{Bridge Fisher Spectrum, Replay Covariance, and Generation Controls}
+\label{app:replay_proofs}
+
+\subsection{Proof of Proposition~\ref{prop:training} and Finite-Replay Asymptotic Risk}
+Conditioning a single binary spin on $X_t = x$, clean state $Z_i = z$, $N_s = n$, and $N_t - N_s = k$ gives $\E[X_s \mid X_t=x, Z_i=z, n, k] = \frac{r^k x + r^n z}{1 + r^{n+k} x z} = \frac{r^k(1 - r^{2n})}{1 - r^{2(n+k)}} x + B(n, k) z$, identifying $B(n, k)$ as the exact clean-query gate probability. Defining the self-adjoint information operator $L_Q f(Z) = \E_Q\bigl[\E_Q[f(Z) \mid U, A] - \E_Q[f(Z) \mid U] \;\big|\; Z\bigr]$, conditional independence across sites at $Q = \mu$ maps $\chi_S$ before gate revelation to $\prod_{i \in S} c_i X_i$ (per-site conditional expectation squared factor $a_j = \E[r^{2N_t}]$) and after gate revelation on $G$ to $\prod_{i \in S \cap G} Z_i \prod_{i \in S \setminus G} c_i X_i$ (per-site factor $a_j + \E[B(1 - c_i^2)] = a_j + b_j$). Subtracting pre- from post-gate projections yields $L_\mu \chi_S = \lambda_{|S|} \chi_S$ with $\lambda_h$ given by Proposition~\ref{prop:training}.
+
+On the two-tick interval $[1, 2]$, matching $M(2) = \E[r^{N_2}]$ fixes $h_2 = [(1-p)q + p^2 r]/(1 - p + pr) \in [0, 1]$ and forces $b_R = b_M = (1 + r)(M(1) - M(2)) > 0$, so $\lambda_{1,R} = \lambda_{1,M}$. Direct algebraic expansion gives
+\begin{equation}
+a_R - a_M = \frac{(1 - r^2) p(1 - p) r(1 - r)(p - q)}{1 - p + pr},
+\qquad
+\E[B_R] - \E[B_M] = \frac{p(1 - p) r^3 (q - p)}{(1 + r^2)(1 - p + pr)}.
+\end{equation}
+Because $u \mapsto (u + b)^h - u^h$ is strictly increasing on $(0, \infty)$ for all $h \ge 2$ when $b > 0$, $q < p$ implies $a_R > a_M \implies \lambda_{h,R} > \lambda_{h,M}$ and $\E[B_R] < \E[B_M]$, while $q > p$ reverses both strict inequalities. Under $m$ conditionally independent corruption views per clean example for a regular model $P_{\theta_*}$, linearizing the conditional score equation yields $\sqrt{n}(\widehat{\theta} - \theta_*) \Rightarrow \mathcal{N}(0, I^{-1} + H^{-1}(R + W/m)H^{-1})$ where $H = \E[D_q D_q^\top]$, $W = \E[\Var(D_q \mid Z)]$, and $R = \E[(L_{\theta_*} S - H I^{-1} S)(L_{\theta_*} S - H I^{-1} S)^\top]$; at $P_{\theta_*} = \mu$, $I = \Id$, $R = 0$, and $W = H - H^2$, reducing order-$h$ variance to $v_h = 1 + (\lambda_h^{-1} - 1)/m$. Furthermore, assigning independent uniform priority $u \in [0, 1]$ across vertices and expanding $\KL(P(A \mid U) \| Q(A \mid U))$ via the graphical Markov property whenever all $d_i$ neighbors of a gated vertex have either $N_t = 0$ (probability $z_j$) or earlier gates (probability $u g_j$) yields the Markov-blanket bound $\risk(P, Q) \ge \sum_i \omega_{d_i}\E_P[\KL(P(Z_i \mid Z_{\partial i}) \| Q(Z_i \mid Z_{\partial i}))]$ with $\omega_h = \sum_j \pi_j b_j \int_0^1 (z_j + u g_j)^h\,du$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:nonmarkov}: Unified \texorpdfstring{$q$}{q}-ary Potts and Absorbing-Mask Generation Dichotomy}
+\label{app:nonmarkov_proofs}
+
+\paragraph{General $q$-ary Potts affine bridge and simplex feasibility.}
+Let $Z_i, X_{s,i}, X_{t,i} \in \{0, \dots, q-1\}$ ($q \ge 2$) have single-time Potts marginals $Q(X_{t,i} = y \mid Z_i = z) = a_t \mathbf{1}\{y = z\} + (1 - a_t)/q$ ($0 \le a_t \le a_s \le 1$), and define the $S_q$-equivariant reverse kernel
+\begin{equation}
+Q(X_{s,i} = x \mid Z_i = z, X_{t,i} = y) = A\,\mathbf{1}\{x = y\} + B\,\mathbf{1}\{x = z\} + \frac{1 - A - B}{q}.
+\end{equation}
+Summing against $Q(X_{t,i} = y \mid Z_i = z)$ matches the $s$-marginal $a_s$ iff $A a_t + B = a_s$, and matches adjacent character correlation $\E[\phi_u(X_{s,i})\phi_u(X_{t,i})] = b_{st}$ (equivalently $\Prb(X_{s,i} = X_{t,i}) = [1 + (q-1)b_{st}]/q$) iff $A + B a_t = b_{st}$. Solving this $2 \times 2$ linear system gives $A = (b_{st} - a_s a_t)/(1 - a_t^2)$ and $B = (a_s - b_{st} a_t)/(1 - a_t^2)$ for every $q \ge 2$. Checking all four orbit values of $(x, y, z)$ gives nonnegativity iff $A + B \le 1$ (equivalently $b_{st} \le 1 - a_s + a_t$) and $(q-1)A - B \ge -1$, which rearranges to $b_{st}(q - 1 + a_t) \ge a_s(1 + (q-1)a_t) - (1 - a_t^2)$, proving $b_{st} \in [b_{\min}^{(q)}, 1 - a_s + a_t]$ (reducing to $\max(0, a_s + a_t - 1)$ at $q = 2$). Taking the expectation over $Z_i$ under any clean predictor $\hat{p}_i \in \Delta^{q-1}$ yields Equation~\eqref{eq:qary_bridge} inside $\Delta^{q-1}$ without clipping, while leaving $Q(X_t \mid Z)$ independent of $b_{st}$. Conversely, under monotone absorbing masking ($X_{s,i} = \mathsf{M} \Rightarrow X_{t,i} = \mathsf{M}$), $\Prb(X_{t,i} \ne \mathsf{M}, X_{s,i} \ne \mathsf{M}) = a_t$ fixes the joint distribution $(Z_i, X_{s,i}, X_{t,i})$ uniquely given $(a_s, a_t)$, eliminating all temporal non-Markovian freedom without remasking.
+
+\paragraph{Part (i): Universal i.i.d.\ retiming collapse and $1/K$ pair-collision floor.}
+Consider a weak perturbation $P_\epsilon(z) = q^{-d}(1 + \epsilon \sum_{|\mathrm{supp}(\alpha)| \ge 2} \theta_\alpha \psi_\alpha(z))$ around $\mu_q^{\otimes d}$. Under $q$-ary Potts with sitewise schedules $(a_{j,i}, b_{j,i})$, every orthonormal channel $u \in \{1, \dots, q-1\}$ obeys the identical linearized posterior $\E[\phi_u(Z_i) \mid X_t] = a_{t,i}\phi_u(X_{t,i}) + \epsilon \sum_{\alpha : \alpha_i = u} \theta_\alpha (1 - a_{t,i}^2) \prod_{k \ne i} a_{t,k}\phi_{\alpha_k}(X_{t,k}) + O(\epsilon^2)$. Substituting into $\E[\phi_u(X_{s,i}) \mid X_t] = A_{j,i}\phi_u(X_{t,i}) + B_{j,i}\E[\phi_u(Z_i) \mid X_t]$ cancels $1 - a_{t,i}^2$ and leaves $\E[\phi_u(X_{s,i}) \mid X_t] = b_{j,i}\phi_u(X_{t,i}) + \epsilon(a_{s,i} - b_{j,i}a_{t,i})\sum_{\alpha : \alpha_i = u} \theta_\alpha \prod_{k \ne i} a_{t,k}\phi_{\alpha_k}(X_{t,k}) + O(\epsilon^2)$. Unrolling backward to $j = 0$ with $V_{j,i} = (a_{j-1,i} - b_{j,i}a_{j,i})\prod_{\ell < j} b_{\ell,i}$, $\tau_i = a_{K,i}\prod_{\ell \le K} b_{\ell,i}$, and $T_{j,i} = \tau_i + \sum_{\ell > j} V_{\ell,i}$ yields the exact leading mode restoration factor
+\begin{equation}
+\label{eq:app_mode_restoration}
+\frac{\gamma_{0,\alpha}}{\epsilon \theta_\alpha} = \prod_{i \in \mathrm{supp}(\alpha)} \tau_i + \sum_{j=1}^K \sum_{i \in \mathrm{supp}(\alpha)} V_{j,i} \prod_{k \in \mathrm{supp}(\alpha) \setminus \{i\}} T_{j,k} + O(\epsilon).
+\end{equation}
+Under absorbing masking, each site unmasks once at random reverse step $U_i$ with $\Prb(U_i = j) = V_{j,i} = a_{j-1,i} - a_{j,i}$ and terminal unmasked probability $\tau_i = a_{K,i}$; a character $\psi_\alpha$ is restored at $O(\epsilon)$ iff its latest-unmasking site (unique minimum step $j$) is strictly unique, yielding the exact same Equation~\eqref{eq:app_mode_restoration}. When site clocks are i.i.d.\ across coordinates with $w_j = \E[V_{j,i}]$, $\bar{\tau} = \E[\tau_i]$, and $R_j = \bar{\tau} + \sum_{\ell > j} w_\ell$, Equation~\eqref{eq:app_mode_restoration} averages to $\bar{\tau}^h + h\sum_{j=1}^K w_j R_j^{h-1}$ across all $h = |\mathrm{supp}(\alpha)| \ge 1$, matched identically by the Markov schedule $a_{\star,j} = \sqrt{R_j}$ (Potts) or $a_{\star,j} = R_j$ (mask). At $h = 2$, $d_{\mathrm{pair}} = 1 - (\bar{\tau}^2 + 2\sum_j w_j R_j) = \bar{\tau}^2 + \sum_{j=1}^K w_j^2 \ge \bar{\tau}^2 + (1 - \bar{\tau})^2/K$ by Cauchy--Schwarz.
+
+\paragraph{Part (ii): Exact finite-interaction $q$-ary Potts pair recurrence and $O(K)$ bridge DP.}
+For the symmetric $q$-ary Potts pair $P(z_1, z_2) = q^{-2}[1 + e(q\mathbf{1}\{z_1 = z_2\} - 1)]$ ($e \in (-1/(q-1), 1)$), $S_q$-symmetry keeps every generated state parameterized by a single overlap $\rho_j = e(a_j^2 - d_j)$. Conditioned on $X_{t,1} = X_{t,2} = y$, Bayes' rule gives single-site excess $\gamma_+ = [a_t(1+e) + (q-2)e a_t^2]/[1 + (q-1)e a_t^2]$ and post-bridge excess $\alpha_+ = A + B\gamma_+$, contributing overlap $\alpha_+^2$. Conditioned on $X_{t,1} \ne X_{t,2}$, Bayes' rule gives excess $u_1 = a_t(1 - e a_t)/(1 - e a_t^2)$ at $X_{t,1}$ and $u_2 = e a_t(1 - a_t)/(1 - e a_t^2)$ at $X_{t,2}$; setting $v_1 = A + B u_1$ and $v_2 = B u_2$ yields product-head overlap $\beta_- = [2q v_1 v_2 - (v_1 + v_2)^2]/(q - 1)$. Averaging against $\Prb(X_{t,1} = X_{t,2}) = [1 + (q-1)\rho_t]/q$ gives the exact overlap recurrence
+\begin{equation}
+\rho_s = \frac{1 + (q-1)\rho_t}{q}\,\alpha_+^2 + \frac{(q-1)(1 - \rho_t)}{q}\,\beta_-, \qquad d_s(b) = a_s^2 - \frac{\rho_s(b)}{e}.
+\end{equation}
+Because $\alpha_+, v_1, v_2$ are affine in $b$, $d_s(b)$ is an exact closed-form quadratic in $b$ (collapsing at $q = 2$ to $d_s = L(b)d_t + (a_s - b a_t)^2/(1 - e^2 a_t^4)$ with $L(b) = \tfrac{1}{2}[(b + e a_s a_t)^2/(1 + e a_t^2)^2 + (b - e a_s a_t)^2/(1 - e a_t^2)^2]$), whose clipped minimizer over $[b_{\min}^{(q)}, 1 - a_s + a_t]$ solves the backward DP globally in $O(K)$ time.
+
+\paragraph{Part (iii): Correlated-clock covariance, frustrated triangles, and stride-$c$ chromatic unmasking.}
+Subtracting Equation~\eqref{eq:app_mode_restoration} for $|S| = \{i, h\}$ from $1 = (\tau_i + \sum_j V_{ji})(\tau_h + \sum_j V_{jh})$ gives $D_{ih} = \E[\tau_i \tau_h] + \sum_{j=1}^K \E[V_{ji} V_{jh}]$, and subtracting the independent-marginal baseline yields $D_{ih} - D_{ih}^{\mathrm{ind}} = \Cov(\tau_i, \tau_h) + \sum_{j=1}^K \Cov(V_{ji}, V_{jh})$. On a $3$-spin frustrated triangle with $K = 2$ ($\tau = 0$), independent clocks with step-1 weights $p_i = (1 + x_i)/2$ incur $F = \sum_{i < h} [(1 + x_i x_h)/2]^2$; convexity attains its minimum at $|x_3| = 1$ where $4F - 2 = (1 - x_1 - x_2)^2 + x_1^2 x_2^2 \ge 0$, proving $F_{\mathrm{ind}} \ge 1/2$ ($\KL \ge \epsilon^2/4$), whereas mixing uniformly over the $6$ nonconstant $2$-colorings achieves $D_{ih} = 1/3$ on every edge and $F_{\mathrm{corr}} = 1/3$ ($\KL = \epsilon^2/6$, $-33.3\%$). Finally, under absorbing masking on a $1\mathrm{D}$ sequence of length $L$, partitioning steps $\{0,\dots,K-1\}$ into $c \le K$ disjoint residue classes $s \equiv g \pmod{c}$ and assigning position $i$ color $g = (i + \phi) \bmod c$ with uniform random phase $\phi$ and bucket shift guarantees $U_i \ne U_h$ whenever $0 < |i - h| < c$, giving $D_{ih}^{\mathrm{mask}} = \Prb(U_i = U_h) = 0$ across all local distance-$< c$ edges while maintaining exact uniform $1/K$ per-token marginals (when $c \mid K$). \qed
+
+\subsection{Controlled Baselines, Ablations, and Detailed Supplementary Tables}
+\label{app:generation_controls}
+
+Figures~\ref{fig:app_baselines}--\ref{fig:app_routing_transfer} and Tables~\ref{tab:app_nonmarkov_bridges}--\ref{tab:app_endpoint_transfer} report the complete non-Markovian bridge DP and frozen-digit upgrade audit, sequential and frustrated MRF baseline comparisons, surrogate-$e$ sensitivity, disordered $63\times 63$ planar local enclosures, dynamic-programming routing latencies, exact-tie optional-stopping calibration, horizon-resolved identifiability, homogeneous patch scaling, and sampler-transfer results referenced in Section~\ref{sec:results}.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig8_baselines_and_ablations.pdf}
+\caption{\textbf{Competing certification baselines, frustrated MRF partition baselines, and DP surrogate-$e$ robustness.} \textbf{(a)} Sequential certifications (/80) and median stop rows on real handwritten digits (all $0$ wrong; repeated normal breaks calibration at $18.65\%$ tie FP). \textbf{(b)} Wrong clean rankings (/80) of deterministic \texttt{CoupledPatch} versus approximate Loopy BP and Mean-Field normalizers. \textbf{(c)} Surrogate correlation sweep $e \in [0.1, 0.9]$ and Theorem~\ref{thm:spectrum}'s clean-data-free plug-in $\hat{e} = 0.468$ (star) on real digits ($K=5$).}
+\label{fig:app_baselines}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Non-Markovian bridge DP, spatially anti-colliding schedules, and training-free real-digit upgrades.} Exact two-spin endpoint KL versus path NELBO on $(1.0, 0.80, 0.70, 0.60, 0.55, 0.0)$, frustrated triangle and $8\times 8$ checkerboard collision deficits, and $12$-split frozen PyTorch digit bridges ($\mathrm{NFE}=5$, ClockCert noisy-holdout certification at $n=3{,}072$ rows).}
+\label{tab:app_nonmarkov_bridges}
+\vspace{3pt}
+\clockcerttable{\input{tables/tab_app_nonmarkov_bridges.tex}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Competing sequential certification and frustrated MRF partition baselines.} Exact-tie false-positive rates ($4{,}000$ trials, $\delta = 5\%$) and certification power, wrong rankings, and stopping times / normalizer errors across the $80$ real handwritten digit King's-graph pairs.}
+\label{tab:app_baselines}
+\vspace{3pt}
+\clockcerttable{\input{tables/tab_app_baselines.tex}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Multi-step PyTorch ConvNet/MLP neural discrete diffusion certification and $M=6$ racing across digits $0$--$9$.} Mean noisy validation loss and clean Spectral-$\mathrm{MMD}^2$ (\texttt{ClockMLP} / \texttt{SpatialConv}), count-shortcut inversions, pairwise certifications, and $6$-arm survivor retention with lazy query savings.}
+\label{tab:app_neural_qary}
+\vspace{3pt}
+\clockcerttable{\input{tables/tab7_neural_qary.tex}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Local $9\times 9$ certification on asymmetric $63\times 63$ disordered grids.} Local versus whole-grid decisions ($48$/cell, $0$ wrong), abstentions trapping $b \in [\tau_-, \tau_+]$, and fresh versus $96$-fit shared speedups.}
+\label{tab:app_multibond_local}
+\vspace{3pt}
+\clockcerttable{\input{tables/tab3_multibond_local.tex}}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{figures/fig5_routing_and_transfer.pdf}
+\caption{\textbf{Dynamic-programming solver routing and prior-initialized posterior transfer.} \textbf{(a)} Held-out fallback latency across batch sizes on eight strong-coupling $63\times 63$ grids ($192$ renewal fits). \textbf{(b)} Paired CPU savings ($95\%$ grid CIs across ten fresh grids, $240$ renewal fits) of upfront Bellman planning. \textbf{(c)} Prior-induced KL flips versus certified Theorem~\ref{thm:transfer} comparisons ($0$ wrong calls; $256$ chains/bar).}
+\label{fig:app_routing_transfer}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Prospective cache-aware solver routing on held-out strong-coupling $63\times 63$ grids.} Post-abstention fallback latency ($\mathrm{ms}$/fit across $8$ grids, $384$ fits) and upfront entry CPU cost ($\mathrm{ms}$/fit across $10$ grids, $480$ fits), charging all setup, planning, and abstentions ($100\%$ global verdict agreement).}
+\label{tab:app_routing}
+\vspace{3pt}
+\clockcerttable{\input{tables/tab4_solver_routing.tex}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Anytime tie calibration and tick-$8$ sampler endpoint summary.} False-declaration rates across $40{,}000$ exact-tie trials ($10{,}000$/row, nominal $\delta = 5\%$) under fixed-bracket betting, adaptive bracket refinement, and naive repeated $95\%$ normal CIs, alongside tick-$8$ sampler transfer counts.}
+\label{tab:app_calibration}
+\vspace{3pt}
+\clockcerttable{\input{tables/tab5_calibration_transfer.tex}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Horizon-resolved two-point identifiability and minimum sample sizes.} Eigenvalues $K_2$, Corollary~\ref{cor:testing} Bayes error lower bounds, empirical likelihood-test errors ($n=128$, $4{,}096$ trials), and minimum rows needed for $\le 10\%$ error at $\epsilon = 0.4$.}
+\label{tab:app_identifiability}
+\vspace{3pt}
+\clockcerttable{\input{tables/tab_app_identifiability.tex}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Homogeneous two-bond local partition enclosures across $576$ fits ($15^2, 31^2, 63^2$ grids).} Certified decisions at weak ($\beta_0 = 0.203$) and strong ($\beta_0 = 0.424$) couplings, mean strong-coupling bracket width, and shared-setup throughput.}
+\label{tab:app_local_scaling}
+\vspace{3pt}
+\clockcerttable{\input{tables/tab_app_local_scaling.tex}}
+\end{table}
+
+\begin{table}[ht]
+\centering
+\caption{\textbf{Complete horizon-resolved sampler endpoint transfer audit ($4{,}096$ settings).} Maximum terminal-prior TV mismatch, prior-induced KL ranking flips, certified Theorem~\ref{thm:transfer} comparisons ($0$ wrong calls), and mean population bracket widths across $256$ paired three-spin chains per row.}
+\label{tab:app_endpoint_transfer}
+\vspace{3pt}
+\clockcerttable{\input{tables/tab_app_endpoint_transfer.tex}}
+\end{table}

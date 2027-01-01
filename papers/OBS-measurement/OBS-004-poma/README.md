@@ -1,5 +1,7 @@
 # GSE-OBS-004 · POMA
 
+[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · References in `main.tex` · [Build instructions](../../../tools/README.md#editing-a-manuscript)
+
 [**Read the PDF**](paper/main.pdf) · [OBS series](../) · [All papers](../../) · [Source document](https://github.com/AI-SysBio/POMA/blob/43086ec15f1bafa08685be710fdfa2d964daee9d/manuscript/POMA_manuscript.pdf) · [Project](https://github.com/AI-SysBio/POMA/tree/43086ec15f1bafa08685be710fdfa2d964daee9d) · [arXiv](https://arxiv.org/abs/2611.40569)
 
 ## Probabilistic Output-Space Multimodal Alignment for Biological Foundation Models

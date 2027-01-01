@@ -79,5 +79,18 @@
     "report_url": null,
     "archive_url": null,
     "sha256": {}
+  },
+  "latex": {
+    "entry": "paper/tex/main.tex",
+    "source": {
+      "repo": "Aurelien-Pelissier/graph-logica-latex",
+      "commit": "bb6ea7371a331d09e59aeb30de4562504ed47deb",
+      "path": "main.tex"
+    },
+    "bibliography": "BibTeX",
+    "import_notes": [
+      "Normalized line endings and trailing whitespace.",
+      "Replaced two undefined July month macros with the standard BibTeX abbreviation jul."
+    ]
   }
 }

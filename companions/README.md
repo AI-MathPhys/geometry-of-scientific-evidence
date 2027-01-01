@@ -106,14 +106,6 @@ A compressed state can preserve trajectories while losing derivatives needed for
 
 [GSE-IDN-002](../papers/IDN-identifiability/IDN-002-observation-times/)
 
-### MemGRN
-
-[GSE-IDN-005](../papers/IDN-identifiability/IDN-005-memgrn/) · [PDF](../papers/IDN-identifiability/IDN-005-memgrn/paper/main.pdf) · [AI-SysBio/MemGRN](https://github.com/AI-SysBio/MemGRN) · Private · [Source 2ee3276](https://github.com/AI-SysBio/MemGRN/tree/2ee32762d88d0814d8df0a1baaf8107c7ed4f70f) · [Manuscript](https://github.com/AI-SysBio/MemGRN/blob/2ee32762d88d0814d8df0a1baaf8107c7ed4f70f/manuscript/MemGRN_manuscript.pdf)
-
-Feedback and memory can obscure the role of individual inputs. Compare readout and interaction recovery on the same simulated systems.
-
-[GSE-IDN-001](../papers/IDN-identifiability/IDN-001-intervention-menus/) · [GSE-IDN-002](../papers/IDN-identifiability/IDN-002-observation-times/)
-
 ### ClockCert
 
 [GSE-IDN-007](../papers/IDN-identifiability/IDN-007-clockcert/) · [PDF](../papers/IDN-identifiability/IDN-007-clockcert/paper/main.pdf) · [AI-MathPhys/non-markov-diffusion](https://github.com/AI-MathPhys/non-markov-diffusion) · Private · [Source 64085e2](https://github.com/AI-MathPhys/non-markov-diffusion/tree/64085e2c9df95e595608a2ce80678ebd29dbdfcd) · [Manuscript](https://github.com/AI-MathPhys/non-markov-diffusion/blob/64085e2c9df95e595608a2ce80678ebd29dbdfcd/manuscript/ClockCert_manuscript.pdf)

@@ -1,0 +1,30 @@
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Variant (single change)} & \textbf{All 66} & \textbf{$\Delta\rho$} & \textbf{UC-56} & \textbf{Non-Tsu} & \textbf{Del (61)} & \textbf{Ins (53)} & \textbf{Mix (10)} \\
+\midrule
+Reference (ML-Lin, BT $\tau{=}1.0$) & 0.5756 & --- & 0.5724 & 0.4070 & 0.599 & 0.642 & 0.458 \\
+Last layer only (layer 33) & 0.5687 & -0.0069 & 0.5677 & 0.4295 & 0.582 & 0.628 & 0.486 \\
+Bernoulli occurrence ($\log\sigma$) & 0.5653 & -0.0103 & 0.5640 & 0.3868 & 0.586 & 0.640 & 0.452 \\
+Tied insertion AA identity & 0.5436 & -0.0320 & 0.5413 & 0.3981 & 0.597 & 0.600 & 0.400 \\
+No insertion AA head (2.6k params) & 0.5802 & +0.0046 & 0.5793 & 0.4229 & 0.597 & 0.643 & 0.479 \\
+Legacy $L{-}1$ internal gaps & 0.5737 & -0.0018 & 0.5707 & 0.4054 & 0.594 & 0.642 & 0.455 \\
+Unreferenced substitution log-$p$ & 0.5735 & -0.0021 & 0.5700 & 0.4025 & 0.598 & 0.642 & 0.454 \\
+No native MLM substitution head & 0.5729 & -0.0027 & 0.5755 & 0.3238 & 0.615 & 0.645 & 0.336 \\
+Learned substitution scale & 0.5760 & +0.0004 & 0.5733 & 0.4097 & 0.597 & 0.643 & 0.458 \\
+Asymmetric gap ($3D{+}2$) & 0.5547 & -0.0209 & 0.5489 & 0.3892 & 0.596 & 0.615 & 0.443 \\
+Affine gap open + extend & 0.5628 & -0.0128 & 0.5637 & 0.3991 & 0.582 & 0.637 & 0.440 \\
+Length norm: $\sqrt{|\mathcal{E}|}$ / mean & 0.5722 & -0.0034 & 0.5717 & 0.3996 & 0.589 & 0.639 & 0.459 \\
+Exclude Q8EG35 from training & 0.5751 & -0.0005 & 0.5727 & 0.4029 & 0.599 & 0.644 & 0.455 \\
+Size-weighted assays ($\gamma{=}0.5$) & 0.5413 & -0.0343 & 0.5355 & 0.3859 & 0.533 & 0.634 & 0.453 \\
+No input LayerNorm & 0.5765 & +0.0009 & 0.5729 & 0.4076 & 0.597 & 0.647 & 0.462 \\
+\midrule
+BT temperature $\tau{=}0.5$ & 0.5527 & -0.0229 & 0.5476 & 0.3733 & 0.577 & 0.628 & 0.450 \\
+BT temperature $\tau{=}2.0$ & 0.5826 & +0.0070 & 0.5799 & 0.4251 & 0.596 & 0.652 & 0.464 \\
+Margin-weighted BT & 0.5773 & +0.0018 & 0.5747 & 0.4085 & 0.595 & 0.643 & 0.455 \\
+Plackett--Luce (listwise) & 0.5656 & -0.0100 & 0.5628 & 0.4076 & 0.582 & 0.637 & 0.456 \\
+Hinge margin ($m{=}1.0$) & 0.5713 & -0.0043 & 0.5677 & 0.3982 & 0.601 & 0.634 & 0.460 \\
+Pearson correlation loss & 0.5721 & -0.0035 & 0.5693 & 0.4052 & 0.604 & 0.622 & 0.443 \\
+BT + KL anchor ($\lambda{=}0.05$) & 0.5719 & -0.0036 & 0.5703 & 0.4035 & 0.597 & 0.635 & 0.458 \\
+BT + KL anchor ($\lambda{=}0.50$) & 0.5409 & -0.0347 & 0.5384 & 0.3996 & 0.596 & 0.589 & 0.412 \\
+\bottomrule
+\end{tabular}

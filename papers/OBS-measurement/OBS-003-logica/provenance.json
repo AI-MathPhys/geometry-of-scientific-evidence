@@ -80,5 +80,18 @@
     "report_url": null,
     "archive_url": null,
     "sha256": {}
+  },
+  "latex": {
+    "entry": "paper/tex/main.tex",
+    "source": {
+      "repo": "Aurelien-Pelissier/logica-latex",
+      "commit": "18096da018267898463373d6b84a2d5ffca654cd",
+      "path": "main.tex"
+    },
+    "bibliography": "BibTeX",
+    "import_notes": [
+      "Normalized line endings and trailing whitespace.",
+      "Moved the embedded functional alignment bibliography to its own BibTeX file."
+    ]
   }
 }

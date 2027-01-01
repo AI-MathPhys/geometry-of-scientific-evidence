@@ -1,5 +1,9 @@
 *.pdf binary
 *.png binary
+papers/*/*/paper/tex/**/*.tex text eol=lf
+papers/*/*/paper/tex/**/*.bib text eol=lf
+papers/*/*/paper/tex/**/*.bst text eol=lf
+papers/*/*/paper/tex/**/*.sty text eol=lf
 # Keep the proposal hash stable across checkouts.
 draft_notes/Research_Programme.tex text eol=lf
 programme/Foundations.md text eol=lf

@@ -1,5 +1,7 @@
 # Certify the Policy, Not the Trajectory
 
+[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../tools/README.md#editing-a-manuscript)
+
 *First-Disagreement Verification of Adaptive Policies*
 
 [BED series](../) · [All studies](../../README.md) · **BED-004** · [Manuscript (PDF)](paper/main.pdf) · [Programme, p. 8](../../../draft_notes/Research_Programme.pdf#page=8) · [LaTeX passage](../../../draft_notes/Research_Programme.tex#L308-L333) · [Closest comparison](../../../draft_notes/Research_Programme.tex#L167-L169)

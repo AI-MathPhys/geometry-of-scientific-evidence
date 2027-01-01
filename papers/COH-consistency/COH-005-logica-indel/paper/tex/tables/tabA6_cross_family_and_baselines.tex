@@ -1,0 +1,25 @@
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Backbone / Baseline} & \textbf{$D$ / Type} & \textbf{Time (s)} & \textbf{Lin-Last} & \textbf{ML-Lin} & \textbf{ML-MLP} & \textbf{Non-12 (best)} \\
+\midrule
+ESM-2 650M (ref.) & 1,280 (MLM) & 31.8 & 0.5687 & 0.5756 & \textbf{0.5877} & 0.4315 \\
+ESM-2 3B & 2,560 (MLM) & 108.1 & 0.5614 & 0.5599 & 0.5838 & 0.3944 \\
+ESM-C 300M & 960 (MLM) & 21.4 & 0.5527 & 0.5706 & 0.5696 & 0.3859 \\
+ESM-C 600M & 1,152 (MLM) & GPU & 0.5408 & 0.5639 & 0.5815 & 0.3986 \\
+DPLM 150M & 640 (Diff.) & 10.4 & 0.5607 & 0.5556 & 0.5792 & 0.4257 \\
+\midrule
+\multicolumn{7}{l}{\textit{Matched 59-assay supervised LOCO-56 delta-embedding $\Delta h = \bar{h}(x') - \bar{h}(x)$ (9,527 var.):}} \\
+ESM-2 35M Ridge ($1/10/100$) & $\mathcal{O}(N)$ CPU & 228.2 & 0.5429 & 0.5096 & 0.5015 & 0.4422 \\
+ESM-2 35M BT-Lin / MLP128 & $\mathcal{O}(N)$ CPU & 228.2 & 0.4996 & --- & 0.5484 & 0.2932 \\
+ESM-2 150M Ridge ($1/10/100$) & $\mathcal{O}(N)$ GPU & 33.0 & 0.6310 & 0.6180 & 0.6049 & 0.4730 \\
+ESM-2 150M BT-Lin / MLP128 & $\mathcal{O}(N)$ GPU & 33.0 & 0.5996 & --- & 0.6101 & 0.3878 \\
+ESM-2 650M Ridge ($1/10/100$) & $\mathcal{O}(N)$ GPU & 32.7 & 0.6753 & 0.6411 & 0.5988 & 0.5516 \\
+ESM-2 650M BT-Lin / MLP128 & $\mathcal{O}(N)$ GPU & 32.7 & 0.6339 & --- & 0.6495 & 0.5661 \\
+LogiCA 650M MLP / MSA$\to$DMS & $\mathcal{O}(1)$ WT & 5.1 GPU & 0.6062 & --- & \textbf{0.6094} & 0.4672 \\
+\midrule
+\multicolumn{7}{l}{\textit{Zero-shot unmasked $\mathcal{O}(N)$ vs.\ exact masked $\mathcal{O}(NL)$ PLL (59 assays GPU; 12 assays CPU):}} \\
+ESM-2 35M Unm./Masked (12) & CPU & 7.7/328 & 0.4732 & --- & 0.5366 & --- \\
+ESM-2 150M Unm./Masked (59) & GPU & 20.5/2741 & 0.5092 & --- & 0.5992 & 0.5690 \\
+ESM-2 650M Unm./Masked (59) & GPU & 28.3/6256 & 0.5396 & --- & 0.5834 & 0.5581 \\
+\bottomrule
+\end{tabular}

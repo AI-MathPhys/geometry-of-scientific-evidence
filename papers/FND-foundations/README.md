@@ -14,7 +14,7 @@ A warning light and a failure report are stored in separate lists. Recovering th
 
 | Paper ID | Work | Read | Status |
 | --- | --- | --- | --- |
-| [GSE-FND-002](FND-002-grand-tensor-theory/) | **Grand Tensor Theory** · The Renewal Grand Tensor | [PDF](FND-002-grand-tensor-theory/paper/main.pdf) | Monograph V163 |
+| [GSE-FND-002](FND-002-grand-tensor-theory/) | **Grand Tensor Theory** · The Renewal Grand Tensor | [PDF](FND-002-grand-tensor-theory/paper/main.pdf) · [LaTeX](FND-002-grand-tensor-theory/paper/tex/main.tex) | Monograph V163 |
 | [GSE-FND-001](FND-001-conditional-errors/) | Which Conditional Errors Change the Next Experiment? | [Plan](FND-001-conditional-errors/) · [Example](FND-001-conditional-errors/verification/) | Proposal |
 
 Open a paper ID for the research question, sources and version history. A pending review concerns the next revision.

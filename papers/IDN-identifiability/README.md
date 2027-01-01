@@ -4,7 +4,7 @@
 
 **Which observations distinguish mechanisms that recommend different interventions?**
 
-Two explanations can forecast the same trajectory while disagreeing about a new intervention. [Causal-TIN](IDN-003-causal-tin/) motivates the distinction between predictive dependence and intervention response. [MemDyn](IDN-004-memdyn/) and [MemGRN](IDN-005-memgrn/) suggest controlled examples in which interaction strength and memory can compensate for each other.
+Two explanations can forecast the same trajectory while disagreeing about a new intervention. [Causal-TIN](IDN-003-causal-tin/) motivates the distinction between predictive dependence and intervention response. [MemDyn](IDN-004-memdyn/) suggests controlled examples in which interaction strength and memory can compensate for each other.
 
 **Common experiment.** Hold the observed histories fixed. Vary which intervention is permitted in the first study and which times are observed in the second. [Differentiable Renewal Networks](IDN-006-differentiable-renewal-networks/) supplies the distinction between preserving an output and preserving its parameter derivative. The decision may require neither full reconstruction nor every derivative.
 
@@ -14,10 +14,9 @@ Two explanations can forecast the same trajectory while disagreeing about a new 
 
 | Paper ID | Work | Read | Status |
 | --- | --- | --- | --- |
-| [GSE-IDN-004](IDN-004-memdyn/) | MemDyn: Learning Interacting Dynamical Systems with Source-Isolated Adaptive Memory | [PDF](IDN-004-memdyn/paper/main.pdf) | Preprint · [Zenodo](https://doi.org/10.5281/zenodo.25553088) |
-| [GSE-IDN-005](IDN-005-memgrn/) | MemGRN: Learning Regulatory Dynamics with Explicit Weights and Adaptive Memory | [PDF](IDN-005-memgrn/paper/main.pdf) | Manuscript |
-| [GSE-IDN-006](IDN-006-differentiable-renewal-networks/) | Differentiable Renewal Networks for Learning Interpretable Non-Markovian Dynamics | [PDF](IDN-006-differentiable-renewal-networks/paper/main.pdf) | Preprint · [arXiv](https://arxiv.org/abs/2612.16195) |
-| [GSE-IDN-007](IDN-007-clockcert/) | ClockCert: Anytime-Valid Certification and Non-Markovian Bridge Design for Discrete Diffusion | [PDF](IDN-007-clockcert/paper/main.pdf) | Manuscript |
+| [GSE-IDN-004](IDN-004-memdyn/) | MemDyn: Learning Interacting Dynamical Systems with Source-Isolated Adaptive Memory | [PDF](IDN-004-memdyn/paper/main.pdf) · [LaTeX](IDN-004-memdyn/paper/tex/main.tex) | Preprint · [Zenodo](https://doi.org/10.5281/zenodo.25553088) |
+| [GSE-IDN-006](IDN-006-differentiable-renewal-networks/) | Differentiable Renewal Networks for Learning Interpretable Non-Markovian Dynamics | [PDF](IDN-006-differentiable-renewal-networks/paper/main.pdf) · [LaTeX](IDN-006-differentiable-renewal-networks/paper/tex/main.tex) | Preprint · [arXiv](https://arxiv.org/abs/2612.16195) |
+| [GSE-IDN-007](IDN-007-clockcert/) | ClockCert: Anytime-Valid Certification and Non-Markovian Bridge Design for Discrete Diffusion | [PDF](IDN-007-clockcert/paper/main.pdf) · [LaTeX](IDN-007-clockcert/paper/tex/main.tex) | Manuscript |
 | [GSE-IDN-003](IDN-003-causal-tin/) | **Causal-TIN** · Identifiable Sample-Specific Token Interaction Networks: Separating Self-Leakage, Markov Blankets, and Interventional Graphs in Masked Decoders | [Proposal](IDN-003-causal-tin/paper/proposal.md) | Research proposal |
 | [GSE-IDN-001](IDN-001-intervention-menus/) | Which Interventions Distinguish Otherwise Equivalent Explanations? | [Plan](IDN-001-intervention-menus/) | Proposal |
 | [GSE-IDN-002](IDN-002-observation-times/) | Which Observation Times Preserve the Value of an Intervention? | [Plan](IDN-002-observation-times/) | Proposal |

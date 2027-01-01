@@ -1,0 +1,13 @@
+\begin{tabular}{llcccc}
+\toprule
+Channel (NFE) & Frozen bridge & Bigram TV $\downarrow$ & Trigram TV $\downarrow$ & 3-gram PPL $\downarrow$ & ClockCert \\
+\midrule
+Mask (4) & MDLM i.i.d. / MaskGIT & 0.1273 / 0.1213 & 0.3782 & 31.38 / 30.70 & Baseline \\
+Mask (4) & \textbf{Strided-4 / +Conf.} & \textbf{0.0759} / 0.0771 & \textbf{0.3149} & 20.13 / \textbf{19.99} & 3/3 (0 err.) \\
+Mask (8) & MDLM i.i.d. / \textbf{Strid.+Conf.} & 0.0957 / \textbf{0.0742} & 0.3419 / \textbf{0.3096} & 25.08 / \textbf{19.48} & 2/3 (0 err.) \\
+Mask (16) & MDLM i.i.d. / \textbf{Strid.+Conf.} & 0.0808 / \textbf{0.0771} & 0.3245 / \textbf{0.3088} & 22.22 / \textbf{19.35} & 3/3 ret. (0 err.) \\
+\midrule
+Potts (5) & Max $b$ / Markov & 0.1169 / 0.1154 & 0.3679 & 30.31 / 29.94 & Baseline \\
+Potts (5) & \textbf{DP($\hat{e}$) / Strid.+DP} & 0.1051 / \textbf{0.0900} & \textbf{0.3436} & 28.58 / \textbf{25.48} & 3/3 ret. (0 err.) \\
+\bottomrule
+\end{tabular}

@@ -1,0 +1,982 @@
+\RequirePackage{fix-cm}
+\documentclass{article}
+\PassOptionsToPackage{table}{xcolor}
+\usepackage{iclr2027_conference,times}
+
+\usepackage{amsmath,amsfonts,amssymb,amsthm,bm}
+\usepackage{microtype}
+\usepackage[colorlinks=true, citecolor=blue, linkcolor=blue, urlcolor=blue]{hyperref}
+\usepackage{url}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage[font=small,labelfont=bf,skip=4pt]{caption}
+
+% Uniform 8.5pt typography across all main and appendix tables (captions are 9.0pt; figures are 7.0-8.5pt at 1:1 scale)
+\newcommand{\tablesize}{\fontsize{8.5}{10.4}\selectfont}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Ls}{\mathcal{L}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\sigmoid}{\sigma}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+
+\setlength{\textfloatsep}{6pt plus 1.5pt minus 1.5pt}
+\setlength{\floatsep}{5.5pt plus 1.5pt minus 1.5pt}
+\setlength{\intextsep}{5.5pt plus 1.5pt minus 1.5pt}
+
+\title{Phenotype-LogiCA: Spatially Grounded Counterfactual-Contrastive Conditioning for Phenotype-Selective Variant Prediction}
+
+%\author{Yundi Chen, Aurelien Pelissier, and Maria Rodriguez Martinez\\
+%Department of Biomedical Informatics \& Data Science, Yale University}
+\author{Anonymous authors}
+
+%\iclrfinalcopy % Uncomment for camera-ready version.
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Static protein language models assign one score per mutation, collapsing distinct phenotypes onto a single ranking and failing on selective discovery, protocol identification, and mechanistic triage. Adapting LogiCA's counterfactual-contrastive ranking objective to natural-language phenotype encoding offers a principled solution, yet naive sequence-only conditioning fails on unseen families because sequence embeddings omit 3D site geometry and flat text pooling dilutes protocol distinctions. We introduce \textbf{Phenotype-LogiCA, a spatially grounded counterfactual-contrastive framework} uniting 52-dimensional tri-foundation and structural features with a three-level causal-hierarchical text bottleneck and noise-filtered counterfactual Bradley--Terry supervision. Strictly below 30\% sequence identity across 63 multi-assay families---and across 33 coverage-free domain-disjoint super-clusters---our \textbf{counterfactual-contrastive objective drives statistically significant gains} in swap specificity and selective enrichment over non-contrastive MSE ($+0.33\times$ EF@5\%, $p<0.001$) and decoupled ranking ($+0.28\times$, $p<0.001$) alongside top protocol identification ($75.8\%$ CV-63, $80.2\%$ Joint-35), \textbf{transfers zero-shot to raw author text, surgical perturbations, and four encoders}, localizes monomer catalytic pockets, and maintains competitive accuracy on ProteinGym v1.3.
+\end{abstract}
+
+% =========================================================================
+\section{Introduction}
+\label{sec:intro}
+% =========================================================================
+
+Predicting how amino acid substitutions, insertions, and deletions reshape protein function is central to clinical variant interpretation, mechanistic biology, and protein engineering \citep{frazer2021disease,notin2023proteingym}. Self-supervised protein language models (pLMs) such as ESM-2 \citep{lin2023evolutionary,meier2021language} and ProGen2 \citep{madani2023large}, alongside alignment-hybrid models including Tranception and TranceptEVE \citep{notin2022tranception,notin2022trancepteve}, infer mutational tolerance from evolutionary sequence statistics. Structure-aware foundation models further incorporate Foldseek 3Di structural tokens in SaProt \citep{su2024saprot,vankempen2024foldseek} or score three-dimensional backbone packing directly via inverse folding in ESM-IF1 \citep{hsu2022learning,jumper2021highly}. Despite rapid gains on single-assay leaderboards, every static zero-shot predictor emits a single ranking per wild-type (WT) protein regardless of the biochemical property, cellular host, or selection pressure assayed.
+
+Multiplexed assays of variant effect (MAVEs) expose the practical cost of this static formulation \citep{esposito2019mavedb,rubin2025mavedb}. Across identical mutational libraries of human glucokinase, PTEN, VKOR1, and CYP2C9, active-site substitutions abolish catalysis while leaving cellular abundance intact, whereas core-destabilizing edits collapse both \citep{matreyek2018multiplex,chiasson2020vkor1,amorosi2021cyp2c9,matreyek2021pten,gersing2023glucokinase}. Separating chaperone-rescuable misfolding loss-of-function (LoF) variants from intact-folding catalytic LoF variants is clinically actionable, yet unattainable from any single fitness score. Parallel trade-offs appear across indel-bearing ion-channel and transporter libraries \citep{coyotemaestas2022kcnj2,macdonald2023dimple,yee2023oct1}, SARS-CoV-2 receptor-binding domain (RBD) expression versus ACE2 binding \citep{starr2020deep}, cellular abundance versus overexpression toxicity in \texttt{ASPA}, and proteolysis screens where trypsin and chymotrypsin impose distinct cleavage penalties alongside global folding stability \citep{tsuboyama2023megascale}. Protein engineering likewise seeks \emph{phenotype-selective} variants that preserve one trait while altering another, and repository curation requires matching measured landscapes to their generating protocols. As we formalize in Section~\ref{sec:selective_theory}, any single-score ranker invariant to assay context is provably bounded at chance under the context-contrast protocol on selective discovery, clinical mechanism triage, and pairwise protocol identification, while coarse phenotype labels hit the same ceiling within every phenotype class.
+
+\paragraph{Adapting LogiCA's contrastive objective to phenotype encoding.}
+Recent multimodal frameworks align protein sequences and structures with natural-language annotations for retrieval, as in ProTrek \citep{su2024protrek}, or train variant rankers with pairwise Bradley--Terry objectives \citep{bradley1952rank} and counterfactual-contrastive supervision across assay contexts, as in LogiCA \citep{shao2026contextualizing}. By scoring the \emph{same} pair of mutants $(x'_i, x'_j)$ under two sibling assay descriptions $(c_a, c_b)$, LogiCA's counterfactual-contrastive objective directly supervises context-dependent rank reversals while canceling shared additive assay biases. Under strict homology-disjoint evaluation on unseen protein families ($<30\%$ sequence identity), however, directly applying LogiCA to sequence-only pLMs with standard FiLM \citep{perez2018film}, cross-attention, or hypernetwork text conditioning consistently stalls near or below card-free and coarse-class baselines. Two distinct bottlenecks prevent the contrastive objective from generalizing across families. Physically, one-dimensional sequence embeddings do not explicitly isolate catalytic pockets, intermolecular interfaces, transmembrane pores, aggregation-prone patches, and protease cleavage sites from buried folding cores. Textually, flat pooling over causal decoder embeddings dilutes opening phenotype headers across long shared prefixes, while direct regression from high-dimensional text embeddings across a finite number of protein clusters overfits phrasing artifacts on both causal and bidirectional encoders.
+
+\paragraph{Overview of Phenotype-LogiCA.}
+We unlock LogiCA's counterfactual-contrastive objective for zero-shot phenotype generalization by co-designing a 52-dimensional tri-foundation spatial variant representation with a three-level causal-hierarchical phenotype encoder trained under unified within-protein counterfactual supervision. Combining ESM-2, SaProt, and ESM-IF1 with unlabeled 3D pocket concavity, evolutionary-trace patches \citep{lichtarge1996evolutionary}, surface and pore geometry, optional wild-type complex contacts, protease cleavage motifs, and polarity-sensitive biophysical axes supplies protein-invariant structural grounding. On the language side, causal header extraction (Stage~1), a hierarchically shrunk sub-phenotype concept bottleneck (Stage~1.5), soft-gated mechanism contrasts and fold-calibrated polarity gating (Stage~2), and zero-shot prose projection eliminate both prefix dilution and finite-cluster phrasing overfitting. Controlled objective ablations across both a \emph{pure neural} Phenotype-LogiCA head (on the identical frozen $52$-D representation, zero RKHS prior) and our hybrid contrastive-RKHS-plus-BT model demonstrate that coupled counterfactual-contrastive supervision drives statistically significant lifts in swap specificity and Pareto selective enrichment over non-contrastive MSE and decoupled within-assay ranking on the grounded hybrid model (while lifting Joint-35 protocol identification and selective discovery on the pure neural head), alongside a clear tie-preservation trade-off. Across 63 unseen multi-assay families---and 33 strict domain-disjoint super-clusters---Phenotype-LogiCA outperforms matched-budget supervised and retrieval baselines on multi-assay specificity, transfers without retraining to raw author descriptions, surgical compositional text perturbations, and four diverse text encoders, localizes endogenous catalytic pockets from monomer geometry alone, translates measurements across assays, and maintains competitive single-assay accuracy across ProteinGym v1.3.
+
+% =========================================================================
+\section{Methods}
+\label{sec:methods}
+% =========================================================================
+
+\subsection{Data Collection, Preprocessing, and Quality Control}
+\label{sec:data_qc}
+
+\paragraph{Multiplexed corpus assembly and variant quality control.}
+We assemble a joint corpus of $2{,}245$ multiplexed assays combining $1{,}962$ MaveDB score sets \citep{esposito2019mavedb,rubin2025mavedb} with all $283$ ProteinGym v1.3 deep mutational scanning benchmarks ($217$ substitution and $66$ indel libraries totaling $2{,}752{,}974$ variants) \citep{notin2023proteingym}. Non-finite measurements are discarded and duplicate mutant amino acid sequences within each score set are averaged before ranking. Rather than filtering out higher-order variants above five edits, which removes nearly a quarter of valid ProteinGym substitution rows, we retain all valid variants; on $11$ ultra-large combinatorial libraries we draw deterministic $25{,}000$-variant quantile-preserving subsamples, and evaluate all remaining libraries exhaustively. For wild-type proteins longer than the $1{,}022$-residue context limit of ESM-2 and SaProt (such as SARS-CoV-2 Spike and CARD11), we center a deterministic $\le 1{,}022$-residue sequence window on the mutated domain.
+
+\paragraph{Structural alignment and coordinate verification.}
+Wild-type backbone coordinates ($\mathrm{N}, \mathrm{C}_\alpha, \mathrm{C}$) and per-residue $\mathrm{pLDDT}$ confidence scores are drawn from AlphaFold DB \citep{jumper2021highly}, ProteinGym AlphaFold2 archives, ESMFold \citep{lin2023evolutionary}, and RCSB structures, then globally aligned to each assay's wild-type sequence. A targeted parser check inspects AlphaFold headers case-insensitively and confirms the absence of crystallographic resolution records so that high-confidence $\mathrm{pLDDT} \in [70, 100]$ values are never misread as X-ray B-factors, preventing spurious Foldseek 3Di masking in SaProt. For $18$ canonical proteins with experimental RCSB complexes (including \texttt{6M0J}, \texttt{5O2T}, \texttt{1V4S}, \texttt{1D5R}, and \texttt{1OG5}), we compute unlabeled wild-type intermolecular heavy-atom contact proximities. For cleaved fusion precursors such as yeast \texttt{RL40A} \citep{roscoe2014ubiquitin,mavor2016ubiquitin}, coordinates are sliced to the active mutated domain whenever mutations on proteins of length $L \ge 100$ span at most $72\%$ of the chain with at least $35$ unmutated terminal residues.
+
+\paragraph{Assay card harmonization, literature auditing, and homology-disjoint splits.}
+Each protocol is formatted into a seven-field natural-language card scrubbed of accession codes and author names, specifying phenotype class, measured property, readout, assay method, biological system, biochemical conditions, and score direction. Cards are audited against primary publications for orientation and protease identity, and we also evaluate raw untouched author metadata directly. By default, cards are embedded with frozen Qwen3-Embedding-0.6B ($d_{\mathrm{enc}} = 1{,}024$) \citep{zhang2025qwen3embedding}, alongside three bidirectional encoders (\texttt{BGE-base}, \texttt{PubMedBERT}, \texttt{RoBERTa-base}) on identical variant features. All wild-type sequences are clustered with MMseqs2 \citep{steinegger2017mmseqs2} at $30\%$ identity and $10\%$ coverage, enforcing zero cluster overlap between held-in data and evaluation targets across unified 5-fold CV over $63$ multi-assay families ($187$ pairs, $743{,}332$ variants), a frozen $35$-pair divergent contrast split ($125$ train / $7$ val / $35$ test), zero-shot clinical and 3D localization benchmarks, cross-encoder and translation workflows, and full $283$-assay ProteinGym v1.3 ($158$ clusters) plus leave-one-cluster-out (LOCO) validation. Because a $10\%$ coverage threshold can leave partially homologous domains in separate clusters, we additionally conduct a coverage-free all-pairs Smith--Waterman BLOSUM62 audit ($\ge 30\%$ local identity over $\ge 30$ residues or $\ge 25\%$ over $\ge 40$ residues, score $\ge 45$), merging all connected components into $33$ strict domain-disjoint super-clusters and excluding $237$ domain-overlapping auxiliary single-assay clusters. Finally, to verify zero leakage from test-library distributions or hyperparameter tuning, we audit nested 5-fold CV, frozen-validation selection, monomer-only features with zero holo contacts, and pure single-variant inference normalized solely from unlabeled wild-type saturation distributions or global training statistics.
+
+\subsection{Tri-Foundation Scoring and Spatial Variant Representation}
+\label{sec:scoring}
+
+Each mutant $x'$ is decomposed relative to its wild-type sequence $x$ into substitutions $E_{\mathrm{sub}}$, deletions $E_{\mathrm{del}}$, and insertions $E_{\mathrm{ins}}$. Substitutions are scored by wild-type-referenced log-probability shifts:
+\begin{equation}
+    s_{\mathrm{sub}}(x'; x) = \sum_{(i, a, a') \in E_{\mathrm{sub}}} \Big[\log p_\theta(a' \mid c_i) - \log p_\theta(a \mid c_i)\Big],
+    \label{eq:sub_score}
+\end{equation}
+which centers $s_{\mathrm{sub}}(x; x) = 0$, while insertions are indexed onto the $L+1$ flanking gap slots. For every wild-type construct we precompute four label-free $L \times 20$ log-probability tables: masked-marginal ESM-2 650M ($\ell^{\mathrm{evol}}$), Foldseek-3Di SaProt-650M-AF2 ($\ell^{\mathrm{saprot}}$, masking 3Di tokens only at $\mathrm{pLDDT} < 70$), and both teacher-forced ($\ell^{\mathrm{if\text{-}tf}}$) and pure-backbone ($\ell^{\mathrm{if\text{-}bb}}$) ESM-IF1. Deletion scores combine wild-type log-odds with burial and structural-order penalties; insertion scores combine flanking residue compatibility with evolutionary entropy and backbone rigidity.
+
+From these four tables and wild-type coordinates we construct a universal $52$-dimensional biophysical vector $z(x') \in \R^{52}$ spanning six complementary blocks (complete listing in Appendix Table~\ref{tab:app_features}): library-standardized tri-foundation scores, folding-versus-evolution divergences, and site entropies ($10$ features); packing burial, solvent exposure, $\mathrm{pLDDT}$, 3D pocket concavity, $8\text{\AA}$ Evolutionary-Trace active-site patches \citep{lichtarge1996evolutionary}, and burial-by-score interactions ($10$ features); surface protein-binding and nucleic-acid groove densities, transmembrane and pore-lining geometry, and unlabeled WT holo-complex contacts ($8$ features); edit-type and indel geometry ($7$ features); physicochemical properties together with solvent-weighted trypsin ($\mathrm{K/R}$ not before $\mathrm{P}$) and chymotrypsin ($\mathrm{F/Y/W}$) cleavage motif shifts ($13$ features); and four polarity-sensitive biophysical axes capturing exposed $\beta$-aggregation, disordered-region aromatic/acidic activation, surface variable-epitope exposure, and buried aromatic disruption ($4$ features). Features are standardized per library with floor $\sigma_{\min}=0.35$ and clipped to $[-4.5, +4.5]$.
+
+\subsection{Three-Level Causal-Hierarchical Assay Conditioning}
+\label{sec:pooling_disentangle}
+
+Standard multimodal conditioning fails under pairwise ranking for two structural reasons formalized below.
+
+\begin{proposition}[Ranking Cancellation and Causal Prefix Dilution]
+\label{prop:dilution}
+Let $s(x', c) = f(x') + b(c) + \langle g(x'), h(c)\rangle$ under Bradley--Terry loss $\log(1 + e^{-\mathrm{sign}(\Delta r_{ij})(s_i - s_j)})$. Then: (i) any additive bias $b(c)$ cancels identically in $s_i - s_j$; and (ii) for a causal text decoder producing $T$ unit-norm token states $H_{1:T}$ where within-class sibling cards $(a, b)$ share prefix tokens $1, \dots, t_{\mathrm{pre}}$ ($H_t^{(a)} = H_t^{(b)}$ for $t \le t_{\mathrm{pre}}$), flat mean pooling $\bar{H} = \frac{1}{T}\sum_{t=1}^T H_t$ attenuates the opening header $1, \dots, t_{\mathrm{cls}}$ by $O(t_{\mathrm{cls}}/T)$ and bounds sibling separation by $\|\bar{H}^{(a)} - \bar{H}^{(b)}\|_2 \le 2(1 - t_{\mathrm{pre}}/T)$.
+\end{proposition}
+\begin{proof}
+Part~(i) follows directly from $(f_i + b(c)) - (f_j + b(c)) = f_i - f_j$. For Part~(ii), causal masking forces $H_t^{(a)} = H_t^{(b)}$ for all $t \le t_{\mathrm{pre}}$, leaving $\bar{H}^{(a)} - \bar{H}^{(b)} = \frac{1}{T}\sum_{t=t_{\mathrm{pre}}+1}^T (H_t^{(a)} - H_t^{(b)})$; applying the triangle inequality gives $\|\bar{H}^{(a)} - \bar{H}^{(b)}\|_2 \le 2(T - t_{\mathrm{pre}})/T$, while the header block contributes norm at most $t_{\mathrm{cls}}/T$.
+\end{proof}
+
+\noindent\textbf{Finite-cluster estimation remark.} Even for bidirectional encoders without causal masking, directly regressing $52$-D variant weights onto dense $d_{\mathrm{enc}}$-D text embeddings across a modest number $N_{\mathrm{cl}}$ of independent protein clusters exposes unregularized models to phrasing variance and narrow-cone representation anisotropy (under standard sub-Gaussian cluster-level linear assumptions, estimation error grows with effective text dimensionality relative to $N_{\mathrm{cl}}$). This motivates replacing dense text regression with a low-rank biophysical concept bottleneck and empirical-Bayes shrinkage, an architectural hypothesis we test empirically across both causal and bidirectional encoders in Section~\ref{sec:res_cross_clinvar}.
+
+Empirically, within-class Qwen3 sibling cards share identical prefix states across $63.6\%$ of tokens, reducing opening phenotype declarations to less than $5\%$ of the flat-pooled norm (Figure~\ref{fig:arch_diag}a). Our three-level conditioning encoder resolves this bottleneck cleanly (Figure~\ref{fig:arch_diag}c).
+
+\paragraph{Three-level text decomposition.}
+\textbf{Stage~1 (Coarse Causal Header)} extracts $u_{\mathrm{coarse}}(H) = \mathrm{norm}(0.75\,H_{t_{\mathrm{cls}}} + 0.25\,\bar{H}_{1:t_{\mathrm{cls}}})$ at $t_{\mathrm{cls}} = \min(5, T-2)$, guaranteeing exact alignment between coarse class cards and full cards. When test-time input consists of unstructured Methods prose or raw author descriptions lacking a standard header, zero-shot semantic projection maps the document representation $u_{\mathrm{query}} = \mathrm{norm}(0.65\,u_{\mathrm{eos}} + 0.35\,\bar{u})$ via a temperature-scaled softmax ($\tau=0.045$) over five frozen phenotype descriptions onto the header manifold $\hat{u}_{\mathrm{coarse}} = \mathrm{norm}(\sum_{k=1}^5 p_k u_{\mathrm{hdr},k})$. \textbf{Stage~1.5 (Sub-Phenotype Concept Bottleneck)} projects full-card body, condition, and end-of-sequence spans onto $19$ frozen biophysical concept prototypes \citep{radford2021learning}, producing an $11$-D sub-phenotype profile $\psi_{\mathrm{sub}}(H)$ spanning proteolysis, thermal stability, intracellular abundance, surface trafficking, catalysis, binding, nucleic-acid regulation, ion transport, fluorescence, viral or drug fitness, and aggregation versus solubility. \textbf{Stage~2 (Soft-Gated Mechanisms and Polarity)} extracts four within-protein contrast axes $\phi(H) = [g_{\mathrm{prot}}(H)\,\phi_{\mathrm{tryp\text{-}chym}}, \phi_{\mathrm{proteolysis}}, \phi_{\mathrm{fold\text{-}func}}, \phi_{\mathrm{agg\text{-}sol}}]^\top$ alongside two polarity indicators $\xi_{\mathrm{pol}}(H) = [\delta_{\mathrm{tox}}, \delta_{\mathrm{low\text{-}surv}}]^\top$. A soft text-driven proteolysis gate $g_{\mathrm{prot}}(H) = \sigmoid((s_{\mathrm{prot}}(H) - 0.59)/0.025)$ cleanly separates protease screens ($g_{\mathrm{prot}} \approx 0.99$) from non-protease assays ($g_{\mathrm{prot}} \approx 0.01$), eliminating cleavage jitter on unrelated targets.
+
+\paragraph{Hierarchical Empirical-Bayes shrinkage and Phenotype-LogiCA counterfactual supervision.}
+All weights are fit strictly on held-in $<30\%$-ID clusters, combining multi-assay pairs with non-homologous single-assay screens ($\sim 485$ screens across ProteinGym and $220$ single-assay MaveDB clusters) weighted by $1/\sqrt{n_c}$. After solving per-assay ridge weights $w_k^\star \in \R^{52}$ and shared baseline $w_{\mathrm{sh}}$, Stage~1 fits dual-ridge weights $W_{\mathrm{coarse}} \in \R^{1024\times 52}$ jointly across individual assay weights and explicit within-protein counterfactual difference equations $(w_a^\star - w_b^\star)$, attenuated by continuous kernel-density Empirical-Bayes (EB) shrinkage over unique held-in cluster headers $\{h_m\}$:
+\begin{equation}
+    n_{\mathrm{eff}}(h) = \sum_{m} \max\!\big(0, \cos(h, h_m)\big)^{12}, \qquad \alpha_{\mathrm{EB}}(h) = \frac{n_{\mathrm{eff}}(h)}{n_{\mathrm{eff}}(h) + \kappa_0},
+    \label{eq:eb_shrink}
+\end{equation}
+with $\kappa_0 = 18$, protecting low-support phenotype classes such as binding against overfitting. Stage~1.5 orthogonalizes $\psi_{\mathrm{sub}}(H)$ against the Stage~1 header, fits $W_{\mathrm{sub}} \in \R^{11\times 52}$ ($\lambda_{\mathrm{sub}}=20$) on Stage~1 individual and paired-difference residuals, and applies hierarchical sub-phenotype EB shrinkage ($\kappa_{\mathrm{sub}}=12$, RBF bandwidth $\tau_{\mathrm{sub}}=2.2$ over held-in cluster profiles), curbing variance on rare sub-phenotypes such as fluorescent proteins while preserving routing on well-supported subclasses. Stage~2 residualizes $\phi(H)$ against headers (scaling non-protease axes by $\sqrt{\alpha_{\mathrm{EB}}}$) and fits $W_\phi \in \R^{4\times 52}$ strictly on within-protein residual differences over matching biophysical feature blocks.
+
+To detect inverted selection schemes without false positives, each fold calibrates polarity strictly on deduplicated held-in cards via $5\%$--$95\%$ trimmed statistics $(\mu_{\mathrm{pol}}, \sigma_{\mathrm{pol}})$, setting $s_{\mathrm{pol}}(c) = -1$ whenever $\max(\xi_{\mathrm{pol}}) > 0$ and $\|\max(0, (\xi_{\mathrm{pol}} - \mu_{\mathrm{pol}})/\sigma_{\mathrm{pol}})\|_2 > \tau_z$ ($\tau_z = 6.5$). Around this linear prior, parameter-disentangled GELU residual heads $f_{\theta_{\mathrm{sh}}}(z)$ and $\langle g_{\theta_{\mathrm{ctx}}}(z), \psi(c)\rangle$ ($64$ hidden units, disjoint parameter sets, small near-identity normal output initialization with $\sigma=0.02$ to ensure Step-$0$ gradient flow) are trained for $260$ steps under our adapted LogiCA noise-filtered counterfactual Bradley--Terry objective:
+\begin{align}
+    \Ls &= \sum_{k \in \{a, b\}} w_k \log\!\big(1 + e^{-\mathrm{sign}(\Delta r_k)\, m_k}\big)
+    + \lambda_{\mathrm{sh}} w_{\mathrm{agree}} \log\!\big(1 + e^{-\mathrm{sign}(\Delta r_a)\, m_{\mathrm{sh}}}\big) \nonumber\\
+    &\quad + \lambda_{\mathrm{shift}} w_{\mathrm{diff}} \log\!\big(1 + e^{-\mathrm{sign}(\Delta r_a - \Delta r_b)\, (m_a - m_b)}\big)
+    + \lambda_{\mathrm{pres}} \mathbb{I}\big[|\Delta r_a - \Delta r_b| < \tau_r\big] (\Delta m_{\mathrm{ctx}})^2,
+    \label{eq:cf_loss}
+\end{align}
+augmented with single-assay ranking terms ($\tau_r = 0.10$), yielding the final conditioned score $\hat{s}(x', c) = s_{\mathrm{pol}}(c)[s_{\mathrm{sh}}(x') + \Delta s_{\mathrm{RKHS}}(x', c) + s_{\mathrm{ctx}}(x', c)]$. Here the coupled margins $(m_a, m_b)$ evaluate the \emph{same} sampled variant pair $(x'_i, x'_j)$ under sibling assay descriptions $(c_a, c_b)$: the margin-shift term ($\lambda_{\mathrm{shift}}$) directly supervises phenotype-dependent rank reversals $\Delta r_a - \Delta r_b$ weighted by noise-filtered shift magnitude $w_{\mathrm{diff}}$, while the tie-preservation term ($\lambda_{\mathrm{pres}}$) penalizes spurious context divergence on concordant variant pairs ($|\Delta r_a - \Delta r_b| < \tau_r$). To verify that Eq.~\eqref{eq:cf_loss} generalizes beyond our hybrid RKHS prior, Section~\ref{sec:res_ablations} evaluates the identical objective ladder both on a \emph{pure neural} Phenotype-LogiCA head (frozen $52$-D inputs, zero closed-form RKHS weights) and on our full grounded hybrid model.
+
+\subsection{Zero-Shot Evaluation Tasks and Identifiability of Assay Conditioning}
+\label{sec:selective_theory}
+
+Because severe core mutations disrupt folding across almost every protocol, aggregate single-assay Spearman correlation understates the value of assay conditioning. We therefore evaluate five complementary zero-shot and low-data tasks on unseen $<30\%$-ID families. First, in \textbf{Phenotype-Selective Discovery}, we use predicted rank differences $\Delta\hat{r}_m = \hat{r}_a(x'_m) - \hat{r}_b(x'_m)$ to measure \emph{Symmetric Selective Switch AUROC} separating variants favored in assay $a$ ($\mathcal{S}_{a\succ b} = \{r_a \ge 0.65,\; r_a - r_b \ge 0.30\}$) from $\mathcal{S}_{b\succ a}$, alongside Top-$5\%$ Pareto Fold Enrichment ($\mathrm{EF}@5\%$) and Top-$50$ synthesis hit yield. Second, in \textbf{Protocol Identification and Multi-Way Retrieval}, we match experimental landscapes $(y_a, y_b)$ to candidate descriptions $(c_a, c_b)$ via the sibling swap gap $\Delta\rho_{\mathrm{swap}} > 0$ (scoring $0.5$ on ties) and evaluate $K$-way Top-$1$ retrieval and mean reciprocal rank (MRR) across $23$ families with $K \ge 3$ assays (mean $K=5.2$). Third, in \textbf{Clinical LoF-Mechanism Triage}, we separate pathogenic LoF variants ($r_{\mathrm{Func}} \le 0.30$) into misfolding, chaperone-rescuable variants ($r_{\mathrm{Abund}} \le 0.30$) versus intact-folding active-site variants ($r_{\mathrm{Abund}} \ge 0.60$) using $\hat{r}_{\mathrm{Abund}} - \hat{r}_{\mathrm{Func}}$, both on MAVE disease libraries and externally on real ClinVar pathogenic variants. Fourth, in \textbf{Assay-to-Assay Counterfactual Translation} ($y_a, c_a, c_b \to y_b$), we combine an observed source assay $y_a$ with the predicted cross-protocol shift $\hat{r}(c_b) - \hat{r}(c_a)$ to predict an unmeasured target assay. Fifth, in \textbf{Few-Shot Bayesian Residual Adaptation}, we place a Gaussian prior centered on the zero-shot conditioned ranking and fit a ridge residual on $k \in \{8, 16, 32, 64, 128\}$ labeled variants to benchmark low-data adaptation curves against scratch regression.
+
+\begin{theorem}[Identifiability of Within-Protein Assay Conditioning]
+\label{thm:identifiability}
+Let $s(x', c) = s_0(x') + \langle g(x'), h(c)\rangle$ be an additive-interaction predictor with variant representation $g(x') \in \R^d$ and assay representation $h(c) \in \R^d$. Over any mutational library $X = \{x'_1, \dots, x'_N\}$ of a fixed wild-type protein with feature covariance $\Sigma_X = \mathrm{Cov}_{x' \in X}[g(x')]$:
+\begin{enumerate}[leftmargin=1.5em,itemsep=1pt,topsep=2pt]
+    \item[(i)] The within-protein assay contrast $\Delta s(x'; c_a, c_b) := s(x', c_a) - s(x', c_b) = \langle g(x'), h(c_a) - h(c_b)\rangle$ is invariant to any assay-independent score component $s_0(x')$ and induces non-constant variant contrast scores across $X$ if and only if $h(c_a) - h(c_b) \notin \ker(\Sigma_X)$.
+    \item[(ii)] Distinguishing $K$ linearly independent biophysical contrast axes across libraries requires both $\mathrm{rank}(\Sigma_X) \ge K$ and $\dim(\mathrm{span}\{h(c_a) - h(c_b)\}) \ge K$ on the image $\mathrm{Im}(\Sigma_X)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Subtracting $s(x', c_b)$ from $s(x', c_a)$ cancels $s_0(x')$ identically, yielding $\Delta s(x'; c_a, c_b) = \langle g(x'), \delta h\rangle$ with $\delta h = h(c_a) - h(c_b)$. Its variance over $X$ equals $\mathrm{Var}_{x' \in X}(\Delta s) = \delta h^\top \Sigma_X \delta h$, which vanishes if and only if $\delta h \in \ker(\Sigma_X)$ because $\Sigma_X \succeq 0$. For Part~(ii), the map $\delta h \mapsto (\langle g(x'_m) - \bar{g}_X, \delta h\rangle)_{m=1}^N$ has image of dimension at most $\min(\mathrm{rank}(\Sigma_X), \dim(\mathrm{span}\{\delta h\}))$, establishing the rank requirement on both the spatial biophysical features $g(x')$ and the assay difference subspace.
+\end{proof}
+
+\begin{corollary}[Context-Contrast Ceiling for Single-Score and Coarse-Class Predictors]
+\label{cor:ceiling}
+Under the defined single-score context-contrast protocol, any predictor returning identical scores across two descriptions ($\hat{s}(x', c_a) = \hat{s}(x', c_b)$, i.e.\ $\delta h = 0$) yields $\Delta\hat{r}_m \equiv 0$, forcing exact $0.5000$ Symmetric Selective Switch AUROC, $50.0\%$ tie-aware pairwise Protocol-ID accuracy, and $0.5000$ contrast-triage AUROC. Any coarse-class model $\hat{s}_{\mathrm{cls}}(x', y_{\mathrm{cls}})$ hits the identical ceiling whenever $y_{\mathrm{cls}}(c_a) = y_{\mathrm{cls}}(c_b)$.
+\end{corollary}
+
+Corollary~\ref{cor:ceiling} applies strictly to single-score predictors evaluated via the contrast $\hat{r}(c_a) - \hat{r}(c_b)$; multi-output static heuristics that manually contrast two separate foundation scores (such as $\text{ESM-IF1} - \text{ESM-2}$) escape this single-score degeneracy and are therefore benchmarked directly alongside our conditioned models in all triage evaluations. Together, Theorem~\ref{thm:identifiability} and Corollary~\ref{cor:ceiling} motivate co-designing high-rank biophysical features $g(x')$ with a compact, denoised concept subspace $h(c)$ aligned with $\mathrm{Im}(\Sigma_X)$.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig1_architecture_and_diagnosis.pdf}
+    \caption{\textbf{Causal prefix dilution, 52-D conditioning frontier, and three-level architecture.}
+    \textbf{(a)} Token-by-token cosine divergence across sibling Qwen3 cards: within-class contrasts share identical prefix states across $63.6\%$ of tokens (Proposition~\ref{prop:dilution}).
+    \textbf{(b)} Sibling swap specificity versus held-out Joint-35 $\rho$ on identical $52$-D features: flat neural baselines stall near card-free and class models, whereas our three-level model leaps to $0.441$ with a $+10.07$ swap gap.
+    \textbf{(c)} Architecture uniting tri-foundation scores, $52$-D spatial geometry, three-level EB RKHS conditioning, a $19$-concept bottleneck, and disentangled residuals.}
+    \label{fig:arch_diag}
+\end{figure}
+
+% =========================================================================
+\section{Results}
+\label{sec:results}
+% =========================================================================
+
+\subsection{Assay Cards Disentangle Multi-Assay Landscapes and Transfer to Raw Author Text}
+\label{sec:res_unified}
+
+Across strict 5-fold homology-disjoint cross-validation spanning all $63$ multi-assay protein families ($187$ pairs, $743{,}332$ variants; Table~\ref{tab:unified_cv}), full assay cards achieve $\mathbf{0.4565}$ Spearman correlation, outperforming static zero-shot pLMs by $+0.13$ to $+0.15$ and matched-budget 3-seed trained baselines---including Card-Free Ridge ($0.4031$), Card-Free GBDT ($0.4271$), Concat-Card GBDT ($0.4493$), and Qwen3 Retrieval-$k$NN ($0.4282$)---while delivering statistically significant cluster-bootstrap gains over both the identical-feature card-free ranker ($+0.0273$, $44/63$ families) and coarse class cards ($+0.0229$, $33/63$ families; Appendix Table~\ref{tab:app_bootstrap}). More revealingly, full cards expand sibling swap specificity more than fivefold over coarse class labels ($+0.0289$ vs.\ $+0.0056$) and outperform Concat-Card GBDT and Retrieval-$k$NN across swap specificity, protocol identification, selective discovery, and Pareto enrichment. Crucially, these conclusions survive all structural, stratification, and split-integrity audits (Appendix Tables~\ref{tab:app_audits} and~\ref{tab:app_extra_strat}): collapsing partial Smith--Waterman domain overlaps into $33$ coverage-free domain-disjoint super-clusters (with $237$ auxiliary cluster exclusions) yields $0.4531$ across the $63$ families ($73.0\%$ PID, $0.5842$ Sel.) and $\mathbf{73.6\%}$ PID / $\mathbf{0.6020}$ Sel.\ macro-averaged over the $33$ super-clusters; removing all holo-complex features globally yields $0.4539$ ($0.5931$ Sel., $0.5892$ WC-Sel., $1.47\times$ EF@5\%); strict nested 5-fold CV ($0.4564$, $71.8\%$ PID) matches our fixed defaults; and even after simultaneously excluding all inverted-polarity and trypsin/chymotrypsin protease pairs, full cards retain statistically significant within-class selective discovery ($0.5355$ vs.\ $0.5000$ class ceiling, $\Delta=+0.0355$ $[+0.0080, +0.0684]$ across $27$ families / $66$ pairs; $68.9\%$ PID across all $42$ non-inverted, non-protease families). Gains grow sharply as paired assays diverge: on opposing-phenotype pairs ($r_s < 0$; Appendix Table~\ref{tab:app_div_oracle}), full cards exceed card-free models by $+0.127$ and coarse labels by $+0.135$, and on the frozen $35$-pair contrast split (Table~\ref{tab:prose_stress}) correlation rises from $0.3724$ (card-free) and $0.3783$ (class) to $\mathbf{0.4409}$.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Unified 5-fold homology-disjoint CV across all 63 multi-assay protein families} ($187$ pairs, $743{,}332$ variants at $<30\%$ ID). Zero-shot foundation models, matched-budget supervised/retrieval baselines on the identical $52$-D features, and our grounded models (all trained rows reported as mean $\pm$ SD across $3$ seeds: $42, 43, 44$) are separated cleanly. ``No-Inv'' covers the $60$ positive-orientation families; ``PID'' denotes pairwise Protocol-ID; ``Sel.'' and ``WC-Sel.'' denote overall and within-class ($47$-family) Selective Switch AUROC.}
+\label{tab:unified_cv}
+\tablesize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Model \& Regime} & \textbf{All-63 $\rho$} & \textbf{No-Inv} & \textbf{$\Delta\rho_{\mathrm{swap}}$} & \textbf{PID} & \textbf{Sel.} & \textbf{WC-Sel.} & \textbf{EF@5\%} \\
+\midrule
+\multicolumn{8}{l}{\textit{Pretrained zero-shot foundation models (unconditioned)}} \\
+Zero-Shot ESM-2 650M & 0.3020 & 0.3218 & 0.0000 & 50.0\% & 0.5000 & 0.5000 & $1.01\times$ \\
+Zero-Shot SaProt-650M-AF2 & 0.3254 & 0.3460 & 0.0000 & 50.0\% & 0.5000 & 0.5000 & $1.10\times$ \\
+Zero-Shot Tri-Mix & 0.3488 & 0.3710 & 0.0000 & 50.0\% & 0.5000 & 0.5000 & $1.10\times$ \\
+\midrule
+\multicolumn{8}{l}{\textit{Matched-budget trained \& retrieval baselines (identical 52-D features, 5-fold CV, 3 seeds)}} \\
+Supervised Card-Free Ridge & $0.4031 \pm 0.006$ & 0.4283 & 0.0000 & 50.0\% & 0.5000 & 0.5000 & $1.03\times$ \\
+Supervised Card-Free GBDT & $0.4271 \pm 0.005$ & 0.4536 & 0.0000 & 50.0\% & 0.5000 & 0.5000 & $1.03\times$ \\
+Retrieval-$k$NN Transfer ($k=15$) & $0.4282 \pm 0.000$ & 0.4540 & $+0.0147$ & 68.9\% & 0.5703 & 0.5661 & $1.39\times$ \\
+Supervised Concat-Card GBDT & $0.4493 \pm 0.007$ & \textbf{0.4718} & $+0.0119$ & 67.8\% & 0.5784 & 0.5749 & $1.18\times$ \\
+\midrule
+\multicolumn{8}{l}{\textit{Spatially grounded three-level conditioning (identical 52-D features, 3 seeds)}} \\
+Grounded Card-Free & $0.4292 \pm 0.010$ & 0.4557 & 0.0000 & 50.0\% & 0.5000 & 0.5000 & $1.08\times$ \\
+Grounded Class Card & $0.4335 \pm 0.009$ & 0.4599 & $+0.0056$ & 61.2\% & 0.5274 & 0.5000 & $1.11\times$ \\
+Full Card (No Polarity) & $0.4380 \pm 0.009$ & \underline{0.4644} & $+0.0110$ & 70.2\% & 0.5833 & 0.5774 & $1.46\times$ \\
+Monomer-Only Full (0 Holo) & \underline{$0.4539 \pm 0.008$} & 0.4610 & $\mathbf{+0.0304}$ & \underline{74.0\%} & \textbf{0.5931} & \textbf{0.5892} & \underline{$1.47\times$} \\
+\rowcolor{gray!9}
+\textbf{Grounded Full Card} & $\mathbf{0.4565 \pm 0.009}$ & 0.4639 & \underline{$+0.0289$} & \textbf{75.0\%} & \underline{0.5926} & \underline{0.5846} & $\mathbf{1.50\times}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Figure~\ref{fig:impact} highlights four zero-shot tasks on unseen families where unconditioned models and coarse labels provably fail while detailed natural-language descriptions succeed. On \textbf{Protocol Identification} (Figure~\ref{fig:impact}a), card-free predictors remain fixed at $50.0\%$ everywhere and class cards at $50.0\%$ within every phenotype class, whereas full cards reach $\mathbf{75.0\%}$ overall ($70.2\%$ without polarity gating, sign-test $p = 4.1\times 10^{-6}$) and $\mathbf{69.4\%}$ on within-class pairs ($p = 4.0\times 10^{-3}$). Across $23$ multi-assay families with three or more protocols, full cards raise multi-way Top-1 retrieval from $31.0\%$ chance and $41.1\%$ class accuracy to $\mathbf{43.4\%}$ ($\mathrm{MRR} = 0.658$; $45.2\%$ and $\mathrm{MRR} = 0.668$ without polarity gating).
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig2_assay_card_indispensability.pdf}
+    \caption{\textbf{Zero-shot tasks where unconditioned pLMs and coarse class labels fail while assay cards excel ($<30\%$ ID).}
+    \textbf{(a)} Pairwise Protocol-ID across $63$ families, within-class pairs (vs.\ $50.0\%$ class ceiling), and Multi-Way Top-1 retrieval.
+    \textbf{(b)} Zero-shot transfer on Joint-35 without retraining: structured cards, header-free cards, Methods prose, and raw author text all beat Card-Free and Class Cards, while swapped sibling cards collapse.
+    \textbf{(c)} Clinical LoF-mechanism triage across seven human disease genes ($8{,}741$ variants), showing Card-Free, $\text{IF1}-\text{ESM-2}$, Class Card ($0.657$), and Full Card ($0.656$; Appendix Table~\ref{tab:app_clinical_lof}).
+    \textbf{(d)} Live zero-shot prompt steering: $34/50$ top-ranked \texttt{GCK} variants target the catalytic pocket ($5.88\times$ enrichment) and \texttt{0441} protease ranks invert by $0.53$.}
+    \label{fig:impact}
+\end{figure}
+
+These gains do not depend on a curated card template, and surgical counterfactual text perturbations confirm causal biophysical sensitivity (Table~\ref{tab:prose_stress}, Figure~\ref{fig:impact}b, Figure~\ref{fig:pareto}d, and Appendix Table~\ref{tab:app_audits}). Removing the structured phenotype header reaches $\mathbf{0.4468}$, paraphrased free-form Methods prose attains $\mathbf{0.4312}$, and \textbf{verbatim raw uncurated MaveDB/ProteinGym author descriptions} still achieve $\mathbf{0.4257}$ ($+0.0533$ over card-free, $+0.0474$ over curated class cards, $+0.0834$ swap gap). Truncating descriptions to property and condition clauses alone preserves nearly full accuracy ($0.4347$ Joint-35; $0.4862$ and $90.9\%$ PID on PG-11 with $0.996$ rank stability). Conversely, surgically swapping \emph{only} the measured-property and readout clauses on PG-11 (keeping organism, conditions, and polarity fixed) inverts the swap gap ($+0.0121 \to -0.0046$), protocol ID ($77.3\% \to 4.5\%$), and selective AUROC ($0.541 \to 0.406$); surgically swapping \emph{only} trypsin ($\mathrm{K/R}$) and chymotrypsin ($\mathrm{F/Y/W}$) across the $12$ held-out protease pairs drops protocol ID from $80.0\%$ to $40.0\%$ and reverses cleavage-motif rank correlation from $-0.727$ to $+0.519$; and injecting a contradictory inverted polarity clause flips PG-11 scores from $+0.489$ to $-0.058$. Swapping only the biological host organism preserves protocol selectivity ($78.9\%$ Joint-35 / $72.7\%$ PG-11 PID) while slightly reducing mean $\rho$ ($0.444 \to 0.407$ / $0.489 \to 0.444$) through minor polarity-score sensitivity, and unrelated biology prose reverts cleanly to the card-free baseline ($0.3706$).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Zero-shot stress test on unstructured prose, raw untouched MaveDB/ProteinGym author text, and adversarial controls} (Frozen Joint $35$-pair split, $3$ seeds, zero retraining of the canonical conditioner).}
+\label{tab:prose_stress}
+\tablesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Test-Time Assay Input Regime (No Retraining)} & \textbf{All-35 $\rho$} & \textbf{$\Delta\rho_{\mathrm{swap}}$} & \textbf{Rev.} & \textbf{Sel.} & \textbf{EF@5\%} \\
+\midrule
+52-D Card-Free (No Text) & 0.3724 & 0.0000 & 0.00\% & 0.5000 & $0.96\times$ \\
+52-D Class Card (Header Only) & 0.3783 & $+0.0043$ & 1.00\% & 0.5151 & $0.96\times$ \\
+\midrule
+Canonical 7-Field Structured Card & \underline{0.4409} & $\mathbf{+0.1007}$ & \textbf{14.42\%} & \textbf{0.5883} & $\mathbf{1.29\times}$ \\
+\rowcolor{gray!9}
+\textbf{Header-Free Zero-Shot (No class header)} & \textbf{0.4468} & \underline{$+0.0885$} & \underline{10.59\%} & 0.5657 & \underline{$1.20\times$} \\
+\rowcolor{gray!9}
+\textbf{Paraphrased Free-Form Methods Prose} & 0.4312 & $+0.0840$ & 7.78\% & \underline{0.5689} & $1.12\times$ \\
+\rowcolor{gray!9}
+\textbf{Raw Untouched Author Text (Zero Auditing)} & 0.4257 & $+0.0834$ & 8.13\% & 0.5596 & $1.11\times$ \\
+\midrule
+Random Unrelated Biology Prose (Null Control) & 0.3706 & 0.0000 & 0.00\% & 0.5000 & $0.97\times$ \\
+Swapped Sibling Card (Adversarial Control) & 0.3402 & $-0.1007$ & 7.23\% & 0.4117 & $0.89\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The same conditioning generalizes directly to clinical mechanism separation and live prompt steering. Across $8{,}741$ MAVE loss-of-function variants spanning seven human disease genes (Figure~\ref{fig:impact}c; Appendix Table~\ref{tab:app_clinical_lof}), contrasting abundance and activity cards reaches $\mathbf{0.656}$ AUROC ($1.79\times$ enrichment in the top $20\%$; matching coarse Class Card at $0.657$ on this two-class contrast), substantially outperforming both the card-free $0.500$ ceiling and the biophysical heuristic $\text{ESM-IF1} - \text{ESM-2}$ ($0.546$). In live zero-shot engineering on frozen models (Figure~\ref{fig:impact}d), querying human glucokinase with a selective folding-without-catalysis prompt places $\mathbf{34/50}$ ($68\%$) top-ranked variants onto the 3D catalytic pocket ($5.88\times$ enrichment), while switching free-form protease prompts on \texttt{0441} inverts experimental trypsin versus chymotrypsin ranks by $0.53$. Across all 63 families, Top-50 Pareto synthesis yield climbs to $\mathbf{4.15}$ selective hits per plate compared with $3.09$ for card-free and $3.38$ for class-card models.
+
+\subsection{Zero-Shot Selective Discovery and Monomer-Only 3D Site Localization Audit}
+\label{sec:res_selective}
+
+Confirming Corollary~\ref{cor:ceiling}, single-score unconditioned rankers sit at exact $0.5000$ Selective Switch AUROC and coarse class cards sit at exact $0.5000$ across all $47$ within-class families. In contrast, full assay cards reach $\mathbf{0.5926}$ overall ($+0.0652$ over class cards, $95\%$ CI $[+0.0360, +0.0971]$), $\mathbf{0.5846}$ within-class, and $\mathbf{0.6020}$ across the $33$ strict domain-disjoint super-clusters (Figure~\ref{fig:pareto}a,b), with $1.50\times$ Pareto enrichment at Top-$5\%$.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig3_selective_and_3d_localization.pdf}
+    \caption{\textbf{Selective discovery, monomer-only 3D localization audit, and causal text perturbations.}
+    \textbf{(a)} Selective Switch AUROC across all $63$ families, $47$ within-class families, and $33$ strict Smith--Waterman domain-disjoint super-clusters.
+    \textbf{(b)} Target-level Selective AUROC across held-out proteins ($0.604$--$0.993$).
+    \textbf{(c)} Monomer-only (zero holo contacts anywhere; residue-bootstrap $95\%$ CIs) versus full-holo reference residue AUROC across five crystal complexes ($^*$exogenous partner binders): all three endogenous catalytic pockets localize significantly from monomer geometry alone.
+    \textbf{(d)} Surgical compositional text perturbations: swapping only phenotype clauses or protease identity inverts Protocol-ID, whereas property-only cards retain $90.9\%$.}
+    \label{fig:pareto}
+\end{figure}
+
+Because our full $52$-D representation includes wild-type holo-complex contacts on $18$ canonical proteins, evaluating 3D functional-site localization on experimental complexes without removing holo features risks target-complex information leakage. We therefore perform a strict monomer-only leakage audit---zeroing all holo-derived contact channels ($z_{24:26}$) and recomputing interface terms strictly from monomer patches across \emph{both} training and test proteins---and report statistical significance strictly at the \textbf{residue level} ($1$ residue $= 1$ unit, $2{,}000$-draw residue-bootstrap $95\%$ CIs, residue Mann--Whitney $U$, and residue Top-$10\%$ Fisher exact tests; Figure~\ref{fig:pareto}c, Appendix Table~\ref{tab:app_3d_loc}). This audit reveals a sharp, physically meaningful dichotomy. All three \textbf{endogenous catalytic pockets} remain strongly and significantly localized purely from monomer AlphaFold geometry and evolutionary-trace patches: human glucokinase (\texttt{1V4S}, glucose/ATP pocket) achieves $\mathbf{0.719}$ residue AUROC ($95\%$ CI $[0.641, 0.792]$, residue $p=1.3{\times}10^{-7}$, residue Top-$10\%$ EF $= 3.29\times$, $\mathrm{OR}=6.60$, Fisher $p=3.6{\times}10^{-7}$), \texttt{PTEN} (\texttt{1D5R}, P/WPD/TI active site) reaches $\mathbf{0.654}$ ($[0.571, 0.735]$, $p=1.6{\times}10^{-3}$), and \texttt{CYP2C9} (\texttt{1OG5}, heme/drug pocket) reaches $\mathbf{0.638}$ ($[0.568, 0.708]$, $p=6.9{\times}10^{-4}$, EF $= 1.74\times$)---all three \emph{exceeding} the experimental DMS shift oracle ($0.617, 0.637, 0.546$). Conversely, removing holo contacts exposes genuine dependence on complex geometry for \textbf{exogenous partner interfaces}: SARS-CoV-2 Spike RBD (\texttt{6M0J}, ACE2 $<5\text{\AA}$) drops from $0.969$ (holo reference) to $0.600$ ($[0.466, 0.727]$, $p=0.108$, though residue Top-$10\%$ enrichment remains $2.81\times$, $p=5.1{\times}10^{-3}$), while KRAS bound to the synthetic binder DARPin K55 (\texttt{5O2T}) drops from $0.819$ to chance ($0.451$, $[0.314, 0.584]$, $p=0.44$), confirming that synthetic exogenous binding sites leave no monomer evolutionary footprint and genuinely require co-folded multimer context. Importantly, expanding the same monomer-only audit to all five additional eligible cached complexes (Appendix Table~\ref{tab:app_3d_loc}, Figure~\ref{fig:app_extra}d) reinforces this dichotomy: \textit{R.\ gracilis} \texttt{OXDA} (\texttt{1C0P}, FAD/D-Ala pocket) hits $\mathbf{0.790}$ ($[0.735, 0.841]$, $p=4.5{\times}10^{-14}$ one-sided, EF $= 2.68\times$, exceeding its $0.736$ oracle---$4/4$ endogenous enzyme pockets beating their oracle, mean $0.700$ vs.\ $0.634$), and human \texttt{HLA-A2} bound to its conserved chaperone \texttt{TAPBPR} (\texttt{5WER}) achieves $\mathbf{0.657}$ ($[0.562, 0.740]$, $p=7.7{\times}10^{-4}$ vs.\ $0.553$ oracle). Global CV-63 performance is likewise nearly unchanged without any holo features ($0.4539$ vs.\ $0.4565$, Table~\ref{tab:unified_cv}).
+
+\subsection{Cross-Encoder Generalization and External Validation on ClinVar}
+\label{sec:res_cross_clinvar}
+
+To verify that our conditioning advantage is not tied to a single text backbone, we evaluate four diverse frozen encoders on the identical $52$-D feature store: causal \texttt{Qwen3-0.6B} alongside three bidirectional models (\texttt{BGE-base}, \texttt{PubMedBERT}, and \texttt{RoBERTa-base}; Figure~\ref{fig:ext_iclr}a, Appendix Table~\ref{tab:app_cross_enc}). Consistent with Proposition~\ref{prop:dilution}, flat FiLM collapses across all three bidirectional encoders, hovering near card-free accuracy with near-zero swap specificity. Our three-level concept bottleneck improves every backbone, lifting protocol identification to $72\%$--$76\%$ and selective AUROC to $0.580$--$0.587$ across all four encoders (3 seeds). Comparing bidirectional architectures also reveals an important geometric distinction: contrastively trained retrieval encoders (\texttt{Qwen3}, \texttt{BGE-base}) preserve well-separated sibling embeddings ($1-\cos = 0.12$--$0.16$), whereas masked-language-model encoders (\texttt{PubMedBERT}, \texttt{RoBERTa-base}) suffer narrow-cone anisotropy ($1-\cos = 0.005$--$0.007$) that dampens polarity inversion while retaining strong within-class concept routing.
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig4_cross_encoder_clinvar_translation.pdf}
+    \caption{\textbf{Cross-encoder generalization, ClinVar validation, assay translation, and few-shot adaptation ($<30\%$ ID).}
+    \textbf{(a)} CV-63 Protocol-ID across causal and bidirectional text encoders ($3$ seeds): our three-level bottleneck beats both Flat FiLM and Flat RKHS on all four backbones ($72.2\%$ vs.\ $70.8\%$ on Qwen3; $71.7\%$--$75.7\%$ vs.\ $63.2\%$--$66.6\%$ on bidirectional encoders).
+    \textbf{(b)} Mechanistic triage of $461$ real ClinVar Pathogenic variants into misfolding versus active-site LoF with $95\%$ residue-clustered bootstrap CIs comparing $\text{IF1}-\text{ESM-2}$, Class Card, and Full Card.
+    \textbf{(c)} Zero-shot assay-to-assay counterfactual translation across $63$ families.
+    \textbf{(d)} Few-shot Bayesian residual adaptation on CV-63 (0-shot Full Card matches an interpolated $37.4$-shot scratch ridge equivalence; fixed prior trails scratch at $k=64$, whereas empirical-Bayes adaptive LOOCV eliminates the crossover, hitting $0.509$ vs.\ $0.493$).}
+    \label{fig:ext_iclr}
+\end{figure}
+
+We next evaluate external clinical generalization on $3{,}041$ real ClinVar Pathogenic and Benign missense variants spanning nine strictly held-out human disease genes (Figure~\ref{fig:ext_iclr}b, Appendix Table~\ref{tab:app_clinvar}). On binary pathogenicity classification, functional-card prompting ($0.872$ macro AUROC) closely matches our card-free predictor ($0.870$) and trails static \texttt{SaProt-650M} ($0.888$), showing that standard pathogenicity scoring is largely captured by strong static pLMs; nonetheless, switching from an abundance prompt to a functional prompt improves pathogenicity AUROC on $\mathbf{8/9}$ genes ($0.872$ vs.\ $0.859$), consistent with intact-folding catalytic mutants being pathogenic despite preserved abundance. On mechanistic triage of $461$ real ClinVar Pathogenic variants (residue-clustered $5{,}000$-draw bootstrap), contrasting abundance and activity prompts substantially outperforms both card-free ($0.500$) and the multi-score static heuristic $\text{ESM-IF1} - \text{ESM-2}$ ($0.602$ pooled vs.\ $\mathbf{0.768}$ Full Card, $\Delta = +0.166$, $95\%$ CI $[+0.121, +0.214]$; reaching $0.807$ $[0.708, 0.894]$ on \texttt{PTEN} and $0.763$ $[0.693, 0.829]$ on \texttt{GCK}). Crucially, however, because this three-gene clinical benchmark tests a coarse two-class contrast (\texttt{Expression} vs.\ \texttt{Activity}), the increment of Full Card over Class Card is negligible and not statistically significant ($\Delta = +0.003$ pooled, $95\%$ CI $[-0.010, +0.016]$, $p = 0.699$).
+
+To test where fine-grained assay descriptions \emph{do} decisively surpass coarse labels on clinical targets, we evaluate an expanded $13$-gene human disease MAVE panel (Appendix Table~\ref{tab:app_clinical_beyond}). Whenever clinical pathology hinges on a modeled biophysical contrast beyond coarse labels, Full Cards deliver unmistakable gains: on Canavan disease aspartoacylase (\texttt{ASPA}, cellular abundance vs.\ misfolding-associated overexpression toxicity, $r_s = -0.77$), Full Card lifts Spearman correlation from $0.012$ (Class Card) to $\mathbf{0.592}$ and Selective AUROC from $0.594$ to $\mathbf{0.907}$ ($95\%$ CI $[0.898, 0.917]$, EF@5\% $= 3.05\times$); on Lynch syndrome \texttt{MLH1} and \texttt{G6PD} it reaches $0.611$ ($[0.586, 0.637]$ vs.\ $0.577$ Class) and $0.737$ ($[0.716, 0.758]$ vs.\ $0.729$ Class); and on within-class \texttt{COMT} and retinitis pigmentosa rhodopsin (\texttt{RHO}, both \texttt{Expression}) it edges above the exact $0.500$ Class ceiling ($0.550$ $[0.497, 0.604]$ and $0.519$ $[0.493, 0.546]$, respectively, though CIs overlap $0.500$). Conversely, across all seven within-class human drug- and signaling-context contrasts (\texttt{TP53} nutlin-3 vs.\ etoposide, \texttt{CARD11} ibrutinib, \texttt{MAPK1} inhibitor, \texttt{SRC} dasatinib, \texttt{A$\beta$42}, \texttt{RHO}, \texttt{COMT}), mean selective AUROC averages $0.503$ ($1.20\times$ vs.\ $0.99\times$ EF@5\%), showing transparently that exogenous small-molecule drug selectivity cannot be resolved without modeling the drug ligand itself. Validating six of these MaveDB disease genes directly against freshly mapped real ClinVar GRCh38 variants ($1{,}245$ variants total: $1{,}176$ Pathogenic, $69$ Benign; Appendix Table~\ref{tab:app_clinvar_exp}) confirms real clinical transfer: on \texttt{ASPA} ($55$ P / $5$ B), toxicity-prompted P/B AUROC jumps from $0.022$ (Class) to $\mathbf{0.982}$ (Full, exceeding static \texttt{SaProt} $0.975$; mean Spearman on ClinVar variants $+0.014 \to +0.437$), and on \texttt{G6PD} ($73$ triaged pathogenic variants across $66$ residues) Full Card yields a statistically significant mechanistic triage gain over Class Card ($0.605$ vs.\ $0.536$, $\Delta = +0.069$, $p=0.020$; vs.\ $\text{IF1}-\text{ESM-2}$ $0.410$).
+
+\subsection{Counterfactual Assay Translation and Few-Shot Adaptation}
+\label{sec:res_workflows}
+
+Assay conditioning enables two practical laboratory workflows that static predictors cannot perform (Figure~\ref{fig:ext_iclr}c,d; Appendix Table~\ref{tab:app_trans_few}). In \textbf{Zero-Shot Assay-to-Assay Counterfactual Translation}, a researcher observes experimental measurements $y_a$ under protocol $c_a$ and seeks to predict variant effects under a new target protocol $c_b$ without running the second screen. Simply copying $y_a$ averages $0.4739$ across all $63$ families and collapses to $-0.237$ on opposing pairs. Adding our assay-conditioned shift reaches $\mathbf{0.5307}$, outperforming copying $y_a$ by $+0.0569$ ($47/63$ families, $95\%$ CI $[+0.0123, +0.1164]$; $+0.349$ on opposing pairs) while beating zero-shot prediction ($0.4540$), fused $y_a+\text{Card-Free}$ ($0.5107$), and coarse class translation ($0.5157$).
+
+In \textbf{Few-Shot Bayesian Residual Adaptation}, we initialize a ridge residual model from the zero-shot conditioned prior on $k \in \{0, 8, 16, 32, 64\}$ labeled variants of an unseen assay (Figure~\ref{fig:ext_iclr}d). Across the low-data regime ($k = 0$ to $32$), the full-card prior remains strictly above scratch ridge, card-free, and coarse-class priors ($0.454 \to 0.472$ on CV-63); interpolating the scratch-ridge learning curve places the zero-shot full-card accuracy at an equivalence of $37.4$ labeled variants on CV-63 ($27.9$ on ProteinGym-283). This figure is a learning-curve equivalence estimate rather than an experimentally measured screen saving, and as expected for a strongly regularized prior, unregularized scratch ridge overtakes the fixed-prior estimator at $k = 64$ ($0.491$ vs.\ $0.483$ on CV-63; $0.579$ vs.\ $0.556$ on ProteinGym-283), motivating adaptive prior-weight decay once dozens of measurements are available. Replacing the fixed $\lambda_{\mathrm{prior}} = 180$ with exact closed-form inner-LOOCV adaptive prior decay ($\hat{y} = \alpha s_0 + Z\hat{\delta}$ fit strictly on the $k$ labeled shots; Appendix Table~\ref{tab:app_trans_few} and Figure~\ref{fig:ext_iclr}d) eliminates this crossover: at $k \in \{32, 64, 128\}$, empirical-Bayes adaptive decay beats both fixed prior ($+0.008$, $+0.025$, $+0.037$) and LOO-tuned scratch ridge at \emph{every} sample size ($p<0.05$, reaching $0.509$ vs.\ $0.499$ at $k=64$ and $0.537$ vs.\ $0.533$ at $k=128$ on CV-63; $0.588$ vs.\ $0.584$ and $0.613$ vs.\ $0.611$ on ProteinGym-283), while the fixed strong prior remains strongest in the ultra-low-shot regime ($k \le 16$).
+
+\subsection{LogiCA Objective Ablation, Architecture Ablations, and Rigor Controls}
+\label{sec:res_ablations}
+
+To isolate the causal effect of adapting LogiCA's counterfactual-contrastive objective to phenotype encoding---independently of closed-form RKHS regularization---Table~\ref{tab:logica_obj} executes a controlled objective ladder across both a \emph{pure neural} Phenotype-LogiCA head (zero RKHS prior, AdamW on the identical frozen $52$-D spatial and three-level phenotype inputs) and our full grounded hybrid model, evaluated across $3$ seeds ($42, 43, 44$) via paired $10{,}000$-draw cluster-bootstrap significance tests. With zero closed-form weights (Part~A), training the pure neural head under Eq.~\eqref{eq:cf_loss} significantly outperforms coarse class cards across \emph{every} metric---CV-63 $\rho$ ($+0.0289$, $p=0.008$), swap gap ($+0.0239$, $p<0.001$), selectivity ($+0.0564$, $p<0.001$), Protocol-ID ($+10.7\%$, $p=0.024$), and Pareto enrichment ($+0.22\times$, $p<0.001$)---attains the highest pure-neural CV-63 rank correlation ($0.4502$ vs.\ $0.4495$ decoupled BT, $p=0.805$, and $0.4434$ MSE, $p=0.076$) and highest divergent-contrast Joint-35 Protocol-ID ($74.2\%$), while \textit{CF-Shift} leads CV-63 swap gap ($+0.0355$) and Joint-35 selectivity ($0.604$) / enrichment ($1.43\times$ vs.\ $1.31\times$ MSE and $1.33\times$ decoupled BT). Transparently, without the RKHS prior, retaining the strong default tie-preservation penalty ($\lambda_{\mathrm{pres}}=0.45$) attenuates neural contrast margins relative to \textit{Decoupled BT} on CV-63 swap gap ($+0.0293$ vs.\ $+0.0352$, $p<0.001$), selectivity ($0.575$ vs.\ $0.584$, $p=0.031$), and EF@5\% ($1.35\times$ vs.\ $1.56\times$, $p<0.001$). On the full grounded hybrid model (Part~B), however, coupled counterfactual supervision drives consistent, statistically significant gains across every control: dropping multi-assay pairs entirely (\textit{Single-Assays-Only}) degrades EF@5\% by $-0.23\times$ ($p=0.029$; $\Delta\rho=-0.0149$, $p=0.054$) and Joint-35 PID ($65.2\%$ vs.\ $80.2\%$); keeping all training pairs while ablating coupled contrast equations and switching to non-contrastive MSE or decoupled within-assay BT lowers CV-63 $\rho$ ($\Delta = +0.0041$, $p=0.009$ vs.\ MSE; $+0.0024$, $p=0.094$ vs.\ decoupled BT), significantly lowers swap specificity ($+0.0032$, $p=0.018$; $+0.0034$, $p=0.012$) and Pareto enrichment ($\mathbf{+0.33\times}$, $95\%$ CI $[+0.13, +0.55]$, $p<0.001$ vs.\ MSE; $\mathbf{+0.28\times}$, $[+0.09, +0.50]$, $p<0.001$ vs.\ decoupled BT), and reduces both CV-63 PID ($75.8\%$ vs.\ $72.1\%$ MSE and $66.9\%$ decoupled BT) and Joint-35 PID ($80.2\%$ vs.\ $68.7\%$ MSE and $62.4\%$ decoupled BT). Contrastive RKHS alone without the neural CF-BT head likewise drops CV-63 $\rho$ by $-0.0115$ ($p<0.001$) and swap gap by $-0.0014$ ($p=0.039$), confirming clear synergy between linear counterfactual differences and non-linear CF-BT ranking. Crucially, a full 1D sweep over $\lambda_{\mathrm{pres}} \in [0, 0.8]$ (Appendix Table~\ref{tab:app_extra_lp}, Figure~\ref{fig:app_extra}a) maps a smooth, monotonic trade-off across both architectures: setting $\lambda_{\mathrm{pres}}=0$ (\textit{CF-Shift BT}) maximizes CV-63 swap specificity ($+0.0329$ grounded; $+0.0355$ neural) and Pareto enrichment ($1.56\times$ grounded; $1.51\times$ neural; $1.43\times$ J-35 neural), whereas increasing $\lambda_{\mathrm{pres}}$ lifts pure-neural Joint-35 $\rho$ monotonically ($0.3656 \to 0.3986$) and peaks grounded Protocol-ID at $\lambda_{\mathrm{pres}}=0.40$ ($75.8\%$ CV-63, $80.2\%$ Joint-35).
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Controlled LogiCA contrastive-objective ablation across pure neural head and grounded hybrid models} ($<30\%$ ID; balanced 5-fold CV-63 and frozen Joint-35, both averaged over $3$ seeds: $42, 43, 44$). All conditioned rows share identical frozen $52$-D spatial features and three-level phenotype encoding. On the grounded model, coupled counterfactual supervision significantly beats non-contrastive MSE and decoupled BT on swap gap and EF@5\% while attaining peak Protocol-ID; $\Ls_{\mathrm{pres}}$ trades Pareto tail enrichment for Protocol-ID across both architectures (see also Appendix Table~\ref{tab:app_extra_lp}).}
+\label{tab:logica_obj}
+\tablesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Objective \& Supervision Regime} & \textbf{CV-63 $\rho$} & \textbf{$\Delta\rho_{\mathrm{swap}}$} & \textbf{Sel.} & \textbf{PID} & \textbf{EF@5\%} & \textbf{J-35 $\rho$} & \textbf{J-35 PID} \\
+\midrule
+\multicolumn{8}{l}{\textit{Part A: Pure Neural Phenotype-LogiCA Head (frozen 52-D features, zero RKHS prior)}} \\
+Card-Free BT (No Text) & 0.4295 & 0.0000 & 0.500 & 50.0\% & $1.08\times$ & 0.3652 & 50.0\% \\
+Class Card + Full CF-BT & 0.4213 & $+0.0053$ & 0.519 & 58.8\% & $1.12\times$ & 0.3407 & 50.0\% \\
+Full Card + Pointwise MSE & 0.4434 & $+0.0343$ & 0.579 & 68.3\% & $1.45\times$ & \textbf{0.3744} & 71.6\% \\
+Full Card + Decoupled BT & \underline{0.4495} & \underline{$+0.0352$} & \textbf{0.584} & \textbf{73.5\%} & $\mathbf{1.56\times}$ & 0.3493 & 68.7\% \\
+Full + Vanilla LogiCA CF-BT & 0.4487 & \underline{$+0.0352$} & \underline{0.580} & \underline{71.3\%} & $1.48\times$ & 0.3490 & 71.6\% \\
+Full + LogiCA CF-Shift BT & 0.4454 & $\mathbf{+0.0355}$ & 0.579 & 70.0\% & \underline{$1.51\times$} & 0.3629 & \underline{71.9\%} \\
+\rowcolor{gray!9}
+\textbf{Full + Phenotype-LogiCA CF} & \textbf{0.4502} & $+0.0293$ & 0.575 & 69.5\% & $1.35\times$ & \underline{0.3719} & \textbf{74.2\%} \\
+\midrule
+\multicolumn{8}{l}{\textit{Part B: Full Grounded Phenotype-LogiCA (3-level contrastive RKHS + CF-BT residual)}} \\
+Single-Assays-Only (0 Pairs) & 0.4399 & $+0.0269$ & 0.592 & 71.8\% & $1.24\times$ & 0.4364 & 65.2\% \\
+No-Contrast + MSE Resid. & 0.4508 & $+0.0271$ & 0.585 & 72.1\% & $1.13\times$ & 0.4391 & 68.7\% \\
+No-Contrast + Decoupled BT & 0.4524 & $+0.0269$ & 0.583 & 66.9\% & $1.18\times$ & \underline{0.4408} & 62.4\% \\
+Contrastive RKHS Only (No BT) & 0.4433 & $+0.0289$ & 0.585 & 71.1\% & $1.46\times$ & 0.4332 & 65.4\% \\
+CF-RKHS + Vanilla CF-BT & 0.4543 & \underline{$+0.0325$} & \textbf{0.595} & 73.4\% & $\mathbf{1.56\times}$ & 0.4392 & \underline{72.2\%} \\
+CF-RKHS + CF-Shift BT & \textbf{0.4555} & $\mathbf{+0.0329}$ & \textbf{0.595} & \underline{74.0\%} & $\mathbf{1.56\times}$ & 0.4403 & \underline{72.2\%} \\
+\rowcolor{gray!9}
+\textbf{Full Phenotype-LogiCA} & \underline{0.4548} & $+0.0303$ & \textbf{0.595} & \textbf{75.8\%} & $1.47\times$ & \textbf{0.4409} & \textbf{80.2\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:ablations} complements this objective study by isolating every representation and conditioning architecture component on the identical $52$-D feature store ($3$ seeds). Uniting all three foundation models lifts CV-63 by $+0.045$ to $+0.065$ over each individual backbone, and adding 3D spatial geometry contributes a further $+0.067$ on CV-63 and $+0.060$ on Joint-35. Apples-to-apples, conventional neural conditioners (FiLM, 4-head cross-attention, low-rank hypernetworks) and flat mean-pooled RKHS lose nearly all sibling swap specificity on divergent contrasts ($0.3619$--$0.3730$ Joint-35 vs.\ $0.4409$). Within our hierarchical design, individual components act as complementary stability-versus-selectivity trade-offs: single-assay augmentation prevents cluster overfitting on CV-63 ($+0.024$) while slightly lowering Joint-35 ($0.458 \to 0.441$); Empirical-Bayes shrinkage improves CV-63 $\rho$ ($0.4556 \to 0.4565$), selectivity ($0.592 \to 0.593$), and PID ($74.1\% \to 76.9\%$) while modestly softening swap gap ($+0.0303 \to +0.0289$); Stage~1.5 sub-phenotype routing lifts CV-63 $\rho$ ($0.4555 \to 0.4565$), selectivity ($0.590 \to 0.593$), within-class selectivity ($0.582 \to 0.585$), and EF@5\% ($1.48\times \to 1.50\times$); and polarity gating accounts for the large inverted-assay gain ($+0.061$ Joint-35, $+6.7\%$ CV-63 PID). Additional concept-anchor and routing audits (Appendix Table~\ref{tab:app_extra_anc}, Figure~\ref{fig:app_extra}c) further show that removing manual Stage-2 feature-block masks preserves $\rho$ ($0.4546$ vs.\ $0.4548$), swap gap ($+0.0311$), and EF@5\% ($1.48\times$) while trading $-5.4\%$ PID; strictly train-fold-only unsupervised SVD concept axes (zero hand-written semantic prompts) retain strong selectivity ($0.5614$ without polarity; $0.5727$ and $80.4\%$ J-35 PID with polarity); and live Qwen3 synonym paraphrases of all $19$ anchors preserve semantic concept routing ($0.579$--$0.582$ Sel., $81.1\%$--$84.7\%$ J-35 PID) without retuning, while exposing expected sensitivity of the fixed polarity threshold $\tau_z=6.5$ to polarity-anchor scaling.
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Apples-to-apples modality and conditioning architecture ablations on multi-assay generalization} ($<30\%$ ID, mean over $3$ seeds: $42, 43, 44$). All architecture rows share the identical $52$-D feature store.}
+\label{tab:ablations}
+\tablesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Ablation Variant} & \textbf{CV-63 $\rho$} & \textbf{$\Delta\rho_{\mathrm{swap}}$} & \textbf{Sel.} & \textbf{WC-Sel.} & \textbf{PID} & \textbf{EF@5\%} & \textbf{Joint-35} \\
+\midrule
+ESM-2 650M Only + Full Card & 0.3246 & $+0.0179$ & 0.536 & 0.521 & 67.2\% & $1.05\times$ & 0.3344 \\
+SaProt-650M Only + Full Card & 0.3440 & $+0.0176$ & 0.515 & 0.494 & 55.6\% & $1.18\times$ & 0.3510 \\
+ESM-IF1 Only + Full Card & 0.3374 & $+0.0168$ & 0.520 & 0.511 & 62.1\% & $1.10\times$ & 0.3406 \\
+Tri-Foundation 10-D (No Spatial) & 0.3893 & $+0.0217$ & 0.542 & 0.519 & 69.9\% & $1.17\times$ & 0.3809 \\
+\midrule
+52-D Card-Free & 0.4292 & 0.0000 & 0.500 & 0.500 & 50.0\% & $1.08\times$ & 0.3724 \\
+52-D Flat Qwen3 EOS + FiLM MLP & 0.4339 & $+0.0020$ & 0.549 & 0.549 & 71.6\% & $1.11\times$ & 0.3680 \\
+52-D Cross-Attention MLP (4-head) & 0.4325 & $+0.0012$ & 0.543 & 0.552 & 62.4\% & $1.08\times$ & 0.3714 \\
+52-D Low-Rank Bilinear / HyperNet & 0.4286 & $+0.0098$ & 0.574 & 0.567 & 69.7\% & $1.27\times$ & 0.3619 \\
+52-D Flat Mean-Pool Qwen3 RKHS & 0.4358 & $+0.0141$ & 0.584 & \textbf{0.585} & 69.0\% & $1.43\times$ & 0.3730 \\
+52-D Causal Header Only (Class) & 0.4335 & $+0.0056$ & 0.527 & 0.500 & 61.2\% & $1.11\times$ & 0.3783 \\
+52-D Linear RKHS Only (No MLP) & 0.4454 & $+0.0270$ & 0.581 & 0.574 & \underline{77.8\%} & $1.48\times$ & 0.4332 \\
+52-D Full w/o Single-Assay Aug. & 0.4328 & $+0.0120$ & 0.588 & 0.583 & \textbf{78.5\%} & $\mathbf{1.56\times}$ & \textbf{0.4584} \\
+52-D Full w/o EB Shrinkage & \underline{0.4556} & $\mathbf{+0.0303}$ & \underline{0.592} & \underline{0.584} & 74.1\% & \underline{$1.51\times$} & 0.4406 \\
+52-D Full w/o Stage 1.5 (Sub-Phen.) & 0.4555 & $+0.0283$ & 0.590 & 0.582 & 77.2\% & $1.48\times$ & 0.4403 \\
+52-D Full w/o Polarity Gate & 0.4380 & $+0.0110$ & 0.584 & 0.578 & 70.2\% & $1.46\times$ & 0.3795 \\
+\rowcolor{gray!9}
+\textbf{52-D Full Model (Ours)} & \textbf{0.4565} & \underline{$+0.0289$} & \textbf{0.593} & \textbf{0.585} & 76.9\% & $1.50\times$ & \underline{0.4409} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Rigor controls and single-assay non-regression.}
+We verify that our gains do not stem from hyperparameter tuning or test-library standardization (Appendix Table~\ref{tab:app_audits}). Selecting hyperparameters strictly on the frozen $7$-pair validation split ($0.4535$, $73.5\%$ PID, $0.6005$ Sel.) or via nested 5-fold CV ($0.4564$, $71.8\%$ PID, $0.5967$ Sel.) matches fixed defaults ($0.4538$). Likewise, replacing per-library z-scoring with pure single-variant inference standardized solely over unlabeled wild-type saturation substitutions ($19L$ theoretical mutants, zero access to the test variant list) reaches $\mathbf{0.4944}$ on PG-11 LOCO ($81.8\%$ PID, $0.5835$ Sel.), matching or exceeding per-library normalization ($0.4919$), while global training-only affine scaling still preserves $0.4735$ and $86.4\%$ PID. Finally, across all $283$ ProteinGym v1.3 libraries ($158$ clusters, $2.75$M variants; Appendix Table~\ref{tab:app_pg283} and Figure~\ref{fig:app_pg283}), separating zero-shot pLMs from matched-budget trained baselines confirms competitive single-assay non-regression without sacrificing multi-assay selectivity: our structured Full Card achieves $0.5321$ ($0.5501$ subs, $0.4732$ indels)---closely matching Class Card ($0.5308$) and Card-Free GBDT ($0.5346$) and substantially outperforming zero-shot SaProt-650M ($0.4045$, $246/283$ assay wins), Card-Free Ridge ($0.4868$), and Retrieval-$k$NN ($0.5007$). Notably, feeding our $52$-D spatial representation and $17$-D concept tail into a non-linear GBDT reaches $0.5574$ ($0.5491$ indels, $+0.0228$ over Card-Free GBDT), illustrating that tree ensembles excel at independent single-assay indel scoring whereas our structured three-level bottleneck is necessary for multi-assay selectivity and protocol identification (Table~\ref{tab:unified_cv}). Combining the two directly via a hybrid Card-Free GBDT shared branch plus our disentangled three-level text residual (Appendix Table~\ref{tab:app_extra_lp}, Part~B; $3$ seeds) captures both strengths: a $50/50$ shared blend boosts ProteinGym-283 from $0.5312 \to \mathbf{0.5455}$ (indels $+0.0386$, from $0.4747 \to 0.5133$; closing $58\%$ of the gap to Concat-Card GBDT $0.5557$) while raising CV-63 to $\mathbf{0.4603}$ ($76.9\%$ PID, $0.5965$ Sel.), and a pure GBDT shared branch with fold-calibrated residual scale achieves peak multi-assay specificity ($77.1\%$ PID, $0.5984$ Sel., $0.5959$ WC-Sel., $1.53\times$ EF@5\%). Mechanistic audits in Appendix Figure~\ref{fig:mech_ab} and Tables~\ref{tab:app_monomers}--\ref{tab:app_loco_main} further verify $12/12$ monomer abundance wins over SaProt, a zero-false-positive polarity plateau over $\tau_z \in [6.5, 7.8]$, and trypsin-versus-chymotrypsin cleavage physics.
+
+% =========================================================================
+\section{Discussion}
+\label{sec:discussion}
+% =========================================================================
+
+Our findings establish a clear design principle for adapting contrastive ranking objectives to multimodal protein modeling: LogiCA's counterfactual-contrastive supervision generalizes reliably to unseen protein families---when instantiated in grounded hybrid architectures (and complemented by end-to-end LoRA scripts for future GPU fine-tuning)---only when three-dimensional biophysical features and low-rank phenotype bottlenecks are co-designed. Neither component suffices alone. Static single-score models remain provably blind under context-contrast protocols, non-contrastive MSE and decoupled within-assay ranking leave substantial Pareto enrichment and swap specificity unrealized in grounded conditioning, and standard neural text conditioners such as FiLM, cross-attention, and bilinear hypernetworks collapse on unseen protein families because flat text embeddings dilute protocol distinctions across causal prefixes or overfit phrasing across finite training clusters. Aligning structured biophysical geometry with a hierarchically shrunk concept bottleneck under unified counterfactual supervision resolves both failure modes across causal and bidirectional language models, survives strict coverage-free domain-disjoint clustering and single-variant normalization controls, and transfers directly to raw author descriptions and surgical compositional text perturbations. Furthermore, our objective ablation exposes a practical knob in Eq.~\eqref{eq:cf_loss}: setting $\lambda_{\mathrm{pres}}=0$ maximizes Pareto enrichment for selective library design ($1.56\times$ grounded; $1.51\times$ CV-63 and $1.43\times$ Joint-35 on a pure neural head), whereas retaining tie preservation strengthens conservative protocol verification ($75.8\%$ CV-63 and $80.2\%$ Joint-35 PID grounded; $74.2\%$ Joint-35 PID neural), tracing a smooth monotonic Pareto frontier over $\lambda_{\mathrm{pres}} \in [0, 0.8]$.
+
+Placed in the context of prior protein foundation models \citep{lin2023evolutionary,su2024saprot,hsu2022learning} and earlier multimodal alignment approaches \citep{su2024protrek,shao2026contextualizing}, this framework shifts variant effect predictors from static fitness scorers toward prompt-steerable scientific instruments. In clinical genetics, contrasting functional and abundance prompts separates misfolding from intact-folding catalytic loss-of-function variants far better than static heuristics, while fine-grained assay descriptions prove decisive on mechanisms invisible to coarse labels such as \texttt{ASPA} misfolding toxicity. For functional genomics repositories such as MaveDB, zero-shot protocol identification and polarity auditing offer practical tools to verify metadata consistency and score orientation at scale. For protein engineering, counterfactual assay translation and assay-conditioned Bayesian priors accelerate entry into new screening regimes in the low-shot ($k \le 32$) regime.
+
+\paragraph{Limitations and next steps.}
+Our validity audits delineate three clear boundaries that motivate concrete next steps. First, our monomer-only 3D localization audit confirms that monomer geometry and evolutionary-trace patches suffice to localize endogenous catalytic pockets (\texttt{HXK4}, \texttt{PTEN}, \texttt{CYP2C9}), whereas exogenous partner interfaces (\texttt{Spike--ACE2}, synthetic \texttt{KRAS--DARPin}) and small-molecule drug-context switches (\texttt{TP53} nutlin/etoposide, \texttt{CARD11} ibrutinib, \texttt{SRC} dasatinib) cannot be resolved from monomer structure alone; extending the spatial representation to co-folded protein--protein and protein--ligand complexes is the direct path to close this exogenous specificity gap. Second, on independent single-assay ProteinGym benchmarks, non-linear GBDTs outperform our linear-plus-residual shared branch on indels; our hybrid GBDT-plus-LogiCA experiment (Appendix Table~\ref{tab:app_extra_lp}, Part~B) already closes $58\%$ of the ProteinGym-283 gap ($0.5312 \to 0.5455$, indels $+0.0386$) while hitting new CV-63 highs ($0.4603$ $\rho$, up to $77.1\%$ PID / $0.5984$ Sel.), pointing toward end-to-end LoRA/tree-hybrid backbones on GPU. Third, while exact inner-LOOCV adaptive prior decay (Appendix Table~\ref{tab:app_trans_few}) now eliminates the fixed-prior crossover at $k \ge 64$, ultra-low-shot LOOCV variance ($k \le 16$) remains noisier than a fixed strong prior, and fixed polarity-gate thresholds ($\tau_z=6.5$) require recalibration if polarity-anchor wording is changed; finally, prospective wet-lab validation of prompt-steered libraries remains important future work.
+
+\bibliography{references}
+\bibliographystyle{iclr2027_conference}
+
+% =========================================================================
+\newpage
+\appendix
+\makeatletter
+\setlength{\@fptop}{0pt}
+\makeatother
+\setlength{\floatsep}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\section{Extended Experimental Tables and Feature Specification}
+\label{app:tables}
+% =========================================================================
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Zero-shot clinical LoF-mechanism triage across seven strictly held-out ($<30\%$ ID) human disease genes.} True pathogenic LoF variants ($r_{\mathrm{Func}} \le 0.30$) are partitioned into misfolding / chaperone-rescuable LoF ($r_{\mathrm{Abund}} \le 0.30$) versus intact-folding active-site LoF ($r_{\mathrm{Abund}} \ge 0.60$). Unconditioned pLMs and Card-Free provably attain exact $0.500$ AUROC.}
+\label{tab:app_clinical_lof}
+\tablesize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Disease Gene} & \textbf{Misf.\ / Act.} & \textbf{Card-Free} & \textbf{IF1$-$ESM2} & \textbf{Class} & \textbf{Full Card} & \textbf{EF@20\%} & \textbf{MWU $p$} \\
+\midrule
+\texttt{CYP2C9} (Pharmacogen.) & 1{,}048 / 56 & 0.500 & 0.528 & \textbf{0.735} & \underline{0.720} & $\mathbf{2.41\times}$ & $1.4{\times}10^{-8}$ \\
+\texttt{KCNE1} (Arrhythmia) & 222 / 310 & 0.500 & 0.566 & \underline{0.699} & \textbf{0.714} & $1.54\times$ & $1.8{\times}10^{-17}$ \\
+\texttt{PTEN} (Tumor supp.) & 797 / 380 & 0.500 & 0.542 & \underline{0.676} & \textbf{0.676} & $2.29\times$ & $7.7{\times}10^{-23}$ \\
+\texttt{GCK} (MODY2 diab.) & 1{,}044 / 790 & 0.500 & 0.566 & \underline{0.667} & \textbf{0.675} & $1.59\times$ & $4.1{\times}10^{-38}$ \\
+\texttt{KCNJ2} (Channelopathy) & 999 / 582 & 0.500 & 0.600 & \textbf{0.651} & \underline{0.649} & $1.71\times$ & $2.3{\times}10^{-23}$ \\
+\texttt{VKOR1} (Warfarin) & 91 / 57 & 0.500 & 0.505 & \textbf{0.654} & \underline{0.640} & $1.73\times$ & $2.1{\times}10^{-3}$ \\
+\texttt{OCT1} (Transporter) & 2{,}223 / 142 & 0.500 & 0.512 & \underline{0.518} & \textbf{0.519} & $1.23\times$ & $2.2{\times}10^{-1}$ \\
+\midrule
+\rowcolor{gray!9}
+\textbf{7-Gene Macro Mean} & \textbf{6{,}424 / 2{,}317} & 0.500 & 0.546 & \textbf{0.657} & \underline{0.656} & $\mathbf{1.79\times}$ & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Experimental divergence scaling and 52-D cross-validated linear oracle ceiling across all 63 families.} Families are binned by mean experimental inter-assay Spearman correlation $r_s(y_a, y_b)$. ``Oracle'' reports $5$-fold within-assay cross-validated ridge upper bound on the identical $52$-D features.}
+\label{tab:app_div_oracle}
+\tablesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Divergence Regime ($r_s$)} & \textbf{Fam.} & \textbf{Card-Free} & \textbf{Class} & \textbf{Full Card} & \textbf{52-D Oracle} & \textbf{$\Delta_{\mathrm{Full}-\mathrm{CF}}$} & \textbf{PID / Sel.} \\
+\midrule
+Concordant ($r_s \ge 0.65$) & 27 & 0.567 & 0.573 & \textbf{0.580} & 0.693 & $+0.0128$ & 79.7\% / 0.631 \\
+Moderate ($0.35 \le r_s < 0.65$) & 16 & 0.404 & 0.414 & \textbf{0.457} & 0.556 & $+0.0530$ & 59.2\% / 0.537 \\
+Divergent ($0.0 \le r_s < 0.35$) & 15 & 0.344 & 0.343 & 0.336 & 0.499 & $-0.0072$ & 88.5\% / 0.580 \\
+Opposing ($r_s < 0.0$) & 5 & 0.019 & 0.012 & \textbf{0.146} & 0.482 & $\mathbf{+0.1269}$ & 60.0\% / 0.596 \\
+\midrule
+\rowcolor{gray!9}
+\textbf{All 63 Families (Macro)} & \textbf{63} & 0.429 & 0.434 & \textbf{0.456} & 0.595 & $\mathbf{+0.0273}$ & \textbf{75.0\% / 0.593} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Controlled card-granularity progression on the frozen MaveDB--ProteinGym split} ($35$ held-out contrast pairs across $15$ clusters at $<30\%$ ID; mean across $3$ seeds).}
+\label{tab:app_joint}
+\tablesize
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Model \& Conditioning} & \textbf{All-35 $\rho$} & \textbf{Prim.\ $\rho$} & \textbf{Expl.\ $\rho$} & \textbf{$\Delta\rho_{\mathrm{swap}}$} & \textbf{PID} & \textbf{Rev.} & \textbf{Top-10\%} \\
+\midrule
+Zero-Shot ESM-2 650M & 0.2775 & 0.3876 & 0.1284 & 0.0000 & 50.0\% & 0.00\% & 17.46\% \\
+Zero-Shot SaProt-650M-AF2 & 0.2992 & 0.4495 & 0.1301 & 0.0000 & 50.0\% & 0.00\% & 18.69\% \\
+52-D Card-Free & 0.3724 & 0.6326 & 0.1283 & 0.0000 & 50.0\% & 0.00\% & 19.39\% \\
+52-D Class Card & 0.3783 & 0.6352 & 0.1366 & $+0.0043$ & 56.7\% & 1.00\% & 19.14\% \\
+52-D Full Card (No Polarity) & 0.3795 & \textbf{0.6381} & 0.1372 & $+0.0073$ & \underline{67.1\%} & 2.91\% & 19.21\% \\
+52-D Unaudited Metadata Card & \underline{0.4038} & 0.6375 & \underline{0.1895} & \underline{$+0.0263$} & 64.3\% & \underline{8.81\%} & \underline{20.38\%} \\
+\rowcolor{gray!9}
+\textbf{52-D Grounded Full Card} & \textbf{0.4409} & \underline{0.6379} & \textbf{0.2689} & $\mathbf{+0.1007}$ & \textbf{72.9\%} & \textbf{14.42\%} & \textbf{21.33\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Monomer abundance routing across all 12 monomer contrast pairs in ProteinGym v1.3} ($77{,}192$ shared variants, homology-disjoint Joint$\to$ProteinGym LOCO averaged across $3$ seeds). Full Card wins $12/12$ over SaProt-650M, $11/12$ over ESM-2 650M, and $10/12$ over Card-Free.}
+\label{tab:app_monomers}
+\tablesize
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{llccccccc}
+\toprule
+ & & \multicolumn{4}{c}{\textbf{Abundance / Trafficking Arm $\rho$}} & \multicolumn{3}{c}{\textbf{Full Card Pair}} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-9}
+\textbf{Protein} & \textbf{Assay Contrast} & \textbf{ESM-2} & \textbf{SaProt} & \textbf{Card-Free} & \textbf{Full Card} & \textbf{Mean $\rho$} & \textbf{$\Delta\rho_{\mathrm{swap}}$} & \textbf{Sel.} \\
+\midrule
+\texttt{CP2C9} & VAMP-seq vs.\ Activity & 0.6161 & 0.6071 & 0.6284 & \textbf{0.6566} & 0.6707 & $+0.0045$ & 0.578 \\
+\texttt{S22A1} & VAMP-seq vs.\ Transport & 0.6248 & 0.6237 & \textbf{0.6639} & \underline{0.6539} & 0.6375 & $+0.0022$ & 0.525 \\
+\texttt{Q53Z42} & Surface vs.\ TAPBPR & 0.5605 & 0.5042 & 0.6194 & \textbf{0.6313} & 0.5080 & $-0.0084$ & 0.394 \\
+\texttt{VKOR1} & VAMP-seq vs.\ Reductase & 0.5162 & 0.5317 & 0.5921 & \textbf{0.6031} & 0.5213 & $+0.0173$ & 0.608 \\
+\texttt{PTEN} & VAMP-seq vs.\ Activity & 0.4669 & 0.4951 & 0.5365 & \textbf{0.5540} & 0.5497 & $+0.0224$ & 0.604 \\
+\texttt{KCNJ2}$^+$ & Surface vs.\ Cond.\ (Indel) & 0.4294 & 0.4289 & 0.4483 & \textbf{0.4820} & 0.4235 & $+0.0382$ & 0.673 \\
+\texttt{HXK4} & VAMP-seq vs.\ Catalysis & 0.3662 & 0.4154 & 0.4288 & \textbf{0.4536} & 0.4979 & $+0.0345$ & 0.633 \\
+\texttt{OXDA} & Display vs.\ Catalysis & 0.3192 & 0.4023 & 0.4204 & \textbf{0.4398} & 0.4513 & $+0.0212$ & 0.646 \\
+\texttt{S22A1}$^+$ & VAMP-seq vs.\ Indel Transp. & 0.2653 & 0.2488 & \textbf{0.3664} & \underline{0.3596} & 0.3774 & $+0.0088$ & 0.500 \\
+\texttt{RASK} & PCA Abund.\ vs.\ DARPin & 0.2860 & 0.3450 & 0.3118 & \textbf{0.3557} & 0.5082 & $+0.0045$ & 0.530 \\
+\texttt{KCNJ2} & Surface vs.\ Conduction & \textbf{0.3522} & 0.3448 & 0.3333 & \underline{0.3519} & 0.3622 & $+0.0251$ & 0.600 \\
+\texttt{KCNE1} & Trafficking vs.\ Gating & 0.1011 & 0.1131 & 0.0672 & \textbf{0.1237} & 0.3100 & $+0.0385$ & 0.601 \\
+\midrule
+\rowcolor{gray!9}
+\textbf{Mean} & \textbf{12 Monomer Pairs} & 0.4086 & 0.4217 & \underline{0.4514} & \textbf{0.4721} & \textbf{0.4848} & $\mathbf{+0.0174}$ & \textbf{0.574} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Monomer-only (zero holo contacts) versus full-holo 3D functional-site localization across all ten eligible cached held-out ($<30\%$ ID) experimental complexes.} Metrics are computed strictly at the \textbf{residue level} ($1$ residue $= 1$ unit; $2{,}000$-draw residue-bootstrap $95\%$ CIs, residue Mann--Whitney $U$ $p$ [two-sided on the canonical $5$; one-sided greater on the $5$ expanded cached complexes$^\dagger$], and residue Top-$10\%$ enrichment / odds ratio). All $4/4$ endogenous catalytic pockets localize strongly from monomer AlphaFold geometry (all exceeding their experimental DMS shift oracle, mean $0.700$ vs.\ $0.634$), as does conserved MHC-I chaperone \texttt{HLA-A2--TAPBPR}; exogenous interfaces$^*$ require complex context, and non-abundance Activity-vs.-Fitness controls lack an expression reference arm (matching oracle sign).}
+\label{tab:app_3d_loc}
+\tablesize
+\setlength{\tabcolsep}{2.0pt}
+\begin{tabular}{llccccc}
+\toprule
+\textbf{Target (PDB)} & \textbf{Sites} & \textbf{Mono.\ AUC [95\% CI]} & \textbf{Mono.\ $p$} & \textbf{Mono.\ EF (OR)} & \textbf{Holo AUC} & \textbf{Exp.\ Orac.} \\
+\midrule
+\multicolumn{7}{l}{\textit{Endogenous catalytic / active-site pockets (Expression vs.\ Activity; all 4/4 exceed oracle)}} \\
+\texttt{OXDA} (\texttt{1C0P})$^\dagger$ & 68/364 & \textbf{0.790} $[0.735, 0.841]$ & $4.5{\times}10^{-14}$ & 2.68$\times$ (5.56) & 0.860 & 0.736 \\
+\texttt{HXK4} (\texttt{1V4S}) & 55/463 & \textbf{0.719} $[0.641, 0.792]$ & $1.3{\times}10^{-7}$ & \textbf{3.29$\times$} (6.60) & 0.851 & 0.617 \\
+\texttt{PTEN} (\texttt{1D5R}) & 39/379 & \textbf{0.654} $[0.571, 0.735]$ & $1.6{\times}10^{-3}$ & 1.53$\times$ (1.75) & 0.686 & 0.637 \\
+\texttt{CP2C9} (\texttt{1OG5}) & 58/464 & \textbf{0.638} $[0.568, 0.708]$ & $6.9{\times}10^{-4}$ & 1.74$\times$ (2.14) & 0.828 & 0.546 \\
+\rowcolor{gray!9}
+\textbf{4-Pocket Mean} & 220/1{,}670 & \textbf{0.700} & -- & \textbf{2.31$\times$} & 0.806 & 0.634 \\
+\midrule
+\multicolumn{7}{l}{\textit{Partner-binding interfaces (Expression vs.\ Binding; endogenous chaperone vs.\ exogenous$^*$)}} \\
+\texttt{HLA-A2} (\texttt{5WER})$^\dagger$ & 46/180 & \textbf{0.657} $[0.562, 0.740]$ & $7.7{\times}10^{-4}$ & 2.17$\times$ (4.38) & 0.817 & 0.553 \\
+\texttt{SPIKE} (\texttt{6M0J})$^*$ & 25/201 & 0.600 $[0.466, 0.727]$ & $1.1{\times}10^{-1}$ & 2.81$\times$ (4.88) & 0.969 & 0.917 \\
+\texttt{RASK} (\texttt{5O2T})$^*$ & 24/183 & 0.451 $[0.314, 0.584]$ & $4.4{\times}10^{-1}$ & 1.69$\times$ (2.07) & 0.819 & 0.859 \\
+\midrule
+\multicolumn{7}{l}{\textit{Non-abundance Activity vs.\ OrganismalFitness controls$^\dagger$ (no Expression baseline arm)}} \\
+\texttt{CCDB} (\texttt{1X75})$^\dagger$ & 30/100 & 0.518 $[0.391, 0.642]$ & $3.9{\times}10^{-1}$ & 1.00$\times$ (1.00) & 0.160 & 0.605 \\
+\texttt{SRC} (\texttt{2SRC})$^\dagger$ & 32/246 & 0.400 $[0.302, 0.507]$ & $9.7{\times}10^{-1}$ & 0.00$\times$ (0.00) & 0.120 & 0.410 \\
+\texttt{RL40A} (\texttt{3CMM})$^\dagger$ & 29/75 & 0.352 $[0.228, 0.482]$ & $9.9{\times}10^{-1}$ & 0.32$\times$ (0.20) & 0.439 & 0.358 \\
+\midrule
+\rowcolor{gray!9}
+\textbf{Canon.\ 5 Mean} & 201/1{,}690 & \textbf{0.612} (Test: 0.615) & -- & \textbf{2.22$\times$} & 0.830 & 0.715 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Multi-Assay ProteinGym v1.3 LOCO summary} ($11$ canonical cross-property clusters / $14$ pairs, $79{,}621$ variants, plus expanded $21$-cluster / $34$-pair LOCO; mean across $3$ seeds).}
+\label{tab:app_loco_main}
+\tablesize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Model \& Training Regime} & \textbf{All-11 $\rho$} & \textbf{10-Mon.\ $\rho$} & \textbf{Exp-21 $\rho$} & \textbf{$\Delta\rho_{\mathrm{swap}}$ (11)} & \textbf{Sel.\ (11)} \\
+\midrule
+Zero-Shot ESM-IF1 (3D) & 0.3817 & 0.3911 & 0.3877 & 0.0000 & 0.5000 \\
+Zero-Shot SaProt-650M-AF2 & 0.4380 & 0.4529 & 0.4465 & 0.0000 & 0.5000 \\
+Zero-Shot ESM-2 650M & 0.4542 & 0.4467 & 0.4439 & 0.0000 & 0.5000 \\
+Zero-Shot Tri-Mix & 0.4787 & 0.4825 & 0.4848 & 0.0000 & 0.5000 \\
+\midrule
+Grounded PG-Only + Full Card & 0.4945 & \textbf{0.4995} & -- & \underline{$+0.0156$} & \textbf{0.5947} \\
+Grounded Joint$\to$PG Card-Free & 0.4802 & 0.4780 & 0.4995 & 0.0000 & 0.5000 \\
+Grounded Joint$\to$PG Full (No Pol.) & \textbf{0.4971} & \underline{0.4938} & \textbf{0.5116} & $\mathbf{+0.0163}$ & \underline{0.5710} \\
+\rowcolor{gray!9}
+\textbf{Grounded Joint$\to$PG + Full Card} & \underline{0.4950} & 0.4918 & \underline{0.5100} & $+0.0153$ & 0.5611 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Paired $20{,}000$-draw cluster-bootstrap validation across all homology-disjoint benchmarks.}}
+\label{tab:app_bootstrap}
+\tablesize
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{llccc}
+\toprule
+\textbf{Benchmark ($<30\%$ ID)} & \textbf{Paired Comparison} & \textbf{Mean $\Delta$} & \textbf{95\% Bootstrap CI} & \textbf{Wins} \\
+\midrule
+Unified CV ($63$ fam.) & Full Card vs.\ ESM-2 650M & $+0.1545$ & $[+0.1074,\; +0.2043]$ & $56/63$ ($89\%$) \\
+Unified CV ($63$ fam.) & Full Card vs.\ SaProt-650M & $+0.1310$ & $[+0.0928,\; +0.1732]$ & $55/63$ ($87\%$) \\
+Unified CV ($63$ fam.) & Full Card vs.\ Card-Free & $+0.0273$ & $[+0.0044,\; +0.0592]$ & $44/63$ ($70\%$) \\
+Unified CV ($63$ fam.) & Full Card vs.\ Class Card & $+0.0229$ & $[+0.0008,\; +0.0542]$ & $33/63$ ($52\%$) \\
+Selective AUROC ($61$) & Full Card vs.\ Class Card & $+0.0652$ & $[+0.0360,\; +0.0971]$ & $34/61$ ($56\%$) \\
+Protocol-ID ($63$ fam.) & Full Card vs.\ Card-Free & $+25.0\%$ & $[+15.6\%,\; +33.8\%]$ & $46/63$ ($73\%$) \\
+Protocol-ID ($63$ fam.) & Full Card vs.\ Class Card & $+13.8\%$ & $[+5.4\%,\; +21.9\%]$ & $29/63$ ($46\%$) \\
+Protocol-ID ($63$ No-Pol) & Full (No Pol) vs.\ Class & $+9.0\%$ & $[-0.02\%,\; +17.8\%]$ & $27/63$ ($43\%$) \\
+Protocol-ID (WC $47$) & Full Card vs.\ Class Card & $+19.4\%$ & $[+8.1\%,\; +30.4\%]$ & $30/47$ ($64\%$) \\
+Assay Trans.\ ($63$ fam.) & Full Trans.\ vs.\ Copy $y_a$ & $+0.0569$ & $[+0.0123,\; +0.1164]$ & $47/63$ ($75\%$) \\
+Assay Trans.\ ($63$ fam.) & Full Trans.\ vs.\ ZS Full & $+0.0768$ & $[+0.0472,\; +0.1053]$ & $47/63$ ($75\%$) \\
+\midrule
+PG-283 ($158$ cl.) & Full Card vs.\ ESM-2 650M & $+0.1384$ & $[+0.1157,\; +0.1617]$ & $135/158$ ($85\%$) \\
+PG-283 ($158$ cl.) & Full Card vs.\ SaProt-650M & $+0.1123$ & $[+0.0952,\; +0.1297]$ & $135/158$ ($85\%$) \\
+PG-283 ($158$ cl.) & Full Card vs.\ Card-Free & $+0.0106$ & $[+0.0072,\; +0.0142]$ & $117/158$ ($74\%$) \\
+\midrule
+Joint$\to$PG ($11$ cl.) & Full Card vs.\ Card-Free & $+0.0149$ & $[+0.0094,\; +0.0202]$ & $10/11$ ($91\%$) \\
+PG Monomers ($10$ cl.) & Full Card vs.\ ESM-2 650M & $+0.0451$ & $[+0.0263,\; +0.0645]$ & $9/10$ ($90\%$) \\
+PG Monomers ($10$ cl.) & Full Card vs.\ SaProt-650M & $+0.0389$ & $[+0.0121,\; +0.0625]$ & $9/10$ ($90\%$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Summary of the 52-dimensional universal biophysical and spatial variant representation ($z \in \R^{52}$)}. Every coordinate is computed strictly from unlabeled WT sequence, 3D monomer/holo geometry, and candidate edits.}
+\label{tab:app_features}
+\tablesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcp{3.32in}}
+\toprule
+\textbf{Feature Block} & \textbf{Dim.} & \textbf{Biophysical Quantities Encoded} \\
+\midrule
+Tri-Foundation Scores & 10 & $z_{\mathrm{evol}}, z_{\mathrm{saprot}}, z_{\mathrm{if\text{-}tf}}, z_{\mathrm{if\text{-}bb}}$, pairwise diffs, 3 site entropies \\
+Packing \& Active Sites & 10 & $10\text{\AA}$/$8\text{\AA}$ burial, exposure, $\mathrm{pLDDT}$, concavity, $8\text{\AA}$ ET patch, cross-terms \\
+Interfaces, TM \& Holo & 8 & PPI patch, DNA/RNA groove, TM helix/pore, RCSB prot/DNA/lig contacts \\
+Edit \& Indel Geometry & 7 & Sub/del/ins flags, $\log(1+n)$, buried-indel penalty, loop tol., terminal flag \\
+Physicochem.\ \& Protease & 13 & Hydropathy, volume, polar/TM/steric clash, charge, P/G/C, K/R \& F/Y/W \\
+Agg., IDR \& Epitope & 4 & Exposed $\beta$-aggregation, IDR aromatic/acidic, var.\ epitope, buried aromatic \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Mechanistic Validation, Polarity Stability, and Full ProteinGym-283 Non-Regression}
+\label{app:mechanisms}
+
+Figure~\ref{fig:mech_ab} summarizes four complementary mechanistic audits under strict $<30\%$ sequence-identity evaluation: (a) universal monomer abundance and trafficking routing across all $12$ ProteinGym contrast pairs ($12/12$ wins over SaProt-650M, $11/12$ over ESM-2 650M, $10/12$ over Card-Free); (b) physical decoupling of backbone folding (ESM-IF1) from evolutionary conservation (ESM-2) isolating stably folded catalytic-pocket mutations on human glucokinase (\texttt{HXK4}); (c) fold-internal Z-norm polarity-threshold stability across $\tau_z \in [6.5, 7.8]$ yielding exact $0/283$ ProteinGym false positives, $0$ MaveDB positive-orientation false positives, and $5/5$ inverted-assay recall; and (d) cluster-macro experimental trypsin-versus-chymotrypsin rank shifts validating cleavage-motif physics ($\mathrm{K/R}$ vs.\ $\mathrm{F/Y/W}$). Table~\ref{tab:app_pg283} and Figure~\ref{fig:app_pg283} further separate zero-shot pLMs from matched-budget trained predictors across all $283$ ProteinGym v1.3 DMS benchmarks ($217$ substitutions, $66$ indels, $158$ clusters, $2.75$M variants), confirming competitive single-assay non-regression for our structured conditioner ($0.5321$ all / $0.4732$ indels; $246/283$ wins over zero-shot SaProt-650M) alongside matched-budget GBDT models that benefit further from our $52$-D spatial and $17$-D concept features ($0.5346 \to 0.5574$).
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig5_mechanisms_and_polarity_robustness.pdf}
+    \caption{\textbf{Monomer abundance routing, biophysical decoupling, polarity stability, and protease mechanics.}
+    \textbf{(a)} Held-out abundance/trafficking $\rho$ across all $12$ ProteinGym monomer pairs ($77{,}192$ variants): Full Card wins $12/12$ over SaProt-650M ($+0.050$), $11/12$ over ESM-2 ($+0.064$), and $10/12$ over Card-Free ($+0.021$).
+    \textbf{(b)} ESM-IF1 vs.\ ESM-2 decoupling across $8{,}255$ \texttt{HXK4} variants colored by experimental abundance-minus-activity rank shift.
+    \textbf{(c)} Fold-internal Z-norm polarity sweep showing a wide flat plateau across $\tau_z \in [6.5, 7.8]$ ($0/283$ PG FP, $0$ MaveDB positive FP, $5/5$ inverted recall).
+    \textbf{(d)} Cluster-macro experimental shift $r_{\mathrm{Tryp}} - r_{\mathrm{Chym}}$ by trypsin ($\mathrm{K/R}$) vs.\ chymotrypsin ($\mathrm{F/Y/W}$) cleavage motifs.}
+    \label{fig:mech_ab}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Full 283-assay ProteinGym v1.3 single-assay evaluation under strict 5-fold $<30\%$ sequence-identity CV} ($217$ substitutions, $66$ indels, $158$ clusters, $2.75$M variants). Pretrained zero-shot pLMs are separated cleanly from matched-budget trained baselines sharing the identical $52$-D features (seed $42$) and our structured grounded models ($3$-seed mean).}
+\label{tab:app_pg283}
+\tablesize
+\setlength{\tabcolsep}{3.1pt}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Model \& Regime} & \textbf{All-283} & \textbf{Subs (217)} & \textbf{Indels (66)} & \textbf{Stab.} & \textbf{Expr.} & \textbf{Act.} & \textbf{Top-10\%} \\
+\midrule
+\multicolumn{8}{l}{\textit{Pretrained zero-shot foundation models (unconditioned)}} \\
+Zero-Shot ESM-2 650M & 0.3843 & 0.4348 & 0.2182 & 0.372 & 0.402 & 0.438 & 21.00\% \\
+Zero-Shot ESM-IF1 (3D) & 0.3875 & 0.4308 & 0.2450 & 0.441 & 0.428 & 0.362 & 21.84\% \\
+Zero-Shot SaProt-650M-AF2 & 0.4045 & 0.4673 & 0.1980 & 0.403 & 0.458 & 0.463 & 22.07\% \\
+Zero-Shot Tri-Mix & 0.4355 & 0.5004 & 0.2220 & 0.429 & 0.482 & 0.483 & 23.36\% \\
+\midrule
+\multicolumn{8}{l}{\textit{Matched-budget trained \& retrieval baselines (identical 52-D features, 5-fold CV)}} \\
+Supervised Card-Free Ridge & 0.4868 & 0.5410 & 0.3086 & -- & -- & -- & 24.75\% \\
+Retrieval-$k$NN Transfer ($k=15$) & 0.5007 & 0.5402 & 0.3710 & -- & -- & -- & 26.26\% \\
+Supervised Card-Free GBDT & 0.5346 & 0.5427 & \underline{0.5078} & -- & -- & -- & \underline{28.51\%} \\
+Supervised Concat-Card GBDT & \textbf{0.5574} & \textbf{0.5599} & \textbf{0.5491} & -- & -- & -- & \textbf{29.36\%} \\
+\midrule
+\multicolumn{8}{l}{\textit{Spatially grounded three-level conditioning (identical 52-D features, 3 seeds)}} \\
+Grounded Card-Free (52-D) & 0.5219 & 0.5412 & 0.4587 & 0.596 & 0.493 & 0.489 & 27.39\% \\
+Grounded Class Card (52-D) & 0.5308 & \underline{0.5503} & 0.4668 & \underline{0.608} & \underline{0.507} & \textbf{0.499} & 28.09\% \\
+\rowcolor{gray!9}
+\textbf{Grounded Full Card (52-D)} & \underline{0.5321} & 0.5501 & 0.4732 & \textbf{0.611} & \textbf{0.512} & \underline{0.497} & 28.26\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig6_proteingym_283_leaderboard.pdf}
+    \caption{\textbf{Single-assay non-regression and matched trained baselines across all 283 ProteinGym v1.3 DMS benchmarks ($<30\%$ ID CV).}
+    \textbf{(a)} Separating pretrained zero-shot pLMs from matched-budget trained baselines: our structured Full Card ($0.5321$) maintains competitive single-assay accuracy while feeding our $52$-D spatial and $17$-D concept features to GBDT reaches $0.5574$ ($+0.0228$ over Card-Free GBDT).
+    \textbf{(b)} Substitutions ($217$) vs.\ indels ($66$).
+    \textbf{(c)} Performance across all five phenotype classes.
+    \textbf{(d)} Per-assay scatter ($246/283$ wins over zero-shot SaProt-650M, $86.9\%$).}
+    \label{fig:app_pg283}
+\end{figure}
+
+\clearpage
+\section{Extended Breakdowns: Cross-Encoder, Real ClinVar, Counterfactual Translation, and Few-Shot Adaptation}
+\label{app:extensions}
+
+Tables~\ref{tab:app_cross_enc}--\ref{tab:app_trans_few} present the complete numerical breakdowns accompanying main-text Figure~\ref{fig:ext_iclr} across four zero-leakage ($<30\%$ ID) evaluations: cross-text-encoder generalization across causal and bidirectional backbones, external clinical validation on real ClinVar missense variants, zero-shot assay-to-assay counterfactual translation across $63$ families, and few-shot Bayesian residual adaptation benchmarking low-data adaptation curves against scratch regression.
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Cross-text-encoder generalization across causal and bidirectional encoders} ($<30\%$ ID, identical $52$-D features, mean over $3$ seeds: $42, 43, 44$). Values in parentheses next to each backbone indicate mean sibling cosine distance $1{-}\cos$ under flat full-card pooling.}
+\label{tab:app_cross_enc}
+\tablesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Text Encoder} & \textbf{Conditioning} & \textbf{Joint-35} & \textbf{CV-63} & \textbf{$\Delta\rho_{\mathrm{swap}}$} & \textbf{PID} & \textbf{Sel.} & \textbf{EF@5\%} \\
+\midrule
+\multirow{3}{*}{\shortstack[l]{\texttt{Qwen3-0.6B}\\(Causal, $.12$)}} & Flat FiLM & 0.3722 & 0.4310 & $+0.0012$ & 68.4\% & 0.546 & $1.19\times$ \\
+ & Flat RKHS & 0.3731 & 0.4340 & $+0.0129$ & 70.8\% & 0.585 & $1.41\times$ \\
+ & \textbf{3-Level (Ours)} & \textbf{0.4409} & \textbf{0.4540} & $\mathbf{+0.0294}$ & \textbf{72.2\%} & \textbf{0.587} & $\mathbf{1.50\times}$ \\
+\midrule
+\multirow{3}{*}{\shortstack[l]{\texttt{BGE-base}\\(Bi-Ret, $.16$)}} & Flat FiLM & 0.3698 & 0.4261 & $+0.0014$ & 65.6\% & 0.514 & $1.12\times$ \\
+ & Flat RKHS & 0.3760 & 0.4359 & $+0.0109$ & 66.6\% & 0.580 & $1.36\times$ \\
+ & \textbf{3-Level (Ours)} & \textbf{0.4136} & \textbf{0.4403} & $\mathbf{+0.0175}$ & \textbf{75.1\%} & \textbf{0.582} & $\mathbf{1.51\times}$ \\
+\midrule
+\multirow{3}{*}{\shortstack[l]{\texttt{PubMedBERT}\\(Bi-Bio, $.007$)}} & Flat FiLM & 0.3687 & 0.4285 & $+0.0001$ & 56.9\% & 0.511 & $1.07\times$ \\
+ & Flat RKHS & 0.3588 & 0.4200 & $\mathbf{+0.0091}$ & 63.2\% & 0.568 & $\mathbf{1.33\times}$ \\
+ & \textbf{3-Level (Ours)} & \textbf{0.3762} & \textbf{0.4336} & $+0.0075$ & \textbf{71.7\%} & \textbf{0.580} & $1.21\times$ \\
+\midrule
+\multirow{3}{*}{\shortstack[l]{\texttt{RoBERTa-base}\\(Bi-MLM, $.005$)}} & Flat FiLM & 0.3685 & 0.4289 & $+0.0002$ & 56.0\% & 0.508 & $1.07\times$ \\
+ & Flat RKHS & 0.3627 & 0.4247 & $+0.0042$ & 63.2\% & 0.565 & $\mathbf{1.29\times}$ \\
+ & \textbf{3-Level (Ours)} & \textbf{0.3769} & \textbf{0.4336} & $\mathbf{+0.0083}$ & \textbf{75.7\%} & \textbf{0.587} & $1.21\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{External validation on real ClinVar missense variants across strictly held-out ($<30\%$ ID) human disease genes} ($3{,}041$ Pathogenic vs.\ Benign variants across $9$ genes; $461$ real ClinVar Pathogenic variants across $293$ unique residues for mechanism triage, with $5{,}000$-draw residue-clustered bootstrap $95\%$ CIs for Full and variant-bootstrap CIs for Class: pooled $\Delta_{\mathrm{Full}-\mathrm{Cls}} = +0.003$ $[-0.010, +0.016]$, $p=0.70$; $^*$pooled $\Delta_{\mathrm{Full}-\mathrm{IF1}} = +0.166$ $[+0.121, +0.214]$).}
+\label{tab:app_clinvar}
+\tablesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{lcccccc}
+\toprule
+\multicolumn{7}{c}{\textbf{Part A: Real ClinVar Pathogenic vs.\ Benign AUROC (9 Held-Out Human Disease Genes)}} \\
+\midrule
+\textbf{Gene (Path / Ben)} & \textbf{ESM-2} & \textbf{SaProt} & \textbf{ESM-IF1} & \textbf{Card-Free} & \textbf{Abund.} & \textbf{Func.\ Card} \\
+\midrule
+\texttt{GCK} (360 / 6) & 0.923 & 0.975 & 0.874 & \underline{0.985} & 0.969 & \textbf{0.986} \\
+\texttt{PTEN} (274 / 10) & \textbf{0.950} & \underline{0.948} & 0.858 & 0.943 & 0.932 & 0.943 \\
+\texttt{KCNJ2} (58 / 13) & \underline{0.950} & \textbf{0.966} & 0.687 & 0.918 & 0.883 & 0.946 \\
+\texttt{KCNE1} (8 / 9) & \underline{0.889} & \textbf{0.917} & 0.514 & 0.833 & 0.875 & 0.806 \\
+\texttt{TP53} (366 / 188) & 0.893 & 0.936 & 0.825 & \underline{0.945} & 0.943 & \textbf{0.945} \\
+\texttt{BRCA1} (309 / 300) & 0.557 & 0.539 & \underline{0.573} & \textbf{0.587} & 0.561 & 0.562 \\
+\texttt{MSH2} (193 / 774) & 0.881 & \textbf{0.894} & 0.568 & 0.872 & 0.850 & \underline{0.882} \\
+\texttt{CBS} (86 / 10) & 0.841 & \textbf{0.926} & 0.764 & 0.880 & 0.870 & \underline{0.888} \\
+\texttt{MTHFR} (55 / 22) & \textbf{0.925} & \underline{0.892} & 0.725 & 0.869 & 0.852 & 0.889 \\
+\rowcolor{gray!9}
+\textbf{9-Gene Macro} & 0.867 & \textbf{0.888} & 0.710 & 0.870 & 0.859 & \underline{0.872} (8/9) \\
+\midrule
+\multicolumn{7}{c}{\textbf{Part B: Real ClinVar Pathogenic Mechanistic Triage (Misfolding vs.\ Active-Site LoF, 95\% Boot CIs)}} \\
+\midrule
+\textbf{Gene (M / A)} & \textbf{IF1$-$E2} & \textbf{Class [95\% CI]} & \textbf{Full [95\% CI]} & \textbf{$\Delta_{\mathrm{F}-\mathrm{C}}$} & \textbf{EF20} & \textbf{$p$ / vs.\ IF1} \\
+\midrule
+\texttt{PTEN} (123/48) & 0.663 & .792 $[.71,.87]$ & \textbf{.807} $[.71,.89]$ & $+.015$ & $\mathbf{2.62\times}$ & $2.3{\times}10^{-10}$ \\
+\texttt{GCK} (145/112) & 0.552 & \textbf{.766} $[.71,.82]$ & .763 $[.69,.83]$ & $-.004$ & $1.80\times$ & $2.6{\times}10^{-13}$ \\
+\texttt{KCNJ2} (14/19) & 0.545 & \textbf{.575} $[.36,.79]$ & .571 $[.34,.81]$ & $-.004$ & $0.99\times$ & $2.5{\times}10^{-1}$ \\
+\rowcolor{gray!9}
+\textbf{Pooled (461)} & 0.602 & .765 & \textbf{.768} & $+.003$ ($p{=}.70$) & $\mathbf{1.80\times}$ & \textbf{$+.166$}$^*$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Zero-shot assay-to-assay counterfactual translation and few-shot Bayesian residual adaptation} ($<30\%$ ID, $63$ multi-assay families and $283$ ProteinGym assays). ``0-Shot Eq.'' reports interpolated scratch-ridge shots matching $k=0$ Full Card. Part~C reports matched greedy-balanced folds with exact closed-form inner-LOOCV adaptive prior decay ($\hat{y}=\alpha s_0 + Z\hat{\delta}$ fit strictly on the $k$ shots): \textit{Full Adaptive (EB)} significantly beats LOO-tuned scratch ridge at every $k \in \{8, 16, 32, 64, 128\}$ on CV-63 (all $95\%$ cluster-bootstrap CIs strictly $>0$).}
+\label{tab:app_trans_few}
+\tablesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{lcccccc}
+\toprule
+\multicolumn{7}{c}{\textbf{Part A: Zero-Shot Assay-to-Assay Counterfactual Translation ($y_a, c_a, c_b \to y_b$, 63 Families)}} \\
+\midrule
+\textbf{Method} & \textbf{All-63} & \textbf{Conc.\ (27)} & \textbf{Mod.\ (16)} & \textbf{Div.\ (15)} & \textbf{Opp.\ (5)} & \textbf{vs.\ Copy $y_a$} \\
+\midrule
+Zero-Shot Full Card (No $y_a$) & 0.4540 & 0.573 & 0.458 & 0.334 & 0.162 & $-0.0199$ \\
+Copy Observed $y_a$ (Uncond.) & 0.4739 & 0.735 & 0.489 & 0.225 & $-0.237$ & 0.0000 \\
+Obs.\ $y_a$ + Card-Free Fusion & 0.5107 & \textbf{0.737} & 0.520 & 0.324 & $-0.181$ & $+0.0368$ \\
+Obs.\ $y_a$ + Class-Card Trans. & 0.5157 & 0.735 & 0.524 & \textbf{0.335} & $-0.152$ & $+0.0418$ \\
+\rowcolor{gray!9}
+\textbf{Obs.\ $y_a$ + Full Trans.\ (Ours)} & \textbf{0.5307} & 0.716 & \textbf{0.543} & 0.325 & $\mathbf{+0.111}$ & $\mathbf{+0.0569}$ \\
+\midrule
+\multicolumn{7}{c}{\textbf{Part B: Few-Shot Bayesian Residual Adaptation (CV-63 / PG-283 $\rho$ at $k$ Labeled Shots)}} \\
+\midrule
+\textbf{Bayesian Prior} & \textbf{$k=0$} & \textbf{$k=8$} & \textbf{$k=16$} & \textbf{$k=32$} & \textbf{$k=64$} & \textbf{0-Shot Eq.} \\
+\midrule
+Scratch Ridge & .000 / .000 & .312 / .409 & .387 / .489 & .446 / .542 & \textbf{.491} / \textbf{.579} & 37.4 / 27.9 \\
+Card-Free Prior & .430 / .517 & .434 / .521 & .440 / .527 & .452 / .536 & .473 / .548 & 33.9 / 18.8 \\
+Class-Card Prior & .433 / \textbf{.528} & .438 / \textbf{.531} & .445 / \textbf{.536} & .456 / \textbf{.545} & .476 / .556 & 28.3 / 0.0 \\
+\rowcolor{gray!9}
+\textbf{Full-Card Prior} & \textbf{.454} / \textbf{.528} & \textbf{.457} / \textbf{.531} & \textbf{.463} / \textbf{.536} & \textbf{.472} / \textbf{.545} & .483 / .556 & \textbf{Baseline} \\
+\midrule
+\multicolumn{7}{c}{\textbf{Part C: Adaptive Inner-LOOCV Prior Decay (Matched Greedy-Balanced Folds, CV-63 / PG-283 $\rho$)}} \\
+\midrule
+\textbf{Estimator} & \textbf{$k=0$} & \textbf{$k=8$} & \textbf{$k=16$} & \textbf{$k=32$} & \textbf{$k=64$} & \textbf{$k=128$} \\
+\midrule
+Scratch Ridge ($\lambda{=}25$) & .000 / .000 & .326 / .404 & .396 / .484 & .451 / .539 & .493 / .578 & .529 / .607 \\
+Scratch Ridge (LOO) & .000 / .000 & .329 / .397 & .402 / .486 & .457 / .544 & .499 / .584 & .533 / .611 \\
+Full Fixed Prior ($\lambda{=}180$) & \textbf{.453} / \textbf{.531} & \textbf{.458} / \textbf{.534} & \textbf{.463} / \textbf{.538} & .472 / .546 & .484 / .557 & .500 / .570 \\
+Full Adaptive (LOO) & \textbf{.453} / \textbf{.531} & .409 / .471 & .449 / .520 & \textbf{.479} / .556 & \textbf{.509} / \textbf{.588} & \textbf{.537} / \textbf{.613} \\
+\rowcolor{gray!9}
+\textbf{Full Adaptive (EB)} & \textbf{.453} / \textbf{.531} & .423 / .484 & .453 / .525 & \textbf{.479} / \textbf{.557} & \textbf{.509} / \textbf{.588} & \textbf{.537} / \textbf{.613} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Validity Audits: Strict Domain-Disjoint Homology, Surgical Text Perturbations, Clinical Boundary Panel, and Rigor Controls}
+\label{app:audits}
+
+Tables~\ref{tab:app_audits} and~\ref{tab:app_clinical_beyond} document the complete numerical outputs of our methodological validity audits: coverage-free Smith--Waterman domain-disjoint super-cluster CV (Audit~2), surgical compositional text perturbations (Audit~5), strict nested CV and single-variant normalization controls (Audit~6), and the expanded $13$-gene human clinical disease MAVE panel (Audit~4B).
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Summary of strict homology, hyperparameter-selection, single-variant normalization, and surgical text-perturbation audits.} All evaluations hold out entire homology clusters or super-clusters with zero training overlap.}
+\label{tab:app_audits}
+\tablesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Audit Regime / Control Condition} & \textbf{$\rho_{\mathrm{real}}$} & \textbf{$\Delta\rho_{\mathrm{swap}}$} & \textbf{PID} & \textbf{Sel.} & \textbf{EF5 / Stab.} \\
+\midrule
+\multicolumn{6}{l}{\textit{Part A: Coverage-Free Smith--Waterman Domain-Disjoint CV ($63 \to 33$ Super-Clusters)}} \\
+Domain-Disjoint Card-Free (63 / 33) & .429 / .445 & .0000 & 50.0 / 50.0\% & .500 / .500 & $0.98\times$ \\
+Domain-Disjoint Class Card (63 / 33) & .432 / .446 & $+.0048$ & 60.4 / 59.7\% & .523 / .533 & $1.07\times$ \\
+Domain-Disjoint Full No-Pol (63 / 33) & .437 / \textbf{.453} & $+.0095$ & 66.9 / 71.8\% & .573 / .594 & $1.39\times$ \\
+\rowcolor{gray!9}
+\textbf{Domain-Disjoint Full (63 / 33)} & \textbf{.453} / .446 & $\mathbf{+.0271}$ & \textbf{73.0 / 73.6\%} & \textbf{.584 / .602} & $\mathbf{1.43\times}$ \\
+\midrule
+\multicolumn{6}{l}{\textit{Part B: Hyperparameter Selection Integrity on CV-63 (seed 42)}} \\
+Default Fixed Hyperparameters & 0.4538 & $+.0311$ & \textbf{74.4\%} & 0.5989 & $1.54\times$ \\
+Frozen-Val Selected ($7$-pair \texttt{j\_val}) & 0.4535 & $\mathbf{+.0315}$ & 73.5\% & \textbf{0.6005} & $\mathbf{1.55\times}$ \\
+\rowcolor{gray!9}
+\textbf{Strict Nested 5-Fold CV (Inner 3-Fold)} & \textbf{0.4564} & $+.0293$ & 71.8\% & 0.5967 & $1.53\times$ \\
+\midrule
+\multicolumn{6}{l}{\textit{Part C: Single-Variant Test-Library Normalization Control (PG-11 LOCO, 14 Pairs)}} \\
+Per-Library Z-Norm (Default DMS) & 0.4919 & $+.0195$ & 81.8\% & 0.5711 & $\Delta_{\mathrm{CF}}{+}.014$ \\
+\rowcolor{gray!9}
+\textbf{WT Unlabeled Sat.\ Norm (Single-Var)} & \textbf{0.4944} & $\mathbf{+.0201}$ & 81.8\% & \textbf{0.5835} & $\Delta_{\mathrm{CF}}{+}.014$ \\
+Global Train-Only Affine (Single-Var) & 0.4735 & $+.0197$ & \textbf{86.4\%} & 0.5728 & $\Delta_{\mathrm{CF}}{+}.011$ \\
+\midrule
+\multicolumn{6}{l}{\textit{Part D: Surgical Compositional Text Perturbations on PG-11 LOCO (Live Qwen3, 0 Retrain)}} \\
+Original Header-Free Card & 0.4889 & $+.0121$ & 77.3\% & 0.5410 & Stab.\ 1.00 \\
+Incomplete: Property + Cond.\ Only & 0.4862 & $+.0089$ & \textbf{90.9\%} & 0.5648 & Stab.\ 1.00 \\
+Irrelevant Host Swap (\textit{E.\ coli}) & 0.4442 & $+.0102$ & 72.7\% & 0.5513 & Stab.\ 0.86 \\
+Contradictory Multi-Phenotype Prompt & 0.4799 & $+.0120$ & 81.8\% & 0.5654 & Stab.\ 0.98 \\
+Contradictory Inverted Polarity & $-0.0576$ & $+.0180$ & 31.8\% & 0.5093 & Stab.\ $-.28$ \\
+\textbf{Surgical Phenotype-Clause Swap} & 0.4815 & $\mathbf{-.0046}$ & \textbf{4.5\%} & \textbf{0.4060} & Stab.\ 0.99 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Expanded 13-gene human clinical disease MAVE panel ($<30\%$ ID, $3$ seeds).} Separates cross-class disease pairs (including polarity-inverted \texttt{ASPA} misfolding toxicity) from within-class clinical/drug pairs where coarse Class Card sits at exact $0.500$ AUROC, with $3{,}000$-draw bootstrap $95\%$ CIs.}
+\label{tab:app_clinical_beyond}
+\tablesize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Human Disease Target \& Assay Contrast} & \textbf{$r_s$} & \textbf{CF $\rho$} & \textbf{Cls $\rho$} & \textbf{Full $\rho$} & \textbf{Sel.\ (Cls / Full [95\% CI])} & \textbf{EF@5\%} \\
+\midrule
+\multicolumn{7}{l}{\textit{Cross-class clinical contrasts (including beyond-class toxicity inversion)}} \\
+\texttt{ASPA} (Canavan: Abund.\ vs.\ Toxicity) & $-0.77$ & $-.008$ & $.012$ & \textbf{.592} & $.594$ / \textbf{.907} $[.90,.92]$ & \textbf{3.05$\times$} \\
+\texttt{G6PD} (Anemia: Abund.\ vs.\ Growth) & $+0.37$ & $.596$ & \textbf{.631} & $.630$ & $.729$ / \textbf{.737} $[.72,.76]$ & 1.54$\times$ \\
+\texttt{NUDT15} (PGx: Stab.\ vs.\ Drug Act.) & $+0.34$ & $.582$ & $.608$ & \textbf{.611} & $.725$ / $.720$ $[.69,.75]$ & 1.25$\times$ \\
+\texttt{SOD1} (ALS: Abund.\ vs.\ Yeast Func.) & $+0.25$ & $.565$ & \textbf{.576} & \textbf{.576} & $.608$ / $.583$ $[.54,.62]$ & 0.64$\times$ \\
+\texttt{MLH1} (Lynch: Abund.\ vs.\ Binding) & $+0.18$ & \textbf{.472} & $.469$ & $.461$ & $.577$ / \textbf{.611} $[.59,.64]$ & 0.94$\times$ \\
+\texttt{LDLR} (Cholest.: Surf.\ vs.\ Uptake) & $+0.28$ & \textbf{.262} & $.260$ & $.260$ & $.502$ / \textbf{.507} $[.49,.52]$ & 0.86$\times$ \\
+\midrule
+\multicolumn{7}{l}{\textit{Within-class clinical / drug-context contrasts (Class Card $= 0.500$ ceiling; tests biophysical boundary)}} \\
+\texttt{COMT} (Polysome vs.\ Prot.\ Abund.) & $-0.19$ & $.168$ & $.159$ & \textbf{.173} & $.500$ / \textbf{.550} $[.50,.60]$ & 1.31$\times$ \\
+\texttt{SRC} (Dasatinib Bind.\ vs.\ Act.) & $+0.89$ & $.496$ & \textbf{.514} & $.511$ & $.500$ / \textbf{.523} $[.40,.64]$ & 1.67$\times$ \\
+\texttt{TP53} (Nutlin-3 vs.\ Etoposide) & $+0.78$ & \textbf{.568} & $.534$ & $.541$ & $.500$ / \textbf{.520} $[.48,.56]$ & 1.04$\times$ \\
+\texttt{RHO} (Retinitis: Surf.\ vs.\ Membr.) & $+0.43$ & $.368$ & \textbf{.384} & $.382$ & $.500$ / \textbf{.519} $[.49,.55]$ & 1.26$\times$ \\
+\texttt{CARD11} (Ibrutinib GoF vs.\ LoF) & $+0.66$ & \textbf{.487} & $.470$ & $.486$ & $.500$ / \textbf{.512} $[.44,.58]$ & 1.08$\times$ \\
+\texttt{A$\beta$42} (Nucleation vs.\ Solubility) & $-0.07$ & $-.056$ & $-.083$ & \textbf{.008} & $.500$ / $.469$ $[.40,.54]$ & 0.71$\times$ \\
+\texttt{MAPK1} (DOX vs.\ Inhibitor Sel.) & $-0.47$ & $.189$ & \textbf{.198} & $.195$ & $.500$ / $.429$ $[.41,.45]$ & 1.31$\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage
+\section{Extended Reviewer-Proofing Audits: Anchors, Stratification, $\lambda_{\mathrm{pres}}$ Sweep, Hybrid GBDT, and Expanded ClinVar}
+\label{app:extra_audits}
+
+Figure~\ref{fig:app_extra} and Tables~\ref{tab:app_extra_anc}--\ref{tab:app_clinvar_exp} report five additional $<30\%$-ID CPU audits ($3$ seeds: $42, 43, 44$) isolating: (i)~concept-anchor and manual Stage-2 block sensitivity (Table~\ref{tab:app_extra_anc}), (ii)~exhaustive stratification removing inverted-polarity and protease pairs (Table~\ref{tab:app_extra_strat}), (iii)~the 1D $\lambda_{\mathrm{pres}}$ Pareto frontier across grounded and pure neural heads (Table~\ref{tab:app_extra_lp}, Part~A), (iv)~a hybrid GBDT shared backbone paired with our disentangled three-level text bottleneck (Table~\ref{tab:app_extra_lp}, Part~B), and (v)~real GRCh38 ClinVar validation on six MaveDB human disease genes ($1{,}245$ variants; Table~\ref{tab:app_clinvar_exp}).
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\textwidth]{figures/fig7_extra_reviewer_audits.pdf}
+    \caption{\textbf{Extended reviewer-proofing audits ($<30\%$ ID, $3$ seeds).}
+    \textbf{(a)} 1D $\lambda_{\mathrm{pres}} \in [0, 0.8]$ Pareto frontier (CV-63 EF@5\% vs.\ Protocol-ID) for grounded hybrid and pure neural heads.
+    \textbf{(b)} Exhaustive stratified CV-63 Selective Switch AUROC (Class vs.\ Full Card), showing statistically significant within-class lift even after removing both inverted-polarity and protease pairs (\textit{NP-WC}: $0.5355$ vs.\ $0.5000$, $95\%$ CI $[+0.0080, +0.0684]$).
+    \textbf{(c)} Concept-anchor, dense unmasked Stage-2, train-fold-only unsupervised SVD, and live Qwen3 anchor paraphrase ablations.
+    \textbf{(d)} Expanded monomer-only 3D localization across all $7$ cached Expression-vs.-Function crystal complexes ($^\dagger$newly added; $^*$exogenous interfaces; amber diamonds mark experimental DMS shift oracles).}
+    \label{fig:app_extra}
+\end{figure}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Concept-anchor, dense Stage-2 routing, unsupervised fold-SVD, live Qwen3 paraphrase, and leave-one-concept-out (LOCO) ablations} ($<30\%$ ID, $3$ seeds). Removing manual \texttt{MECH\_AXIS\_BLOCKS} preserves $\rho$, swap gap, and EF@5\%. Live synonym paraphrases (two independent 19-prompt sets, zero threshold retuning) preserve semantic concept routing ($0.579$--$0.582$ Sel., $81.1\%$--$84.7\%$ J-35 PID), while the fixed polarity gate $\tau_z=6.5$ is uncalibrated for reworded polarity anchors (matching \textit{Full w/o Polarity Gate} $0.4380$ CV-63 / $0.3795$ J-35).}
+\label{tab:app_extra_anc}
+\fontsize{7.8}{9.6}\selectfont
+\setlength{\tabcolsep}{1.7pt}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Anchor / Routing Variant} & \textbf{CV $\rho$} & \textbf{$\Delta\rho_{\mathrm{sw}}$} & \textbf{PID} & \textbf{Sel.} & \textbf{EF5} & \textbf{J-35 $\rho$} & \textbf{J-35 PID} \\
+\midrule
+Canonical Full (19 anc., 4 blk) & \textbf{.4548} & $+.0303$ & \textbf{75.8\%} & \textbf{.5948} & $1.47\times$ & \textbf{.4409} & 80.2\% \\
+Dense Stage 2 (unmasked $4{\times}52$) & .4546 & $\mathbf{+.0311}$ & 70.4\% & .5889 & $\mathbf{1.48\times}$ & .4405 & 76.0\% \\
+Unsup.\ Fold-SVD + Pol.\ Gate & .4479 & $+.0263$ & 69.5\% & .5727 & $1.16\times$ & .4389 & 80.4\% \\
+Unsup.\ Fold-SVD (0 hand anc.) & .4314 & $+.0066$ & 67.7\% & .5614 & $1.14\times$ & .3765 & 67.1\% \\
+Live Paraphrase A (no retune) & .4364 & $+.0083$ & 71.0\% & .5822 & $1.30\times$ & .3769 & \textbf{84.7\%} \\
+Live Paraphrase B (no retune) & .4380 & $+.0098$ & 71.6\% & .5788 & $1.43\times$ & .3779 & 81.1\% \\
+\midrule
+\multicolumn{8}{l}{\textit{Key LOCO drops ($\Delta$ vs.\ Full; all 11 $\psi_{\mathrm{sub}}$ within $|\Delta\rho|\le .0002$, $\Delta\mathrm{PID}\in[-2.5, -0.2]\%$)}} \\
+Drop $\phi_0$ (\texttt{tryp\_vs\_chym}) & $-.0009$ & $-.0033$ & $-1.7\%$ & $-.0017$ & $-0.30\times$ & $-.0002$ & -- \\
+Drop $\phi_1$ (\texttt{prot\_vs\_growth}) & $-.0015$ & $-.0001$ & $-3.0\%$ & $+.0026$ & $0.00\times$ & $-.0001$ & -- \\
+Drop $\phi_2$ (\texttt{fold\_vs\_func}) & $+.0004$ & $-.0003$ & $-1.8\%$ & $-.0037$ & $0.00\times$ & $+.0007$ & -- \\
+Drop $\phi_3$ (\texttt{agg\_vs\_sol}) & $-.0001$ & $-.0002$ & $-2.5\%$ & $-.0003$ & $0.00\times$ & $-.0004$ & -- \\
+Drop $\xi_{\mathrm{pol}}$ (\texttt{polarity\_pair}) & $-.0161$ & $-.0197$ & $-5.4\%$ & $-.0128$ & $-0.01\times$ & $-.0614$ & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Exhaustive stratified breakdown separating inverted-polarity and protease (\texttt{trypsin} vs.\ \texttt{chymotrypsin}) pairs} ($<30\%$ ID, $3$ seeds). A family can contribute pairs to multiple mutually exclusive pair strata (pair counts sum exactly to $187$ on CV-63 and $35$ on Joint-35). On CV-63 non-protease within-class pairs ($27$ cl / $66$ pr), Full Card achieves $\Delta_{\mathrm{Sel}} = +0.0355$ $[+0.0080, +0.0684]$ ($15/26$ wins) over the exact $0.5000$ Class ceiling.}
+\label{tab:app_extra_strat}
+\fontsize{7.8}{9.6}\selectfont
+\setlength{\tabcolsep}{1.8pt}
+\begin{tabular}{lccccccc}
+\toprule
+\textbf{Stratum (Cl.\ / Pr.)} & \textbf{CF $\rho$} & \textbf{Cls $\rho$} & \textbf{Full $\rho$} & \textbf{$\Delta\rho_{\mathrm{sw}}$} & \textbf{PID} & \textbf{Sel.\ (Cls/Full)} & \textbf{EF5} \\
+\midrule
+\multicolumn{8}{l}{\textit{Unified 5-Fold CV-63 (187 pairs total)}} \\
+All Families (63 / 187) & .4292 & .4335 & \textbf{.4565} & $+.0289$ & 75.0\% & .527 / \textbf{.593} & $1.50\times$ \\
+No Inverted (60 / 182) & .4557 & .4599 & \textbf{.4639} & $+.0108$ & 74.3\% & .527 / \textbf{.591} & $1.47\times$ \\
+No Tryp./Chym.\ (45 / 136) & .3814 & .3841 & \textbf{.4129} & $+.0360$ & 70.2\% & .540 / \textbf{.562} & $1.21\times$ \\
+No Inv.\ \& No Prot.\ (42 / 131) & .4160 & .4183 & \textbf{.4204} & $+.0106$ & 68.9\% & .541 / \textbf{.557} & $1.15\times$ \\
+\quad Part 1: Inverted (3 / 5) & $-.1020$ & $-.0937$ & \textbf{.3072} & $+.3910$ & 88.9\% & .534 / \textbf{.630} & $1.99\times$ \\
+\quad Part 2: Protease (22 / 51) & .5498 & .5584 & \textbf{.5660} & $+.0114$ & 84.0\% & .500 / \textbf{.661} & $2.13\times$ \\
+\quad Part 3: NP Cross-Cl.\ (22 / 65) & .4546 & \textbf{.4641} & .4628 & $+.0161$ & 85.9\% & \textbf{.588} / .581 & $1.10\times$ \\
+\quad Part 4: NP Within-Cl.\ (27 / 66) & .3746 & .3733 & \textbf{.3775} & $+.0046$ & 57.7\% & .500 / \textbf{.536} & $1.24\times$ \\
+\midrule
+\multicolumn{8}{l}{\textit{Frozen Joint-35 Divergent Split (35 pairs total)}} \\
+No Inv.\ \& No Prot.\ (8 / 20) & .4366 & \textbf{.4450} & .4093 & $+.0363$ & 61.7\% & .519 / \textbf{.585} & $1.06\times$ \\
+\quad Inverted (3 / 5) & $-.0984$ & $-.0944$ & \textbf{.3098} & $+.4020$ & 66.7\% & .524 / \textbf{.640} & $2.06\times$ \\
+\quad Protease (4 / 10) & .5971 & .5996 & \textbf{.6023} & $+.0036$ & 100.0\% & .500 / \textbf{.554} & $1.15\times$ \\
+\quad NP Within-Cl.\ (5 / 17) & .3937 & \textbf{.4035} & .3466 & $+.0507$ & 58.7\% & .500 / \textbf{.618} & $1.24\times$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{1D $\lambda_{\mathrm{pres}}$ Pareto sweep and hybrid GBDT + three-level LogiCA backbone comparison} ($<30\%$ ID, $3$ seeds). Part~A traces $\lambda_{\mathrm{pres}} \in [0, 0.8]$ for both grounded hybrid and pure neural heads (note: neural uses polarity-aligned tie preservation). Part~B combines a fold-trained Card-Free GBDT shared branch with our disentangled three-level text residual $\Delta_{\mathrm{LogiCA}}(Z, c)$ (scale $\beta$ fold-calibrated on held-in pairs).}
+\label{tab:app_extra_lp}
+\fontsize{7.4}{9.2}\selectfont
+\setlength{\tabcolsep}{1.5pt}
+\begin{tabular}{lccccccc}
+\toprule
+\multicolumn{8}{c}{\textbf{Part A: 1D $\lambda_{\mathrm{pres}}$ Pareto Sweep (Grounded Hybrid / Pure Neural Head)}} \\
+\midrule
+\textbf{$\lambda_{\mathrm{pres}}$} & \textbf{CV-63 $\rho$} & \textbf{$\Delta\rho_{\mathrm{sw}}$} & \textbf{Sel.} & \textbf{PID (\%)} & \textbf{EF5 ($\times$)} & \textbf{J-35 $\rho$} & \textbf{J-35 PID} \\
+\midrule
+$0.00$ & \textbf{.4555}/.4428 & \textbf{+.0329}/\textbf{+.0351} & .595/\textbf{.581} & 74.0/65.8 & \textbf{1.56}/\textbf{1.52} & .4403/.3656 & 72.2/64.7 \\
+$0.05$ & .4554/.4442 & +.0323/+.0338 & .595/.580 & 74.6/66.5 & 1.54/1.49 & .4405/.3674 & 64.9/62.7 \\
+$0.10$ & .4553/.4451 & +.0318/+.0327 & \textbf{.596}/.577 & 74.7/68.6 & 1.53/1.45 & .4406/.3694 & 71.6/\textbf{69.3} \\
+$0.20$ & .4552/.4465 & +.0311/+.0314 & .595/.577 & 74.6/\textbf{69.7} & 1.51/1.38 & .4407/.3753 & 78.2/65.3 \\
+$0.40$ & .4548/.4478 & +.0303/+.0294 & .595/.574 & \textbf{75.8}/68.5 & 1.47/1.34 & .4409/.3869 & \textbf{80.2}/62.0 \\
+$0.80$ & .4544/\textbf{.4491} & +.0293/+.0267 & .592/.570 & 72.3/66.1 & 1.45/1.25 & \textbf{.4410}/\textbf{.3986} & 78.9/64.0 \\
+\midrule
+\multicolumn{8}{c}{\textbf{Part B: Hybrid GBDT Shared Backbone + Three-Level LogiCA Bottleneck (3 Seeds)}} \\
+\midrule
+\textbf{Model} & \textbf{CV-63 $\rho$} & \textbf{$\Delta\rho_{\mathrm{sw}}$} & \textbf{PID} & \textbf{Sel./WC} & \textbf{EF5} & \textbf{PG-283} & \textbf{Sub/Ind} \\
+\midrule
+Card-Free GBDT & .4276 & .0000 & 50.0\% & .500/.500 & $1.02\times$ & .5353 & .544/.506 \\
+Concat-Card GBDT & .4486 & +.0113 & 68.9\% & .577/.574 & $1.20\times$ & \textbf{.5557} & \textbf{.560}/\textbf{.540} \\
+Grounded Full (Lin+MLP) & .4548 & +.0303 & 75.8\% & .595/.591 & $1.47\times$ & .5312 & .548/.475 \\
+Hybrid GBDT ($\beta{=}1$) & .4554 & +.0298 & 74.3\% & .596/.592 & $1.44\times$ & .5414 & .550/.515 \\
+Hybrid GBDT (cal.\ $\beta$) & .4534 & \textbf{+.0320} & \textbf{77.1\%} & \textbf{.598}/\textbf{.596} & $\mathbf{1.53\times}$ & .5398 & .548/.513 \\
+\rowcolor{gray!9}
+\textbf{Hybrid 50/50 Blend} & \textbf{.4603} & +.0304 & 76.9\% & .597/.593 & $1.43\times$ & .5455 & .555/.513 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[!htbp]
+\centering
+\caption{\textbf{Expanded external validation on freshly mapped real GRCh38 ClinVar missense variants across six Table~\ref{tab:app_clinical_beyond} MaveDB human disease genes} ($1{,}245$ variants total: $1{,}176$ Pathogenic/LP, $69$ Benign/LB; $<30\%$ ID, $3$ seeds; \texttt{MLH1} construct maps to C-terminal residues $487$--$756$). Triage evaluates low-abundance ($r_a \le 0.30$) vs.\ intact-abundance ($r_a \ge 0.60$) real ClinVar Pathogenic variants using $5{,}000$-draw residue-clustered paired bootstrap CIs. Pooled non-inverted triage ($n=822$: $610$ low / $212$ intact) gives Full $0.565$ $[0.504, 0.622]$ vs.\ Class $0.557$ ($\Delta=+0.008$, $p=0.57$) and $\text{IF1}-\text{ESM-2}$ $0.539$ ($\Delta=+0.026$, $p=0.61$). $^*$Inverted toxicity arm~$b$.}
+\label{tab:app_clinvar_exp}
+\fontsize{7.5}{9.3}\selectfont
+\setlength{\tabcolsep}{1.6pt}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Gene (P/B)} & \textbf{$\rho$ (Cls/Full)} & \textbf{SaP P/B} & \textbf{Arm $b$ (Cls/Full)} & \textbf{L/I} & \textbf{Full [95\% CI] (Cls)} & \textbf{$p_{\mathrm{F{-}C}}$ / IF1} \\
+\midrule
+\texttt{ASPA} (55/5)$^*$ & $+.014$/\textbf{+.437} & .975 & .022/\textbf{.982} & 27/14 & \textbf{.743} $[.55,.90]$ (.717) & .816 / .704 \\
+\texttt{G6PD} (133/4) & $+.587$/\textbf{+.591} & .955 & .959/\textbf{.961} & 35/38 & \textbf{.605} $[.46,.74]$ (.536) & \textbf{.020} / .410 \\
+\texttt{SOD1} (114/0) & \textbf{+.377}/$+.373$ & -- & -- & 41/27 & .567 $[.41,.72]$ (.631) & .092 / \textbf{.742} \\
+\texttt{MLH1} (52/17) & $+.764$/\textbf{+.767} & .869 & \textbf{.897}/\textbf{.897} & 45/7 & .575 $[.21,.99]$ (.571) & .892 / \textbf{.940} \\
+\texttt{LDLR} (678/38) & \textbf{+.277}/$+.268$ & .971 & \textbf{.959}/.956 & 376/127 & \textbf{.562} $[.48,.64]$ (.560) & .706 / .486 \\
+\texttt{RHO} (144/5) & \textbf{+.448}/$+.443$ & .818 & \textbf{.856}/.853 & 113/13 & .576 $[.39,.76]$ (.500) & .415 / \textbf{.614} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

@@ -79,5 +79,17 @@
     "report_url": null,
     "archive_url": null,
     "sha256": {}
+  },
+  "latex": {
+    "entry": "paper/tex/main.tex",
+    "source": {
+      "repo": "Aurelien-Pelissier/logica-diff-latex",
+      "commit": "a7abe8709931eb364f98eda7cabad17c1c171e2c",
+      "path": "main.tex"
+    },
+    "bibliography": "BibTeX",
+    "import_notes": [
+      "Normalized line endings and trailing whitespace."
+    ]
   }
 }

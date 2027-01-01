@@ -80,5 +80,17 @@
     "report_url": null,
     "archive_url": null,
     "sha256": {}
+  },
+  "latex": {
+    "entry": "paper/tex/main.tex",
+    "source": {
+      "repo": "Aurelien-Pelissier/diff-renewal-network-latex",
+      "commit": "5d5dfdc985b1cd693dfa7f88c875afa1914746b3",
+      "path": "main.tex"
+    },
+    "bibliography": "BibTeX",
+    "import_notes": [
+      "Normalized line endings and trailing whitespace."
+    ]
   }
 }

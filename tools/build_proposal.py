@@ -248,7 +248,7 @@ def build():
     p.para("Replacement can leave the displayed bit unchanged. Seeing the event lets the "
            "observer abstain after a redraw. A mask already announces the event. With "
            "guesses alone, this example gives zero gain in both channels.")
-    p.study("GSE-IDN-001", "Causal-TIN, MemDyn and MemGRN motivate a test with systems that "
+    p.study("GSE-IDN-001", "Causal-TIN and MemDyn motivate a test with systems that "
             "fit identical observations. Restrict the permitted inputs. Can the scientist "
             "choose a useful action without identifying the whole interaction graph?")
     p.study("GSE-IDN-002", "Differentiable Renewal Networks separate preservation of a trajectory "
@@ -319,9 +319,10 @@ def build():
     p.end("Read the source map and prior work", "SOURCES.md")
 
     p.begin("07   /   Catalogue", "Papers by research series",
-            "Select an ID for the research record or a title for the text. "
-            "BED-005 and BED-006 also belong to the transfer series.")
-    for x, label in [(LEFT, "PAPER ID"), (LEFT + 102, "WORK")]:
+            "Select an ID for the record, a title for the text or TeX for the editable source. "
+            "BED-005 and BED-006 also appear in the transfer series.")
+    source_x = RIGHT - 142
+    for x, label in [(LEFT, "PAPER ID"), (LEFT + 102, "WORK"), (source_x, "SOURCE")]:
         p.label(x, p.y, label, 9, SOFT, "Helvetica-Bold")
     p.label(RIGHT, p.y, "STATUS", 9, SOFT, "Helvetica-Bold", True)
     group = None
@@ -338,7 +339,11 @@ def build():
         p.pdf.linkURL(url, (LEFT, H-p.y-3, LEFT+98, H-p.y+11))
         if row.get("document"):
             url = url.replace("/tree/", "/blob/") + "/" + row["document"]
-        p.pdf.linkURL(url, (LEFT+98, H-p.y-3, RIGHT, H-p.y+11))
+        p.pdf.linkURL(url, (LEFT+98, H-p.y-3, source_x-5, H-p.y+11))
+        if row.get("latex"):
+            p.label(source_x, p.y, "TeX", 9.3, TEAL, "Helvetica-Bold")
+            tex = BASE.replace("/tree/", "/blob/") + row["path"] + "/" + row["latex"]
+            p.pdf.linkURL(tex, (source_x-3, H-p.y-3, source_x+32, H-p.y+11))
     p.end("Read the full titles and publication records", "papers")
     p.pdf.save()
 

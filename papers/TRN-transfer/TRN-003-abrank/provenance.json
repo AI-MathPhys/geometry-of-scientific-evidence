@@ -80,5 +80,18 @@
     "report_url": null,
     "archive_url": null,
     "sha256": {}
+  },
+  "latex": {
+    "entry": "paper/tex/main.tex",
+    "source": {
+      "repo": "Aurelien-Pelissier/Abrank-latex",
+      "commit": "649a5af0afc737a273aefccee7bece52cfff1cdf",
+      "path": "main.tex"
+    },
+    "bibliography": "inline",
+    "import_notes": [
+      "Normalized line endings and trailing whitespace.",
+      "The current paper uses an inline bibliography. The additional biblio.bib database is included for reference."
+    ]
   }
 }

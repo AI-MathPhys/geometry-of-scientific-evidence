@@ -79,5 +79,19 @@
     "report_url": null,
     "archive_url": null,
     "sha256": {}
+  },
+  "latex": {
+    "entry": "paper/tex/main.tex",
+    "source": {
+      "repo": "AI-MathPhys/hodge-mlm",
+      "commit": "8f5bceb6b1461b8d3aadc4bda5661b61d9ded328",
+      "path": "manuscript/hodge_mlm_manuscript.tex"
+    },
+    "bibliography": "BibTeX",
+    "import_notes": [
+      "Normalized line endings and trailing whitespace.",
+      "Named the entry point main.tex.",
+      "Made figure references relative to the local figures directory."
+    ]
   }
 }

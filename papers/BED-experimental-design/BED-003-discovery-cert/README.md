@@ -1,5 +1,7 @@
 # Discover What Matters
 
+[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../tools/README.md#editing-a-manuscript)
+
 *Decision-Directed Mechanism Discovery in M-Open Worlds*
 
 [BED series](../) · [All studies](../../README.md) · **BED-003** · [Manuscript (PDF)](paper/main.pdf) · [Programme, p. 7](../../../draft_notes/Research_Programme.pdf#page=7) · [LaTeX passage](../../../draft_notes/Research_Programme.tex#L284-L306) · [Closest comparison](../../../draft_notes/Research_Programme.tex#L163-L165)

@@ -13,6 +13,21 @@ python tools/intake.py BED-002 --dry-run
 
 The checker compares the study and companion indexes with the local records, checks local Markdown links, verifies the hashes of manuscripts, proposals and candidate files, and executes the two finite calculations. It does not fetch private sources, reproduce companion benchmarks or certify a manuscript. Historical reviews and prior evidence stay at their recorded revisions.
 
+## Editing a manuscript
+
+Open the LaTeX link beside a PDF in the [catalogue](../papers/). Each editable project has a `paper/tex/main.tex` entry point. Open the whole `tex/` directory in your editor, or upload its contents to Overleaf and select pdfLaTeX. No other repository is needed. For BED-002 the editable copy starts from the unified draft. Its earlier source and the frozen candidate stay separate.
+
+From the repository root, use Python 3.10+ with pdfLaTeX and BibTeX on your path. A full TeX Live or MiKTeX installation provides the standard packages. For example, build LogiCA or DAG-Cert with
+
+```sh
+python tools/build_paper.py GSE-OBS-003
+python tools/build_paper.py BED-001
+```
+
+The builder compiles a temporary copy with shell escape disabled. It runs BibTeX when the manuscript requests it, repeats LaTeX to resolve references and writes `paper/build/main.pdf` and `paper/build/build.log`. The catalogue PDF remains unchanged. If a build fails, the log records the latest attempt and any existing output PDF is from the last successful build.
+
+Edit the included `.bib` files when the paper uses BibTeX. Other papers use `thebibliography` inside `main.tex`. Some figures and tables are drawn directly in LaTeX. External artwork and table inputs live alongside the entry point. The paper’s provenance record identifies the imported revision. Keep the archived version and its checksum intact while drafting.
+
 ## Earlier papers
 
 Register an existing work in its own series using the same ID rules as a new proposal. Record its short name in `name`, the path relative to its folder in `document`, and other series in `also_in`. Add `paper_id` to the source entry. Reference this ID wherever the work appears.

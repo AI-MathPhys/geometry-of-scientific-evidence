@@ -1,0 +1,13 @@
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{ESM-2 650M Head} & \textbf{LOPO-64} & \textbf{LOCO-57} & \textbf{LOCO-56} & \textbf{3-Seed LOCO-56} & \textbf{Tsu$\to$Non12} & \textbf{Non12$\to$Tsu} \\
+\midrule
+Linear Bernoulli (last) & 0.5705 & 0.5609 & 0.5601 & 0.5585$\pm$0.0014 & 0.3686 & 0.2187 \\
+Linear Log-Odds (last) & 0.5792 & 0.5693 & 0.5687 & 0.5657$\pm$0.0029 & 0.3899 & 0.2553 \\
+Multi-Layer Linear (untied) & 0.5845 & 0.5762 & 0.5756 & 0.5729$\pm$0.0029 & 0.3677 & 0.2915 \\
+Multi-Layer MLP (untied) & \textbf{0.5950} & \textbf{0.5880} & \textbf{0.5877} & \textbf{0.5883}$\pm$0.0006 & \textbf{0.4210} & \textbf{0.2169} \\
+\midrule
+ProGen2 XL (zero-shot ref.) & 0.5098 & 0.5098 & 0.5098 & --- & 0.4065 & 0.5327 \\
+PoET 200M (zero-shot ref.) & 0.4982 & 0.4982 & 0.4982 & --- & 0.4718 & 0.5040 \\
+\bottomrule
+\end{tabular}

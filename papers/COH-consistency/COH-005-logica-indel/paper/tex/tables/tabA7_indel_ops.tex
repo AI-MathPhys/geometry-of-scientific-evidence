@@ -1,0 +1,23 @@
+\begin{tabular}{llcccc}
+\toprule
+\textbf{Extension / Variant} & \textbf{Backbone Head} & \textbf{All 66} & \textbf{UC-56} & \textbf{Non-12} & \textbf{Target Slice} \\
+\midrule
+Single alignment (none) & ML-Lin & 0.5756 & 0.5724 & 0.4070 & 0.554 (57 amb.) \\
+\textbf{Repeat-shift logmeanexp} & ML-Lin & \textbf{0.5772} & \textbf{0.5738} & 0.4084 & \textbf{0.589} ($p{=}0.049$) \\
+Repeat-shift logsumexp & ML-Lin & 0.5715 & 0.5675 & 0.4068 & 0.587 ($p{=}0.001$) \\
+Single alignment (none) & ML-MLP & 0.5877 & 0.5851 & 0.4315 & 0.564 (57 amb.) \\
+\textbf{Repeat-shift logmeanexp} & ML-MLP & \textbf{0.5892} & \textbf{0.5864} & 0.4327 & \textbf{0.572} ($p{=}0.074$) \\
+Repeat-shift logsumexp & ML-MLP & 0.5832 & 0.5794 & 0.4304 & 0.573 ($p{<}0.001$) \\
+\textbf{MSA$\to$DMS + logmeanexp} & $\lambda{=}0$ / $0.01$ & \textbf{0.5935} & \textbf{0.5932} & 0.4569 & \textbf{0.608} ($p{=}0.066$) \\
+\midrule
+Additive block ref. & ML-Lin & 0.5756 & 0.5724 & 0.4070 & 0.433 / 0.385 ($k\ge 2$) \\
+Power-law ($k^\beta$) & ML-Lin & 0.5755 & 0.5723 & 0.4069 & 0.433 / 0.387 ($k\ge 2$) \\
+Length buckets ($2,3,\ge 4$) & ML-Lin & 0.5752 & 0.5721 & 0.4062 & 0.432 / 0.385 ($k\ge 2$) \\
+Helix/strand phase gate & ML-Lin & 0.5753 & 0.5720 & 0.3977 & 0.404 / 0.390 ($k\ge 2$) \\
+Full block kernel & ML-Lin & 0.5754 & 0.5721 & 0.3979 & 0.404 / 0.390 ($k\ge 2$) \\
+\midrule
+No type bias (ref.) & ML-Lin & 0.5756 & 0.5724 & 0.4070 & conc.\ 0.682 (60) \\
+Length-slope + intercept & ML-Lin & 0.5759 & 0.5728 & 0.4082 & conc.\ 0.683 (60) \\
+Occ-only + type intercept & ML-Lin & \textbf{0.5809} & \textbf{0.5801} & 0.4255 & conc.\ \textbf{0.685} (60) \\
+\bottomrule
+\end{tabular}

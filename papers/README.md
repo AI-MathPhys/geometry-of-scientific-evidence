@@ -2,26 +2,26 @@
 
 [Programme](../README.md) · [Foundations](../programme/Foundations.md) · [Shared tests](../programme/Evaluation.md) · [Sources](../companions/) · [Registry](../registry.json)
 
-**31 distinct works in six series** · 17 have a manuscript or monograph PDF and 14 are proposals. Open an ID for the research question, history and sources. Use the reading links for the text itself.
+**30 distinct works in six series** · 16 have a manuscript or monograph PDF and 14 are proposals. Open an ID for the research question, history and sources. Select PDF to read a paper or LaTeX to open its editable source. See [how to compile a paper](../tools/README.md#editing-a-manuscript).
 
 Each work keeps one ID across versions and research areas, including work released before the programme began. IDs follow catalogue order. Cite each work under its original authorship and publication date. Earlier drafts stay with the current paper.
 
-[FND (2)](FND-foundations/) · [OBS (7)](OBS-measurement/) · [COH (6)](COH-consistency/) · [IDN (7)](IDN-identifiability/) · [BED (6)](BED-experimental-design/) · [TRN (3)](TRN-transfer/)
+[FND (2)](FND-foundations/) · [OBS (7)](OBS-measurement/) · [COH (6)](COH-consistency/) · [IDN (6)](IDN-identifiability/) · [BED (6)](BED-experimental-design/) · [TRN (3)](TRN-transfer/)
 
 ## [FND · Operational foundations of scientific evidence](FND-foundations/)
 
 | Paper ID | Work | Read | Status |
 | --- | --- | --- | --- |
-| [GSE-FND-002](FND-foundations/FND-002-grand-tensor-theory/) | **Grand Tensor Theory** · The Renewal Grand Tensor | [PDF](FND-foundations/FND-002-grand-tensor-theory/paper/main.pdf) | Monograph V163 |
+| [GSE-FND-002](FND-foundations/FND-002-grand-tensor-theory/) | **Grand Tensor Theory** · The Renewal Grand Tensor | [PDF](FND-foundations/FND-002-grand-tensor-theory/paper/main.pdf) · [LaTeX](FND-foundations/FND-002-grand-tensor-theory/paper/tex/main.tex) | Monograph V163 |
 | [GSE-FND-001](FND-foundations/FND-001-conditional-errors/) | Which Conditional Errors Change the Next Experiment? | [Plan](FND-foundations/FND-001-conditional-errors/) · [Example](FND-foundations/FND-001-conditional-errors/verification/) | Proposal |
 
 ## [OBS · Probabilistic representations and measurement](OBS-measurement/)
 
 | Paper ID | Work | Read | Status |
 | --- | --- | --- | --- |
-| [GSE-OBS-003](OBS-measurement/OBS-003-logica/) | **LogiCA** · Contextualizing Biological Language Models Across Modalities via Logit-Space Contrastive Alignment | [PDF](OBS-measurement/OBS-003-logica/paper/main.pdf) | Preprint · [arXiv](https://arxiv.org/abs/2606.18703) |
-| [GSE-OBS-004](OBS-measurement/OBS-004-poma/) | **POMA** · Probabilistic Output-Space Multimodal Alignment for Biological Foundation Models | [PDF](OBS-measurement/OBS-004-poma/paper/main.pdf) | Preprint · [arXiv](https://arxiv.org/abs/2611.40569) |
-| [GSE-OBS-007](OBS-measurement/OBS-007-node-logica/) | **Node-LogiCA** · NodeLogiCA: Node-Preserving Graph Conditioning of Foundation Models in Native Logit Space | [PDF](OBS-measurement/OBS-007-node-logica/paper/main.pdf) | Anonymous draft |
+| [GSE-OBS-003](OBS-measurement/OBS-003-logica/) | **LogiCA** · Contextualizing Biological Language Models Across Modalities via Logit-Space Contrastive Alignment | [PDF](OBS-measurement/OBS-003-logica/paper/main.pdf) · [LaTeX](OBS-measurement/OBS-003-logica/paper/tex/main.tex) | Preprint · [arXiv](https://arxiv.org/abs/2606.18703) |
+| [GSE-OBS-004](OBS-measurement/OBS-004-poma/) | **POMA** · Probabilistic Output-Space Multimodal Alignment for Biological Foundation Models | [PDF](OBS-measurement/OBS-004-poma/paper/main.pdf) · [LaTeX](OBS-measurement/OBS-004-poma/paper/tex/main.tex) | Preprint · [arXiv](https://arxiv.org/abs/2611.40569) |
+| [GSE-OBS-007](OBS-measurement/OBS-007-node-logica/) | **Node-LogiCA** · NodeLogiCA: Node-Preserving Graph Conditioning of Foundation Models in Native Logit Space | [PDF](OBS-measurement/OBS-007-node-logica/paper/main.pdf) · [LaTeX](OBS-measurement/OBS-007-node-logica/paper/tex/main.tex) | Anonymous draft |
 | [GSE-OBS-005](OBS-measurement/OBS-005-mixed-measure-mlm/) | **Mixed-Measure MLM** · Measure-Invariant Masked Probabilistic Modeling for Heterogeneous Discrete–Continuous Scientific Data | [Proposal](OBS-measurement/OBS-005-mixed-measure-mlm/paper/proposal.md) | Research proposal |
 | [GSE-OBS-006](OBS-measurement/OBS-006-calibrated-logica/) | **Calibrated-LogiCA** · Calibration-Preserving Logit-Space Contrastive Alignment under Long-Tailed Imbalance and Positive-Unlabeled Mismatches | [Proposal](OBS-measurement/OBS-006-calibrated-logica/paper/proposal.md) | Research proposal |
 | [GSE-OBS-001](OBS-measurement/OBS-001-reference-data/) | How Much Reference Data Makes an Aligned Score Portable? | [Plan](OBS-measurement/OBS-001-reference-data/) | Proposal |
@@ -31,9 +31,9 @@ Each work keeps one ID across versions and research areas, including work releas
 
 | Paper ID | Work | Read | Status |
 | --- | --- | --- | --- |
-| [GSE-COH-004](COH-consistency/COH-004-hodge-mlm/) | **Hodge-MLM** · The Hodge Geometry of Masked Language Models: Integrability Defects, Path-Dependent Evolutionary Velocity, and Exact Coupling Recovery | [PDF](COH-consistency/COH-004-hodge-mlm/paper/main.pdf) | Manuscript |
-| [GSE-COH-005](COH-consistency/COH-005-logica-indel/) | LogiCA-Indel: Single-Pass Edit-Logit Scoring for Protein Indel Effect Prediction | [PDF](COH-consistency/COH-005-logica-indel/paper/main.pdf) | Manuscript |
-| [GSE-COH-006](COH-consistency/COH-006-diff-logica/) | Diff-LogiCA: Any-Time Logit-Space Contrastive and Probabilistic Alignment of Masked Discrete Diffusion Models for De Novo Molecular and Peptide Design | [PDF](COH-consistency/COH-006-diff-logica/paper/main.pdf) | Anonymous draft |
+| [GSE-COH-004](COH-consistency/COH-004-hodge-mlm/) | **Hodge-MLM** · The Hodge Geometry of Masked Language Models: Integrability Defects, Path-Dependent Evolutionary Velocity, and Exact Coupling Recovery | [PDF](COH-consistency/COH-004-hodge-mlm/paper/main.pdf) · [LaTeX](COH-consistency/COH-004-hodge-mlm/paper/tex/main.tex) | Manuscript |
+| [GSE-COH-005](COH-consistency/COH-005-logica-indel/) | LogiCA-Indel: Single-Pass Edit-Logit Scoring for Protein Indel Effect Prediction | [PDF](COH-consistency/COH-005-logica-indel/paper/main.pdf) · [LaTeX](COH-consistency/COH-005-logica-indel/paper/tex/main.tex) | Manuscript |
+| [GSE-COH-006](COH-consistency/COH-006-diff-logica/) | Diff-LogiCA: Any-Time Logit-Space Contrastive and Probabilistic Alignment of Masked Discrete Diffusion Models for De Novo Molecular and Peptide Design | [PDF](COH-consistency/COH-006-diff-logica/paper/main.pdf) · [LaTeX](COH-consistency/COH-006-diff-logica/paper/tex/main.tex) | Anonymous draft |
 | [GSE-COH-001](COH-consistency/COH-001-sparse-audits/) | What Can a Sparse Audit of Conditional Predictions Certify? | [Plan](COH-consistency/COH-001-sparse-audits/) | Proposal |
 | [GSE-COH-002](COH-consistency/COH-002-edit-histories/) | When Do Different Edit Histories Describe the Same Evidence? | [Plan](COH-consistency/COH-002-edit-histories/) | Proposal |
 | [GSE-COH-003](COH-consistency/COH-003-diffusion-clocks/) | What Does the Diffusion Clock Tell the Decision Maker? | [Plan](COH-consistency/COH-003-diffusion-clocks/) · [Example](COH-consistency/COH-003-diffusion-clocks/verification/) | Proposal |
@@ -44,10 +44,9 @@ Also in this series · [GSE-IDN-007 · ClockCert](IDN-identifiability/IDN-007-cl
 
 | Paper ID | Work | Read | Status |
 | --- | --- | --- | --- |
-| [GSE-IDN-004](IDN-identifiability/IDN-004-memdyn/) | MemDyn: Learning Interacting Dynamical Systems with Source-Isolated Adaptive Memory | [PDF](IDN-identifiability/IDN-004-memdyn/paper/main.pdf) | Preprint · [Zenodo](https://doi.org/10.5281/zenodo.25553088) |
-| [GSE-IDN-005](IDN-identifiability/IDN-005-memgrn/) | MemGRN: Learning Regulatory Dynamics with Explicit Weights and Adaptive Memory | [PDF](IDN-identifiability/IDN-005-memgrn/paper/main.pdf) | Manuscript |
-| [GSE-IDN-006](IDN-identifiability/IDN-006-differentiable-renewal-networks/) | Differentiable Renewal Networks for Learning Interpretable Non-Markovian Dynamics | [PDF](IDN-identifiability/IDN-006-differentiable-renewal-networks/paper/main.pdf) | Preprint · [arXiv](https://arxiv.org/abs/2612.16195) |
-| [GSE-IDN-007](IDN-identifiability/IDN-007-clockcert/) | ClockCert: Anytime-Valid Certification and Non-Markovian Bridge Design for Discrete Diffusion | [PDF](IDN-identifiability/IDN-007-clockcert/paper/main.pdf) | Manuscript |
+| [GSE-IDN-004](IDN-identifiability/IDN-004-memdyn/) | MemDyn: Learning Interacting Dynamical Systems with Source-Isolated Adaptive Memory | [PDF](IDN-identifiability/IDN-004-memdyn/paper/main.pdf) · [LaTeX](IDN-identifiability/IDN-004-memdyn/paper/tex/main.tex) | Preprint · [Zenodo](https://doi.org/10.5281/zenodo.25553088) |
+| [GSE-IDN-006](IDN-identifiability/IDN-006-differentiable-renewal-networks/) | Differentiable Renewal Networks for Learning Interpretable Non-Markovian Dynamics | [PDF](IDN-identifiability/IDN-006-differentiable-renewal-networks/paper/main.pdf) · [LaTeX](IDN-identifiability/IDN-006-differentiable-renewal-networks/paper/tex/main.tex) | Preprint · [arXiv](https://arxiv.org/abs/2612.16195) |
+| [GSE-IDN-007](IDN-identifiability/IDN-007-clockcert/) | ClockCert: Anytime-Valid Certification and Non-Markovian Bridge Design for Discrete Diffusion | [PDF](IDN-identifiability/IDN-007-clockcert/paper/main.pdf) · [LaTeX](IDN-identifiability/IDN-007-clockcert/paper/tex/main.tex) | Manuscript |
 | [GSE-IDN-003](IDN-identifiability/IDN-003-causal-tin/) | **Causal-TIN** · Identifiable Sample-Specific Token Interaction Networks: Separating Self-Leakage, Markov Blankets, and Interventional Graphs in Masked Decoders | [Proposal](IDN-identifiability/IDN-003-causal-tin/paper/proposal.md) | Research proposal |
 | [GSE-IDN-001](IDN-identifiability/IDN-001-intervention-menus/) | Which Interventions Distinguish Otherwise Equivalent Explanations? | [Plan](IDN-identifiability/IDN-001-intervention-menus/) | Proposal |
 | [GSE-IDN-002](IDN-identifiability/IDN-002-observation-times/) | Which Observation Times Preserve the Value of an Intervention? | [Plan](IDN-identifiability/IDN-002-observation-times/) | Proposal |
@@ -56,10 +55,10 @@ Also in this series · [GSE-IDN-007 · ClockCert](IDN-identifiability/IDN-007-cl
 
 | Paper ID | Work | Read | Status |
 | --- | --- | --- | --- |
-| [BED-001](BED-experimental-design/BED-001-dag-cert/) | **DAG-Cert** · Certify the Decision, Not the Outcome | [PDF](BED-experimental-design/BED-001-dag-cert/paper/main.pdf) | [Preprint](https://arxiv.org/abs/2612.02877v1) |
-| [BED-002](BED-experimental-design/BED-002-bayesian-calibration/) | The Cost of Reusing Questions Under Selective Measurement | [PDF](BED-experimental-design/BED-002-bayesian-calibration/candidates/unified-9f48b28390fc2433/main.pdf) | Unified draft |
-| [BED-003](BED-experimental-design/BED-003-discovery-cert/) | **Discovery-Cert** · Discover What Matters | [PDF](BED-experimental-design/BED-003-discovery-cert/paper/main.pdf) | Working draft |
-| [BED-004](BED-experimental-design/BED-004-policy-cert/) | **Policy-Cert** · Certify the Policy, Not the Trajectory | [PDF](BED-experimental-design/BED-004-policy-cert/paper/main.pdf) | Working draft |
+| [BED-001](BED-experimental-design/BED-001-dag-cert/) | **DAG-Cert** · Certify the Decision, Not the Outcome | [PDF](BED-experimental-design/BED-001-dag-cert/paper/main.pdf) · [LaTeX](BED-experimental-design/BED-001-dag-cert/paper/tex/main.tex) | [Preprint](https://arxiv.org/abs/2612.02877v1) |
+| [BED-002](BED-experimental-design/BED-002-bayesian-calibration/) | The Cost of Reusing Questions Under Selective Measurement | [PDF](BED-experimental-design/BED-002-bayesian-calibration/candidates/unified-9f48b28390fc2433/main.pdf) · [LaTeX](BED-experimental-design/BED-002-bayesian-calibration/paper/tex/main.tex) | Unified draft |
+| [BED-003](BED-experimental-design/BED-003-discovery-cert/) | **Discovery-Cert** · Discover What Matters | [PDF](BED-experimental-design/BED-003-discovery-cert/paper/main.pdf) · [LaTeX](BED-experimental-design/BED-003-discovery-cert/paper/tex/main.tex) | Working draft |
+| [BED-004](BED-experimental-design/BED-004-policy-cert/) | **Policy-Cert** · Certify the Policy, Not the Trajectory | [PDF](BED-experimental-design/BED-004-policy-cert/paper/main.pdf) · [LaTeX](BED-experimental-design/BED-004-policy-cert/paper/tex/main.tex) | Working draft |
 | [BED-005](BED-experimental-design/BED-005-cert-memory/) | Remember What Matters | [Proposal, p. 9](../draft_notes/Research_Programme.pdf#page=9) | Proposal |
 | [BED-006](BED-experimental-design/BED-006-objective-discovery/) | Objective Discovery | [Proposal, p. 10](../draft_notes/Research_Programme.pdf#page=10) | Proposal |
 
@@ -69,8 +68,8 @@ Also in this series · [GSE-IDN-007 · ClockCert](IDN-identifiability/IDN-007-cl
 
 | Paper ID | Work | Read | Status |
 | --- | --- | --- | --- |
-| [GSE-TRN-002](TRN-transfer/TRN-002-phenotype-logica/) | Phenotype-LogiCA: Spatially Grounded Counterfactual-Contrastive Conditioning for Phenotype-Selective Variant Prediction | [PDF](TRN-transfer/TRN-002-phenotype-logica/paper/main.pdf) | Anonymous draft |
-| [GSE-TRN-003](TRN-transfer/TRN-003-abrank/) | AbRank: A Benchmark for Generalizable Antibody–Antigen Binding Prediction | [PDF](TRN-transfer/TRN-003-abrank/paper/main.pdf) | Benchmark manuscript · [Zenodo](https://doi.org/10.5281/zenodo.25510667) |
+| [GSE-TRN-002](TRN-transfer/TRN-002-phenotype-logica/) | Phenotype-LogiCA: Spatially Grounded Counterfactual-Contrastive Conditioning for Phenotype-Selective Variant Prediction | [PDF](TRN-transfer/TRN-002-phenotype-logica/paper/main.pdf) · [LaTeX](TRN-transfer/TRN-002-phenotype-logica/paper/tex/main.tex) | Anonymous draft |
+| [GSE-TRN-003](TRN-transfer/TRN-003-abrank/) | AbRank: A Benchmark for Generalizable Antibody–Antigen Binding Prediction | [PDF](TRN-transfer/TRN-003-abrank/paper/main.pdf) · [LaTeX](TRN-transfer/TRN-003-abrank/paper/tex/main.tex) | Benchmark manuscript · [Zenodo](https://doi.org/10.5281/zenodo.25510667) |
 | [GSE-TRN-001](TRN-transfer/TRN-001-ranking-transfer/) | When Can an Old Ranking Answer a New Question? | [Plan](TRN-transfer/TRN-001-ranking-transfer/) | Proposal |
 
 Also in this series · [BED-005 · Remember What Matters](BED-experimental-design/BED-005-cert-memory/) · [BED-006 · Objective Discovery](BED-experimental-design/BED-006-objective-discovery/)

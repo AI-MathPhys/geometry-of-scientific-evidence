@@ -32,6 +32,8 @@ def check_links(doc):
 
 def main():
     registry, projects = catalogue()
+    require(not set(registry.get("retired_ids", [])) & projects.keys(),
+            "A retired paper ID has been reused")
     papers = ROOT / "papers"
     series_dirs = {key: local(value["path"]) for key, value in registry["series"].items()}
     require({d for d in papers.iterdir() if d.is_dir()} == set(series_dirs.values()),
@@ -75,6 +77,19 @@ def main():
                 and f"]({folder.name}/)" in listing, f"Missing catalogue link for {sid}")
         if "document" in row:
             doc = local(row["document"], folder)
+            if doc.suffix == ".pdf":
+                require(row.get("latex") == "paper/tex/main.tex" and
+                        record.get("latex", {}).get("entry") == row["latex"],
+                        f"Missing LaTeX project for {sid}")
+                source = local(row["latex"], folder)
+                require(source.is_file() and
+                        f"]({source.relative_to(papers).as_posix()})" in index and
+                        f"]({source.relative_to(series).as_posix()})" in listing,
+                        f"Missing source link for {sid}")
+                text = source.read_text(encoding="utf-8")
+                for names in re.findall(r"\\bibliography\{([^}]+)\}", text):
+                    for name in names.split(","):
+                        local(name.strip() + ".bib", source.parent)
             require(f"]({doc.relative_to(papers).as_posix()})" in index and
                     f"]({doc.relative_to(series).as_posix()})" in listing,
                     f"Missing direct document link for {sid}")

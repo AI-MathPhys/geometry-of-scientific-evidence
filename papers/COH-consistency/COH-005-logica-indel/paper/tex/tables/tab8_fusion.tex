@@ -1,0 +1,20 @@
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Model / Fusion (66/66 aligned)} & \textbf{All 66} & \textbf{UC-56} & \textbf{Non-12} & \textbf{Sel.\ Mac.} & \textbf{Low (4)} & \textbf{AUC} \\
+\midrule
+ProGen2 XL (6.4B, ZS) & 0.5098 & 0.5064 & 0.4065 & 0.4315 & 0.3685 & 0.8040 \\
+PoET 200M (MSA, ZS) & 0.4982 & 0.4890 & 0.4719 & 0.5169 & 0.3203 & 0.7971 \\
+LogiCA ML-MLP (1-seq, 1-WT) & 0.5877 & 0.5851 & 0.4315 & 0.4598 & 0.4757 & 0.8314 \\
+\textbf{ML-MLP + MSA$\to$DMS-LME (1-WT)*} & \textbf{0.6006} & \textbf{0.5999} & \textbf{0.4569} & \textbf{0.4773} & \textbf{0.4931} & \textbf{0.8361} \\
+\midrule
+ML-MLP + ProGen2 XL (CV lin.) & 0.6028 & 0.6013 & 0.4888 & 0.5143 & 0.4830 & 0.8421 \\
+MSA$\to$DMS-LME + ProGen2 XL & 0.6086 & 0.6094 & 0.4959 & 0.5155 & 0.4939 & 0.8440 \\
+\textbf{3-way + ProGen2 XL (0 MSA)} & \textbf{0.6108} & \textbf{0.6108} & \textbf{0.5007} & \textbf{0.5218} & \textbf{0.4928} & \textbf{0.8447} \\
+\midrule
+ML-MLP + PoET (50/50) & 0.6064 & 0.6015 & 0.5268 & 0.5490 & 0.5036 & 0.8507 \\
+ML-MLP + PoET (CV lin.) & 0.6145 & 0.6102 & 0.5230 & 0.5404 & 0.5261 & 0.8538 \\
+ML-MLP + PoET (Neff-gate) & 0.6132 & 0.6087 & 0.5152 & 0.5410 & 0.5004 & 0.8523 \\
+\textbf{MSA$\to$DMS-LME + PoET (CV lin.)} & \textbf{0.6163} & \textbf{0.6138} & \textbf{0.5360} & \textbf{0.5406} & \textbf{0.5560} & \textbf{0.8531} \\
+3-way + PoET (CV lin.) & 0.6145 & 0.6114 & 0.5275 & 0.5372 & 0.5401 & 0.8525 \\
+\bottomrule
+\end{tabular}
