@@ -2,7 +2,7 @@
 
 *Bayesian Experimental Design on Search Graphs*
 
-[Paper index](../README.md) · **BED-001** · [Programme, p. 5](../../draft_notes/Research_Programme.pdf#page=5) · [LaTeX passage](../../draft_notes/Research_Programme.tex#L234-L258) · [Closest comparison](../../draft_notes/Research_Programme.tex#L155-L157)
+[BED series](../BED-experimental-design/) · [All studies](../README.md) · **BED-001** · [Programme, p. 5](../../draft_notes/Research_Programme.pdf#page=5) · [LaTeX passage](../../draft_notes/Research_Programme.tex#L234-L258) · [Closest comparison](../../draft_notes/Research_Programme.tex#L155-L157)
 
 **Can we commit to a first step while the best final design is still unknown?**
 

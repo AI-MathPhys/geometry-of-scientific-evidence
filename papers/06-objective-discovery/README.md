@@ -2,7 +2,7 @@
 
 *Predicting the Value of a Scientific Question* · proposed subtitle
 
-[Paper index](../README.md) · **BED-006** · [Programme, p. 10](../../draft_notes/Research_Programme.pdf#page=10) · [LaTeX passage](../../draft_notes/Research_Programme.tex#L359-L378) · [Closest comparison](../../draft_notes/Research_Programme.tex#L175-L177)
+[BED series](../BED-experimental-design/) · [All studies](../README.md) · **BED-006** · [Programme, p. 10](../../draft_notes/Research_Programme.pdf#page=10) · [LaTeX passage](../../draft_notes/Research_Programme.tex#L359-L378) · [Closest comparison](../../draft_notes/Research_Programme.tex#L175-L177)
 
 **Can a system predict which scientific questions will repay their cost?**
 

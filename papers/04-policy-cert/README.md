@@ -2,7 +2,7 @@
 
 *First-Disagreement Verification of Adaptive Policies*
 
-[Paper index](../README.md) · **BED-004** · [Programme, p. 8](../../draft_notes/Research_Programme.pdf#page=8) · [LaTeX passage](../../draft_notes/Research_Programme.tex#L308-L333) · [Closest comparison](../../draft_notes/Research_Programme.tex#L167-L169)
+[BED series](../BED-experimental-design/) · [All studies](../README.md) · **BED-004** · [Programme, p. 8](../../draft_notes/Research_Programme.pdf#page=8) · [LaTeX passage](../../draft_notes/Research_Programme.tex#L308-L333) · [Closest comparison](../../draft_notes/Research_Programme.tex#L167-L169)
 
 **When does the cost of verifying a policy depend on where policies disagree?**
 

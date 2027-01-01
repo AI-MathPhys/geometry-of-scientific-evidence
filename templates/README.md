@@ -2,7 +2,7 @@
 
 [Programme](../README.md) · [Publication guide](../PUBLICATION_GUIDE.md) · [One-page LaTeX preview](preview.pdf)
 
-All six projects already have their own brief, provenance and human review form. Complete those in place. Keep the original research plan and previous versions intact.
+The indexed studies already have their own brief, provenance and human review form. Complete those in place. Keep the original research plan and previous versions intact.
 
 | File | Use |
 | --- | --- |

@@ -1,0 +1,53 @@
+"""Read local study records and validate the sources used by intake."""
+import hashlib
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def local(path, base=ROOT):
+    resolved = (base / path).resolve()
+    if not resolved.is_relative_to(base) or not resolved.exists():
+        raise ValueError(f"Missing or invalid path under {base.name}: {path}")
+    return resolved
+
+
+def catalogue():
+    registry = read_json(ROOT / "registry.json")
+    indexed = {row["id"]: row for row in registry["projects"]}
+    if len(indexed) != len(registry["projects"]):
+        raise ValueError("Duplicate study identifier")
+    return registry, indexed
+
+
+def verify_hash(path, expected):
+    if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+        raise ValueError(f"Reconcile changed source before intake: {path.relative_to(ROOT)}")
+
+
+def study(row):
+    folder = local(row["path"])
+    record = read_json(local("provenance.json", folder))
+    if row["id"] != record["manuscript"]["id"]:
+        raise ValueError(f"Wrong study at {row['path']}")
+    proposal, = [x for x in record["inputs"] if x["role"] == "proposal"]
+    source = local(proposal["path"])
+    verify_hash(source, proposal["sha256"])
+    current = record.get("unified_candidate", record["manuscript"])
+    if current["title"] != row["title"]:
+        raise ValueError(f"Stale title for {row['id']}")
+    if "directory" in current:
+        if row.get("candidate") != current["directory"]:
+            raise ValueError(f"Stale candidate for {row['id']}")
+        directory = local(current["directory"], folder)
+        for name, digest in current["sha256"].items():
+            verify_hash(local(name, directory), digest)
+    protocol = ("draft_notes/Joint_Evaluation.md" if row["series"] == "BED"
+                else "programme/Evaluation.md")
+    notes = [local("README.md", folder), source, local(protocol)]
+    return record, row.get("question", record["question"]), notes

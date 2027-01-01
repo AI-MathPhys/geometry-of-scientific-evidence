@@ -2,7 +2,7 @@
 
 *Decision-Directed Mechanism Discovery in M-Open Worlds*
 
-[Paper index](../README.md) · **BED-003** · [Programme, p. 7](../../draft_notes/Research_Programme.pdf#page=7) · [LaTeX passage](../../draft_notes/Research_Programme.tex#L284-L306) · [Closest comparison](../../draft_notes/Research_Programme.tex#L163-L165)
+[BED series](../BED-experimental-design/) · [All studies](../README.md) · **BED-003** · [Programme, p. 7](../../draft_notes/Research_Programme.pdf#page=7) · [LaTeX passage](../../draft_notes/Research_Programme.tex#L284-L306) · [Closest comparison](../../draft_notes/Research_Programme.tex#L163-L165)
 
 **Can we justify an intervention when the true mechanism might be missing?**
 

@@ -1,0 +1,24 @@
+# Programme tools
+
+[Programme](../README.md) · [Catalogue](../papers/) · [Publication guide](../PUBLICATION_GUIDE.md) · [Registry](../registry.json)
+
+Run from the repository root using Python 3.10 or later. The registry, integrity checks, dry run and two exact examples use only the standard library.
+
+```sh
+python tools/check_programme.py
+python tools/intake.py GSE-COH-003 --dry-run
+python tools/intake.py BED-002 --dry-run
+```
+
+The checker compares the study and companion indexes with the local records, checks links in current programme pages, verifies pinned proposal and unified candidate hashes, and executes the two finite calculations. It does not fetch private sources, reproduce companion benchmarks or certify a manuscript. Historical reviews and prior evidence stay at their recorded revisions.
+
+## Adding a study
+
+1. Give the study one home in its series. Write the question, finite example, closest comparator, failure case and a criterion for a separate paper. Initialize [provenance](../templates/provenance.json) and [human review](../templates/review/human.md).
+2. Add its ID, title, relative paths, current status, human review status and companion repository names to the registry and update the two catalogues. Add companion pins in both directions. List each source as `related_work` in the study's inputs, with `repo`, `commit` and `path`.
+3. Use one `proposal` input with its repository-relative path and SHA-256. GSE uses [Foundations](../programme/Foundations.md) and the BED records keep the [original proposal](../draft_notes/Research_Programme.tex). Pin the reviewed bytes with LF line endings. Reconcile affected briefs before updating any hashes.
+4. Preview intake and run the checker. For actual planning, follow the [workspace guide](../PUBLICATION_GUIDE.md#prepare-a-workspace). Supply manuscript and data files explicitly. The current BED-002 metadata selects the unified question while preserving the earlier candidate and its review.
+
+## Printable research plan
+
+Install ReportLab 4 to rebuild the six-page overview with `python tools/build_proposal.py`. It reads the registry and writes [the programme PDF](../output/pdf/Scientific_Evidence.pdf). The [original BED proposal](../draft_notes/Research_Programme.pdf) has a separate [LaTeX build](../draft_notes/README.md).

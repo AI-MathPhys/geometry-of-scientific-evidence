@@ -1,6 +1,6 @@
-# Shared evaluation across the six papers
+# Shared evaluation across the six BED papers
 
-[Programme](../README.md) · [Original protocol, p. 11](Research_Programme.pdf#page=11) · [Paper index](../papers/)
+[Programme](../README.md) · [Shared tests across all series](../programme/Evaluation.md) · [Original protocol, p. 11](Research_Programme.pdf#page=11) · [BED index](../papers/BED-experimental-design/)
 
 Use matched worlds to measure the value of a new observation. Start from the [thermal chamber simulator](https://github.com/AI-MathPhys/thermal-chamber-bench/tree/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7) and its [campaign archive](https://github.com/AI-MathPhys/thermal-chamber-bench/blob/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7/src/thermal_chamber/archive.py). Check its [sample data](https://github.com/AI-MathPhys/thermal-chamber-bench/blob/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7/results/sample_campaign_archive.jsonl) against the selected revision. Treat illustrative scenarios as design checks. Establish performance on a separate evaluation set.
 
@@ -9,11 +9,17 @@ Use matched worlds to measure the value of a new observation. Start from the [th
 | Paper | Change one factor at a time | Closest comparison | Primary outcome |
 | --- | --- | --- | --- |
 | [1](../papers/01-dag-cert/) | Number of shared terminals and whether a shared terminal can win | Structured identification or best-leaf search with equal bounds | Cost to commit |
-| [2](../papers/02-bayesian-calibration/) | Probe price, bias bound and reference availability | Robust and multi-fidelity acquisition with the same bias information | Cost to certify |
+| [2](../papers/02-bayesian-calibration/) | Purchase budget, reply noise and acceptable actions | Inherited question with refitted decisions versus full redesign | Purchase cost at the same accuracy target |
 | [3](../papers/03-discovery-cert/) | Mechanism availability, load and intervention price | Fixed-family calibration, causal optimization and direct testing | Intervention regret |
 | [4](../papers/04-policy-cert/) | Disagreement frequency and conditional harm | Paired or stratified trials with identical reset access | Verification cost |
 | [5](../papers/05-cert-memory/) | Archive capacity, drift and task novelty | Choice-only records and summaries at equal bytes | Fresh validation cost |
 | [6](../papers/06-objective-discovery/) | Source of questions and identity of executor | Fixed agenda, expert, novelty, random and no-search policies | Realized value after cost |
+
+## Selective measurement in BED-002
+
+The [unified candidate](../papers/02-bayesian-calibration/candidates/unified-9f48b28390fc2433/main.tex) studies whether a question designed for every case remains affordable when answers are bought selectively. Fix what is free, the reply channel, the acceptable actions, the target accuracy and the eligible question family. Compare inherited questions with refitted decision rules, inherited rules and full redesign. Check both feasibility and the cost of purchase. Count missed targets and report how often both methods reach the required quality. The current image and activity comparisons leave savings at matched accuracy unresolved.
+
+Retain the [original sensor calibration problem](Research_Programme.tex#L260-L282) as a distinct test. Vary probe price, bias bound and reference access against robust and multi-fidelity acquisition with identical bias information. It does not test the selective-question theorem.
 
 ## Estimands and accounting
 

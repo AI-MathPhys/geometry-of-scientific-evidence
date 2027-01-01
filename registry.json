@@ -1,0 +1,416 @@
+{
+  "programme": "The Geometry of Scientific Evidence",
+  "series": {
+    "FND": {
+      "name": "Operational foundations of evidence",
+      "path": "papers/FND-foundations"
+    },
+    "OBS": {
+      "name": "Probabilistic representations and measurement",
+      "path": "papers/OBS-measurement"
+    },
+    "COH": {
+      "name": "Geometry of conditional predictions",
+      "path": "papers/COH-consistency"
+    },
+    "IDN": {
+      "name": "Identifiability and dynamics",
+      "path": "papers/IDN-identifiability"
+    },
+    "BED": {
+      "name": "Bayesian experimental design",
+      "path": "papers/BED-experimental-design"
+    },
+    "TRN": {
+      "name": "Evidence transfer and reuse",
+      "path": "papers/TRN-transfer"
+    }
+  },
+  "projects": [
+    {
+      "id": "GSE-FND-001",
+      "series": "FND",
+      "title": "Which Conditional Errors Change the Next Experiment?",
+      "path": "papers/FND-foundations/FND-001-conditional-errors",
+      "status": "Proposal",
+      "human_review": "pending",
+      "provenance": "papers/FND-foundations/FND-001-conditional-errors/provenance.json",
+      "companions": [
+        "LogiCA",
+        "POMA",
+        "hodge-mlm",
+        "calibrated-logica",
+        "grand-tensor-theory",
+        "thermal-chamber-bench"
+      ]
+    },
+    {
+      "id": "GSE-OBS-001",
+      "series": "OBS",
+      "title": "How Much Reference Data Makes an Aligned Score Portable?",
+      "path": "papers/OBS-measurement/OBS-001-reference-data",
+      "status": "Proposal",
+      "human_review": "pending",
+      "provenance": "papers/OBS-measurement/OBS-001-reference-data/provenance.json",
+      "companions": [
+        "LogiCA",
+        "calibrated-logica",
+        "mixed-measure-mlm",
+        "POMA"
+      ]
+    },
+    {
+      "id": "GSE-OBS-002",
+      "series": "OBS",
+      "title": "When Is Graph Context Worth Acquiring?",
+      "path": "papers/OBS-measurement/OBS-002-graph-context",
+      "status": "Proposal",
+      "human_review": "pending",
+      "provenance": "papers/OBS-measurement/OBS-002-graph-context/provenance.json",
+      "companions": [
+        "Node-LogiCA",
+        "LogiCA",
+        "POMA"
+      ]
+    },
+    {
+      "id": "GSE-COH-001",
+      "series": "COH",
+      "title": "What Can a Sparse Audit of Conditional Predictions Certify?",
+      "path": "papers/COH-consistency/COH-001-sparse-audits",
+      "status": "Proposal",
+      "human_review": "pending",
+      "provenance": "papers/COH-consistency/COH-001-sparse-audits/provenance.json",
+      "companions": [
+        "hodge-mlm",
+        "LogiCA",
+        "calibrated-logica"
+      ]
+    },
+    {
+      "id": "GSE-COH-002",
+      "series": "COH",
+      "title": "When Do Different Edit Histories Describe the Same Evidence?",
+      "path": "papers/COH-consistency/COH-002-edit-histories",
+      "status": "Proposal",
+      "human_review": "pending",
+      "provenance": "papers/COH-consistency/COH-002-edit-histories/provenance.json",
+      "companions": [
+        "LogiCA-Indel",
+        "hodge-mlm",
+        "LogiCA"
+      ]
+    },
+    {
+      "id": "GSE-COH-003",
+      "series": "COH",
+      "title": "What Does the Diffusion Clock Tell the Decision Maker?",
+      "path": "papers/COH-consistency/COH-003-diffusion-clocks",
+      "status": "Proposal",
+      "human_review": "pending",
+      "provenance": "papers/COH-consistency/COH-003-diffusion-clocks/provenance.json",
+      "companions": [
+        "Diff-LogiCA",
+        "non-markov-diffusion",
+        "POMA",
+        "hodge-mlm"
+      ]
+    },
+    {
+      "id": "GSE-IDN-001",
+      "series": "IDN",
+      "title": "Which Interventions Distinguish Otherwise Equivalent Explanations?",
+      "path": "papers/IDN-identifiability/IDN-001-intervention-menus",
+      "status": "Proposal",
+      "human_review": "pending",
+      "provenance": "papers/IDN-identifiability/IDN-001-intervention-menus/provenance.json",
+      "companions": [
+        "causal-tin",
+        "MemDyn",
+        "MemGRN"
+      ]
+    },
+    {
+      "id": "GSE-IDN-002",
+      "series": "IDN",
+      "title": "Which Observation Times Preserve the Value of an Intervention?",
+      "path": "papers/IDN-identifiability/IDN-002-observation-times",
+      "status": "Proposal",
+      "human_review": "pending",
+      "provenance": "papers/IDN-identifiability/IDN-002-observation-times/provenance.json",
+      "companions": [
+        "MemDyn",
+        "diff-renewal-network",
+        "MemGRN",
+        "non-markov-diffusion"
+      ]
+    },
+    {
+      "id": "BED-001",
+      "series": "BED",
+      "title": "Certify the Decision, Not the Outcome",
+      "path": "papers/01-dag-cert",
+      "status": "Preprint and code",
+      "human_review": "pending",
+      "provenance": "papers/01-dag-cert/provenance.json"
+    },
+    {
+      "id": "BED-002",
+      "series": "BED",
+      "title": "The Cost of Reusing Questions Under Selective Measurement",
+      "path": "papers/02-bayesian-calibration",
+      "status": "Unified draft",
+      "human_review": "pending",
+      "provenance": "papers/02-bayesian-calibration/provenance.json",
+      "candidate": "candidates/unified-9f48b28390fc2433",
+      "question": "When can a full-access question be reused under selective measurement?",
+      "human_record": "review/unified-human.md"
+    },
+    {
+      "id": "BED-003",
+      "series": "BED",
+      "title": "Discover What Matters",
+      "path": "papers/03-discovery-cert",
+      "status": "Companion draft",
+      "human_review": "pending",
+      "provenance": "papers/03-discovery-cert/provenance.json"
+    },
+    {
+      "id": "BED-004",
+      "series": "BED",
+      "title": "Certify the Policy, Not the Trajectory",
+      "path": "papers/04-policy-cert",
+      "status": "Companion draft",
+      "human_review": "pending",
+      "provenance": "papers/04-policy-cert/provenance.json"
+    },
+    {
+      "id": "BED-005",
+      "series": "BED",
+      "title": "Remember What Matters",
+      "path": "papers/05-cert-memory",
+      "status": "Proposal",
+      "human_review": "pending",
+      "provenance": "papers/05-cert-memory/provenance.json"
+    },
+    {
+      "id": "BED-006",
+      "series": "BED",
+      "title": "Objective Discovery",
+      "path": "papers/06-objective-discovery",
+      "status": "Proposal",
+      "human_review": "pending",
+      "provenance": "papers/06-objective-discovery/provenance.json"
+    },
+    {
+      "id": "GSE-TRN-001",
+      "series": "TRN",
+      "title": "When Can an Old Ranking Answer a New Question?",
+      "path": "papers/TRN-transfer/TRN-001-ranking-transfer",
+      "status": "Proposal",
+      "human_review": "pending",
+      "provenance": "papers/TRN-transfer/TRN-001-ranking-transfer/provenance.json",
+      "companions": [
+        "Phenotype-LogiCA",
+        "LogiCA-Indel",
+        "AbRank",
+        "POMA"
+      ]
+    }
+  ],
+  "companions": [
+    {
+      "name": "LogiCA",
+      "repository": "AI-SysBio/LogiCA",
+      "commit": "468a395e82fa789235f1cad5ceba97a5244fadba",
+      "visibility": "public",
+      "manuscript": "manuscript/LogiCA_manuscript.pdf",
+      "studies": [
+        "GSE-FND-001",
+        "GSE-OBS-001",
+        "GSE-OBS-002",
+        "GSE-COH-001",
+        "GSE-COH-002"
+      ]
+    },
+    {
+      "name": "Calibrated-LogiCA",
+      "repository": "AI-MathPhys/calibrated-logica",
+      "commit": "42d6886d031f619f80017f445f536b738fc53441",
+      "visibility": "private",
+      "manuscript": null,
+      "studies": [
+        "GSE-FND-001",
+        "GSE-OBS-001",
+        "GSE-COH-001"
+      ]
+    },
+    {
+      "name": "Node-LogiCA",
+      "repository": "AI-SysBio/Node-LogiCA",
+      "commit": "8df72e9aede20d07f223345a08085d5f3a7dd126",
+      "visibility": "private",
+      "manuscript": "manuscript/Node_LogiCA_manuscript.pdf",
+      "studies": [
+        "GSE-OBS-002"
+      ]
+    },
+    {
+      "name": "LogiCA-Indel",
+      "repository": "AI-SysBio/LogiCA-Indel",
+      "commit": "63f0bfef3e7bb285030ddc753685584b77430e42",
+      "visibility": "private",
+      "manuscript": "manuscript/LogiCA_Indel_manuscript.pdf",
+      "studies": [
+        "GSE-COH-002",
+        "GSE-TRN-001"
+      ]
+    },
+    {
+      "name": "Phenotype-LogiCA",
+      "repository": "AI-SysBio/Phenotype-LogiCA",
+      "commit": "6ab4e8f1bb9e49063419e52a762f6a1ff9c89044",
+      "visibility": "private",
+      "manuscript": "manuscript/Phenotype_LogiCA_manuscript.pdf",
+      "studies": [
+        "GSE-TRN-001"
+      ]
+    },
+    {
+      "name": "Diff-LogiCA",
+      "repository": "AI-SysBio/Diff-LogiCA",
+      "commit": "51764fe172c759db9bfc39b896f303d5047e9990",
+      "visibility": "private",
+      "manuscript": null,
+      "studies": [
+        "GSE-COH-003"
+      ]
+    },
+    {
+      "name": "POMA",
+      "repository": "AI-SysBio/POMA",
+      "commit": "43086ec15f1bafa08685be710fdfa2d964daee9d",
+      "visibility": "public",
+      "manuscript": "manuscript/POMA_manuscript.pdf",
+      "studies": [
+        "GSE-FND-001",
+        "GSE-OBS-001",
+        "GSE-OBS-002",
+        "GSE-COH-003",
+        "GSE-TRN-001"
+      ]
+    },
+    {
+      "name": "Mixed-Measure MLM",
+      "repository": "AI-MathPhys/mixed-measure-mlm",
+      "commit": "089649ca72247a749e059b39f64a8687e29c2d7f",
+      "visibility": "private",
+      "manuscript": null,
+      "studies": [
+        "GSE-OBS-001"
+      ]
+    },
+    {
+      "name": "Hodge-MLM",
+      "repository": "AI-MathPhys/hodge-mlm",
+      "commit": "8f5bceb6b1461b8d3aadc4bda5661b61d9ded328",
+      "visibility": "private",
+      "manuscript": "manuscript/hodge_mlm_manuscript.pdf",
+      "studies": [
+        "GSE-FND-001",
+        "GSE-COH-001",
+        "GSE-COH-002",
+        "GSE-COH-003"
+      ]
+    },
+    {
+      "name": "Causal-TIN",
+      "repository": "AI-MathPhys/causal-tin",
+      "commit": "d79b511c79b29cab9504f61cf357b72e94c20f39",
+      "visibility": "private",
+      "manuscript": null,
+      "studies": [
+        "GSE-IDN-001"
+      ]
+    },
+    {
+      "name": "MemDyn",
+      "repository": "AI-MathPhys/MemDyn",
+      "commit": "514ff419c58018c9862cde6e39a63e25869184ab",
+      "visibility": "public",
+      "manuscript": "manuscript/MemDyn_manuscript.pdf",
+      "studies": [
+        "GSE-IDN-001",
+        "GSE-IDN-002"
+      ]
+    },
+    {
+      "name": "Differentiable Renewal Networks",
+      "repository": "AI-MathPhys/diff-renewal-network",
+      "commit": "5aafab5414946ef50e1c52d41ba3edcba002e5b0",
+      "visibility": "public",
+      "manuscript": "manuscript/Diff_Renewal_Network_manuscript.pdf",
+      "studies": [
+        "GSE-IDN-002"
+      ]
+    },
+    {
+      "name": "MemGRN",
+      "repository": "AI-SysBio/MemGRN",
+      "commit": "2ee32762d88d0814d8df0a1baaf8107c7ed4f70f",
+      "visibility": "private",
+      "manuscript": "manuscript/MemGRN_manuscript.pdf",
+      "studies": [
+        "GSE-IDN-001",
+        "GSE-IDN-002"
+      ]
+    },
+    {
+      "name": "ClockCert",
+      "repository": "AI-MathPhys/non-markov-diffusion",
+      "commit": "64085e2c9df95e595608a2ce80678ebd29dbdfcd",
+      "visibility": "private",
+      "manuscript": "manuscript/ClockCert_manuscript.pdf",
+      "studies": [
+        "GSE-COH-003",
+        "GSE-IDN-002"
+      ]
+    },
+    {
+      "name": "AbRank",
+      "repository": "AI-SysBio/AbRank",
+      "commit": "edb4a178fc125283cd9c920cb2c804db9cc18ee7",
+      "visibility": "public",
+      "manuscript": "manuscript/AbRank_manuscript.pdf",
+      "studies": [
+        "GSE-TRN-001"
+      ]
+    },
+    {
+      "name": "Thermal chamber",
+      "repository": "AI-MathPhys/thermal-chamber-bench",
+      "commit": "23105c7dd388c15d0b1d8e15b246e01e9f4e14e7",
+      "visibility": "private",
+      "manuscript": null,
+      "studies": [
+        "GSE-FND-001",
+        "BED-001",
+        "BED-002",
+        "BED-003",
+        "BED-004",
+        "BED-005",
+        "BED-006"
+      ]
+    },
+    {
+      "name": "Grand Tensor Theory",
+      "repository": "AI-MathPhys/grand-tensor-theory",
+      "commit": "b14174beb8a816555fc8d4aa868ce5ef07882686",
+      "visibility": "public",
+      "manuscript": null,
+      "studies": [
+        "GSE-FND-001"
+      ]
+    }
+  ]
+}

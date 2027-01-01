@@ -6,13 +6,15 @@ When a system can afford to ask a question only occasionally, can it reuse the q
 
 The main paper occupies pages 1–10 and the references appear on page 11. The supplement covers related work on pages 12–15, theory and proofs on pages 16–160, empirical results on pages 161–190 and reproducibility on pages 191–206. Run `pdflatex -no-shell-escape main.tex` three times in the candidate directory. All figures and references are embedded in the source.
 
+[BED series](../BED-experimental-design/) · [Current human review](review/unified-human.md) · [Selective measurement protocol](../../draft_notes/Joint_Evaluation.md#selective-measurement-in-bed-002)
+
 This candidate awaits human review. The earlier review and verification files below apply to the earlier manuscript. The [provenance record](provenance.json) identifies both versions.
 
 ## Earlier manuscript · One Bit, Two Decisions
 
 *The Cost of Committing to a Decision Rule*
 
-[Paper index](../README.md) · **BED-002** · [Programme, p. 6](../../draft_notes/Research_Programme.pdf#page=6) · [LaTeX passage](../../draft_notes/Research_Programme.tex#L260-L282) · [Closest comparison](../../draft_notes/Research_Programme.tex#L159-L161)
+[BED series](../BED-experimental-design/) · [All studies](../README.md) · **BED-002** · [Programme, p. 6](../../draft_notes/Research_Programme.pdf#page=6) · [LaTeX passage](../../draft_notes/Research_Programme.tex#L260-L282) · [Closest comparison](../../draft_notes/Research_Programme.tex#L159-L161)
 
 **BED-002 · NeurIPS research candidate** · [PDF](paper/main.pdf) · [LaTeX](paper/main.tex) · [Source package](paper/one-bit-two-decisions.zip) · [Evidence and reproduction](verification/commitment-evidence.md)
 
@@ -26,7 +28,7 @@ The manuscript has nine main pages, a page of references and ten supplementary p
 
 ## Earlier calibration investigation
 
-The [previous candidate](https://github.com/AI-MathPhys/bayesian-experimental-design/tree/8d8dba572225da56b8d371f19bec9cda3690f0b9/papers/02-bayesian-calibration) and the following original proposal document the starting point. The new evidence and scope are described in the [consolidation note](review/consolidation.md).
+The [previous candidate](https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/8d8dba572225da56b8d371f19bec9cda3690f0b9/papers/02-bayesian-calibration) and the following original proposal document the starting point. The new evidence and scope are described in the [consolidation note](review/consolidation.md).
 
 ## Original proposed abstract
 

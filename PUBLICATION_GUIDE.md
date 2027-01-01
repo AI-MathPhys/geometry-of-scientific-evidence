@@ -1,12 +1,14 @@
 # Publication guide
 
-[Programme](README.md) · [Paper index](papers/) · [Shared evaluation](draft_notes/Joint_Evaluation.md) · [Templates](templates/)
+[Programme](README.md) · [Paper index](papers/) · [Shared tests](programme/Evaluation.md) · [BED evaluation](draft_notes/Joint_Evaluation.md) · [Templates](templates/)
 
 Every paper uses the same process. [Paper Writer Orchestrator](https://github.com/AI-MathPhys/paper-writer-orchestrator) can generate the scientific draft, organize experiments and coordinate automated review. A human must review the manuscript, supplement and supporting evidence before any new release. Record the people who contributed research, wrote or revised the paper, and reviewed it separately.
 
 ## Paper folders
 
-Keep one folder for each stable ID, BED-001 through BED-006. A candidate version can be identified by a source commit and PDF digest before it receives a public version number. Use `v1`, `v2` and so on for releases, preserving any earlier publication history.
+Keep one folder per stable ID in the [registry](registry.json). New proposals live under `papers/<series>/<study>/` and use `GSE-<series>-NNN`. BED-001 through BED-006 retain their original folder paths and IDs. New studies should include a distinct contribution, closest comparison and a failure case. Preserve the original research homes, authorship and evidence of [companion projects](companions/).
+
+The [tools guide](tools/) explains the registry, input hashes and catalogue checks. For BED-002, use the [unified candidate record](papers/02-bayesian-calibration/review/unified-human.md) for the new version. The earlier review form, model reports and manuscript metadata remain tied to their original draft. A candidate version can be identified by a source commit and PDF digest before it receives a public version number. Use `v1`, `v2` and so on for releases, preserving any earlier publication history.
 
 | Path inside a paper folder | Purpose |
 | --- | --- |
@@ -19,15 +21,18 @@ Keep one folder for each stable ID, BED-001 through BED-006. A candidate version
 | `lean/` | If used, the formal project or an immutable link, toolchain, statement map, build and axiom report. |
 | `CITATION.cff` | Actual title, authors, version, date and public identifier when available. |
 
-The first three records are initialized for every project. Add the remaining files as the study progresses. For Papers 1–4 the inputs identify existing manuscripts. Check whether a later version supersedes them before starting. Reference the original project and preserve its authorship. A new orchestration run can revise an existing study without implying that it generated the earlier work.
+The first three records are initialized for every project. Add the remaining files as the study progresses. For BED-001 through BED-004 the inputs identify existing manuscripts. Check whether a later version supersedes them before starting. Reference the original project and preserve its authorship. A new orchestration run can revise an existing study without implying that it generated the earlier work.
 
 ## Prepare a workspace
 
 The [local launcher](tools/intake.py) uses the machine-learning workflow. It reads the selected brief, proposal and evaluation protocol and checks the source hash. With no study file it starts in planning mode. To assess a developed paper, add the local manuscript and the evidence files to be considered. A link in a README does not import the linked study.
 
+Use `python tools/check_programme.py` to check records, local links, the pinned study inputs and finite examples. Preview the selected notes with `python tools/intake.py GSE-COH-003 --dry-run`. A dry run does not create a workspace.
+
 From the root of this repository with Python 3.10+ and an installed sibling checkout of the [orchestrator](https://github.com/AI-MathPhys/paper-writer-orchestrator), run
 
 ```sh
+python tools/intake.py GSE-FND-001 --orchestrator ../paper-writer-orchestrator --workspace ../gse-runs/FND-001-plan
 python tools/intake.py BED-005 --orchestrator ../paper-writer-orchestrator --workspace ../bed-runs/BED-005-plan
 ```
 
@@ -42,7 +47,7 @@ Use a new workspace outside both repositories. Inspect `intake/report.md`, `inta
 ### Research and writing
 
 1. **Establish prior work.** Compare the paper brief with the actual manuscript and source data. Separate inherited results, results to reproduce and open questions. Keep the original references and record any changed assumptions.
-2. **Test the central claim.** Select the closest eligible comparator, declare observation access and costs, and state a result that would weaken the claim. Use the [shared evaluation](draft_notes/Joint_Evaluation.md). Separate exploratory measurements from held-out confirmation.
+2. **Test the central claim.** Select the closest eligible comparator, declare observation access and costs, and state a result that would weaken the claim. Use the [programme tests](programme/Evaluation.md) and the [BED protocol](draft_notes/Joint_Evaluation.md) where applicable. Separate exploratory measurements from held-out confirmation.
 3. **Check the evidence.** Identify independent units, reconstruct main tables and figures, inspect adverse cases and verify the argument for stopping. Keep failed checks. Trace every formal claim to the precise theorem and hypotheses checked.
 4. **Generate and revise.** Follow the [ML workflow](https://github.com/AI-MathPhys/paper-writer-orchestrator/blob/8aabfcadfe9b5b202deb2d4fbb80986079076446/README.md) at the chosen revision. Review novelty, theory, empirical design, citations and rendered pages. Preserve the original verdict and objections even after revision. Return to research if an objection changes the main result.
 5. **Prepare a human review copy.** Freeze the candidate, supplement, provenance, response log and verification instructions. Save the exact source revision and PDF digest. Distinguish this candidate from any later public or anonymous file.
@@ -55,8 +60,8 @@ The orchestrator should populate this record for each version. Use the [one-page
 
 | Component | Example or source |
 | --- | --- |
-| Research programme | Bayesian Experimental Design for Scientific Decisions |
-| Manuscript | Stable BED identifier, version and source revision |
+| Research programme | The Geometry of Scientific Evidence |
+| Manuscript | Stable GSE or BED identifier, version and source revision |
 | Scientific investigation | GPT-6.3 Astra, Gemini 4 Neon and Claude Fable 5.2 for distinct research branches or consultations |
 | Study design and implementation | Three-model experiment planning, Gemini 4 Neon for implementation and Claude Fable 5.2 for confirmation review, when used |
 | Manuscript preparation | GPT-6.3 Astra for outline, revisions and figures, Gemini 4 Neon for initial drafting |

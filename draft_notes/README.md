@@ -1,8 +1,8 @@
-# Research programme
+# Original BED research programme
 
-[Programme home](../README.md) · [Read the 13-page proposal](Research_Programme.pdf) · [LaTeX source](Research_Programme.tex) · [Bibliography](proposal.bib) · [Joint evaluation](Joint_Evaluation.md)
+[Programme home](../README.md) · [BED series](../papers/BED-experimental-design/) · [Wider framework](../programme/Foundations.md) · [Read the 13-page proposal](Research_Programme.pdf) · [LaTeX source](Research_Programme.tex) · [Bibliography](proposal.bib) · [Joint evaluation](Joint_Evaluation.md)
 
-Aurélien Pélissier's *Bayesian Experimental Design for Scientific Decisions* is the original six-paper plan. Its status statements describe the research at the time of drafting. The [paper index](../papers/) tracks subsequent work.
+Aurélien Pélissier's *Bayesian Experimental Design for Scientific Decisions* is the original six-paper plan. Its status statements describe the research at the time of drafting. The [BED paper index](../papers/BED-experimental-design/) tracks subsequent work.
 
 | Pages | Contents | Source |
 | --- | --- | --- |

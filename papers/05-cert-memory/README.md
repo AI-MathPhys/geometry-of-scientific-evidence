@@ -2,7 +2,7 @@
 
 *Evidence Storage and the Cost of Revalidation* · proposed subtitle
 
-[Paper index](../README.md) · **BED-005** · [Programme, p. 9](../../draft_notes/Research_Programme.pdf#page=9) · [LaTeX passage](../../draft_notes/Research_Programme.tex#L335-L357) · [Closest comparison](../../draft_notes/Research_Programme.tex#L171-L173)
+[BED series](../BED-experimental-design/) · [All studies](../README.md) · **BED-005** · [Programme, p. 9](../../draft_notes/Research_Programme.pdf#page=9) · [LaTeX passage](../../draft_notes/Research_Programme.tex#L335-L357) · [Closest comparison](../../draft_notes/Research_Programme.tex#L171-L173)
 
 **How much memory saves a future experiment without weakening its guarantee?**
 
