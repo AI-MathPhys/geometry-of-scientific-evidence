@@ -2,7 +2,9 @@
 
 **Authorship** · Anonymous · AI-assisted
 
-**Target journal** · [Transactions on Machine Learning Research](https://www.jmlr.org/tmlr/) (proposed). A controlled comparison of node correspondence and pooling can identify which parts of the graph conditioning method improve prediction.
+**Target venue** · [International Conference on Learning Representations (ICLR)](https://iclr.cc/) (proposed conference). The central representation question is whether retaining the correspondence between nodes and tokens improves a model beyond what pooled graph summaries provide.
+
+**Alternative** · [Transactions on Machine Learning Research](https://www.jmlr.org/tmlr/). TMLR fits a focused comparison of graph conditioning methods and their failure cases.
 
 **Verification** · Unverified
 

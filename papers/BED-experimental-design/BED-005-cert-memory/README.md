@@ -2,7 +2,9 @@
 
 **Authorship** · Aurélien Pélissier (proposal). The paper byline is open.
 
-**Target journal** · [IEEE Transactions on Information Theory](https://www.itsoc.org/it-trans) (proposed). The proposed storage bound would quantify how each additional bit of archived evidence changes the cost of validating a later decision.
+**Target venue** · [Conference on Neural Information Processing Systems (NeurIPS)](https://neurips.cc/) (proposed conference). The proposed study connects continual learning to a measurable storage constraint. How much later verification can a learner avoid by retaining a limited archive?
+
+**Alternative** · [IEEE Transactions on Information Theory](https://www.itsoc.org/it-trans). Choose the information theory journal if matching lower and upper bounds on storage and revalidation cost become the principal result.
 
 **Verification** · Unverified
 

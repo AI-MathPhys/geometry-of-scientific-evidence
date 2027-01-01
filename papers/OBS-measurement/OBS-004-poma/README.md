@@ -2,7 +2,9 @@
 
 **Authorship** · Aurelien Pelissier · AI-assisted
 
-**Target journal** · [Journal of Machine Learning Research](https://www.jmlr.org/author-info.html) (proposed). The general learning problem is how to align categorical and continuous predictions in the same model. The measurement selection experiments test what that alignment buys.
+**Target venue** · [Nature Machine Intelligence](https://www.nature.com/natmachintell/) (proposed journal). POMA connects categorical and continuous predictions across multiple scientific domains. The strongest case for a broad machine learning audience is evidence that the same representation improves both prediction and measurement choices.
+
+**Alternative** · [Journal of Machine Learning Research](https://www.jmlr.org/author-info.html). Choose JMLR if the main contribution is the general likelihood framework and its mathematical properties.
 
 **Verification** · [Human-verified](https://arxiv.org/abs/2611.40569v2) for the linked preprint. Later edits have a separate review record.
 

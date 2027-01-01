@@ -2,7 +2,9 @@
 
 **Authorship** · Aurélien Pélissier
 
-**Target journal** · [Operations Research](https://pubsonline.informs.org/journal/opre) (proposed). The policy evaluation method estimates how much simulation a decision maker needs when competing controllers disagree only on rare histories.
+**Target venue** · [International Conference on Machine Learning (ICML)](https://icml.cc/) (proposed conference). Policy evaluation is the central learning problem. Rare histories where controllers disagree determine how hard it is to certify the better policy.
+
+**Alternative** · [Operations Research](https://pubsonline.informs.org/journal/opre). Operations Research fits a version centred on allocating simulation effort and bounding the cost of certification.
 
 **Verification** · Unverified
 

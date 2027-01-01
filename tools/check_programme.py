@@ -30,7 +30,28 @@ def check_links(doc):
             require(unquote(url.fragment) in anchors, f"{doc.name}: missing heading {target}")
 
 
-def check_publication(row, record, journals, index, listing, brief, home, cross_lists):
+def check_venue_guide(registry, projects):
+    venues = registry["venues"]
+    guide = local("PUBLICATION_GUIDE.md").read_text(encoding="utf-8")
+    table = guide.split("## Publication venues\n", 1)[1].split("\n### ", 1)[0]
+    types = {"journal": "Journal", "conference": "Conference proceedings"}
+    targets = {r["target_venue"] for r in projects.values()}
+    require(targets <= venues.keys(), "Unregistered target venue")
+    require(table.count("\n| [") == len(targets), "Stale venue guide")
+    for title, venue in venues.items():
+        kind, short, url = venue["type"], venue["short"], venue["url"]
+        require(kind in types and short and urlsplit(url).scheme == "https" and
+                urlsplit(url).netloc, f"Missing venue type, abbreviation or link for {title}")
+        if title not in targets:
+            continue
+        label = short if kind == "conference" else title
+        links = " · ".join(f"[{r['name']}]({r['path']}/)" for r in projects.values()
+                           if r["target_venue"] == title)
+        require(f"| [{label}]({url}) | {types[kind]} | {links} |" in table,
+                f"Check venue guide for {title}")
+
+
+def check_publication(row, record, venues, index, listing, brief, home, cross_lists):
     sid = row["id"]
     authorship = row["authorship"]
     require(authorship in (None, "human", "AI") and
@@ -54,13 +75,19 @@ def check_publication(row, record, journals, index, listing, brief, home, cross_
             f"Authorship inconsistent with draft status for {sid}")
     byline = authorship_label(row, full=True)
     require(f"**Authorship** · {byline}" in brief, f"Missing full byline for {sid}")
-    title = row["target_journal"]
-    journal = journals[title]
-    link = f"[{journal['short']}]({journal['url']})"
-    require(urlsplit(journal["url"]).scheme == "https" and journal["short"] and
-            f"**Target journal** · [{title}]({journal['url']})" in brief and
-            row["journal_rationale"] and row["journal_rationale"] in brief,
-            f"Missing journal or rationale for {sid}")
+    title = row["target_venue"]
+    venue = venues[title]
+    link = f"[{venue['short']}]({venue['url']})"
+    require(f"**Target venue** · [{title}]({venue['url']})" in brief and
+            row["venue_rationale"] and row["venue_rationale"] in brief,
+            f"Missing target venue or rationale for {sid}")
+    alt = row.get("alternative_venue")
+    require(bool(alt) == bool(row.get("alternative_rationale")) ==
+            ("**Alternative** · " in brief), f"Incomplete venue alternative for {sid}")
+    if alt:
+        require(alt != title and alt in venues and
+                f"**Alternative** · [{alt}]({venues[alt]['url']})" in brief and
+                row["alternative_rationale"] in brief, f"Check alternative venue for {sid}")
     url = row.get("preprint_url")
     require(bool(url) == (row["status"] == "Preprint"), f"Preprint status mismatch for {sid}")
     expected = "human-verified" if url else "unverified"
@@ -78,12 +105,13 @@ def check_publication(row, record, journals, index, listing, brief, home, cross_
             require(not lines, f"Unverified paper in preprint list: {sid}")
         else:
             require(len(lines) == 1 and lines[0].endswith(suffix),
-                    f"Authorship, verification or target journal mismatch for {sid}")
+                    f"Authorship, verification or target venue mismatch for {sid}")
     require(f"**Verification** · {label}" in brief, f"Missing verification in {sid} brief")
 
 
 def main():
     registry, projects = catalogue()
+    check_venue_guide(registry, projects)
     require(not set(registry.get("retired_ids", [])) & projects.keys(),
             "A retired paper ID has been reused")
     papers = ROOT / "papers"
@@ -153,7 +181,7 @@ def main():
             cross_lists.append(cross)
             require(f"[{sid}](../{folder.relative_to(papers).as_posix()}/)" in cross,
                     f"Missing {sid} in {other}")
-        check_publication(row, record, registry["journals"], index, listing, brief, home, cross_lists)
+        check_publication(row, record, registry["venues"], index, listing, brief, home, cross_lists)
         require(sid in listing and row["title"] in listing and sid in index
                 and row["title"] in index and row["title"] in brief,
                 f"Missing ID or title for {sid}")
@@ -180,8 +208,11 @@ def main():
         example = ROOT / projects[sid]["path"] / "verification" / name
         subprocess.run([sys.executable, "-I", str(example)], check=True)
     verified = sum(row["verification"] == "human-verified" for row in projects.values())
+    conferences = sum(registry["venues"][r["target_venue"]]["type"] == "conference"
+                      for r in projects.values())
     print(f"Checked {len(registry['series'])} series, {len(projects)} studies, "
-          f"{len(registry['journals'])} target journals, {verified} human-verified preprints, "
+          f"{conferences} conference and {len(projects) - conferences} journal recommendations, "
+          f"{verified} human-verified preprints, "
           f"{len(companions)} companions and {len(docs)} documents.")
 
 

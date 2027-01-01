@@ -2,7 +2,7 @@
 
 **Authorship** · Aurelien Pelissier · AI-assisted
 
-**Target journal** · [SIAM Journal on Applied Dynamical Systems](https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/) (proposed). The model separates interaction strength from persistence of past inputs. Identifiability of that decomposition is the central dynamical systems question.
+**Target venue** · [SIAM Journal on Applied Dynamical Systems](https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/) (proposed journal). The model separates interaction strength from persistence of past inputs. Identifiability of that decomposition is the central dynamical systems question.
 
 **Verification** · [Human-verified](https://doi.org/10.5281/zenodo.25553088) for the linked preprint. Later edits have a separate review record.
 

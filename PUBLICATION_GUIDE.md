@@ -31,7 +31,7 @@ The [tools guide](tools/) explains the registry, input hashes and catalogue chec
 
 The first three records are initialized for every project. Add the remaining files as the study progresses. For BED-001 through BED-004 the inputs identify existing manuscripts. Check whether a later version supersedes them before starting. Reference the original project and preserve its authorship. A new orchestration run can revise an existing study without implying that it generated the earlier work.
 
-## Authorship and target journals
+## Authorship and target venues
 
 The [catalogue](papers/) shows the first author and *et al.* for a group. Open the paper ID for the full byline in manuscript order. Names follow the source manuscript, including its spelling and accents. For a citation, use the byline on the version you cite.
 
@@ -44,7 +44,31 @@ The [catalogue](papers/) shows the first author and *et al.* for a group. Open t
 | Codex (AI draft) | Codex prepared the draft. Human authorship remains open. |
 | AI planned | A tentative plan for AI-led drafting, following the [Grand Tensor catalogue](https://github.com/AI-MathPhys/grand-tensor-theory/tree/main/papers). The eventual byline depends on contributions and responsibility. |
 
-**Target journal** gives one prospective journal for each study. The paper page explains the fit and links to the journal. [LogiCA](papers/OBS-measurement/OBS-003-logica/) follows its existing TMLR revision plan. The other entries are suggestions based on the paper’s main contribution. Conference plans remain separate, including the [six BED plans](papers/BED-experimental-design/#conference-plans-and-review). Record actual submissions, editorial decisions and releases in the version history. Choosing a target leaves the verification status unchanged.
+## Publication venues
+
+**Target venue** gives the first choice for the version described in each paper brief. The [catalogue](papers/) groups the same recommendations by series. The table below groups them by audience. Open a title to see why the venue fits and when an alternative might work better.
+
+| First choice | Publication type | Papers and proposals |
+| --- | --- | --- |
+| [NeurIPS](https://neurips.cc/) | Conference proceedings | [Calibrated-LogiCA](papers/OBS-measurement/OBS-006-calibrated-logica/) · [Sparse audits of conditional predictions](papers/COH-consistency/COH-001-sparse-audits/) · [ClockCert](papers/IDN-identifiability/IDN-007-clockcert/) · [Question reuse under selective measurement](papers/BED-experimental-design/BED-002-bayesian-calibration/) · [Remember What Matters](papers/BED-experimental-design/BED-005-cert-memory/) · [AbRank](papers/TRN-transfer/TRN-003-abrank/) · [BindMode](papers/TRN-transfer/TRN-004-bindmode/) |
+| [ICML](https://icml.cc/) | Conference proceedings | [The cost of graph context](papers/OBS-measurement/OBS-002-graph-context/) · [Mixed-Measure MLM](papers/OBS-measurement/OBS-005-mixed-measure-mlm/) · [Hodge-MLM](papers/COH-consistency/COH-004-hodge-mlm/) · [Causal-TIN](papers/IDN-identifiability/IDN-003-causal-tin/) · [Discovery-Cert](papers/BED-experimental-design/BED-003-discovery-cert/) · [Policy-Cert](papers/BED-experimental-design/BED-004-policy-cert/) |
+| [ICLR](https://iclr.cc/) | Conference proceedings | [Node-LogiCA](papers/OBS-measurement/OBS-007-node-logica/) · [Observing the diffusion clock](papers/COH-consistency/COH-003-diffusion-clocks/) · [Diff-LogiCA](papers/COH-consistency/COH-006-diff-logica/) · [DAG-Cert](papers/BED-experimental-design/BED-001-dag-cert/) · [Objective Discovery](papers/BED-experimental-design/BED-006-objective-discovery/) |
+| [Nature Machine Intelligence](https://www.nature.com/natmachintell/) | Journal | [POMA](papers/OBS-measurement/OBS-004-poma/) |
+| [Nature Computational Science](https://www.nature.com/natcomputsci/) | Journal | [Differentiable Renewal Networks](papers/IDN-identifiability/IDN-006-differentiable-renewal-networks/) |
+| [Bioinformatics](https://academic.oup.com/bioinformatics/pages/About) | Journal | [LogiCA-Indel](papers/COH-consistency/COH-005-logica-indel/) · [Phenotype-LogiCA](papers/TRN-transfer/TRN-002-phenotype-logica/) |
+| [IEEE Transactions on Information Theory](https://www.itsoc.org/it-trans) | Journal | [Grand Tensor Theory and scientific evidence](papers/FND-foundations/FND-003-predictive-distinctions/) · [Equivalent edit histories](papers/COH-consistency/COH-002-edit-histories/) |
+| [Journal of Causal Inference](https://www.degruyterbrill.com/journal/key/jci/html) | Journal | [Choosing informative interventions](papers/IDN-identifiability/IDN-001-intervention-menus/) |
+| [Journal of the Royal Statistical Society Series B: Statistical Methodology](https://academic.oup.com/jrsssb/pages/about) | Journal | [Conditional errors and the next experiment](papers/FND-foundations/FND-001-conditional-errors/) · [Reference data and score portability](papers/OBS-measurement/OBS-001-reference-data/) · [Transferring a ranking to a new question](papers/TRN-transfer/TRN-001-ranking-transfer/) |
+| [SIAM Journal on Applied Dynamical Systems](https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/) | Journal | [Observation times and intervention value](papers/IDN-identifiability/IDN-002-observation-times/) · [MemDyn](papers/IDN-identifiability/IDN-004-memdyn/) |
+| [Transactions on Machine Learning Research](https://www.jmlr.org/tmlr/) | Journal | [LogiCA](papers/OBS-measurement/OBS-003-logica/) |
+
+### How to choose between venues
+
+- **Conference proceedings.** For a paper with one clear result, choose the community most likely to test it. [ICML](https://icml.cc/Conferences/2026/CallForPapers) is a strong fit for general learning methods and theory, [ICLR](https://iclr.cc/Conferences/2026/CallForPapers) for representations and learned behaviour, and [NeurIPS](https://neurips.cc/Conferences/2026/CallForPapers) for statistical learning, inference and evaluation. [AbRank](papers/TRN-transfer/TRN-003-abrank/) has a particularly direct connection to [Evaluations & Datasets](https://neurips.cc/Conferences/2026/CallForEvaluationsDatasets).
+- **Broad journals.** For [POMA](papers/OBS-measurement/OBS-004-poma/), the case for [Nature Machine Intelligence](https://www.nature.com/natmachintell/aims) rests on a learning principle that holds across modalities. For [Differentiable Renewal Networks](papers/IDN-identifiability/IDN-006-differentiable-renewal-networks/), the case for [Nature Computational Science](https://www.nature.com/natcomputsci/) rests on a reusable computational method that preserves the information needed for inference across scientific applications. Both are ambitious targets. The paper pages give more specialized alternatives.
+- **Specialist journals.** A full statistical identification argument, information bound or analysis of dynamical systems can benefit from a longer treatment. The choice depends on which result the reader needs to assess in detail.
+
+[LogiCA](papers/OBS-measurement/OBS-003-logica/) retains its TMLR revision plan. The [original BED plans](papers/BED-experimental-design/#conference-plans-and-review) and the source proposals for [Mixed-Measure MLM](papers/OBS-measurement/OBS-005-mixed-measure-mlm/) and [Hodge-MLM](papers/COH-consistency/COH-004-hodge-mlm/) document earlier choices. The linked 2026 calls illustrate scope. Check the intended cycle’s rules before submission, including overlap with earlier work. Choose one route at a time. Record submissions, decisions and releases in the version history. Verification remains a separate field.
 
 ## Prepare a workspace
 

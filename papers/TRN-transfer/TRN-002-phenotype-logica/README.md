@@ -2,7 +2,9 @@
 
 **Authorship** · Anonymous
 
-**Target journal** · [Bioinformatics](https://academic.oup.com/bioinformatics/pages/About) (proposed). The sequence analysis question is whether spatial context improves predictions of variant effects consistently across measured phenotypes.
+**Target venue** · [Bioinformatics](https://academic.oup.com/bioinformatics/pages/About) (proposed journal). The sequence analysis question is whether spatial context improves predictions of variant effects consistently across measured phenotypes.
+
+**Alternative** · [International Conference on Learning Representations (ICLR)](https://iclr.cc/). ICLR becomes the stronger option if the main result is a general account of how a model represents differences between related outcomes.
 
 **Verification** · Unverified
 

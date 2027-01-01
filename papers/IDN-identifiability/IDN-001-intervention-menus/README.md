@@ -2,7 +2,9 @@
 
 **Authorship** · AI planned. AI-led drafting is provisional. The paper byline is open.
 
-**Target journal** · [Journal of Causal Inference](https://www.degruyterbrill.com/journal/key/jci/html) (proposed). The proposed result would identify which interventions distinguish causal models that agree on every available observation.
+**Target venue** · [Journal of Causal Inference](https://www.degruyterbrill.com/journal/key/jci/html) (proposed journal). The proposed result would identify which interventions distinguish causal models that agree on every available observation.
+
+**Alternative** · [International Conference on Machine Learning (ICML)](https://icml.cc/). Consider ICML if the identification result yields an active learning method that works with a limited intervention budget.
 
 **Verification** · Unverified
 

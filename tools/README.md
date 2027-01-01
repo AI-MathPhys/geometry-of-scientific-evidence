@@ -13,9 +13,9 @@ python tools/intake.py BED-002 --dry-run
 
 The checker compares the study and companion indexes with the local records, checks local Markdown links, verifies the hashes of manuscripts, proposals and candidate files, and executes the three finite calculations. It does not fetch private sources, reproduce companion benchmarks or certify a manuscript. Historical reviews and prior evidence stay at their recorded revisions.
 
-The checker also compares [authorship and journal targets](../PUBLICATION_GUIDE.md#authorship-and-target-journals) across the registry, paper briefs, series, cross-listings and catalogue. For a signed manuscript, keep `authors` in source order in both the registry and `manuscript.authors` in provenance. Use `authorship` for the current draft and `planned_authorship` for a proposed workflow. Keep proposal authors in `proposal_authors` and provisional names in `working_byline`. An anonymous draft has `byline_status` set to `anonymous` and no names.
+The checker also compares [authorship and target venues](../PUBLICATION_GUIDE.md#authorship-and-target-venues) across the registry, paper briefs, series, cross-listings and catalogue. For a signed manuscript, keep `authors` in source order in both the registry and `manuscript.authors` in provenance. Use `authorship` for the current draft and `planned_authorship` for a proposed workflow. Keep proposal authors in `proposal_authors` and provisional names in `working_byline`. An anonymous draft has `byline_status` set to `anonymous` and no names.
 
-Set `target_journal` to a full name from the registry’s `journals` map. Each journal has a short display name and official URL. Give a paper-specific reason in `journal_rationale`. Preserve the separate conference candidates. After changes, update the paper and catalogue pages and rebuild the printable plan.
+Set `target_venue` to a full name from the registry’s `venues` map. Each entry has a `type` (`conference` for a conference with proceedings or `journal`), a short name and an official URL. Explain the recommendation in `venue_rationale`. When useful, pair `alternative_venue` with `alternative_rationale` to explain when the second option would be preferable. Keep the original submission plans separate. Update the paper page, catalogue, series and [venue guide](../PUBLICATION_GUIDE.md#publication-venues), then rebuild the printable plan.
 
 ## Editing a manuscript
 
@@ -47,4 +47,4 @@ Store the source repository, commit, path and checksums in an `original_document
 
 ## Printable research plan
 
-Install ReportLab 4 to rebuild the eight-page overview with `python tools/build_proposal.py`. It reads the registry and writes [the programme PDF](../output/pdf/Scientific_Evidence.pdf). Pages 7 and 8 list the papers, verification status, authorship and journal targets. The [original BED proposal](../draft_notes/Research_Programme.pdf) has a separate [LaTeX build](../draft_notes/README.md).
+Install ReportLab 4 to rebuild the eight-page overview with `python tools/build_proposal.py`. It reads the registry and writes [the programme PDF](../output/pdf/Scientific_Evidence.pdf). Pages 7 and 8 list the papers, verification status, authorship and target venues. The [original BED proposal](../draft_notes/Research_Programme.pdf) has a separate [LaTeX build](../draft_notes/README.md).

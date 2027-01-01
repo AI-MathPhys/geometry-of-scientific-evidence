@@ -2,7 +2,9 @@
 
 **Authorship** · AI planned. AI-led drafting is provisional. The paper byline is open.
 
-**Target journal** · [Journal of the Royal Statistical Society Series B: Statistical Methodology](https://academic.oup.com/jrsssb/pages/about) (proposed). The statistical contribution would be a way to tell when unpaired reference samples suffice to correct a score after a population shift, and how many samples that requires.
+**Target venue** · [Journal of the Royal Statistical Society Series B: Statistical Methodology](https://academic.oup.com/jrsssb/pages/about) (proposed journal). The statistical contribution would be a way to tell when unpaired reference samples suffice to correct a score after a population shift, and how many samples that requires.
+
+**Alternative** · [International Conference on Machine Learning (ICML)](https://icml.cc/). Consider ICML if the sample bounds lead to a practical adaptation method with comparisons across population shifts.
 
 **Verification** · Unverified
 

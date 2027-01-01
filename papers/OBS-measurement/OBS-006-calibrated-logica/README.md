@@ -2,7 +2,9 @@
 
 **Authorship** · Aurélien Pélissier (proposal). The paper byline is open.
 
-**Target journal** · [Transactions on Machine Learning Research](https://www.jmlr.org/tmlr/) (proposed). The proposed loss makes a testable prediction about calibration when classes are imbalanced or some positive labels are missing.
+**Target venue** · [Conference on Neural Information Processing Systems (NeurIPS)](https://neurips.cc/) (proposed conference). The proposed loss connects representation learning to uncertainty estimation. The key test is whether calibration survives both class imbalance and missing positive labels.
+
+**Alternative** · [Transactions on Machine Learning Research](https://www.jmlr.org/tmlr/). TMLR fits a narrower empirical analysis of the calibration trade-off across datasets.
 
 **Verification** · Unverified
 

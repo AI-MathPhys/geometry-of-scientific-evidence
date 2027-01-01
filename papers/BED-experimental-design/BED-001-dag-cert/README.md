@@ -2,7 +2,9 @@
 
 **Authorship** · Aurelien Pelissier · AI-assisted
 
-**Target journal** · [Operations Research](https://pubsonline.informs.org/journal/opre) (proposed). The stopping rule addresses a sequential decision problem in operations research. It prices the evidence needed to commit to a first action when several paths share outcomes.
+**Target venue** · [International Conference on Learning Representations (ICLR)](https://iclr.cc/) (proposed conference). A revision could show when a search agent can commit to its first action before it has identified the best final outcome. This follows the original ICLR plan.
+
+**Alternative** · [Operations Research](https://pubsonline.informs.org/journal/opre). Choose Operations Research if the stopping rule and the cost of shared outcomes in search graphs are the main results.
 
 **Verification** · [Human-verified](https://arxiv.org/abs/2612.02877v1) for the linked preprint. Later edits have a separate review record.
 

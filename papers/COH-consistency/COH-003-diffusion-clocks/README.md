@@ -2,7 +2,9 @@
 
 **Authorship** · AI planned. AI-led drafting is provisional. The paper byline is open.
 
-**Target journal** · [Transactions on Machine Learning Research](https://www.jmlr.org/tmlr/) (proposed). The proposed evaluation separates the predictive value of a diffusion history from the effect of choosing when to inspect a prediction.
+**Target venue** · [International Conference on Learning Representations (ICLR)](https://iclr.cc/) (proposed conference). The study asks how the representation of diffusion time affects a denoiser. The comparison between the current state and the full noise history gives a concrete way to test the proposed explanation.
+
+**Alternative** · [Transactions on Machine Learning Research](https://www.jmlr.org/tmlr/). TMLR fits a focused investigation of whether the gain persists under a fixed stopping rule.
 
 **Verification** · Unverified
 

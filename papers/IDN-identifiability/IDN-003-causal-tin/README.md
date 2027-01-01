@@ -2,7 +2,9 @@
 
 **Authorship** · Aurélien Pélissier (proposal). The paper byline is open.
 
-**Target journal** · [Journal of Causal Inference](https://www.degruyterbrill.com/journal/key/jci/html) (proposed). The proposed causal analysis asks which assumptions allow dependencies recovered by a masked decoder to support predictions about interventions.
+**Target venue** · [International Conference on Machine Learning (ICML)](https://icml.cc/) (proposed conference). The proposed analysis links what a masked decoder learns to the assumptions needed to interpret token dependencies causally. The distinction between information leakage and identifiable structure matters across model families.
+
+**Alternative** · [Journal of Causal Inference](https://www.degruyterbrill.com/journal/key/jci/html). Choose the causal inference journal if the identification conditions and counterexamples stand independently of decoder architecture.
 
 **Verification** · Unverified
 

@@ -2,7 +2,9 @@
 
 **Authorship** · Aurélien Pélissier · AI-assisted
 
-**Target journal** · [SIAM Journal on Applied Dynamical Systems](https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/) (proposed). The mathematical contribution concerns when a reduced renewal model preserves both trajectories and their derivatives with respect to parameters.
+**Target venue** · [Nature Computational Science](https://www.nature.com/natcomputsci/) (proposed journal). Differentiable renewal models address a computational problem shared across sciences. A reduced model can reproduce a trajectory yet lose the sensitivities needed to infer its parameters. The broad case rests on demonstrating that distinction across applications.
+
+**Alternative** · [SIAM Journal on Applied Dynamical Systems](https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/). Choose SIAM if the strongest contribution is the analysis of reductions that preserve trajectories and parameter derivatives.
 
 **Verification** · [Human-verified](https://arxiv.org/abs/2612.16195v1) for the linked preprint. Later edits have a separate review record.
 

@@ -2,7 +2,9 @@
 
 **Authorship** · Codex (AI draft). The final byline is open.
 
-**Target journal** · [IEEE Transactions on Information Theory](https://www.itsoc.org/it-trans) (proposed). The information-theory question is which predictive distinctions survive a limit on sensor readings. The draft compares fixed and adaptive measurements under the same budget.
+**Target venue** · [IEEE Transactions on Information Theory](https://www.itsoc.org/it-trans) (proposed journal). The information-theory question is which predictive distinctions survive a limit on sensor readings. The draft compares fixed and adaptive measurements under the same budget.
+
+**Alternative** · [International Conference on Machine Learning (ICML)](https://icml.cc/). ICML becomes a better fit if a learner can recover the decision-relevant distinctions from finite observations.
 
 **Verification** · Unverified
 

@@ -2,7 +2,9 @@
 
 **Authorship** · AI planned. AI-led drafting is provisional. The paper byline is open.
 
-**Target journal** · [Journal of the Royal Statistical Society Series B: Statistical Methodology](https://academic.oup.com/jrsssb/pages/about) (proposed). The statistical contribution would be a criterion for deciding whether a change in outcome definition preserves a ranking or requires new paired measurements.
+**Target venue** · [Journal of the Royal Statistical Society Series B: Statistical Methodology](https://academic.oup.com/jrsssb/pages/about) (proposed journal). The statistical contribution would be a criterion for deciding whether a change in outcome definition preserves a ranking or requires new paired measurements.
+
+**Alternative** · [Conference on Neural Information Processing Systems (NeurIPS)](https://neurips.cc/). Consider NeurIPS if the identification criterion leads to a general method for transferring rankings and quantifying uncertainty from incomplete panels.
 
 **Verification** · Unverified
 

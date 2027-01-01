@@ -2,7 +2,9 @@
 
 **Authorship** · Aurélien Pélissier
 
-**Target journal** · [Journal of Machine Learning Research](https://www.jmlr.org/author-info.html) (proposed). The paper connects a general question about compatibility of conditional predictions to practical tests for loops and interaction recovery in masked models.
+**Target venue** · [International Conference on Machine Learning (ICML)](https://icml.cc/) (proposed conference). The original proposal targets ICML. The paper brings a mathematical test for consistency of masked predictions together with evidence on recovering interactions in learned models.
+
+**Alternative** · [Journal of Machine Learning Research](https://www.jmlr.org/author-info.html). Choose JMLR if the main contribution becomes a general theory of compatible conditionals and the limits of interaction recovery.
 
 **Conference plan** · [ICML 2027](https://github.com/AI-MathPhys/hodge-mlm/blob/8f5bceb6b1461b8d3aadc4bda5661b61d9ded328/docs/RESEARCH_PROPOSAL.md) in the original proposal.
 

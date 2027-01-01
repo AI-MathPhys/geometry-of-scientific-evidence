@@ -2,7 +2,9 @@
 
 **Authorship** · AI planned. AI-led drafting is provisional. The paper byline is open.
 
-**Target journal** · [Journal of Machine Learning Research](https://www.jmlr.org/author-info.html) (proposed). The proposed query bound would tell researchers how many conditional predictions they need to audit before trusting a comparison between models.
+**Target venue** · [Conference on Neural Information Processing Systems (NeurIPS)](https://neurips.cc/) (proposed conference). The proposed audit would bound how many conditional predictions are needed to detect a reversal in a model comparison. That connects learning theory to the cost of evaluating a model.
+
+**Alternative** · [Journal of Machine Learning Research](https://www.jmlr.org/author-info.html). A full treatment of query complexity, lower bounds and sampling strategies would suit JMLR.
 
 **Verification** · Unverified
 

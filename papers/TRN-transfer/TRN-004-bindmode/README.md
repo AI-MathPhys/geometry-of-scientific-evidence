@@ -2,7 +2,9 @@
 
 **Authorship** · Aurelien Pelissier, Akshay Nuthanapati, María Rodríguez Martínez
 
-**Target journal** · [Bioinformatics](https://academic.oup.com/bioinformatics/pages/About) (proposed). The paper introduces a computational method for comparing protein interfaces and studies how well its predictions transfer across protein families.
+**Target venue** · [Conference on Neural Information Processing Systems (NeurIPS)](https://neurips.cc/) (proposed conference). The case for a machine learning audience is a general question about transfer. Can a geometric representation support comparisons across populations when the available measurements also change?
+
+**Alternative** · [Bioinformatics](https://academic.oup.com/bioinformatics/pages/About). Choose Bioinformatics if the specialist comparison of protein interface methods carries the main contribution.
 
 **Verification** · Unverified. The manuscript says “Preprint. Under review.” No public deposit is recorded.
 
@@ -24,6 +26,6 @@ BindMode compares predictions across families of protein interfaces. It also con
 
 ## Version and credit
 
-The [archived manuscript](https://github.com/AI-SysBio/BindMode/blob/b484ae0b4ff85a7f05957f8c6602c13c8f39a48e/manuscript/BindMode_manuscript.pdf) and the PDF at the [LaTeX revision](https://github.com/Aurelien-Pelissier/abmod-latex/tree/13841de77a297ab974221b73586756950e408de6) are identical. The [original project](https://github.com/AI-SysBio/BindMode/tree/b484ae0b4ff85a7f05957f8c6602c13c8f39a48e) and LaTeX source repository are private. The byline follows the manuscript. The NeurIPS template identifies the document format. The proposed journal is a programme suggestion.
+The [archived manuscript](https://github.com/AI-SysBio/BindMode/blob/b484ae0b4ff85a7f05957f8c6602c13c8f39a48e/manuscript/BindMode_manuscript.pdf) and the PDF at the [LaTeX revision](https://github.com/Aurelien-Pelissier/abmod-latex/tree/13841de77a297ab974221b73586756950e408de6) are identical. The [original project](https://github.com/AI-SysBio/BindMode/tree/b484ae0b4ff85a7f05957f8c6602c13c8f39a48e) and LaTeX source repository are private. The byline follows the manuscript. The NeurIPS template identifies the document format. The venue recommendation reflects the transfer question. No submission is inferred from the template.
 
 [Source revisions and checksums](provenance.json) · [Review for the next revision](review/human.md)

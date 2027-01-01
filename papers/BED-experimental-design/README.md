@@ -12,16 +12,16 @@ This programme studies how to choose experiments, establish when the evidence ju
 
 Each paper has its own folder in this series. [BED-005](BED-005-cert-memory/) and [BED-006](BED-006-objective-discovery/) also appear in [TRN](../TRN-transfer/). BED-002 now studies question reuse under selective measurement. The original sensor-bias investigation remains linked as historical work.
 
-Open an ID for the abstract, comparisons and review questions. Each paper has a suggested journal. The original conference plans appear below.
+Open an ID for the abstract, comparisons and review questions. The target column gives the recommended venue. Each paper page explains when to choose the journal alternative. The original conference plans appear below.
 
-| Paper ID | Work | Read | Status | Authorship | Verification | Target journal |
+| Paper ID | Work | Read | Status | Authorship | Verification | Target venue |
 | --- | --- | --- | --- | --- | --- | --- |
-| [BED-001](BED-001-dag-cert/) | **DAG-Cert** · Certify the Decision, Not the Outcome | [PDF](BED-001-dag-cert/paper/main.pdf) · [LaTeX](BED-001-dag-cert/paper/tex/main.tex) | Preprint | Aurelien Pelissier · AI-assisted | [Human-verified](https://arxiv.org/abs/2612.02877v1) | [Operations Research](https://pubsonline.informs.org/journal/opre) |
-| [BED-002](BED-002-bayesian-calibration/) | The Cost of Reusing Questions Under Selective Measurement | [PDF](BED-002-bayesian-calibration/candidates/unified-9f48b28390fc2433/main.pdf) · [LaTeX](BED-002-bayesian-calibration/paper/tex/main.tex) | Unified draft | Aurélien Pélissier (provisional) | Unverified | [JMLR](https://www.jmlr.org/author-info.html) |
-| [BED-003](BED-003-discovery-cert/) | **Discovery-Cert** · Discover What Matters | [PDF](BED-003-discovery-cert/paper/main.pdf) · [LaTeX](BED-003-discovery-cert/paper/tex/main.tex) | Working draft | Aurélien Pélissier | Unverified | [J. Causal Inference](https://www.degruyterbrill.com/journal/key/jci/html) |
-| [BED-004](BED-004-policy-cert/) | **Policy-Cert** · Certify the Policy, Not the Trajectory | [PDF](BED-004-policy-cert/paper/main.pdf) · [LaTeX](BED-004-policy-cert/paper/tex/main.tex) | Working draft | Aurélien Pélissier | Unverified | [Operations Research](https://pubsonline.informs.org/journal/opre) |
-| [BED-005](BED-005-cert-memory/) | Remember What Matters | [Proposal, p. 9](../../draft_notes/Research_Programme.pdf#page=9) | Proposal | Aurélien Pélissier (proposal) | Unverified | [IEEE Trans. Inf. Theory](https://www.itsoc.org/it-trans) |
-| [BED-006](BED-006-objective-discovery/) | Objective Discovery | [Proposal, p. 10](../../draft_notes/Research_Programme.pdf#page=10) | Proposal | Aurélien Pélissier (proposal) | Unverified | [TMLR](https://www.jmlr.org/tmlr/) |
+| [BED-001](BED-001-dag-cert/) | **DAG-Cert** · Certify the Decision, Not the Outcome | [PDF](BED-001-dag-cert/paper/main.pdf) · [LaTeX](BED-001-dag-cert/paper/tex/main.tex) | Preprint | Aurelien Pelissier · AI-assisted | [Human-verified](https://arxiv.org/abs/2612.02877v1) | [ICLR](https://iclr.cc/) |
+| [BED-002](BED-002-bayesian-calibration/) | The Cost of Reusing Questions Under Selective Measurement | [PDF](BED-002-bayesian-calibration/candidates/unified-9f48b28390fc2433/main.pdf) · [LaTeX](BED-002-bayesian-calibration/paper/tex/main.tex) | Unified draft | Aurélien Pélissier (provisional) | Unverified | [NeurIPS](https://neurips.cc/) |
+| [BED-003](BED-003-discovery-cert/) | **Discovery-Cert** · Discover What Matters | [PDF](BED-003-discovery-cert/paper/main.pdf) · [LaTeX](BED-003-discovery-cert/paper/tex/main.tex) | Working draft | Aurélien Pélissier | Unverified | [ICML](https://icml.cc/) |
+| [BED-004](BED-004-policy-cert/) | **Policy-Cert** · Certify the Policy, Not the Trajectory | [PDF](BED-004-policy-cert/paper/main.pdf) · [LaTeX](BED-004-policy-cert/paper/tex/main.tex) | Working draft | Aurélien Pélissier | Unverified | [ICML](https://icml.cc/) |
+| [BED-005](BED-005-cert-memory/) | Remember What Matters | [Proposal, p. 9](../../draft_notes/Research_Programme.pdf#page=9) | Proposal | Aurélien Pélissier (proposal) | Unverified | [NeurIPS](https://neurips.cc/) |
+| [BED-006](BED-006-objective-discovery/) | Objective Discovery | [Proposal, p. 10](../../draft_notes/Research_Programme.pdf#page=10) | Proposal | Aurélien Pélissier (proposal) | Unverified | [ICLR](https://iclr.cc/) |
 
 ## Conference plans and review
 
@@ -42,9 +42,9 @@ Use [Paper 3's discovery archive](https://github.com/AI-MathPhys/discovery-cert/
 
 ## Links across the programme
 
-| Paper ID | Work | Read | Status | Authorship | Verification | Target journal |
+| Paper ID | Work | Read | Status | Authorship | Verification | Target venue |
 | --- | --- | --- | --- | --- | --- | --- |
-| [GSE-IDN-007](../IDN-identifiability/IDN-007-clockcert/) | ClockCert: Anytime-Valid Certification and Non-Markovian Bridge Design for Discrete Diffusion | [PDF](../IDN-identifiability/IDN-007-clockcert/paper/main.pdf) · [LaTeX](../IDN-identifiability/IDN-007-clockcert/paper/tex/main.tex) | Manuscript | Aurélien Pélissier | Unverified | [JMLR](https://www.jmlr.org/author-info.html) |
+| [GSE-IDN-007](../IDN-identifiability/IDN-007-clockcert/) | ClockCert: Anytime-Valid Certification and Non-Markovian Bridge Design for Discrete Diffusion | [PDF](../IDN-identifiability/IDN-007-clockcert/paper/main.pdf) · [LaTeX](../IDN-identifiability/IDN-007-clockcert/paper/tex/main.tex) | Manuscript | Aurélien Pélissier | Unverified | [NeurIPS](https://neurips.cc/) |
 
 ClockCert asks when a certificate remains valid if the observer chooses when to stop. Compare the history available to the observer with the history available to the policy in BED-004.
 

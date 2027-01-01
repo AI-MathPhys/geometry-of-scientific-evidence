@@ -2,7 +2,9 @@
 
 **Authorship** · Anonymous
 
-**Target journal** · [Journal of Chemical Information and Modeling](https://pubs.acs.org/journal/jcisd8) (proposed). The molecular modelling contribution is a comparison of how the timing of conditioning affects molecular and peptide design with discrete diffusion.
+**Target venue** · [International Conference on Learning Representations (ICLR)](https://iclr.cc/) (proposed conference). The question for representation learning is how conditioning changes the predictions of a discrete diffusion model at different noise levels.
+
+**Alternative** · [Journal of Chemical Information and Modeling](https://pubs.acs.org/journal/jcisd8). Choose the specialist journal if the principal contribution is the comparison of molecular modelling methods.
 
 **Verification** · Unverified
 

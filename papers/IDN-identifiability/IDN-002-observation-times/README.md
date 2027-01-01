@@ -2,7 +2,9 @@
 
 **Authorship** · AI planned. AI-led drafting is provisional. The paper byline is open.
 
-**Target journal** · [SIAM Journal on Applied Dynamical Systems](https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/) (proposed). The dynamical systems question is how observation schedules change parameter sensitivity and the ranking of interventions.
+**Target venue** · [SIAM Journal on Applied Dynamical Systems](https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/) (proposed journal). The dynamical systems question is how observation schedules change parameter sensitivity and the ranking of interventions.
+
+**Alternative** · [Nature Computational Science](https://www.nature.com/natcomputsci/). A broader computational science case would require a reusable method for choosing observation times, demonstrated across different classes of dynamical systems.
 
 **Verification** · Unverified
 

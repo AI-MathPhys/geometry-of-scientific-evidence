@@ -2,7 +2,9 @@
 
 **Authorship** · AI planned. AI-led drafting is provisional. The paper byline is open.
 
-**Target journal** · [IEEE Transactions on Information Theory](https://www.itsoc.org/it-trans) (proposed). For a theory paper, the key is to characterize exactly when two encodings of a variable-length edit must carry the same score.
+**Target venue** · [IEEE Transactions on Information Theory](https://www.itsoc.org/it-trans) (proposed journal). For a theory paper, the key is to characterize exactly when two encodings of a variable-length edit must carry the same score.
+
+**Alternative** · [International Conference on Machine Learning (ICML)](https://icml.cc/). An ICML paper would need to show how consistency across edit histories changes training or evaluation of a class of learned models.
 
 **Verification** · Unverified
 

@@ -2,7 +2,9 @@
 
 **Authorship** · Aurélien Pélissier
 
-**Target journal** · [Journal of Machine Learning Research](https://www.jmlr.org/author-info.html) (proposed). The method links the information in a diffusion clock to statistical tests that remain valid when a learning system inspects its predictions repeatedly.
+**Target venue** · [Conference on Neural Information Processing Systems (NeurIPS)](https://neurips.cc/) (proposed conference). ClockCert links generative modelling to sequential statistics. Its strongest conference question is when the clock adds predictive information while a certificate remains valid under repeated inspection.
+
+**Alternative** · [Journal of Machine Learning Research](https://www.jmlr.org/author-info.html). JMLR fits a longer treatment of the statistical guarantees and their dependence on the observation process.
 
 **Verification** · Unverified
 

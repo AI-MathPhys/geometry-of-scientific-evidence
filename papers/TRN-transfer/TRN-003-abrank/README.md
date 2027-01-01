@@ -2,7 +2,9 @@
 
 **Authorship** · Aurelien Pelissier, Chu'nan Liu, Akshay Nuthanapati, Yanjun Shao, Lilian Denzler, Andrew C.R. Martin, Brooks Paige, María R. Martínez
 
-**Target journal** · [PLOS Computational Biology](https://journals.plos.org/ploscompbiol/s/submission-guidelines) (proposed). The comparison across assay formats is a computational biology benchmarking study. It asks how panel overlap affects the apparent ability to generalize.
+**Target venue** · [Conference on Neural Information Processing Systems (NeurIPS)](https://neurips.cc/) (proposed conference). The Evaluations & Datasets track suits a benchmark that tests whether the choice of split, assay format and evaluation budget changes which model appears to generalize. See the [NeurIPS Evaluations & Datasets call](https://neurips.cc/Conferences/2026/CallForEvaluationsDatasets) for the track scope.
+
+**Alternative** · [PLOS Computational Biology](https://journals.plos.org/ploscompbiol/s/submission-guidelines). PLOS Computational Biology fits a version focused on how the evaluation protocol changes biological interpretation.
 
 **Verification** · [Human-verified](https://doi.org/10.5281/zenodo.25510667) for the linked preprint. Later edits have a separate review record.
 

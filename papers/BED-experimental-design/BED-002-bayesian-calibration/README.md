@@ -2,7 +2,9 @@
 
 **Authorship** · Aurélien Pélissier (provisional). The unified draft carries over the earlier byline. Confirmation for this revision is pending.
 
-**Target journal** · [Journal of Machine Learning Research](https://www.jmlr.org/author-info.html) (proposed). The unified draft poses a general learning problem about the cost of reusing a question when only selected cases receive an extra measurement.
+**Target venue** · [Conference on Neural Information Processing Systems (NeurIPS)](https://neurips.cc/) (proposed conference). The unified draft separates the cost of reusing a question from the cost of reusing a decision rule. Lead with that learning problem and keep the unresolved savings at matched accuracy explicit.
+
+**Alternative** · [Journal of Machine Learning Research](https://www.jmlr.org/author-info.html). JMLR is the stronger option if readers need the extended proofs and a detailed account of the empirical limits to evaluate the main claim.
 
 **Verification** · Unverified
 

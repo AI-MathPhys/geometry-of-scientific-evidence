@@ -2,7 +2,9 @@
 
 **Authorship** · Aurélien Pélissier (proposal). The paper byline is open.
 
-**Target journal** · [Journal of Machine Learning Research](https://www.jmlr.org/author-info.html) (proposed). A scoring rule that preserves model comparisons across changes of units could apply to many learning tasks with both discrete and continuous observations.
+**Target venue** · [International Conference on Machine Learning (ICML)](https://icml.cc/) (proposed conference). A scoring rule that preserves comparisons under a change of units addresses a general problem in learning from mixed discrete and continuous data. The proposal already identifies ICML and NeurIPS.
+
+**Alternative** · [Journal of Machine Learning Research](https://www.jmlr.org/author-info.html). Choose JMLR for a fuller treatment of scoring rules, invariance and limits of the proposed objective.
 
 **Conference plan** · [ICML / NeurIPS](paper/proposal.md) in the original proposal.
 

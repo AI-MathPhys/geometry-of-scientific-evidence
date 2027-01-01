@@ -2,7 +2,9 @@
 
 **Authorship** · AI planned. AI-led drafting is provisional. The paper byline is open.
 
-**Target journal** · [Transactions on Machine Learning Research](https://www.jmlr.org/tmlr/) (proposed). A controlled learning study could separate the benefit of graph context from the effect of knowing which cases have a graph.
+**Target venue** · [International Conference on Machine Learning (ICML)](https://icml.cc/) (proposed conference). The learning problem is to decide when graph information is worth its cost. A comparison on the same eligible cases can separate predictive value from selection bias.
+
+**Alternative** · [Transactions on Machine Learning Research](https://www.jmlr.org/tmlr/). TMLR suits a more focused empirical study of how graph availability affects evaluation.
 
 **Verification** · Unverified
 

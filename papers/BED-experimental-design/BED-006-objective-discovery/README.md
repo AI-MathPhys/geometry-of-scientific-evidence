@@ -2,7 +2,9 @@
 
 **Authorship** · Aurélien Pélissier (proposal). The paper byline is open.
 
-**Target journal** · [Transactions on Machine Learning Research](https://www.jmlr.org/tmlr/) (proposed). The proposed evaluation tests whether a learning agent can select useful questions on held-out tasks when an independent executor does the work.
+**Target venue** · [International Conference on Learning Representations (ICLR)](https://iclr.cc/) (proposed conference). The proposed evaluation asks whether an agent can learn to select useful research questions and whether those choices remain valuable with a different executor.
+
+**Alternative** · [Transactions on Machine Learning Research](https://www.jmlr.org/tmlr/). TMLR fits a narrower evaluation of how well the proposed measure of question quality generalizes to new tasks.
 
 **Verification** · Unverified
 

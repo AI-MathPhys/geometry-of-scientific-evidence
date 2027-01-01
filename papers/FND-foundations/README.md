@@ -12,7 +12,7 @@ A warning light and a failure report are stored in separate lists. Recovering th
 
 ## Papers and proposals
 
-| Paper ID | Work | Read | Status | Authorship | Verification | Target journal |
+| Paper ID | Work | Read | Status | Authorship | Verification | Target venue |
 | --- | --- | --- | --- | --- | --- | --- |
 | [GSE-FND-001](FND-001-conditional-errors/) | Which Conditional Errors Change the Next Experiment? | [Plan](FND-001-conditional-errors/) · [Example](FND-001-conditional-errors/verification/) | Proposal | AI planned | Unverified | [JRSS B](https://academic.oup.com/jrsssb/pages/about) |
 | [GSE-FND-003](FND-003-predictive-distinctions/) | From Grand Tensor Theory to Scientific Evidence | [PDF](FND-003-predictive-distinctions/paper/main.pdf) · [LaTeX](FND-003-predictive-distinctions/paper/tex/main.tex) · [Example](FND-003-predictive-distinctions/verification/) | Working draft | Codex (AI draft) | Unverified | [IEEE Trans. Inf. Theory](https://www.itsoc.org/it-trans) |

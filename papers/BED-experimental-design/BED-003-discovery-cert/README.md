@@ -2,7 +2,9 @@
 
 **Authorship** · Aurélien Pélissier
 
-**Target journal** · [Journal of Causal Inference](https://www.degruyterbrill.com/journal/key/jci/html) (proposed). The central causal question is whether an intervention remains defensible when the candidate models omit an interaction.
+**Target venue** · [International Conference on Machine Learning (ICML)](https://icml.cc/) (proposed conference). The study asks which intervention a learner can defend when its model family omits a mechanism. This links model misspecification to the choice of what to learn next.
+
+**Alternative** · [Journal of Causal Inference](https://www.degruyterbrill.com/journal/key/jci/html). Choose the causal inference journal if the main result characterizes which intervention conclusions survive misspecification.
 
 **Verification** · Unverified
 

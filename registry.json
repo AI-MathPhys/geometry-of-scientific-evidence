@@ -48,8 +48,10 @@
       "authorship": null,
       "authors": null,
       "planned_authorship": "AI",
-      "target_journal": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
-      "journal_rationale": "For a statistical methods audience, the contribution would be a sampling rule that bounds the risk of endorsing the wrong experiment when observations are costly to link."
+      "target_venue": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+      "venue_rationale": "For a statistical methods audience, the contribution would be a sampling rule that bounds the risk of endorsing the wrong experiment when observations are costly to link.",
+      "alternative_venue": "Conference on Neural Information Processing Systems (NeurIPS)",
+      "alternative_rationale": "Choose NeurIPS if the paper turns the audit into a general learning algorithm and measures how often it changes a model’s recommendation."
     },
     {
       "id": "GSE-FND-003",
@@ -69,8 +71,10 @@
       "authorship": "AI",
       "authors": null,
       "drafted_by": "Codex",
-      "target_journal": "IEEE Transactions on Information Theory",
-      "journal_rationale": "The information-theory question is which predictive distinctions survive a limit on sensor readings. The draft compares fixed and adaptive measurements under the same budget."
+      "target_venue": "IEEE Transactions on Information Theory",
+      "venue_rationale": "The information-theory question is which predictive distinctions survive a limit on sensor readings. The draft compares fixed and adaptive measurements under the same budget.",
+      "alternative_venue": "International Conference on Machine Learning (ICML)",
+      "alternative_rationale": "ICML becomes a better fit if a learner can recover the decision-relevant distinctions from finite observations."
     },
     {
       "id": "GSE-OBS-001",
@@ -91,8 +95,10 @@
       "authorship": null,
       "authors": null,
       "planned_authorship": "AI",
-      "target_journal": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
-      "journal_rationale": "The statistical contribution would be a way to tell when unpaired reference samples suffice to correct a score after a population shift, and how many samples that requires."
+      "target_venue": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+      "venue_rationale": "The statistical contribution would be a way to tell when unpaired reference samples suffice to correct a score after a population shift, and how many samples that requires.",
+      "alternative_venue": "International Conference on Machine Learning (ICML)",
+      "alternative_rationale": "Consider ICML if the sample bounds lead to a practical adaptation method with comparisons across population shifts."
     },
     {
       "id": "GSE-OBS-002",
@@ -113,8 +119,10 @@
       "authorship": null,
       "authors": null,
       "planned_authorship": "AI",
-      "target_journal": "Transactions on Machine Learning Research",
-      "journal_rationale": "A controlled learning study could separate the benefit of graph context from the effect of knowing which cases have a graph."
+      "target_venue": "International Conference on Machine Learning (ICML)",
+      "venue_rationale": "The learning problem is to decide when graph information is worth its cost. A comparison on the same eligible cases can separate predictive value from selection bias.",
+      "alternative_venue": "Transactions on Machine Learning Research",
+      "alternative_rationale": "TMLR suits a more focused empirical study of how graph availability affects evaluation."
     },
     {
       "id": "GSE-OBS-003",
@@ -143,9 +151,9 @@
         "María R. Martínez"
       ],
       "ai_assisted": true,
-      "target_journal": "Transactions on Machine Learning Research",
-      "journal_rationale": "The learning method can be evaluated across modalities by testing how much alignment improves predictions while keeping the original token scores available.",
-      "journal_source": "https://github.com/Aurelien-Pelissier/logica-latex/tree/56137ad5a475eaa51baad417cbdf33c911864d62"
+      "target_venue": "Transactions on Machine Learning Research",
+      "venue_rationale": "The learning method can be evaluated across modalities by testing how much alignment improves predictions while keeping the original token scores available.",
+      "venue_source": "https://github.com/Aurelien-Pelissier/logica-latex/tree/56137ad5a475eaa51baad417cbdf33c911864d62"
     },
     {
       "id": "GSE-OBS-004",
@@ -170,8 +178,10 @@
         "Aurelien Pelissier"
       ],
       "ai_assisted": true,
-      "target_journal": "Journal of Machine Learning Research",
-      "journal_rationale": "The general learning problem is how to align categorical and continuous predictions in the same model. The measurement selection experiments test what that alignment buys."
+      "target_venue": "Nature Machine Intelligence",
+      "venue_rationale": "POMA connects categorical and continuous predictions across multiple scientific domains. The strongest case for a broad machine learning audience is evidence that the same representation improves both prediction and measurement choices.",
+      "alternative_venue": "Journal of Machine Learning Research",
+      "alternative_rationale": "Choose JMLR if the main contribution is the general likelihood framework and its mathematical properties."
     },
     {
       "id": "GSE-OBS-005",
@@ -192,9 +202,11 @@
       "proposal_authors": [
         "Aurélien Pélissier"
       ],
-      "target_journal": "Journal of Machine Learning Research",
-      "journal_rationale": "A scoring rule that preserves model comparisons across changes of units could apply to many learning tasks with both discrete and continuous observations.",
-      "conference_candidate": "ICML / NeurIPS"
+      "conference_candidate": "ICML / NeurIPS",
+      "target_venue": "International Conference on Machine Learning (ICML)",
+      "venue_rationale": "A scoring rule that preserves comparisons under a change of units addresses a general problem in learning from mixed discrete and continuous data. The proposal already identifies ICML and NeurIPS.",
+      "alternative_venue": "Journal of Machine Learning Research",
+      "alternative_rationale": "Choose JMLR for a fuller treatment of scoring rules, invariance and limits of the proposed objective."
     },
     {
       "id": "GSE-OBS-006",
@@ -215,8 +227,10 @@
       "proposal_authors": [
         "Aurélien Pélissier"
       ],
-      "target_journal": "Transactions on Machine Learning Research",
-      "journal_rationale": "The proposed loss makes a testable prediction about calibration when classes are imbalanced or some positive labels are missing."
+      "target_venue": "Conference on Neural Information Processing Systems (NeurIPS)",
+      "venue_rationale": "The proposed loss connects representation learning to uncertainty estimation. The key test is whether calibration survives both class imbalance and missing positive labels.",
+      "alternative_venue": "Transactions on Machine Learning Research",
+      "alternative_rationale": "TMLR fits a narrower empirical analysis of the calibration trade-off across datasets."
     },
     {
       "id": "GSE-OBS-007",
@@ -237,8 +251,10 @@
       "authors": null,
       "byline_status": "anonymous",
       "ai_assisted": true,
-      "target_journal": "Transactions on Machine Learning Research",
-      "journal_rationale": "A controlled comparison of node correspondence and pooling can identify which parts of the graph conditioning method improve prediction."
+      "target_venue": "International Conference on Learning Representations (ICLR)",
+      "venue_rationale": "The central representation question is whether retaining the correspondence between nodes and tokens improves a model beyond what pooled graph summaries provide.",
+      "alternative_venue": "Transactions on Machine Learning Research",
+      "alternative_rationale": "TMLR fits a focused comparison of graph conditioning methods and their failure cases."
     },
     {
       "id": "GSE-COH-001",
@@ -258,8 +274,10 @@
       "authorship": null,
       "authors": null,
       "planned_authorship": "AI",
-      "target_journal": "Journal of Machine Learning Research",
-      "journal_rationale": "The proposed query bound would tell researchers how many conditional predictions they need to audit before trusting a comparison between models."
+      "target_venue": "Conference on Neural Information Processing Systems (NeurIPS)",
+      "venue_rationale": "The proposed audit would bound how many conditional predictions are needed to detect a reversal in a model comparison. That connects learning theory to the cost of evaluating a model.",
+      "alternative_venue": "Journal of Machine Learning Research",
+      "alternative_rationale": "A full treatment of query complexity, lower bounds and sampling strategies would suit JMLR."
     },
     {
       "id": "GSE-COH-002",
@@ -279,8 +297,10 @@
       "authorship": null,
       "authors": null,
       "planned_authorship": "AI",
-      "target_journal": "IEEE Transactions on Information Theory",
-      "journal_rationale": "For a theory paper, the key is to characterize exactly when two encodings of a variable-length edit must carry the same score."
+      "target_venue": "IEEE Transactions on Information Theory",
+      "venue_rationale": "For a theory paper, the key is to characterize exactly when two encodings of a variable-length edit must carry the same score.",
+      "alternative_venue": "International Conference on Machine Learning (ICML)",
+      "alternative_rationale": "An ICML paper would need to show how consistency across edit histories changes training or evaluation of a class of learned models."
     },
     {
       "id": "GSE-COH-003",
@@ -301,8 +321,10 @@
       "authorship": null,
       "authors": null,
       "planned_authorship": "AI",
-      "target_journal": "Transactions on Machine Learning Research",
-      "journal_rationale": "The proposed evaluation separates the predictive value of a diffusion history from the effect of choosing when to inspect a prediction."
+      "target_venue": "International Conference on Learning Representations (ICLR)",
+      "venue_rationale": "The study asks how the representation of diffusion time affects a denoiser. The comparison between the current state and the full noise history gives a concrete way to test the proposed explanation.",
+      "alternative_venue": "Transactions on Machine Learning Research",
+      "alternative_rationale": "TMLR fits a focused investigation of whether the gain persists under a fixed stopping rule."
     },
     {
       "id": "GSE-COH-004",
@@ -323,9 +345,11 @@
       "authors": [
         "Aurélien Pélissier"
       ],
-      "target_journal": "Journal of Machine Learning Research",
-      "journal_rationale": "The paper connects a general question about compatibility of conditional predictions to practical tests for loops and interaction recovery in masked models.",
-      "conference_candidate": "ICML 2027"
+      "conference_candidate": "ICML 2027",
+      "target_venue": "International Conference on Machine Learning (ICML)",
+      "venue_rationale": "The original proposal targets ICML. The paper brings a mathematical test for consistency of masked predictions together with evidence on recovering interactions in learned models.",
+      "alternative_venue": "Journal of Machine Learning Research",
+      "alternative_rationale": "Choose JMLR if the main contribution becomes a general theory of compatible conditionals and the limits of interaction recovery."
     },
     {
       "id": "GSE-COH-005",
@@ -346,8 +370,10 @@
       "authors": [
         "Aurelien Pelissier"
       ],
-      "target_journal": "Bioinformatics",
-      "journal_rationale": "The manuscript evaluates an algorithm for scoring insertions and deletions against measured protein variant effects, a direct test of its usefulness in sequence analysis."
+      "target_venue": "Bioinformatics",
+      "venue_rationale": "The manuscript evaluates an algorithm for scoring insertions and deletions against measured protein variant effects, a direct test of its usefulness in sequence analysis.",
+      "alternative_venue": "International Conference on Learning Representations (ICLR)",
+      "alternative_rationale": "ICLR would be a stronger choice if the main finding generalizes to representations of variable-length edits across model families."
     },
     {
       "id": "GSE-COH-006",
@@ -367,8 +393,10 @@
       "authorship": null,
       "authors": null,
       "byline_status": "anonymous",
-      "target_journal": "Journal of Chemical Information and Modeling",
-      "journal_rationale": "The molecular modelling contribution is a comparison of how the timing of conditioning affects molecular and peptide design with discrete diffusion."
+      "target_venue": "International Conference on Learning Representations (ICLR)",
+      "venue_rationale": "The question for representation learning is how conditioning changes the predictions of a discrete diffusion model at different noise levels.",
+      "alternative_venue": "Journal of Chemical Information and Modeling",
+      "alternative_rationale": "Choose the specialist journal if the principal contribution is the comparison of molecular modelling methods."
     },
     {
       "id": "GSE-IDN-001",
@@ -387,8 +415,10 @@
       "authorship": null,
       "authors": null,
       "planned_authorship": "AI",
-      "target_journal": "Journal of Causal Inference",
-      "journal_rationale": "The proposed result would identify which interventions distinguish causal models that agree on every available observation."
+      "target_venue": "Journal of Causal Inference",
+      "venue_rationale": "The proposed result would identify which interventions distinguish causal models that agree on every available observation.",
+      "alternative_venue": "International Conference on Machine Learning (ICML)",
+      "alternative_rationale": "Consider ICML if the identification result yields an active learning method that works with a limited intervention budget."
     },
     {
       "id": "GSE-IDN-002",
@@ -408,8 +438,10 @@
       "authorship": null,
       "authors": null,
       "planned_authorship": "AI",
-      "target_journal": "SIAM Journal on Applied Dynamical Systems",
-      "journal_rationale": "The dynamical systems question is how observation schedules change parameter sensitivity and the ranking of interventions."
+      "target_venue": "SIAM Journal on Applied Dynamical Systems",
+      "venue_rationale": "The dynamical systems question is how observation schedules change parameter sensitivity and the ranking of interventions.",
+      "alternative_venue": "Nature Computational Science",
+      "alternative_rationale": "A broader computational science case would require a reusable method for choosing observation times, demonstrated across different classes of dynamical systems."
     },
     {
       "id": "GSE-IDN-003",
@@ -430,8 +462,10 @@
       "proposal_authors": [
         "Aurélien Pélissier"
       ],
-      "target_journal": "Journal of Causal Inference",
-      "journal_rationale": "The proposed causal analysis asks which assumptions allow dependencies recovered by a masked decoder to support predictions about interventions."
+      "target_venue": "International Conference on Machine Learning (ICML)",
+      "venue_rationale": "The proposed analysis links what a masked decoder learns to the assumptions needed to interpret token dependencies causally. The distinction between information leakage and identifiable structure matters across model families.",
+      "alternative_venue": "Journal of Causal Inference",
+      "alternative_rationale": "Choose the causal inference journal if the identification conditions and counterexamples stand independently of decoder architecture."
     },
     {
       "id": "GSE-IDN-004",
@@ -456,8 +490,8 @@
         "Aurelien Pelissier"
       ],
       "ai_assisted": true,
-      "target_journal": "SIAM Journal on Applied Dynamical Systems",
-      "journal_rationale": "The model separates interaction strength from persistence of past inputs. Identifiability of that decomposition is the central dynamical systems question."
+      "target_venue": "SIAM Journal on Applied Dynamical Systems",
+      "venue_rationale": "The model separates interaction strength from persistence of past inputs. Identifiability of that decomposition is the central dynamical systems question."
     },
     {
       "id": "GSE-IDN-006",
@@ -482,8 +516,10 @@
         "Aurélien Pélissier"
       ],
       "ai_assisted": true,
-      "target_journal": "SIAM Journal on Applied Dynamical Systems",
-      "journal_rationale": "The mathematical contribution concerns when a reduced renewal model preserves both trajectories and their derivatives with respect to parameters."
+      "target_venue": "Nature Computational Science",
+      "venue_rationale": "Differentiable renewal models address a computational problem shared across sciences. A reduced model can reproduce a trajectory yet lose the sensitivities needed to infer its parameters. The broad case rests on demonstrating that distinction across applications.",
+      "alternative_venue": "SIAM Journal on Applied Dynamical Systems",
+      "alternative_rationale": "Choose SIAM if the strongest contribution is the analysis of reductions that preserve trajectories and parameter derivatives."
     },
     {
       "id": "GSE-IDN-007",
@@ -508,8 +544,10 @@
       "authors": [
         "Aurélien Pélissier"
       ],
-      "target_journal": "Journal of Machine Learning Research",
-      "journal_rationale": "The method links the information in a diffusion clock to statistical tests that remain valid when a learning system inspects its predictions repeatedly."
+      "target_venue": "Conference on Neural Information Processing Systems (NeurIPS)",
+      "venue_rationale": "ClockCert links generative modelling to sequential statistics. Its strongest conference question is when the clock adds predictive information while a certificate remains valid under repeated inspection.",
+      "alternative_venue": "Journal of Machine Learning Research",
+      "alternative_rationale": "JMLR fits a longer treatment of the statistical guarantees and their dependence on the observation process."
     },
     {
       "id": "BED-001",
@@ -530,8 +568,10 @@
         "Aurelien Pelissier"
       ],
       "ai_assisted": true,
-      "target_journal": "Operations Research",
-      "journal_rationale": "The stopping rule addresses a sequential decision problem in operations research. It prices the evidence needed to commit to a first action when several paths share outcomes."
+      "target_venue": "International Conference on Learning Representations (ICLR)",
+      "venue_rationale": "A revision could show when a search agent can commit to its first action before it has identified the best final outcome. This follows the original ICLR plan.",
+      "alternative_venue": "Operations Research",
+      "alternative_rationale": "Choose Operations Research if the stopping rule and the cost of shared outcomes in search graphs are the main results."
     },
     {
       "id": "BED-002",
@@ -554,8 +594,10 @@
       "working_byline": [
         "Aurélien Pélissier"
       ],
-      "target_journal": "Journal of Machine Learning Research",
-      "journal_rationale": "The unified draft poses a general learning problem about the cost of reusing a question when only selected cases receive an extra measurement."
+      "target_venue": "Conference on Neural Information Processing Systems (NeurIPS)",
+      "venue_rationale": "The unified draft separates the cost of reusing a question from the cost of reusing a decision rule. Lead with that learning problem and keep the unresolved savings at matched accuracy explicit.",
+      "alternative_venue": "Journal of Machine Learning Research",
+      "alternative_rationale": "JMLR is the stronger option if readers need the extended proofs and a detailed account of the empirical limits to evaluate the main claim."
     },
     {
       "id": "BED-003",
@@ -573,8 +615,10 @@
       "authors": [
         "Aurélien Pélissier"
       ],
-      "target_journal": "Journal of Causal Inference",
-      "journal_rationale": "The central causal question is whether an intervention remains defensible when the candidate models omit an interaction."
+      "target_venue": "International Conference on Machine Learning (ICML)",
+      "venue_rationale": "The study asks which intervention a learner can defend when its model family omits a mechanism. This links model misspecification to the choice of what to learn next.",
+      "alternative_venue": "Journal of Causal Inference",
+      "alternative_rationale": "Choose the causal inference journal if the main result characterizes which intervention conclusions survive misspecification."
     },
     {
       "id": "BED-004",
@@ -592,8 +636,10 @@
       "authors": [
         "Aurélien Pélissier"
       ],
-      "target_journal": "Operations Research",
-      "journal_rationale": "The policy evaluation method estimates how much simulation a decision maker needs when competing controllers disagree only on rare histories."
+      "target_venue": "International Conference on Machine Learning (ICML)",
+      "venue_rationale": "Policy evaluation is the central learning problem. Rare histories where controllers disagree determine how hard it is to certify the better policy.",
+      "alternative_venue": "Operations Research",
+      "alternative_rationale": "Operations Research fits a version centred on allocating simulation effort and bounding the cost of certification."
     },
     {
       "id": "BED-005",
@@ -613,8 +659,10 @@
       "proposal_authors": [
         "Aurélien Pélissier"
       ],
-      "target_journal": "IEEE Transactions on Information Theory",
-      "journal_rationale": "The proposed storage bound would quantify how each additional bit of archived evidence changes the cost of validating a later decision."
+      "target_venue": "Conference on Neural Information Processing Systems (NeurIPS)",
+      "venue_rationale": "The proposed study connects continual learning to a measurable storage constraint. How much later verification can a learner avoid by retaining a limited archive?",
+      "alternative_venue": "IEEE Transactions on Information Theory",
+      "alternative_rationale": "Choose the information theory journal if matching lower and upper bounds on storage and revalidation cost become the principal result."
     },
     {
       "id": "BED-006",
@@ -634,8 +682,10 @@
       "proposal_authors": [
         "Aurélien Pélissier"
       ],
-      "target_journal": "Transactions on Machine Learning Research",
-      "journal_rationale": "The proposed evaluation tests whether a learning agent can select useful questions on held-out tasks when an independent executor does the work."
+      "target_venue": "International Conference on Learning Representations (ICLR)",
+      "venue_rationale": "The proposed evaluation asks whether an agent can learn to select useful research questions and whether those choices remain valuable with a different executor.",
+      "alternative_venue": "Transactions on Machine Learning Research",
+      "alternative_rationale": "TMLR fits a narrower evaluation of how well the proposed measure of question quality generalizes to new tasks."
     },
     {
       "id": "GSE-TRN-001",
@@ -657,8 +707,10 @@
       "authorship": null,
       "authors": null,
       "planned_authorship": "AI",
-      "target_journal": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
-      "journal_rationale": "The statistical contribution would be a criterion for deciding whether a change in outcome definition preserves a ranking or requires new paired measurements."
+      "target_venue": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+      "venue_rationale": "The statistical contribution would be a criterion for deciding whether a change in outcome definition preserves a ranking or requires new paired measurements.",
+      "alternative_venue": "Conference on Neural Information Processing Systems (NeurIPS)",
+      "alternative_rationale": "Consider NeurIPS if the identification criterion leads to a general method for transferring rankings and quantifying uncertainty from incomplete panels."
     },
     {
       "id": "GSE-TRN-002",
@@ -678,8 +730,10 @@
       "authorship": null,
       "authors": null,
       "byline_status": "anonymous",
-      "target_journal": "Bioinformatics",
-      "journal_rationale": "The sequence analysis question is whether spatial context improves predictions of variant effects consistently across measured phenotypes."
+      "target_venue": "Bioinformatics",
+      "venue_rationale": "The sequence analysis question is whether spatial context improves predictions of variant effects consistently across measured phenotypes.",
+      "alternative_venue": "International Conference on Learning Representations (ICLR)",
+      "alternative_rationale": "ICLR becomes the stronger option if the main result is a general account of how a model represents differences between related outcomes."
     },
     {
       "id": "GSE-TRN-003",
@@ -710,8 +764,10 @@
         "Brooks Paige",
         "María R. Martínez"
       ],
-      "target_journal": "PLOS Computational Biology",
-      "journal_rationale": "The comparison across assay formats is a computational biology benchmarking study. It asks how panel overlap affects the apparent ability to generalize."
+      "target_venue": "Conference on Neural Information Processing Systems (NeurIPS)",
+      "venue_rationale": "The Evaluations & Datasets track suits a benchmark that tests whether the choice of split, assay format and evaluation budget changes which model appears to generalize.",
+      "alternative_venue": "PLOS Computational Biology",
+      "alternative_rationale": "PLOS Computational Biology fits a version focused on how the evaluation protocol changes biological interpretation."
     },
     {
       "id": "GSE-TRN-004",
@@ -737,8 +793,10 @@
         "Akshay Nuthanapati",
         "María Rodríguez Martínez"
       ],
-      "target_journal": "Bioinformatics",
-      "journal_rationale": "The paper introduces a computational method for comparing protein interfaces and studies how well its predictions transfer across protein families."
+      "target_venue": "Conference on Neural Information Processing Systems (NeurIPS)",
+      "venue_rationale": "The case for a machine learning audience is a general question about transfer. Can a geometric representation support comparisons across populations when the available measurements also change?",
+      "alternative_venue": "Bioinformatics",
+      "alternative_rationale": "Choose Bioinformatics if the specialist comparison of protein interface methods carries the main contribution."
     }
   ],
   "companions": [
@@ -971,46 +1029,81 @@
     "GSE-FND-002",
     "GSE-IDN-005"
   ],
-  "journals": {
+  "venues": {
     "Bioinformatics": {
       "short": "Bioinformatics",
-      "url": "https://academic.oup.com/bioinformatics/pages/About"
+      "url": "https://academic.oup.com/bioinformatics/pages/About",
+      "type": "journal"
+    },
+    "Conference on Neural Information Processing Systems (NeurIPS)": {
+      "short": "NeurIPS",
+      "url": "https://neurips.cc/",
+      "type": "conference"
     },
     "IEEE Transactions on Information Theory": {
       "short": "IEEE Trans. Inf. Theory",
-      "url": "https://www.itsoc.org/it-trans"
+      "url": "https://www.itsoc.org/it-trans",
+      "type": "journal"
+    },
+    "International Conference on Learning Representations (ICLR)": {
+      "short": "ICLR",
+      "url": "https://iclr.cc/",
+      "type": "conference"
+    },
+    "International Conference on Machine Learning (ICML)": {
+      "short": "ICML",
+      "url": "https://icml.cc/",
+      "type": "conference"
     },
     "Journal of Causal Inference": {
       "short": "J. Causal Inference",
-      "url": "https://www.degruyterbrill.com/journal/key/jci/html"
+      "url": "https://www.degruyterbrill.com/journal/key/jci/html",
+      "type": "journal"
     },
     "Journal of Chemical Information and Modeling": {
       "short": "J. Chem. Inf. Model.",
-      "url": "https://pubs.acs.org/journal/jcisd8"
+      "url": "https://pubs.acs.org/journal/jcisd8",
+      "type": "journal"
     },
     "Journal of Machine Learning Research": {
       "short": "JMLR",
-      "url": "https://www.jmlr.org/author-info.html"
+      "url": "https://www.jmlr.org/author-info.html",
+      "type": "journal"
     },
     "Journal of the Royal Statistical Society Series B: Statistical Methodology": {
       "short": "JRSS B",
-      "url": "https://academic.oup.com/jrsssb/pages/about"
+      "url": "https://academic.oup.com/jrsssb/pages/about",
+      "type": "journal"
+    },
+    "Nature Computational Science": {
+      "short": "Nat. Comput. Sci.",
+      "url": "https://www.nature.com/natcomputsci/",
+      "type": "journal"
+    },
+    "Nature Machine Intelligence": {
+      "short": "Nat. Mach. Intell.",
+      "url": "https://www.nature.com/natmachintell/",
+      "type": "journal"
     },
     "Operations Research": {
       "short": "Operations Research",
-      "url": "https://pubsonline.informs.org/journal/opre"
+      "url": "https://pubsonline.informs.org/journal/opre",
+      "type": "journal"
     },
     "PLOS Computational Biology": {
       "short": "PLOS Comput. Biol.",
-      "url": "https://journals.plos.org/ploscompbiol/s/submission-guidelines"
+      "url": "https://journals.plos.org/ploscompbiol/s/submission-guidelines",
+      "type": "journal"
     },
     "SIAM Journal on Applied Dynamical Systems": {
       "short": "SIAM J. Appl. Dyn. Syst.",
-      "url": "https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/"
+      "url": "https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/",
+      "type": "journal"
     },
     "Transactions on Machine Learning Research": {
       "short": "TMLR",
-      "url": "https://www.jmlr.org/tmlr/"
+      "url": "https://www.jmlr.org/tmlr/",
+      "type": "journal"
     }
   }
 }

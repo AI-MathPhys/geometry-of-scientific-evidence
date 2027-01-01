@@ -2,7 +2,9 @@
 
 **Authorship** · Aurelien Pelissier
 
-**Target journal** · [Bioinformatics](https://academic.oup.com/bioinformatics/pages/About) (proposed). The manuscript evaluates an algorithm for scoring insertions and deletions against measured protein variant effects, a direct test of its usefulness in sequence analysis.
+**Target venue** · [Bioinformatics](https://academic.oup.com/bioinformatics/pages/About) (proposed journal). The manuscript evaluates an algorithm for scoring insertions and deletions against measured protein variant effects, a direct test of its usefulness in sequence analysis.
+
+**Alternative** · [International Conference on Learning Representations (ICLR)](https://iclr.cc/). ICLR would be a stronger choice if the main finding generalizes to representations of variable-length edits across model families.
 
 **Verification** · Unverified
 
