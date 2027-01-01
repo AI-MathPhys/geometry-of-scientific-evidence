@@ -97,3 +97,7 @@ Start with the paired-record example and the [BED evaluation protocol](draft_not
 The [publication guide](PUBLICATION_GUIDE.md) records authorship, proof coverage and review separately. **Every new manuscript version requires human review before release.** Earlier works retain their authorship and publication history. Some sources require private access.
 
 Programme lead and contact · [Aurélien Pélissier](mailto:aurelien.pelissier.38@gmail.com) · [AI-MathPhys](https://github.com/AI-MathPhys) · [AI-SysBio](https://github.com/AI-SysBio)
+
+## License
+
+This project uses the [MIT License](LICENSE). Imported manuscripts, data and third-party materials retain their existing copyright notices and license terms. See the [source map](SOURCES.md) and each study’s provenance record.
