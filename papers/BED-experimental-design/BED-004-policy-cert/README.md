@@ -1,5 +1,9 @@
 # Certify the Policy, Not the Trajectory
 
+**Authorship** · Aurélien Pélissier
+
+**Target journal** · [Operations Research](https://pubsonline.informs.org/journal/opre) (proposed). The policy evaluation method estimates how much simulation a decision maker needs when competing controllers disagree only on rare histories.
+
 **Verification** · Unverified
 
 [**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../tools/README.md#editing-a-manuscript)
@@ -13,7 +17,7 @@
 | Item | Plan |
 | --- | --- |
 | First task | Audit the working manuscript |
-| Candidate venue | **ICML**. The current ICML draft studies sequential verification and policy evaluation. |
+| Conference candidate | **ICML**. The current ICML draft studies sequential verification and policy evaluation. |
 | Human manuscript review | [Pending for the next version](review/human.md) |
 | Writing and records | [Generation guide](../../../PUBLICATION_GUIDE.md) · [Provenance](provenance.json) · [Templates](../../../templates/) |
 

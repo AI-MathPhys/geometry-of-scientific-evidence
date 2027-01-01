@@ -1,5 +1,9 @@
 # When Do Different Edit Histories Describe the Same Evidence?
 
+**Authorship** · AI planned. AI-led drafting is provisional. The paper byline is open.
+
+**Target journal** · [IEEE Transactions on Information Theory](https://www.itsoc.org/it-trans) (proposed). For a theory paper, the key is to characterize exactly when two encodings of a variable-length edit must carry the same score.
+
 **Verification** · Unverified
 
 **GSE-COH-002 · Proposed study**

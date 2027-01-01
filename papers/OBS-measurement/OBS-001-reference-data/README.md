@@ -1,5 +1,9 @@
 # How Much Reference Data Makes an Aligned Score Portable?
 
+**Authorship** · AI planned. AI-led drafting is provisional. The paper byline is open.
+
+**Target journal** · [Journal of the Royal Statistical Society Series B: Statistical Methodology](https://academic.oup.com/jrsssb/pages/about) (proposed). The statistical contribution would be a way to tell when unpaired reference samples suffice to correct a score after a population shift, and how many samples that requires.
+
 **Verification** · Unverified
 
 **GSE-OBS-001 · Proposed study**

@@ -12,13 +12,13 @@ Two explanations can forecast the same trajectory while disagreeing about a new 
 
 ## Manuscripts and proposals
 
-| Paper ID | Work | Read | Status | Verification |
-| --- | --- | --- | --- | --- |
-| [GSE-IDN-004](IDN-004-memdyn/) | MemDyn: Learning Interacting Dynamical Systems with Source-Isolated Adaptive Memory | [PDF](IDN-004-memdyn/paper/main.pdf) · [LaTeX](IDN-004-memdyn/paper/tex/main.tex) | Preprint | [Human-verified](https://doi.org/10.5281/zenodo.25553088) |
-| [GSE-IDN-006](IDN-006-differentiable-renewal-networks/) | Differentiable Renewal Networks for Learning Interpretable Non-Markovian Dynamics | [PDF](IDN-006-differentiable-renewal-networks/paper/main.pdf) · [LaTeX](IDN-006-differentiable-renewal-networks/paper/tex/main.tex) | Preprint | [Human-verified](https://arxiv.org/abs/2612.16195v1) |
-| [GSE-IDN-007](IDN-007-clockcert/) | ClockCert: Anytime-Valid Certification and Non-Markovian Bridge Design for Discrete Diffusion | [PDF](IDN-007-clockcert/paper/main.pdf) · [LaTeX](IDN-007-clockcert/paper/tex/main.tex) | Manuscript | Unverified |
-| [GSE-IDN-003](IDN-003-causal-tin/) | **Causal-TIN** · Identifiable Sample-Specific Token Interaction Networks: Separating Self-Leakage, Markov Blankets, and Interventional Graphs in Masked Decoders | [Proposal](IDN-003-causal-tin/paper/proposal.md) | Research proposal | Unverified |
-| [GSE-IDN-001](IDN-001-intervention-menus/) | Which Interventions Distinguish Otherwise Equivalent Explanations? | [Plan](IDN-001-intervention-menus/) | Proposal | Unverified |
-| [GSE-IDN-002](IDN-002-observation-times/) | Which Observation Times Preserve the Value of an Intervention? | [Plan](IDN-002-observation-times/) | Proposal | Unverified |
+| Paper ID | Work | Read | Status | Authorship | Verification | Target journal |
+| --- | --- | --- | --- | --- | --- | --- |
+| [GSE-IDN-004](IDN-004-memdyn/) | MemDyn: Learning Interacting Dynamical Systems with Source-Isolated Adaptive Memory | [PDF](IDN-004-memdyn/paper/main.pdf) · [LaTeX](IDN-004-memdyn/paper/tex/main.tex) | Preprint | Aurelien Pelissier · AI-assisted | [Human-verified](https://doi.org/10.5281/zenodo.25553088) | [SIAM J. Appl. Dyn. Syst.](https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/) |
+| [GSE-IDN-006](IDN-006-differentiable-renewal-networks/) | Differentiable Renewal Networks for Learning Interpretable Non-Markovian Dynamics | [PDF](IDN-006-differentiable-renewal-networks/paper/main.pdf) · [LaTeX](IDN-006-differentiable-renewal-networks/paper/tex/main.tex) | Preprint | Aurélien Pélissier · AI-assisted | [Human-verified](https://arxiv.org/abs/2612.16195v1) | [SIAM J. Appl. Dyn. Syst.](https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/) |
+| [GSE-IDN-007](IDN-007-clockcert/) | ClockCert: Anytime-Valid Certification and Non-Markovian Bridge Design for Discrete Diffusion | [PDF](IDN-007-clockcert/paper/main.pdf) · [LaTeX](IDN-007-clockcert/paper/tex/main.tex) | Manuscript | Aurélien Pélissier | Unverified | [JMLR](https://www.jmlr.org/author-info.html) |
+| [GSE-IDN-003](IDN-003-causal-tin/) | **Causal-TIN** · Identifiable Sample-Specific Token Interaction Networks: Separating Self-Leakage, Markov Blankets, and Interventional Graphs in Masked Decoders | [Proposal](IDN-003-causal-tin/paper/proposal.md) | Research proposal | Aurélien Pélissier (proposal) | Unverified | [J. Causal Inference](https://www.degruyterbrill.com/journal/key/jci/html) |
+| [GSE-IDN-001](IDN-001-intervention-menus/) | Which Interventions Distinguish Otherwise Equivalent Explanations? | [Plan](IDN-001-intervention-menus/) | Proposal | AI planned | Unverified | [J. Causal Inference](https://www.degruyterbrill.com/journal/key/jci/html) |
+| [GSE-IDN-002](IDN-002-observation-times/) | Which Observation Times Preserve the Value of an Intervention? | [Plan](IDN-002-observation-times/) | Proposal | AI planned | Unverified | [SIAM J. Appl. Dyn. Syst.](https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/) |
 
 Open a paper ID for the research question, sources and version history. A pending review concerns the next revision.

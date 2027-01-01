@@ -7,7 +7,7 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfgen.canvas import Canvas
 from reportlab.platypus import Paragraph
 
-from programme import ROOT, catalogue
+from programme import ROOT, authorship_label, catalogue
 
 TARGET = ROOT / "output/pdf/Scientific_Evidence.pdf"
 BASE = "https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/"
@@ -353,6 +353,39 @@ def build():
             tex = BASE.replace("/tree/", "/blob/") + row["path"] + "/" + row["latex"]
             p.pdf.linkURL(tex, (source_x-3, H-p.y-3, source_x+32, H-p.y+11))
     p.end("Read the full titles and publication records", "papers")
+
+    p.begin("08   /   Publication plans", "Authorship and target journals",
+            "Open a paper for its full byline and a journal for its scope. All targets are "
+            "prospective. An asterisk marks disclosed AI assistance.")
+    author_x = LEFT + 283
+    for x, label in [(LEFT, "PAPER ID"), (LEFT + 83, "WORK"), (author_x, "AUTHORSHIP")]:
+        p.label(x, p.y, label, 9, SOFT, "Helvetica-Bold")
+    p.label(RIGHT, p.y, "TARGET JOURNAL", 9, SOFT, "Helvetica-Bold", True)
+    group = None
+    for key, row in p.projects.items():
+        if row["series"] != group:
+            group = row["series"]
+            p.y += 7
+            p.rule(p.y)
+        p.y += 16.5
+        credit = authorship_label(row, print_view=True)
+        if row.get("ai_assisted"):
+            credit += " *"
+        journal = p.registry["journals"][row["target_journal"]]
+        p.label(LEFT, p.y, key, 9.3, TEAL, "Helvetica-Bold")
+        p.label(LEFT + 83, p.y, row["name"], 9.2, INK)
+        p.label(author_x, p.y, credit, 8.8, SOFT)
+        p.label(RIGHT, p.y, journal["short"], 8.8, TEAL, "Helvetica-Bold", True)
+        start = RIGHT - p.pdf.stringWidth(journal["short"], "Helvetica-Bold", 8.8)
+        if (author_x + p.pdf.stringWidth(credit, "Helvetica", 8.8) + 4 > start or
+                LEFT + 83 + p.pdf.stringWidth(row["name"], "Helvetica", 9.2) + 4 > author_x):
+            raise ValueError(f"Publication row too wide for {key}")
+        p.pdf.linkURL(BASE + row["path"], (LEFT, H-p.y-3, start-3, H-p.y+11))
+        p.pdf.linkURL(journal["url"], (start, H-p.y-3, RIGHT, H-p.y+11))
+    p.y += 12
+    p.para("Proposal credits apply only to the original plan. AI planned means AI-led drafting is proposed.",
+           9.4, 12, 0, SOFT)
+    p.end("See full bylines and journal choices", "papers")
     p.pdf.save()
 
 

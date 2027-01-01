@@ -1,5 +1,9 @@
 # Certify the Decision, Not the Outcome
 
+**Authorship** · Aurelien Pelissier · AI-assisted
+
+**Target journal** · [Operations Research](https://pubsonline.informs.org/journal/opre) (proposed). The stopping rule addresses a sequential decision problem in operations research. It prices the evidence needed to commit to a first action when several paths share outcomes.
+
 **Verification** · [Human-verified](https://arxiv.org/abs/2612.02877v1) for the linked preprint. Later edits have a separate review record.
 
 [**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · References in `main.tex` · [Build instructions](../../../tools/README.md#editing-a-manuscript)
@@ -14,7 +18,7 @@
 | --- | --- |
 | Public preprint | [arXiv:2612.02877v1](https://arxiv.org/abs/2612.02877v1) |
 | First task | Reproduce the preprint results |
-| Possible venue for a revision | **ICLR** |
+| Conference for a possible revision | **ICLR** |
 | Human manuscript review | [Pending for the next version](review/human.md) |
 | Writing and records | [Generation guide](../../../PUBLICATION_GUIDE.md) · [Provenance](provenance.json) · [Templates](../../../templates/) |
 

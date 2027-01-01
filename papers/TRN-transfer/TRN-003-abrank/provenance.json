@@ -4,7 +4,16 @@
     "id": "GSE-TRN-003",
     "title": "AbRank: A Benchmark for Generalizable Antibody–Antigen Binding Prediction",
     "version": null,
-    "authors": null,
+    "authors": [
+      "Aurelien Pelissier",
+      "Chu'nan Liu",
+      "Akshay Nuthanapati",
+      "Yanjun Shao",
+      "Lilian Denzler",
+      "Andrew C.R. Martin",
+      "Brooks Paige",
+      "María R. Martínez"
+    ],
     "venue_candidate": null,
     "status": "benchmark_manuscript"
   },

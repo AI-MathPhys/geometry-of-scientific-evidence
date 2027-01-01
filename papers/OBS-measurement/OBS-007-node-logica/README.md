@@ -1,5 +1,9 @@
 # GSE-OBS-007 · Node-LogiCA
 
+**Authorship** · Anonymous · AI-assisted
+
+**Target journal** · [Transactions on Machine Learning Research](https://www.jmlr.org/tmlr/) (proposed). A controlled comparison of node correspondence and pooling can identify which parts of the graph conditioning method improve prediction.
+
 **Verification** · Unverified
 
 [**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../tools/README.md#editing-a-manuscript)

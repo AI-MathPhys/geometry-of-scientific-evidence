@@ -1,5 +1,9 @@
 # The Cost of Reusing Questions Under Selective Measurement
 
+**Authorship** · Aurélien Pélissier (provisional). The unified draft carries over the earlier byline. Confirmation for this revision is pending.
+
+**Target journal** · [Journal of Machine Learning Research](https://www.jmlr.org/author-info.html) (proposed). The unified draft poses a general learning problem about the cost of reusing a question when only selected cases receive an extra measurement.
+
 **Verification** · Unverified
 
 [**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · References in `main.tex` · [Build instructions](../../../tools/README.md#editing-a-manuscript)

@@ -1,5 +1,9 @@
 # Objective Discovery
 
+**Authorship** · Aurélien Pélissier (proposal). The paper byline is open.
+
+**Target journal** · [Transactions on Machine Learning Research](https://www.jmlr.org/tmlr/) (proposed). The proposed evaluation tests whether a learning agent can select useful questions on held-out tasks when an independent executor does the work.
+
 **Verification** · Unverified
 
 *Predicting the Value of a Scientific Question* · proposed subtitle
@@ -11,7 +15,7 @@
 | Item | Plan |
 | --- | --- |
 | First task | Design a held-out evaluation |
-| Candidate venue | **ICLR**. The study evaluates scientific agents, objective selection and generalization across executors and unseen environments. |
+| Conference candidate | **ICLR**. The study evaluates scientific agents, objective selection and generalization across executors and unseen environments. |
 | Human manuscript review | [Pending for the next version](review/human.md) |
 | Writing and records | [Generation guide](../../../PUBLICATION_GUIDE.md) · [Provenance](provenance.json) · [Templates](../../../templates/) |
 

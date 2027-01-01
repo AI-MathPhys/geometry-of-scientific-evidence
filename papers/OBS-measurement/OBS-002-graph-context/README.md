@@ -1,5 +1,9 @@
 # When Is Graph Context Worth Acquiring?
 
+**Authorship** · AI planned. AI-led drafting is provisional. The paper byline is open.
+
+**Target journal** · [Transactions on Machine Learning Research](https://www.jmlr.org/tmlr/) (proposed). A controlled learning study could separate the benefit of graph context from the effect of knowing which cases have a graph.
+
 **Verification** · Unverified
 
 **GSE-OBS-002 · Proposed study**

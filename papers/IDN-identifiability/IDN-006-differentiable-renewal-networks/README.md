@@ -1,5 +1,9 @@
 # GSE-IDN-006 · Differentiable Renewal Networks
 
+**Authorship** · Aurélien Pélissier · AI-assisted
+
+**Target journal** · [SIAM Journal on Applied Dynamical Systems](https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/) (proposed). The mathematical contribution concerns when a reduced renewal model preserves both trajectories and their derivatives with respect to parameters.
+
 **Verification** · [Human-verified](https://arxiv.org/abs/2612.16195v1) for the linked preprint. Later edits have a separate review record.
 
 [**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Tables](paper/tex/tables/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../tools/README.md#editing-a-manuscript)

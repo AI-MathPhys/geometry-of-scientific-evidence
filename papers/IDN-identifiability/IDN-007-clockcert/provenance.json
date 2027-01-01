@@ -4,7 +4,9 @@
     "id": "GSE-IDN-007",
     "title": "ClockCert: Anytime-Valid Certification and Non-Markovian Bridge Design for Discrete Diffusion",
     "version": null,
-    "authors": null,
+    "authors": [
+      "Aurélien Pélissier"
+    ],
     "venue_candidate": null,
     "status": "manuscript"
   },

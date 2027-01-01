@@ -1,5 +1,9 @@
 # Discover What Matters
 
+**Authorship** · Aurélien Pélissier
+
+**Target journal** · [Journal of Causal Inference](https://www.degruyterbrill.com/journal/key/jci/html) (proposed). The central causal question is whether an intervention remains defensible when the candidate models omit an interaction.
+
 **Verification** · Unverified
 
 [**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../tools/README.md#editing-a-manuscript)
@@ -13,7 +17,7 @@
 | Item | Plan |
 | --- | --- |
 | First task | Audit the working manuscript |
-| Candidate venue | **ICML**. The companion project develops an ICML manuscript on causal interventions and model discovery. |
+| Conference candidate | **ICML**. The companion project develops an ICML manuscript on causal interventions and model discovery. |
 | Human manuscript review | [Pending for the next version](review/human.md) |
 | Writing and records | [Generation guide](../../../PUBLICATION_GUIDE.md) · [Provenance](provenance.json) · [Templates](../../../templates/) |
 

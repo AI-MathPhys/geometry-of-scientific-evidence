@@ -69,16 +69,16 @@ In [From Grand Tensor Theory to Scientific Evidence](papers/FND-foundations/FND-
 
 ## Human-verified preprints
 
-The programme maintainer designates the six linked preprints as **Human-verified**. The label applies to the deposit shown here. All other [catalogue entries](papers/) are **Unverified**. Review of a later draft is recorded separately.
+The programme maintainer designates the six linked preprints as **Human-verified**. The label applies to the deposit shown here. All other [catalogue entries](papers/) are **Unverified**. Review of a later draft is recorded separately. The [catalogue](papers/) lists authorship and prospective journals for all 30 studies. Open a paper ID for the full byline and journal rationale.
 
-| Paper ID | Work | Preprint | Verification |
-| --- | --- | --- | --- |
-| [GSE-OBS-003](papers/OBS-measurement/OBS-003-logica/) | LogiCA | [arXiv 2606.18703v2](https://arxiv.org/abs/2606.18703v2) | [Human-verified](https://arxiv.org/abs/2606.18703v2) |
-| [GSE-OBS-004](papers/OBS-measurement/OBS-004-poma/) | POMA | [arXiv 2611.40569v2](https://arxiv.org/abs/2611.40569v2) | [Human-verified](https://arxiv.org/abs/2611.40569v2) |
-| [GSE-IDN-004](papers/IDN-identifiability/IDN-004-memdyn/) | MemDyn | [Zenodo 25553088](https://doi.org/10.5281/zenodo.25553088) | [Human-verified](https://doi.org/10.5281/zenodo.25553088) |
-| [GSE-IDN-006](papers/IDN-identifiability/IDN-006-differentiable-renewal-networks/) | Differentiable Renewal Networks | [arXiv 2612.16195v1](https://arxiv.org/abs/2612.16195v1) | [Human-verified](https://arxiv.org/abs/2612.16195v1) |
-| [BED-001](papers/BED-experimental-design/BED-001-dag-cert/) | DAG-Cert | [arXiv 2612.02877v1](https://arxiv.org/abs/2612.02877v1) | [Human-verified](https://arxiv.org/abs/2612.02877v1) |
-| [GSE-TRN-003](papers/TRN-transfer/TRN-003-abrank/) | AbRank | [Zenodo 25510667](https://doi.org/10.5281/zenodo.25510667) | [Human-verified](https://doi.org/10.5281/zenodo.25510667) |
+| Paper ID | Work | Preprint | Authorship | Verification | Target journal |
+| --- | --- | --- | --- | --- | --- |
+| [GSE-OBS-003](papers/OBS-measurement/OBS-003-logica/) | LogiCA | [arXiv 2606.18703v2](https://arxiv.org/abs/2606.18703v2) | Yanjun Shao et al. · AI-assisted | [Human-verified](https://arxiv.org/abs/2606.18703v2) | [TMLR](https://www.jmlr.org/tmlr/) |
+| [GSE-OBS-004](papers/OBS-measurement/OBS-004-poma/) | POMA | [arXiv 2611.40569v2](https://arxiv.org/abs/2611.40569v2) | Aurelien Pelissier · AI-assisted | [Human-verified](https://arxiv.org/abs/2611.40569v2) | [JMLR](https://www.jmlr.org/author-info.html) |
+| [GSE-IDN-004](papers/IDN-identifiability/IDN-004-memdyn/) | MemDyn | [Zenodo 25553088](https://doi.org/10.5281/zenodo.25553088) | Aurelien Pelissier · AI-assisted | [Human-verified](https://doi.org/10.5281/zenodo.25553088) | [SIAM J. Appl. Dyn. Syst.](https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/) |
+| [GSE-IDN-006](papers/IDN-identifiability/IDN-006-differentiable-renewal-networks/) | Differentiable Renewal Networks | [arXiv 2612.16195v1](https://arxiv.org/abs/2612.16195v1) | Aurélien Pélissier · AI-assisted | [Human-verified](https://arxiv.org/abs/2612.16195v1) | [SIAM J. Appl. Dyn. Syst.](https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/) |
+| [BED-001](papers/BED-experimental-design/BED-001-dag-cert/) | DAG-Cert | [arXiv 2612.02877v1](https://arxiv.org/abs/2612.02877v1) | Aurelien Pelissier · AI-assisted | [Human-verified](https://arxiv.org/abs/2612.02877v1) | [Operations Research](https://pubsonline.informs.org/journal/opre) |
+| [GSE-TRN-003](papers/TRN-transfer/TRN-003-abrank/) | AbRank | [Zenodo 25510667](https://doi.org/10.5281/zenodo.25510667) | Aurelien Pelissier et al. | [Human-verified](https://doi.org/10.5281/zenodo.25510667) | [PLOS Comput. Biol.](https://journals.plos.org/ploscompbiol/s/submission-guidelines) |
 
 ## Research and verification
 

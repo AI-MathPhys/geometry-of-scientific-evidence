@@ -31,6 +31,21 @@ The [tools guide](tools/) explains the registry, input hashes and catalogue chec
 
 The first three records are initialized for every project. Add the remaining files as the study progresses. For BED-001 through BED-004 the inputs identify existing manuscripts. Check whether a later version supersedes them before starting. Reference the original project and preserve its authorship. A new orchestration run can revise an existing study without implying that it generated the earlier work.
 
+## Authorship and target journals
+
+The [catalogue](papers/) shows the first author and *et al.* for a group. Open the paper ID for the full byline in manuscript order. Names follow the source manuscript, including its spelling and accents. For a citation, use the byline on the version you cite.
+
+| Authorship label | What the record establishes |
+| --- | --- |
+| Name or group | The named authors appear on the manuscript. **AI-assisted** marks a disclosure in that text. An absent disclosure leaves tool use unspecified. |
+| Name (proposal) | The named person wrote the original proposal. The paper byline remains open. |
+| Name (provisional) | The working draft carries a byline that still needs confirmation for this revision. |
+| Anonymous | The current manuscript withholds the byline. Keep it anonymous in the catalogue. |
+| Codex (AI draft) | Codex prepared the draft. Human authorship remains open. |
+| AI planned | A tentative plan for AI-led drafting, following the [Grand Tensor catalogue](https://github.com/AI-MathPhys/grand-tensor-theory/tree/main/papers). The eventual byline depends on contributions and responsibility. |
+
+**Target journal** gives one prospective journal for each study. The paper page explains the fit and links to the journal. [LogiCA](papers/OBS-measurement/OBS-003-logica/) follows its existing TMLR revision plan. The other entries are suggestions based on the paper’s main contribution. Conference plans remain separate, including the [six BED plans](papers/BED-experimental-design/#conference-plans-and-review). Record actual submissions, editorial decisions and releases in the version history. Choosing a target leaves the verification status unchanged.
+
 ## Prepare a workspace
 
 The [local launcher](tools/intake.py) uses the machine-learning workflow. It reads the selected brief, proposal and evaluation protocol and checks the source hash. With no study file it starts in planning mode. To assess a developed paper, add the local manuscript and the evidence files to be considered. A link in a README does not import the linked study.

@@ -1,5 +1,9 @@
 # GSE-TRN-002 · Phenotype-LogiCA
 
+**Authorship** · Anonymous
+
+**Target journal** · [Bioinformatics](https://academic.oup.com/bioinformatics/pages/About) (proposed). The sequence analysis question is whether spatial context improves predictions of variant effects consistently across measured phenotypes.
+
 **Verification** · Unverified
 
 [**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../tools/README.md#editing-a-manuscript)

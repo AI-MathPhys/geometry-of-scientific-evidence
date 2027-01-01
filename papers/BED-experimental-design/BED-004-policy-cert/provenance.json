@@ -4,7 +4,9 @@
     "id": "BED-004",
     "title": "Certify the Policy, Not the Trajectory",
     "version": null,
-    "authors": null,
+    "authors": [
+      "Aurélien Pélissier"
+    ],
     "venue_candidate": "ICML",
     "status": "prior_manuscript_identified"
   },

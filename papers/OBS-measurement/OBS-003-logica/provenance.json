@@ -4,7 +4,13 @@
     "id": "GSE-OBS-003",
     "title": "Contextualizing Biological Language Models Across Modalities via Logit-Space Contrastive Alignment",
     "version": null,
-    "authors": null,
+    "authors": [
+      "Yanjun Shao",
+      "Yundi Chen",
+      "Yashvi Patel",
+      "Aurelien Pelissier",
+      "María R. Martínez"
+    ],
     "venue_candidate": null,
     "status": "preprint"
   },

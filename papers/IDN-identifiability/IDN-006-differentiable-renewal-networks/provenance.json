@@ -4,7 +4,9 @@
     "id": "GSE-IDN-006",
     "title": "Differentiable Renewal Networks for Learning Interpretable Non-Markovian Dynamics",
     "version": null,
-    "authors": null,
+    "authors": [
+      "Aurélien Pélissier"
+    ],
     "venue_candidate": null,
     "status": "preprint"
   },

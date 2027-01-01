@@ -1,5 +1,11 @@
 # GSE-COH-004 · Hodge-MLM
 
+**Authorship** · Aurélien Pélissier
+
+**Target journal** · [Journal of Machine Learning Research](https://www.jmlr.org/author-info.html) (proposed). The paper connects a general question about compatibility of conditional predictions to practical tests for loops and interaction recovery in masked models.
+
+**Conference plan** · [ICML 2027](https://github.com/AI-MathPhys/hodge-mlm/blob/8f5bceb6b1461b8d3aadc4bda5661b61d9ded328/docs/RESEARCH_PROPOSAL.md) in the original proposal.
+
 **Verification** · Unverified
 
 [**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../tools/README.md#editing-a-manuscript)

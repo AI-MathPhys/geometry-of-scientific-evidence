@@ -5,7 +5,7 @@ import sys
 import xml.etree.ElementTree as ET
 from urllib.parse import unquote, urlsplit
 
-from programme import ROOT, catalogue, local, study
+from programme import ROOT, authorship_label, catalogue, local, study
 
 
 def require(value, message):
@@ -30,8 +30,37 @@ def check_links(doc):
             require(unquote(url.fragment) in anchors, f"{doc.name}: missing heading {target}")
 
 
-def check_verification(row, index, listing, brief, home):
+def check_publication(row, record, journals, index, listing, brief, home, cross_lists):
     sid = row["id"]
+    authorship = row["authorship"]
+    require(authorship in (None, "human", "AI") and
+            bool(row["authors"]) == (authorship == "human") and
+            row["authors"] == record["manuscript"]["authors"],
+            f"Byline mismatch for {sid}")
+    for field in ("authors", "working_byline", "proposal_authors"):
+        if row.get(field) is not None:
+            names = row[field]
+            require(isinstance(names, list) and names and
+                    all(isinstance(n, str) and n.strip() for n in names),
+                    f"Invalid {field} for {sid}")
+    require(sum(bool(row.get(field)) for field in
+                ("authorship", "working_byline", "planned_authorship", "proposal_authors"))
+            + (row.get("byline_status") == "anonymous") == 1,
+            f"Conflicting or missing authorship for {sid}")
+    require((row.get("byline_status") == "anonymous") == (row["status"] == "Anonymous draft")
+            and (row.get("byline_status") == "provisional") == bool(row.get("working_byline"))
+            and (bool(row.get("proposal_authors")) or bool(row.get("planned_authorship")))
+            == (row["status"] in ("Proposal", "Research proposal")),
+            f"Authorship inconsistent with draft status for {sid}")
+    byline = authorship_label(row, full=True)
+    require(f"**Authorship** · {byline}" in brief, f"Missing full byline for {sid}")
+    title = row["target_journal"]
+    journal = journals[title]
+    link = f"[{journal['short']}]({journal['url']})"
+    require(urlsplit(journal["url"]).scheme == "https" and journal["short"] and
+            f"**Target journal** · [{title}]({journal['url']})" in brief and
+            row["journal_rationale"] and row["journal_rationale"] in brief,
+            f"Missing journal or rationale for {sid}")
     url = row.get("preprint_url")
     require(bool(url) == (row["status"] == "Preprint"), f"Preprint status mismatch for {sid}")
     expected = "human-verified" if url else "unverified"
@@ -40,14 +69,16 @@ def check_verification(row, index, listing, brief, home):
     if url:
         require(urlsplit(url).scheme == "https" and row.get("verification_scope"),
                 f"Missing preprint URL or scope for {sid}")
-    for page, listed in ((index, True), (listing, True), (home, bool(url))):
+    suffix = f"| {authorship_label(row)} | {label} | {link} |"
+    for page, listed in [(index, True), (listing, True), (home, bool(url)),
+                         *((page, True) for page in cross_lists)]:
         lines = [line for line in page.splitlines()
                  if line.startswith((f"| [{sid}]", f"| [{sid} ·"))]
         if not listed:
             require(not lines, f"Unverified paper in preprint list: {sid}")
         else:
-            require(len(lines) == 1 and lines[0].endswith(f"| {label} |"),
-                    f"Missing verification label for {sid}")
+            require(len(lines) == 1 and lines[0].endswith(suffix),
+                    f"Authorship, verification or target journal mismatch for {sid}")
     require(f"**Verification** · {label}" in brief, f"Missing verification in {sid} brief")
 
 
@@ -96,7 +127,6 @@ def main():
                 f"Incorrect ID or series path for {sid}")
         listing = local("README.md", series).read_text(encoding="utf-8")
         brief = notes[0].read_text(encoding="utf-8")
-        check_verification(row, index, listing, brief, home)
         require(f"[{sid}]({folder.relative_to(papers).as_posix()}/)" in index
                 and f"]({folder.name}/)" in listing, f"Missing catalogue link for {sid}")
         if "document" in row:
@@ -117,10 +147,13 @@ def main():
             require(f"]({doc.relative_to(papers).as_posix()})" in index and
                     f"]({doc.relative_to(series).as_posix()})" in listing,
                     f"Missing direct document link for {sid}")
+        cross_lists = []
         for other in row.get("also_in", []):
             cross = local("README.md", series_dirs[other]).read_text(encoding="utf-8")
+            cross_lists.append(cross)
             require(f"[{sid}](../{folder.relative_to(papers).as_posix()}/)" in cross,
                     f"Missing {sid} in {other}")
+        check_publication(row, record, registry["journals"], index, listing, brief, home, cross_lists)
         require(sid in listing and row["title"] in listing and sid in index
                 and row["title"] in index and row["title"] in brief,
                 f"Missing ID or title for {sid}")
@@ -148,7 +181,7 @@ def main():
         subprocess.run([sys.executable, "-I", str(example)], check=True)
     verified = sum(row["verification"] == "human-verified" for row in projects.values())
     print(f"Checked {len(registry['series'])} series, {len(projects)} studies, "
-          f"{verified} human-verified preprints, "
+          f"{len(registry['journals'])} target journals, {verified} human-verified preprints, "
           f"{len(companions)} companions and {len(docs)} documents.")
 
 

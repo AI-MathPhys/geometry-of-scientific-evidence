@@ -1,5 +1,9 @@
 # GSE-OBS-004 · POMA
 
+**Authorship** · Aurelien Pelissier · AI-assisted
+
+**Target journal** · [Journal of Machine Learning Research](https://www.jmlr.org/author-info.html) (proposed). The general learning problem is how to align categorical and continuous predictions in the same model. The measurement selection experiments test what that alignment buys.
+
 **Verification** · [Human-verified](https://arxiv.org/abs/2611.40569v2) for the linked preprint. Later edits have a separate review record.
 
 [**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · References in `main.tex` · [Build instructions](../../../tools/README.md#editing-a-manuscript)

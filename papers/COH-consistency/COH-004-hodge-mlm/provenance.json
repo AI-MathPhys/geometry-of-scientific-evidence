@@ -4,7 +4,9 @@
     "id": "GSE-COH-004",
     "title": "The Hodge Geometry of Masked Language Models: Integrability Defects, Path-Dependent Evolutionary Velocity, and Exact Coupling Recovery",
     "version": null,
-    "authors": null,
+    "authors": [
+      "Aurélien Pélissier"
+    ],
     "venue_candidate": null,
     "status": "manuscript"
   },

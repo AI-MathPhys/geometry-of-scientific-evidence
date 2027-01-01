@@ -1,5 +1,9 @@
 # Which Conditional Errors Change the Next Experiment?
 
+**Authorship** · AI planned. AI-led drafting is provisional. The paper byline is open.
+
+**Target journal** · [Journal of the Royal Statistical Society Series B: Statistical Methodology](https://academic.oup.com/jrsssb/pages/about) (proposed). For a statistical methods audience, the contribution would be a sampling rule that bounds the risk of endorsing the wrong experiment when observations are costly to link.
+
 **Verification** · Unverified
 
 **GSE-FND-001 · Proposed study**

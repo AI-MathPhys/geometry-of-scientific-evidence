@@ -25,6 +25,32 @@ def catalogue():
     return registry, indexed
 
 
+def authorship_label(row, *, full=False, print_view=False):
+    """Show the credited work separately from the plans for a future paper."""
+    def names(people):
+        if full:
+            return ", ".join(people)
+        return people[0] + (" et al." if len(people) > 1 else "")
+
+    if row.get("authors"):
+        label = names(row["authors"])
+    elif row.get("proposal_authors"):
+        label = names(row["proposal_authors"]) + " (proposal)"
+    elif row.get("working_byline"):
+        label = names(row["working_byline"]) + " (provisional)"
+    elif row.get("byline_status") == "anonymous":
+        label = "Anonymous"
+    elif row.get("authorship") == "AI":
+        label = row["drafted_by"] + " (AI draft)"
+    elif row.get("planned_authorship") == "AI":
+        label = "AI planned"
+    else:
+        raise ValueError(f"Missing authorship information for {row['id']}")
+    if row.get("ai_assisted") and not print_view:
+        label += " · AI-assisted"
+    return label
+
+
 def verify_hash(path, expected):
     if hashlib.sha256(path.read_bytes()).hexdigest() != expected:
         raise ValueError(f"Reconcile changed source before intake: {path.relative_to(ROOT)}")

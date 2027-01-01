@@ -1,5 +1,11 @@
 # GSE-OBS-005 · Mixed-Measure MLM
 
+**Authorship** · Aurélien Pélissier (proposal). The paper byline is open.
+
+**Target journal** · [Journal of Machine Learning Research](https://www.jmlr.org/author-info.html) (proposed). A scoring rule that preserves model comparisons across changes of units could apply to many learning tasks with both discrete and continuous observations.
+
+**Conference plan** · [ICML / NeurIPS](paper/proposal.md) in the original proposal.
+
 **Verification** · Unverified
 
 [**Read the proposal**](paper/proposal.md) · [OBS series](../) · [All papers](../../) · [Source document](https://github.com/AI-MathPhys/mixed-measure-mlm/blob/089649ca72247a749e059b39f64a8687e29c2d7f/docs/RESEARCH_PROPOSAL.md) · [Project](https://github.com/AI-MathPhys/mixed-measure-mlm/tree/089649ca72247a749e059b39f64a8687e29c2d7f)

@@ -44,7 +44,12 @@
         "grand-tensor-theory",
         "thermal-chamber-bench"
       ],
-      "verification": "unverified"
+      "verification": "unverified",
+      "authorship": null,
+      "authors": null,
+      "planned_authorship": "AI",
+      "target_journal": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+      "journal_rationale": "For a statistical methods audience, the contribution would be a sampling rule that bounds the risk of endorsing the wrong experiment when observations are costly to link."
     },
     {
       "id": "GSE-FND-003",
@@ -60,7 +65,12 @@
       ],
       "document": "paper/main.pdf",
       "latex": "paper/tex/main.tex",
-      "verification": "unverified"
+      "verification": "unverified",
+      "authorship": "AI",
+      "authors": null,
+      "drafted_by": "Codex",
+      "target_journal": "IEEE Transactions on Information Theory",
+      "journal_rationale": "The information-theory question is which predictive distinctions survive a limit on sensor readings. The draft compares fixed and adaptive measurements under the same budget."
     },
     {
       "id": "GSE-OBS-001",
@@ -77,7 +87,12 @@
         "mixed-measure-mlm",
         "POMA"
       ],
-      "verification": "unverified"
+      "verification": "unverified",
+      "authorship": null,
+      "authors": null,
+      "planned_authorship": "AI",
+      "target_journal": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+      "journal_rationale": "The statistical contribution would be a way to tell when unpaired reference samples suffice to correct a score after a population shift, and how many samples that requires."
     },
     {
       "id": "GSE-OBS-002",
@@ -93,7 +108,12 @@
         "LogiCA",
         "POMA"
       ],
-      "verification": "unverified"
+      "verification": "unverified",
+      "authorship": null,
+      "authors": null,
+      "planned_authorship": "AI",
+      "target_journal": "Transactions on Machine Learning Research",
+      "journal_rationale": "A controlled learning study could separate the benefit of graph context from the effect of knowing which cases have a graph."
     },
     {
       "id": "GSE-OBS-003",
@@ -112,7 +132,19 @@
       "latex": "paper/tex/main.tex",
       "verification": "human-verified",
       "preprint_url": "https://arxiv.org/abs/2606.18703v2",
-      "verification_scope": "Linked preprint only, as designated by the programme maintainer."
+      "verification_scope": "Linked preprint only, as designated by the programme maintainer.",
+      "authorship": "human",
+      "authors": [
+        "Yanjun Shao",
+        "Yundi Chen",
+        "Yashvi Patel",
+        "Aurelien Pelissier",
+        "María R. Martínez"
+      ],
+      "ai_assisted": true,
+      "target_journal": "Transactions on Machine Learning Research",
+      "journal_rationale": "The learning method can be evaluated across modalities by testing how much alignment improves predictions while keeping the original token scores available.",
+      "journal_source": "https://github.com/Aurelien-Pelissier/logica-latex/tree/56137ad5a475eaa51baad417cbdf33c911864d62"
     },
     {
       "id": "GSE-OBS-004",
@@ -131,7 +163,14 @@
       "latex": "paper/tex/main.tex",
       "verification": "human-verified",
       "preprint_url": "https://arxiv.org/abs/2611.40569v2",
-      "verification_scope": "Linked preprint only, as designated by the programme maintainer."
+      "verification_scope": "Linked preprint only, as designated by the programme maintainer.",
+      "authorship": "human",
+      "authors": [
+        "Aurelien Pelissier"
+      ],
+      "ai_assisted": true,
+      "target_journal": "Journal of Machine Learning Research",
+      "journal_rationale": "The general learning problem is how to align categorical and continuous predictions in the same model. The measurement selection experiments test what that alignment buys."
     },
     {
       "id": "GSE-OBS-005",
@@ -146,7 +185,15 @@
         "mixed-measure-mlm"
       ],
       "document": "paper/proposal.md",
-      "verification": "unverified"
+      "verification": "unverified",
+      "authorship": null,
+      "authors": null,
+      "proposal_authors": [
+        "Aurélien Pélissier"
+      ],
+      "target_journal": "Journal of Machine Learning Research",
+      "journal_rationale": "A scoring rule that preserves model comparisons across changes of units could apply to many learning tasks with both discrete and continuous observations.",
+      "conference_candidate": "ICML / NeurIPS"
     },
     {
       "id": "GSE-OBS-006",
@@ -161,7 +208,14 @@
         "calibrated-logica"
       ],
       "document": "paper/proposal.md",
-      "verification": "unverified"
+      "verification": "unverified",
+      "authorship": null,
+      "authors": null,
+      "proposal_authors": [
+        "Aurélien Pélissier"
+      ],
+      "target_journal": "Transactions on Machine Learning Research",
+      "journal_rationale": "The proposed loss makes a testable prediction about calibration when classes are imbalanced or some positive labels are missing."
     },
     {
       "id": "GSE-OBS-007",
@@ -177,7 +231,13 @@
       ],
       "document": "paper/main.pdf",
       "latex": "paper/tex/main.tex",
-      "verification": "unverified"
+      "verification": "unverified",
+      "authorship": null,
+      "authors": null,
+      "byline_status": "anonymous",
+      "ai_assisted": true,
+      "target_journal": "Transactions on Machine Learning Research",
+      "journal_rationale": "A controlled comparison of node correspondence and pooling can identify which parts of the graph conditioning method improve prediction."
     },
     {
       "id": "GSE-COH-001",
@@ -193,7 +253,12 @@
         "LogiCA",
         "calibrated-logica"
       ],
-      "verification": "unverified"
+      "verification": "unverified",
+      "authorship": null,
+      "authors": null,
+      "planned_authorship": "AI",
+      "target_journal": "Journal of Machine Learning Research",
+      "journal_rationale": "The proposed query bound would tell researchers how many conditional predictions they need to audit before trusting a comparison between models."
     },
     {
       "id": "GSE-COH-002",
@@ -209,7 +274,12 @@
         "hodge-mlm",
         "LogiCA"
       ],
-      "verification": "unverified"
+      "verification": "unverified",
+      "authorship": null,
+      "authors": null,
+      "planned_authorship": "AI",
+      "target_journal": "IEEE Transactions on Information Theory",
+      "journal_rationale": "For a theory paper, the key is to characterize exactly when two encodings of a variable-length edit must carry the same score."
     },
     {
       "id": "GSE-COH-003",
@@ -226,7 +296,12 @@
         "POMA",
         "hodge-mlm"
       ],
-      "verification": "unverified"
+      "verification": "unverified",
+      "authorship": null,
+      "authors": null,
+      "planned_authorship": "AI",
+      "target_journal": "Transactions on Machine Learning Research",
+      "journal_rationale": "The proposed evaluation separates the predictive value of a diffusion history from the effect of choosing when to inspect a prediction."
     },
     {
       "id": "GSE-COH-004",
@@ -242,7 +317,14 @@
       ],
       "document": "paper/main.pdf",
       "latex": "paper/tex/main.tex",
-      "verification": "unverified"
+      "verification": "unverified",
+      "authorship": "human",
+      "authors": [
+        "Aurélien Pélissier"
+      ],
+      "target_journal": "Journal of Machine Learning Research",
+      "journal_rationale": "The paper connects a general question about compatibility of conditional predictions to practical tests for loops and interaction recovery in masked models.",
+      "conference_candidate": "ICML 2027"
     },
     {
       "id": "GSE-COH-005",
@@ -258,7 +340,13 @@
       ],
       "document": "paper/main.pdf",
       "latex": "paper/tex/main.tex",
-      "verification": "unverified"
+      "verification": "unverified",
+      "authorship": "human",
+      "authors": [
+        "Aurelien Pelissier"
+      ],
+      "target_journal": "Bioinformatics",
+      "journal_rationale": "The manuscript evaluates an algorithm for scoring insertions and deletions against measured protein variant effects, a direct test of its usefulness in sequence analysis."
     },
     {
       "id": "GSE-COH-006",
@@ -274,7 +362,12 @@
       ],
       "document": "paper/main.pdf",
       "latex": "paper/tex/main.tex",
-      "verification": "unverified"
+      "verification": "unverified",
+      "authorship": null,
+      "authors": null,
+      "byline_status": "anonymous",
+      "target_journal": "Journal of Chemical Information and Modeling",
+      "journal_rationale": "The molecular modelling contribution is a comparison of how the timing of conditioning affects molecular and peptide design with discrete diffusion."
     },
     {
       "id": "GSE-IDN-001",
@@ -289,7 +382,12 @@
         "causal-tin",
         "MemDyn"
       ],
-      "verification": "unverified"
+      "verification": "unverified",
+      "authorship": null,
+      "authors": null,
+      "planned_authorship": "AI",
+      "target_journal": "Journal of Causal Inference",
+      "journal_rationale": "The proposed result would identify which interventions distinguish causal models that agree on every available observation."
     },
     {
       "id": "GSE-IDN-002",
@@ -305,7 +403,12 @@
         "diff-renewal-network",
         "non-markov-diffusion"
       ],
-      "verification": "unverified"
+      "verification": "unverified",
+      "authorship": null,
+      "authors": null,
+      "planned_authorship": "AI",
+      "target_journal": "SIAM Journal on Applied Dynamical Systems",
+      "journal_rationale": "The dynamical systems question is how observation schedules change parameter sensitivity and the ranking of interventions."
     },
     {
       "id": "GSE-IDN-003",
@@ -320,7 +423,14 @@
         "causal-tin"
       ],
       "document": "paper/proposal.md",
-      "verification": "unverified"
+      "verification": "unverified",
+      "authorship": null,
+      "authors": null,
+      "proposal_authors": [
+        "Aurélien Pélissier"
+      ],
+      "target_journal": "Journal of Causal Inference",
+      "journal_rationale": "The proposed causal analysis asks which assumptions allow dependencies recovered by a masked decoder to support predictions about interventions."
     },
     {
       "id": "GSE-IDN-004",
@@ -339,7 +449,14 @@
       "latex": "paper/tex/main.tex",
       "verification": "human-verified",
       "preprint_url": "https://doi.org/10.5281/zenodo.25553088",
-      "verification_scope": "Linked preprint only, as designated by the programme maintainer."
+      "verification_scope": "Linked preprint only, as designated by the programme maintainer.",
+      "authorship": "human",
+      "authors": [
+        "Aurelien Pelissier"
+      ],
+      "ai_assisted": true,
+      "target_journal": "SIAM Journal on Applied Dynamical Systems",
+      "journal_rationale": "The model separates interaction strength from persistence of past inputs. Identifiability of that decomposition is the central dynamical systems question."
     },
     {
       "id": "GSE-IDN-006",
@@ -358,7 +475,14 @@
       "latex": "paper/tex/main.tex",
       "verification": "human-verified",
       "preprint_url": "https://arxiv.org/abs/2612.16195v1",
-      "verification_scope": "Linked preprint only, as designated by the programme maintainer."
+      "verification_scope": "Linked preprint only, as designated by the programme maintainer.",
+      "authorship": "human",
+      "authors": [
+        "Aurélien Pélissier"
+      ],
+      "ai_assisted": true,
+      "target_journal": "SIAM Journal on Applied Dynamical Systems",
+      "journal_rationale": "The mathematical contribution concerns when a reduced renewal model preserves both trajectories and their derivatives with respect to parameters."
     },
     {
       "id": "GSE-IDN-007",
@@ -378,7 +502,13 @@
       ],
       "document": "paper/main.pdf",
       "latex": "paper/tex/main.tex",
-      "verification": "unverified"
+      "verification": "unverified",
+      "authorship": "human",
+      "authors": [
+        "Aurélien Pélissier"
+      ],
+      "target_journal": "Journal of Machine Learning Research",
+      "journal_rationale": "The method links the information in a diffusion clock to statistical tests that remain valid when a learning system inspects its predictions repeatedly."
     },
     {
       "id": "BED-001",
@@ -393,7 +523,14 @@
       "latex": "paper/tex/main.tex",
       "verification": "human-verified",
       "preprint_url": "https://arxiv.org/abs/2612.02877v1",
-      "verification_scope": "Linked preprint only, as designated by the programme maintainer."
+      "verification_scope": "Linked preprint only, as designated by the programme maintainer.",
+      "authorship": "human",
+      "authors": [
+        "Aurelien Pelissier"
+      ],
+      "ai_assisted": true,
+      "target_journal": "Operations Research",
+      "journal_rationale": "The stopping rule addresses a sequential decision problem in operations research. It prices the evidence needed to commit to a first action when several paths share outcomes."
     },
     {
       "id": "BED-002",
@@ -409,7 +546,15 @@
       "human_record": "review/unified-human.md",
       "document": "candidates/unified-9f48b28390fc2433/main.pdf",
       "latex": "paper/tex/main.tex",
-      "verification": "unverified"
+      "verification": "unverified",
+      "authorship": null,
+      "authors": null,
+      "byline_status": "provisional",
+      "working_byline": [
+        "Aurélien Pélissier"
+      ],
+      "target_journal": "Journal of Machine Learning Research",
+      "journal_rationale": "The unified draft poses a general learning problem about the cost of reusing a question when only selected cases receive an extra measurement."
     },
     {
       "id": "BED-003",
@@ -422,7 +567,13 @@
       "provenance": "papers/BED-experimental-design/BED-003-discovery-cert/provenance.json",
       "document": "paper/main.pdf",
       "latex": "paper/tex/main.tex",
-      "verification": "unverified"
+      "verification": "unverified",
+      "authorship": "human",
+      "authors": [
+        "Aurélien Pélissier"
+      ],
+      "target_journal": "Journal of Causal Inference",
+      "journal_rationale": "The central causal question is whether an intervention remains defensible when the candidate models omit an interaction."
     },
     {
       "id": "BED-004",
@@ -435,7 +586,13 @@
       "provenance": "papers/BED-experimental-design/BED-004-policy-cert/provenance.json",
       "document": "paper/main.pdf",
       "latex": "paper/tex/main.tex",
-      "verification": "unverified"
+      "verification": "unverified",
+      "authorship": "human",
+      "authors": [
+        "Aurélien Pélissier"
+      ],
+      "target_journal": "Operations Research",
+      "journal_rationale": "The policy evaluation method estimates how much simulation a decision maker needs when competing controllers disagree only on rare histories."
     },
     {
       "id": "BED-005",
@@ -449,7 +606,14 @@
       "also_in": [
         "TRN"
       ],
-      "verification": "unverified"
+      "verification": "unverified",
+      "authorship": null,
+      "authors": null,
+      "proposal_authors": [
+        "Aurélien Pélissier"
+      ],
+      "target_journal": "IEEE Transactions on Information Theory",
+      "journal_rationale": "The proposed storage bound would quantify how each additional bit of archived evidence changes the cost of validating a later decision."
     },
     {
       "id": "BED-006",
@@ -463,7 +627,14 @@
       "also_in": [
         "TRN"
       ],
-      "verification": "unverified"
+      "verification": "unverified",
+      "authorship": null,
+      "authors": null,
+      "proposal_authors": [
+        "Aurélien Pélissier"
+      ],
+      "target_journal": "Transactions on Machine Learning Research",
+      "journal_rationale": "The proposed evaluation tests whether a learning agent can select useful questions on held-out tasks when an independent executor does the work."
     },
     {
       "id": "GSE-TRN-001",
@@ -480,7 +651,12 @@
         "AbRank",
         "POMA"
       ],
-      "verification": "unverified"
+      "verification": "unverified",
+      "authorship": null,
+      "authors": null,
+      "planned_authorship": "AI",
+      "target_journal": "Journal of the Royal Statistical Society Series B: Statistical Methodology",
+      "journal_rationale": "The statistical contribution would be a criterion for deciding whether a change in outcome definition preserves a ranking or requires new paired measurements."
     },
     {
       "id": "GSE-TRN-002",
@@ -496,7 +672,12 @@
       ],
       "document": "paper/main.pdf",
       "latex": "paper/tex/main.tex",
-      "verification": "unverified"
+      "verification": "unverified",
+      "authorship": null,
+      "authors": null,
+      "byline_status": "anonymous",
+      "target_journal": "Bioinformatics",
+      "journal_rationale": "The sequence analysis question is whether spatial context improves predictions of variant effects consistently across measured phenotypes."
     },
     {
       "id": "GSE-TRN-003",
@@ -515,7 +696,20 @@
       "latex": "paper/tex/main.tex",
       "verification": "human-verified",
       "preprint_url": "https://doi.org/10.5281/zenodo.25510667",
-      "verification_scope": "Linked preprint only, as designated by the programme maintainer."
+      "verification_scope": "Linked preprint only, as designated by the programme maintainer.",
+      "authorship": "human",
+      "authors": [
+        "Aurelien Pelissier",
+        "Chu'nan Liu",
+        "Akshay Nuthanapati",
+        "Yanjun Shao",
+        "Lilian Denzler",
+        "Andrew C.R. Martin",
+        "Brooks Paige",
+        "María R. Martínez"
+      ],
+      "target_journal": "PLOS Computational Biology",
+      "journal_rationale": "The comparison across assay formats is a computational biology benchmarking study. It asks how panel overlap affects the apparent ability to generalize."
     }
   ],
   "companions": [
@@ -734,5 +928,47 @@
   "retired_ids": [
     "GSE-FND-002",
     "GSE-IDN-005"
-  ]
+  ],
+  "journals": {
+    "Bioinformatics": {
+      "short": "Bioinformatics",
+      "url": "https://academic.oup.com/bioinformatics/pages/About"
+    },
+    "IEEE Transactions on Information Theory": {
+      "short": "IEEE Trans. Inf. Theory",
+      "url": "https://www.itsoc.org/it-trans"
+    },
+    "Journal of Causal Inference": {
+      "short": "J. Causal Inference",
+      "url": "https://www.degruyterbrill.com/journal/key/jci/html"
+    },
+    "Journal of Chemical Information and Modeling": {
+      "short": "J. Chem. Inf. Model.",
+      "url": "https://pubs.acs.org/journal/jcisd8"
+    },
+    "Journal of Machine Learning Research": {
+      "short": "JMLR",
+      "url": "https://www.jmlr.org/author-info.html"
+    },
+    "Journal of the Royal Statistical Society Series B: Statistical Methodology": {
+      "short": "JRSS B",
+      "url": "https://academic.oup.com/jrsssb/pages/about"
+    },
+    "Operations Research": {
+      "short": "Operations Research",
+      "url": "https://pubsonline.informs.org/journal/opre"
+    },
+    "PLOS Computational Biology": {
+      "short": "PLOS Comput. Biol.",
+      "url": "https://journals.plos.org/ploscompbiol/s/submission-guidelines"
+    },
+    "SIAM Journal on Applied Dynamical Systems": {
+      "short": "SIAM J. Appl. Dyn. Syst.",
+      "url": "https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/"
+    },
+    "Transactions on Machine Learning Research": {
+      "short": "TMLR",
+      "url": "https://www.jmlr.org/tmlr/"
+    }
+  }
 }

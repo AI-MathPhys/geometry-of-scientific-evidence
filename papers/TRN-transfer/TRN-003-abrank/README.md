@@ -1,5 +1,9 @@
 # GSE-TRN-003 · AbRank
 
+**Authorship** · Aurelien Pelissier, Chu'nan Liu, Akshay Nuthanapati, Yanjun Shao, Lilian Denzler, Andrew C.R. Martin, Brooks Paige, María R. Martínez
+
+**Target journal** · [PLOS Computational Biology](https://journals.plos.org/ploscompbiol/s/submission-guidelines) (proposed). The comparison across assay formats is a computational biology benchmarking study. It asks how panel overlap affects the apparent ability to generalize.
+
 **Verification** · [Human-verified](https://doi.org/10.5281/zenodo.25510667) for the linked preprint. Later edits have a separate review record.
 
 [**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · References in `main.tex` · [Build instructions](../../../tools/README.md#editing-a-manuscript)

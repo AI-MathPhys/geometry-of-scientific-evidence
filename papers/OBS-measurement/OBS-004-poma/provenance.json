@@ -4,7 +4,9 @@
     "id": "GSE-OBS-004",
     "title": "Probabilistic Output-Space Multimodal Alignment for Biological Foundation Models",
     "version": null,
-    "authors": null,
+    "authors": [
+      "Aurelien Pelissier"
+    ],
     "venue_candidate": null,
     "status": "preprint"
   },

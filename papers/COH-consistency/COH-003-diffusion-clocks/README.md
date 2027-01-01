@@ -1,5 +1,9 @@
 # What Does the Diffusion Clock Tell the Decision Maker?
 
+**Authorship** · AI planned. AI-led drafting is provisional. The paper byline is open.
+
+**Target journal** · [Transactions on Machine Learning Research](https://www.jmlr.org/tmlr/) (proposed). The proposed evaluation separates the predictive value of a diffusion history from the effect of choosing when to inspect a prediction.
+
 **Verification** · Unverified
 
 **GSE-COH-003 · Proposed study**

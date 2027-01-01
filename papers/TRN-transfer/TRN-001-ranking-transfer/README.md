@@ -1,5 +1,9 @@
 # When Can an Old Ranking Answer a New Question?
 
+**Authorship** · AI planned. AI-led drafting is provisional. The paper byline is open.
+
+**Target journal** · [Journal of the Royal Statistical Society Series B: Statistical Methodology](https://academic.oup.com/jrsssb/pages/about) (proposed). The statistical contribution would be a criterion for deciding whether a change in outcome definition preserves a ranking or requires new paired measurements.
+
 **Verification** · Unverified
 
 **GSE-TRN-001 · Proposed study**

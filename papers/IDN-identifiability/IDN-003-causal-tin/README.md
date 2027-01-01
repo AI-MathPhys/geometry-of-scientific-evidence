@@ -1,5 +1,9 @@
 # GSE-IDN-003 · Causal-TIN
 
+**Authorship** · Aurélien Pélissier (proposal). The paper byline is open.
+
+**Target journal** · [Journal of Causal Inference](https://www.degruyterbrill.com/journal/key/jci/html) (proposed). The proposed causal analysis asks which assumptions allow dependencies recovered by a masked decoder to support predictions about interventions.
+
 **Verification** · Unverified
 
 [**Read the proposal**](paper/proposal.md) · [IDN series](../) · [All papers](../../) · [Source document](https://github.com/AI-MathPhys/causal-tin/blob/d79b511c79b29cab9504f61cf357b72e94c20f39/docs/RESEARCH_PROPOSAL.md) · [Project](https://github.com/AI-MathPhys/causal-tin/tree/d79b511c79b29cab9504f61cf357b72e94c20f39)

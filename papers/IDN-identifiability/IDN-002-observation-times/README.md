@@ -1,5 +1,9 @@
 # Which Observation Times Preserve the Value of an Intervention?
 
+**Authorship** · AI planned. AI-led drafting is provisional. The paper byline is open.
+
+**Target journal** · [SIAM Journal on Applied Dynamical Systems](https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/) (proposed). The dynamical systems question is how observation schedules change parameter sensitivity and the ranking of interventions.
+
 **Verification** · Unverified
 
 **GSE-IDN-002 · Proposed study**

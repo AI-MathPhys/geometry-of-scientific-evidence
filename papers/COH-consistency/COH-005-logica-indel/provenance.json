@@ -4,7 +4,9 @@
     "id": "GSE-COH-005",
     "title": "LogiCA-Indel: Single-Pass Edit-Logit Scoring for Protein Indel Effect Prediction",
     "version": null,
-    "authors": null,
+    "authors": [
+      "Aurelien Pelissier"
+    ],
     "venue_candidate": null,
     "status": "manuscript"
   },

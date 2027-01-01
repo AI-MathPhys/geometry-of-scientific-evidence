@@ -1,5 +1,9 @@
 # GSE-OBS-003 · LogiCA
 
+**Authorship** · Yanjun Shao, Yundi Chen, Yashvi Patel, Aurelien Pelissier, María R. Martínez · AI-assisted
+
+**Target journal** · [Transactions on Machine Learning Research](https://www.jmlr.org/tmlr/) ([TMLR revision](https://github.com/Aurelien-Pelissier/logica-latex/tree/56137ad5a475eaa51baad417cbdf33c911864d62)). The learning method can be evaluated across modalities by testing how much alignment improves predictions while keeping the original token scores available.
+
 **Verification** · [Human-verified](https://arxiv.org/abs/2606.18703v2) for the linked preprint. Later edits have a separate review record.
 
 [**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Bibliography](paper/tex/references.bib) · [Additional references](paper/tex/logica_2026_functional_alignment_refs.bib) · [Build instructions](../../../tools/README.md#editing-a-manuscript)

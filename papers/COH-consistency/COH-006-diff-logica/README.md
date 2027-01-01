@@ -1,5 +1,9 @@
 # GSE-COH-006 · Diff-LogiCA
 
+**Authorship** · Anonymous
+
+**Target journal** · [Journal of Chemical Information and Modeling](https://pubs.acs.org/journal/jcisd8) (proposed). The molecular modelling contribution is a comparison of how the timing of conditioning affects molecular and peptide design with discrete diffusion.
+
 **Verification** · Unverified
 
 [**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../tools/README.md#editing-a-manuscript)

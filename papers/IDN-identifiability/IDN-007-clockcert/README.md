@@ -1,5 +1,9 @@
 # GSE-IDN-007 · ClockCert
 
+**Authorship** · Aurélien Pélissier
+
+**Target journal** · [Journal of Machine Learning Research](https://www.jmlr.org/author-info.html) (proposed). The method links the information in a diffusion clock to statistical tests that remain valid when a learning system inspects its predictions repeatedly.
+
 **Verification** · Unverified
 
 [**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Tables](paper/tex/tables/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../tools/README.md#editing-a-manuscript)

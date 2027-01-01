@@ -1,5 +1,9 @@
 # From Grand Tensor Theory to Scientific Evidence
 
+**Authorship** · Codex (AI draft). The final byline is open.
+
+**Target journal** · [IEEE Transactions on Information Theory](https://www.itsoc.org/it-trans) (proposed). The information-theory question is which predictive distinctions survive a limit on sensor readings. The draft compares fixed and adaptive measurements under the same budget.
+
 **Verification** · Unverified
 
 **GSE-FND-003 · Working draft** · [FND series](../) · [All papers](../../)

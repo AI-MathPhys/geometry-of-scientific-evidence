@@ -1,5 +1,9 @@
 # Which Interventions Distinguish Otherwise Equivalent Explanations?
 
+**Authorship** · AI planned. AI-led drafting is provisional. The paper byline is open.
+
+**Target journal** · [Journal of Causal Inference](https://www.degruyterbrill.com/journal/key/jci/html) (proposed). The proposed result would identify which interventions distinguish causal models that agree on every available observation.
+
 **Verification** · Unverified
 
 **GSE-IDN-001 · Proposed study**

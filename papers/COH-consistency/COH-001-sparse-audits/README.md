@@ -1,5 +1,9 @@
 # What Can a Sparse Audit of Conditional Predictions Certify?
 
+**Authorship** · AI planned. AI-led drafting is provisional. The paper byline is open.
+
+**Target journal** · [Journal of Machine Learning Research](https://www.jmlr.org/author-info.html) (proposed). The proposed query bound would tell researchers how many conditional predictions they need to audit before trusting a comparison between models.
+
 **Verification** · Unverified
 
 **GSE-COH-001 · Proposed study**

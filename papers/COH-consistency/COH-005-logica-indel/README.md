@@ -1,5 +1,9 @@
 # GSE-COH-005 · LogiCA-Indel
 
+**Authorship** · Aurelien Pelissier
+
+**Target journal** · [Bioinformatics](https://academic.oup.com/bioinformatics/pages/About) (proposed). The manuscript evaluates an algorithm for scoring insertions and deletions against measured protein variant effects, a direct test of its usefulness in sequence analysis.
+
 **Verification** · Unverified
 
 [**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Tables](paper/tex/tables/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../tools/README.md#editing-a-manuscript)

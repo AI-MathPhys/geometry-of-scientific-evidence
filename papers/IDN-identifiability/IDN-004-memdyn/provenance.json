@@ -4,7 +4,9 @@
     "id": "GSE-IDN-004",
     "title": "MemDyn: Learning Interacting Dynamical Systems with Source-Isolated Adaptive Memory",
     "version": null,
-    "authors": null,
+    "authors": [
+      "Aurelien Pelissier"
+    ],
     "venue_candidate": null,
     "status": "preprint"
   },

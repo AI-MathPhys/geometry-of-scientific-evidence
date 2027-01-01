@@ -4,7 +4,9 @@
     "id": "BED-001",
     "title": "Certify the Decision, Not the Outcome",
     "version": null,
-    "authors": null,
+    "authors": [
+      "Aurelien Pelissier"
+    ],
     "venue_candidate": "ICLR",
     "status": "prior_manuscript_identified"
   },

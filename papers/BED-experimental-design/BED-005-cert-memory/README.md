@@ -1,5 +1,9 @@
 # Remember What Matters
 
+**Authorship** · Aurélien Pélissier (proposal). The paper byline is open.
+
+**Target journal** · [IEEE Transactions on Information Theory](https://www.itsoc.org/it-trans) (proposed). The proposed storage bound would quantify how each additional bit of archived evidence changes the cost of validating a later decision.
+
 **Verification** · Unverified
 
 *Evidence Storage and the Cost of Revalidation* · proposed subtitle
@@ -11,7 +15,7 @@
 | Item | Plan |
 | --- | --- |
 | First task | Plan the archive study |
-| Candidate venue | **NeurIPS**. Continual learning, compression and statistical decision theory meet in a measurable storage–sampling trade-off. |
+| Conference candidate | **NeurIPS**. Continual learning, compression and statistical decision theory meet in a measurable storage–sampling trade-off. |
 | Human manuscript review | [Pending for the next version](review/human.md) |
 | Writing and records | [Generation guide](../../../PUBLICATION_GUIDE.md) · [Provenance](provenance.json) · [Templates](../../../templates/) |
 
