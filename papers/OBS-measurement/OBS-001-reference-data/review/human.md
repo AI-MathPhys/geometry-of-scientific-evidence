@@ -2,7 +2,7 @@
 
 **GSE-OBS-001 · How Much Reference Data Makes an Aligned Score Portable?**
 
-[Brief](../README.md) · [Review procedure](../../../../PUBLICATION_GUIDE.md#human-review)
+[Brief](../README.md) · [Review procedure](../../../../contributing/PUBLICATION_GUIDE.md#human-review)
 
 - Do changes of coordinates also transform the reference measure?
 - Can any estimated reference or selection weight use held-out pairings?

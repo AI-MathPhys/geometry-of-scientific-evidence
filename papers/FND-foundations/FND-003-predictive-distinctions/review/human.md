@@ -2,7 +2,7 @@
 
 **GSE-FND-003 · From Grand Tensor Theory to Scientific Evidence**
 
-[Draft](../paper/main.pdf) · [Exact checks](../verification/) · [Review procedure](../../../../PUBLICATION_GUIDE.md#human-review)
+[Draft](../paper/main.pdf) · [Exact checks](../verification/) · [Review procedure](../../../../contributing/PUBLICATION_GUIDE.md#human-review)
 
 - Check whether the two histories share the same reading law and each adaptive leaf corresponds to a fixed-panel event.
 - Verify both bounds when only some address bits are observed and the regret identity under free measurements.

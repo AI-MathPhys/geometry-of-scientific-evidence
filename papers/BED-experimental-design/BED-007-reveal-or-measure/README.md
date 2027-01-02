@@ -1,6 +1,6 @@
 # When to Reveal and When to Measure
 
-**BED-007** · [Research proposal](paper/proposal.md) · [Series](../) · [Catalogue](../../) · [Source comparison](../../../programme/DAG-Cert.md)
+**BED-007** · [Research proposal](paper/proposal.md) · [Series](../) · [Catalogue](../../) · [Source comparison](../../../programme/research-notes/dag-cert/README.md)
 
 **At high confidence, what mixture of inspections and repeatable probes minimizes expected cost in an empty search space?**
 

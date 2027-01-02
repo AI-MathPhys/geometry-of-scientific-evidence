@@ -32,7 +32,7 @@ def check_links(doc):
 
 def check_venue_guide(registry, projects):
     venues = registry["venues"]
-    guide = local("PUBLICATION_GUIDE.md").read_text(encoding="utf-8")
+    guide = local("contributing/PUBLICATION_GUIDE.md").read_text(encoding="utf-8")
     table = guide.split("## Publication venues\n", 1)[1].split("\n### ", 1)[0]
     types = {"journal": "Journal", "conference": "Conference proceedings"}
     targets = {r["target_venue"] for r in projects.values()}
@@ -45,13 +45,35 @@ def check_venue_guide(registry, projects):
         if title not in targets:
             continue
         label = short if kind == "conference" else title
-        links = " · ".join(f"[{r['name']}]({r['path']}/)" for r in projects.values()
+        links = " · ".join(f"[{r['name']}](../{r['path']}/)" for r in projects.values()
                            if r["target_venue"] == title)
         require(f"| [{label}]({url}) | {types[kind]} | {links} |" in table,
                 f"Check venue guide for {title}")
 
 
-def check_publication(row, record, venues, index, listing, brief, home, cross_lists):
+def check_home(home, series, projects):
+    """The public overview lists series counts and only the verified deposits."""
+    for key, group in series.items():
+        count = sum(r["series"] == key for r in projects.values())
+        require(f"| [**{key}**]({group['path']}/) | {group['name']} | {count} |" in home,
+                f"Stale overview for {key}")
+    manuscripts = sum(bool(r.get("latex")) for r in projects.values())
+    require(f"**{len(projects)} studies**" in home and
+            f"{manuscripts} manuscripts" in home and
+            f"{len(projects) - manuscripts} proposals" in home,
+            "Check study totals in README.md")
+    listed = [line for line in home.splitlines() if line.startswith("| [") and
+              not line.startswith("| [**")]
+    verified = [r for r in projects.values() if r.get("preprint_url")]
+    require(len(listed) == len(verified), "Unexpected preprint count on the homepage")
+    for row in verified:
+        prefix = (f"| [{row['id']}]({row['path']}/) | {row['name']} | "
+                  f"{authorship_label(row)} | [")
+        require(any(line.startswith(prefix) and line.endswith(f"]({row['preprint_url']}) |")
+                    for line in listed), f"Check homepage preprint for {row['id']}")
+
+
+def check_publication(row, record, venues, index, listing, brief, cross_lists):
     sid = row["id"]
     authorship = row["authorship"]
     require(authorship in (None, "human", "AI") and
@@ -97,15 +119,11 @@ def check_publication(row, record, venues, index, listing, brief, home, cross_li
         require(urlsplit(url).scheme == "https" and row.get("verification_scope"),
                 f"Missing preprint URL or scope for {sid}")
     suffix = f"| {authorship_label(row)} | {label} | {link} |"
-    for page, listed in [(index, True), (listing, True), (home, bool(url)),
-                         *((page, True) for page in cross_lists)]:
+    for page in (index, listing, *cross_lists):
         lines = [line for line in page.splitlines()
                  if line.startswith((f"| [{sid}]", f"| [{sid} ·"))]
-        if not listed:
-            require(not lines, f"Unverified paper in preprint list: {sid}")
-        else:
-            require(len(lines) == 1 and lines[0].endswith(suffix),
-                    f"Authorship, verification or target venue mismatch for {sid}")
+        require(len(lines) == 1 and lines[0].endswith(suffix),
+                f"Authorship, verification or target venue mismatch for {sid}")
     require(f"**Verification** · {label}" in brief, f"Missing verification in {sid} brief")
 
 
@@ -123,19 +141,20 @@ def main():
             "Every paper folder needs one registered ID")
     index = (ROOT / "papers/README.md").read_text(encoding="utf-8")
     home = (ROOT / "README.md").read_text(encoding="utf-8")
+    check_home(home, registry["series"], projects)
     records = {p for p in (ROOT / "papers").rglob("provenance.json")}
     require(records == {local(row["provenance"]) for row in projects.values()},
             "Registry and study provenance files disagree")
     companions = registry["companions"]
     pins = {c["repository"]: c["commit"] for c in companions}
     require(len(pins) == len(companions), "Duplicate companion repository")
-    refs = local("companions/README.md").read_text(encoding="utf-8")
+    refs = local("programme/sources/Repositories.md").read_text(encoding="utf-8")
     for item in companions:
         repo, commit = item["repository"], item["commit"]
         if "paper_id" in item:
             key = item["paper_id"]
             require(key in projects and key in item["studies"] and
-                    f"[{key}](../{projects[key]['path']}/)" in refs,
+                    f"[{key}](../../{projects[key]['path']}/)" in refs,
                     f"Missing local paper for {repo}")
         require(re.fullmatch(r"[0-9a-f]{40}", commit) and f"{repo}/tree/{commit}" in refs,
                 f"Missing companion pin for {repo}")
@@ -181,7 +200,7 @@ def main():
             cross_lists.append(cross)
             require(f"[{sid}](../{folder.relative_to(papers).as_posix()}/)" in cross,
                     f"Missing {sid} in {other}")
-        check_publication(row, record, registry["venues"], index, listing, brief, home, cross_lists)
+        check_publication(row, record, registry["venues"], index, listing, brief, cross_lists)
         require(sid in listing and row["title"] in listing and sid in index
                 and row["title"] in index and row["title"] in brief,
                 f"Missing ID or title for {sid}")
@@ -198,11 +217,13 @@ def main():
             require(len(expected) == len(row["companions"]) and related == expected == reverse,
                     f"Companion mismatch for {sid}")
     docs = list(ROOT.glob("*.md"))
-    for subtree in ("papers", "programme", "tools", "templates", "draft_notes", "companions"):
+    for subtree in ("papers", "programme", "contributing"):
+        local(f"{subtree}/README.md")
         docs.extend((ROOT / subtree).rglob("*.md"))
     for doc in docs:
         check_links(doc)
-    ET.parse(ROOT / "assets/price-of-evidence.svg")
+    for figure in local("programme/figures").glob("*.svg"):
+        ET.parse(figure)
     for sid, name in (("GSE-FND-001", "paired_records.py"), ("GSE-FND-003", "panels.py"),
                       ("GSE-COH-003", "clock_value.py"),
                       ("BED-007", "miss_probability.py"),

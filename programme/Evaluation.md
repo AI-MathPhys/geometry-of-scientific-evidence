@@ -1,6 +1,6 @@
 # Shared tests for scientific evidence
 
-[Foundations](Foundations.md) · [Programme catalogue](../papers/) · [BED protocol](../draft_notes/Joint_Evaluation.md) · [Publication guide](../PUBLICATION_GUIDE.md)
+[Programme](README.md) · [Foundations](Foundations.md) · [Programme catalogue](../papers/) · [BED protocol](../papers/BED-experimental-design/Evaluation.md) · [Publication guide](../contributing/PUBLICATION_GUIDE.md)
 
 ## Before a comparison
 
@@ -20,7 +20,7 @@ In a **matched pair of worlds**, exhibit the observation law that agrees and the
 | [GSE-COH-003](../papers/COH-consistency/COH-003-diffusion-clocks/) | Replacement, absorbing masks and clock access | Time-matched predictor without counts | Change in decision loss at fixed compute and coverage |
 | [GSE-IDN-001](../papers/IDN-identifiability/IDN-001-intervention-menus/) | Permitted intervention set | Full graph identification and direct action comparison | Minimum cost to exclude unacceptable actions |
 | [GSE-IDN-002](../papers/IDN-identifiability/IDN-002-observation-times/) | Observation times and response memory | Uniform sampling, prediction and sensitivity designs | Regret at equal sample cost |
-| [BED](../papers/BED-experimental-design/) | Six controlled comparisons in the [BED evaluation](../draft_notes/Joint_Evaluation.md) | Use the current study-specific comparator | Cost, regret, completion or future value |
+| [BED](../papers/BED-experimental-design/) | Six controlled comparisons in the [BED evaluation](../papers/BED-experimental-design/Evaluation.md) | Use the current study-specific comparator | Cost, regret, completion or future value |
 | [GSE-TRN-001](../papers/TRN-transfer/TRN-001-ranking-transfer/) | Protocol, property and available linked labels | Ranking alone and a simple recalibration | Target regret and ambiguity before validation |
 
 ## Three common evaluations
@@ -43,4 +43,4 @@ For transfer, freeze the contents, serialized size and digest of the archive bef
 
 ## Follow-up studies from DAG-Cert
 
-Use the [archive comparison](DAG-Cert.md) to distinguish prior results from proposed tests. For BED-007 report null cost and error in every placement. For GSE-IDN-008 report abstention at indistinguishable mechanisms and whether the safe region has interior. For BED-008 price computation separately and distinguish a posterior guarantee from uniform repeated-sampling safety. Freeze the evaluation families and the cost model before comparing methods.
+Use the [archive comparison](research-notes/dag-cert/README.md) to distinguish prior results from proposed tests. For BED-007 report null cost and error in every placement. For GSE-IDN-008 report abstention at indistinguishable mechanisms and whether the safe region has interior. For BED-008 price computation separately and distinguish a posterior guarantee from uniform repeated-sampling safety. Freeze the evaluation families and the cost model before comparing methods.

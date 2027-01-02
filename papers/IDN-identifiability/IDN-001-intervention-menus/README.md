@@ -44,4 +44,4 @@ Give a necessary and sufficient condition on the intervention menu, or a strict 
 
 [Causal-TIN · GSE-IDN-003](../IDN-003-causal-tin/) · [MemDyn · GSE-IDN-004](../IDN-004-memdyn/)
 
-The finite example motivates the study. No new empirical result or formal verification is claimed. See the [source map](../../../SOURCES.md) for prior work.
+The finite example motivates the study. No new empirical result or formal verification is claimed. See the [source map](../../../programme/sources/README.md) for prior work.

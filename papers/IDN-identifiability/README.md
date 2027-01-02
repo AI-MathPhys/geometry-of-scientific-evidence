@@ -1,6 +1,6 @@
 # IDN · Identifiability, mechanisms and interventions
 
-[Programme](../../README.md) · [All papers](../README.md) · [Sources](../../companions/) · [Shared tests](../../programme/Evaluation.md)
+[Programme](../../README.md) · [All papers](../README.md) · [Sources](../../programme/sources/Repositories.md) · [Shared tests](../../programme/Evaluation.md)
 
 **Which observations distinguish mechanisms that recommend different interventions?**
 
@@ -10,7 +10,7 @@ Two explanations can forecast the same trajectory while disagreeing about a new 
 
 **Boundary with [BED-003](../BED-experimental-design/BED-003-discovery-cert/).** Begin with a specified family and an exact observation law. BED-003 adds uncertainty about mechanisms outside that family.
 
-[GSE-IDN-008](IDN-008-unobservable-mechanisms/) asks when a decision is identifiable even if no instrument can recover each payoff. Its [source comparison](../../programme/DAG-Cert.md) connects measurement design to sequential stopping.
+[GSE-IDN-008](IDN-008-unobservable-mechanisms/) asks when a decision is identifiable even if no instrument can recover each payoff. Its [source comparison](../../programme/research-notes/dag-cert/README.md) connects measurement design to sequential stopping.
 
 ## Manuscripts and proposals
 

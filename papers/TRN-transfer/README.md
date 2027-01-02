@@ -1,6 +1,6 @@
 # TRN · Evidence transfer, memory and scientific discovery
 
-[Programme](../../README.md) · [All papers](../README.md) · [Sources](../../companions/) · [Shared tests](../../programme/Evaluation.md)
+[Programme](../../README.md) · [All papers](../README.md) · [Sources](../../programme/sources/Repositories.md) · [Shared tests](../../programme/Evaluation.md)
 
 **What remains valid when the instrument, population or objective changes?**
 
@@ -23,7 +23,7 @@ When the measurement protocol changes, a rank reversal can be meaningful. [Pheno
 
 | Paper ID | Work | Read | Status | Authorship | Verification | Target venue |
 | --- | --- | --- | --- | --- | --- | --- |
-| [BED-005](../BED-experimental-design/BED-005-cert-memory/) | Remember What Matters | [Proposal, p. 9](../../draft_notes/Research_Programme.pdf#page=9) | Proposal | Aurélien Pélissier (proposal) | Unverified | [NeurIPS](https://neurips.cc/) |
-| [BED-006](../BED-experimental-design/BED-006-objective-discovery/) | Objective Discovery | [Proposal, p. 10](../../draft_notes/Research_Programme.pdf#page=10) | Proposal | Aurélien Pélissier (proposal) | Unverified | [ICLR](https://iclr.cc/) |
+| [BED-005](../BED-experimental-design/BED-005-cert-memory/) | Remember What Matters | [Proposal, p. 9](../../programme/archive/original-bed/Research_Programme.pdf#page=9) | Proposal | Aurélien Pélissier (proposal) | Unverified | [NeurIPS](https://neurips.cc/) |
+| [BED-006](../BED-experimental-design/BED-006-objective-discovery/) | Objective Discovery | [Proposal, p. 10](../../programme/archive/original-bed/Research_Programme.pdf#page=10) | Proposal | Aurélien Pélissier (proposal) | Unverified | [ICLR](https://iclr.cc/) |
 
 Open a paper ID for the research question, sources and version history. A pending review concerns the next revision.

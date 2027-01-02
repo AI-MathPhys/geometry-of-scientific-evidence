@@ -44,4 +44,4 @@ Find a bound or a counterexample identifying when unpaired target marginals suff
 
 [LogiCA · GSE-OBS-003](../OBS-003-logica/) · [Calibrated-LogiCA · GSE-OBS-006](../OBS-006-calibrated-logica/) · [Mixed-Measure MLM · GSE-OBS-005](../OBS-005-mixed-measure-mlm/) · [POMA · GSE-OBS-004](../OBS-004-poma/)
 
-The finite example motivates the study. No new empirical result or formal verification is claimed. See the [source map](../../../SOURCES.md) for prior work.
+The finite example motivates the study. No new empirical result or formal verification is claimed. See the [source map](../../../programme/sources/README.md) for prior work.

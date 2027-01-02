@@ -2,7 +2,7 @@
 
 **GSE-OBS-002 · When Is Graph Context Worth Acquiring?**
 
-[Brief](../README.md) · [Review procedure](../../../../PUBLICATION_GUIDE.md#human-review)
+[Brief](../README.md) · [Review procedure](../../../../contributing/PUBLICATION_GUIDE.md#human-review)
 
 - Is every input available before the target decision, including the graph construction process?
 - Are graph availability, construction failures, repeated uses and fallback performance charged consistently?

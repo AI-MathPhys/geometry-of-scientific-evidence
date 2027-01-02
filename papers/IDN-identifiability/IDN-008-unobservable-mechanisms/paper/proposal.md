@@ -1,6 +1,6 @@
 # Which Decisions Survive Unobservable Mechanisms?
 
-**GSE-IDN-008** · Research proposal · Unverified · [Study record](../) · [Finite checks](../verification/) · [Source concordance](../../../../programme/DAG-Cert.md)
+**GSE-IDN-008** · Research proposal · Unverified · [Study record](../) · [Finite checks](../verification/) · [Source concordance](../../../../programme/research-notes/dag-cert/README.md)
 
 ## The problem
 

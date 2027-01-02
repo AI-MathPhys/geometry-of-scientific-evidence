@@ -3,7 +3,7 @@ import hashlib
 import json
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 
 
 def read_json(path):
@@ -18,7 +18,7 @@ def local(path, base=ROOT):
 
 
 def catalogue():
-    registry = read_json(ROOT / "registry.json")
+    registry = read_json(ROOT / "contributing/registry.json")
     indexed = {row["id"]: row for row in registry["projects"]}
     if len(indexed) != len(registry["projects"]):
         raise ValueError("Duplicate study identifier")
@@ -86,7 +86,7 @@ def study(row):
             raise ValueError(f"Wrong candidate PDF for {row['id']}")
         for name, digest in current["sha256"].items():
             verify_hash(local(name, directory), digest)
-    protocol = ("draft_notes/Joint_Evaluation.md" if row["series"] == "BED"
+    protocol = ("papers/BED-experimental-design/Evaluation.md" if row["series"] == "BED"
                 else "programme/Evaluation.md")
     notes = [local("README.md", folder), source, local(protocol)]
     return record, row.get("question", record["question"]), notes

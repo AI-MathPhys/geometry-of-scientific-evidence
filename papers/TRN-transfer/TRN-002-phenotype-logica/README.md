@@ -8,7 +8,7 @@
 
 **Verification** · Unverified
 
-[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../tools/README.md#editing-a-manuscript)
+[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../contributing/tools/README.md#editing-a-manuscript)
 
 [**Read the PDF**](paper/main.pdf) · [TRN series](../) · [All papers](../../) · [Source document](https://github.com/AI-SysBio/Phenotype-LogiCA/blob/6ab4e8f1bb9e49063419e52a762f6a1ff9c89044/manuscript/Phenotype_LogiCA_manuscript.pdf) · [Project](https://github.com/AI-SysBio/Phenotype-LogiCA/tree/6ab4e8f1bb9e49063419e52a762f6a1ff9c89044)
 

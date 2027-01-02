@@ -8,7 +8,7 @@
 
 **Verification** · Unverified
 
-[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · References in `main.tex` · [Build instructions](../../../tools/README.md#editing-a-manuscript)
+[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · References in `main.tex` · [Build instructions](../../../contributing/tools/README.md#editing-a-manuscript)
 
 The editable copy starts from the unified candidate. The earlier manuscript below has its own source.
 
@@ -18,7 +18,7 @@ When a system can afford to ask a question only occasionally, can it reuse the q
 
 The main paper occupies pages 1–10 and the references appear on page 11. The supplement covers related work on pages 12–15, theory and proofs on pages 16–160, empirical results on pages 161–190 and reproducibility on pages 191–206. Run `pdflatex -no-shell-escape main.tex` three times in the candidate directory. All figures and references are embedded in the source.
 
-[BED series](../) · [Current human review](review/unified-human.md) · [Selective measurement protocol](../../../draft_notes/Joint_Evaluation.md#selective-measurement-in-bed-002)
+[BED series](../) · [Current human review](review/unified-human.md) · [Selective measurement protocol](../Evaluation.md#selective-measurement-in-bed-002)
 
 This candidate awaits human review. The earlier review and verification files below apply to the earlier manuscript. The [provenance record](provenance.json) identifies both versions.
 
@@ -26,7 +26,7 @@ This candidate awaits human review. The earlier review and verification files be
 
 *The Cost of Committing to a Decision Rule*
 
-[BED series](../) · [All studies](../../README.md) · **BED-002** · [Programme, p. 6](../../../draft_notes/Research_Programme.pdf#page=6) · [LaTeX passage](../../../draft_notes/Research_Programme.tex#L260-L282) · [Closest comparison](../../../draft_notes/Research_Programme.tex#L159-L161)
+[BED series](../) · [All studies](../../README.md) · **BED-002** · [Programme, p. 6](../../../programme/archive/original-bed/Research_Programme.pdf#page=6) · [LaTeX passage](../../../programme/archive/original-bed/Research_Programme.tex#L260-L282) · [Closest comparison](../../../programme/archive/original-bed/Research_Programme.tex#L159-L161)
 
 **BED-002 · NeurIPS research candidate** · [PDF](paper/main.pdf) · [LaTeX](paper/main.tex) · [Source package](paper/one-bit-two-decisions.zip) · [Evidence and reproduction](verification/commitment-evidence.md)
 
@@ -56,7 +56,7 @@ Start with the affine calibration analysis and the archived DDC experiments. Rec
 
 - [Working manuscript](https://github.com/Aurelien-Pelissier/bayesian-calib-latex/blob/f5b73d23ee9139090426aa4ee1670a1c5f4954ca/main.pdf) · [LaTeX](https://github.com/Aurelien-Pelissier/bayesian-calib-latex/blob/f5b73d23ee9139090426aa4ee1670a1c5f4954ca/main.tex) · revision `f5b73d2`
 - [Companion project](https://github.com/AI-MathPhys/bayesian-calibration/tree/adca2db48f26ae29a795d35ce80c467b6869bfa9) · [Experimental record](https://github.com/AI-MathPhys/bayesian-calibration/blob/adca2db48f26ae29a795d35ce80c467b6869bfa9/experiment_log.md) · [Lean record](https://github.com/AI-MathPhys/bayesian-calibration/blob/adca2db48f26ae29a795d35ce80c467b6869bfa9/lean/STATEMENT_LEDGER.md)
-- [Joint evaluation](../../../draft_notes/Joint_Evaluation.md) · [Campaign record schema](https://github.com/AI-MathPhys/thermal-chamber-bench/blob/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7/src/thermal_chamber/archive.py)
+- [Joint evaluation](../Evaluation.md) · [Campaign record schema](https://github.com/AI-MathPhys/thermal-chamber-bench/blob/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7/src/thermal_chamber/archive.py)
 
 ## Research plan
 
@@ -77,4 +77,4 @@ A cheap biased reading can remain ambiguous after unlimited repetitions. Stop cl
 
 ## Version history
 
-The linked manuscript is prior work. Preserve its authorship, provenance and publication history. Record each new reviewed version using the [version table](../../../templates/version.md).
+The linked manuscript is prior work. Preserve its authorship, provenance and publication history. Record each new reviewed version using the [version table](../../../contributing/templates/version.md).

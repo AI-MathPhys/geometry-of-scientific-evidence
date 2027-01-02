@@ -8,7 +8,7 @@
 
 **Verification** · Unverified
 
-[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Tables](paper/tex/tables/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../tools/README.md#editing-a-manuscript)
+[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Tables](paper/tex/tables/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../contributing/tools/README.md#editing-a-manuscript)
 
 [**Read the PDF**](paper/main.pdf) · [COH series](../) · [All papers](../../) · [Source document](https://github.com/AI-SysBio/LogiCA-Indel/blob/63f0bfef3e7bb285030ddc753685584b77430e42/manuscript/LogiCA_Indel_manuscript.pdf) · [Project](https://github.com/AI-SysBio/LogiCA-Indel/tree/63f0bfef3e7bb285030ddc753685584b77430e42)
 

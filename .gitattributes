@@ -5,7 +5,7 @@ papers/*/*/paper/tex/**/*.bib text eol=lf
 papers/*/*/paper/tex/**/*.bst text eol=lf
 papers/*/*/paper/tex/**/*.sty text eol=lf
 # Keep the proposal hash stable across checkouts.
-draft_notes/Research_Programme.tex text eol=lf
+programme/archive/original-bed/Research_Programme.tex text eol=lf
 programme/Foundations.md text eol=lf
 papers/*/*/paper/proposal.md text eol=lf
-programme/DAG-Cert-146-results.csv text eol=lf
+programme/research-notes/dag-cert/results.csv text eol=lf

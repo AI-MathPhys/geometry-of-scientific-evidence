@@ -2,7 +2,7 @@
 
 **GSE-IDN-001 · Which Interventions Distinguish Otherwise Equivalent Explanations?**
 
-[Brief](../README.md) · [Review procedure](../../../../PUBLICATION_GUIDE.md#human-review)
+[Brief](../README.md) · [Review procedure](../../../../contributing/PUBLICATION_GUIDE.md#human-review)
 
 - Are observational laws matched, and do distinct worlds have disjoint acceptable action sets?
 - Does the argument distinguish response within a model from physical causality?

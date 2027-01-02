@@ -1,6 +1,6 @@
 # FND · Operational foundations of scientific evidence
 
-[Programme](../../README.md) · [All papers](../README.md) · [Sources](../../companions/) · [Shared tests](../../programme/Evaluation.md)
+[Programme](../../README.md) · [All papers](../README.md) · [Sources](../../programme/sources/Repositories.md) · [Shared tests](../../programme/Evaluation.md)
 
 **Which differences between worlds change the best affordable plan?**
 

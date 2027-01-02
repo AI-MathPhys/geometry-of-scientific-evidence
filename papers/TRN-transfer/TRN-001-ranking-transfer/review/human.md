@@ -2,7 +2,7 @@
 
 **GSE-TRN-001 · When Can an Old Ranking Answer a New Question?**
 
-[Brief](../README.md) · [Review procedure](../../../../PUBLICATION_GUIDE.md#human-review)
+[Brief](../README.md) · [Review procedure](../../../../contributing/PUBLICATION_GUIDE.md#human-review)
 
 - Were future tasks hidden when the source archive and scoring rules were frozen?
 - Are repeated records, ties, missing outcomes and overlapping panels accounted for?

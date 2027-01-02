@@ -1,6 +1,6 @@
 # BED-008 · Finite checks
 
-[Proposal](../paper/proposal.md) · [Source code](grouped_tails.py) · [Shared archive checks](../../../../programme/DAG-Cert.md#reproduce-the-comparison)
+[Proposal](../paper/proposal.md) · [Source code](grouped_tails.py) · [Shared archive checks](../../../../programme/research-notes/dag-cert/README.md#reproduce-the-comparison)
 
 Run with Python 3.10 or later from the repository root with assertions enabled.
 

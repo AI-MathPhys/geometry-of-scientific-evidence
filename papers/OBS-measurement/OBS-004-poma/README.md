@@ -8,7 +8,7 @@
 
 **Verification** · [Human-verified](https://arxiv.org/abs/2611.40569v2) for the linked preprint. Later edits have a separate review record.
 
-[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · References in `main.tex` · [Build instructions](../../../tools/README.md#editing-a-manuscript)
+[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · References in `main.tex` · [Build instructions](../../../contributing/tools/README.md#editing-a-manuscript)
 
 [**Read the PDF**](paper/main.pdf) · [OBS series](../) · [All papers](../../) · [Source document](https://github.com/AI-SysBio/POMA/blob/43086ec15f1bafa08685be710fdfa2d964daee9d/manuscript/POMA_manuscript.pdf) · [Project](https://github.com/AI-SysBio/POMA/tree/43086ec15f1bafa08685be710fdfa2d964daee9d) · [arXiv](https://arxiv.org/abs/2611.40569)
 

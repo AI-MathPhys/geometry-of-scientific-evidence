@@ -44,4 +44,4 @@ Prove a query bound for the effect of unobserved inconsistencies on a specified 
 
 [Hodge-MLM · GSE-COH-004](../COH-004-hodge-mlm/) · [LogiCA · GSE-OBS-003](../../OBS-measurement/OBS-003-logica/) · [Calibrated-LogiCA · GSE-OBS-006](../../OBS-measurement/OBS-006-calibrated-logica/)
 
-The finite example motivates the study. No new empirical result or formal verification is claimed. See the [source map](../../../SOURCES.md) for prior work.
+The finite example motivates the study. No new empirical result or formal verification is claimed. See the [source map](../../../programme/sources/README.md) for prior work.

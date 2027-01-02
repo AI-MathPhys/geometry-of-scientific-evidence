@@ -1,14 +1,14 @@
 # Papers by research series
 
-[Programme](../README.md) · [Series map](#how-the-series-connect) · [Reading the catalogue](#reading-the-catalogue) · [Foundations](../programme/Foundations.md) · [Shared tests](../programme/Evaluation.md) · [Sources](../companions/) · [Registry](../registry.json)
+[Home](../README.md) · [Programme](../programme/) · [Series map](#how-the-series-connect) · [Research questions](#research-questions-across-the-series) · [Foundations](../programme/Foundations.md) · [Shared tests](../programme/Evaluation.md) · [Sources](../programme/sources/Repositories.md) · [Contributing](../contributing/)
 
-**34 papers and proposals in six series** · 17 have a manuscript PDF and 17 are proposals. Open an ID for the research question, history and sources. Select PDF to read a paper or LaTeX to open its editable source. See [how to compile a paper](../tools/README.md#editing-a-manuscript).
+**34 papers and proposals in six series** · 17 have a manuscript PDF and 17 are proposals. Open an ID for the research question, history and sources. Select PDF to read a paper or LaTeX to open its editable source. See [how to compile a paper](../contributing/tools/README.md#editing-a-manuscript).
 
 ## How the series connect
 
-[FND (2)](FND-foundations/) · [OBS (7)](OBS-measurement/) · [COH (6)](COH-consistency/) · [IDN (7)](IDN-identifiability/) · [BED (8)](BED-experimental-design/) · [TRN (4)](TRN-transfer/) · [Full-size map](../assets/research-series-map.svg)
+[FND (2)](FND-foundations/) · [OBS (7)](OBS-measurement/) · [COH (6)](COH-consistency/) · [IDN (7)](IDN-identifiability/) · [BED (8)](BED-experimental-design/) · [TRN (4)](TRN-transfer/) · [Full-size map](../programme/figures/research-series-map.svg)
 
-![Foundations branches into measurement, consistency and identifiability. These three perspectives inform experimental design and decision certification. Evidence transfer tests what survives a change of goal or population and brings new questions back to foundations.](../assets/research-series-map.svg)
+![Foundations branches into measurement, consistency and identifiability. These three perspectives inform experimental design and decision certification. Evidence transfer tests what survives a change of goal or population and brings new questions back to foundations.](../programme/figures/research-series-map.svg)
 
 The middle row shows three questions a scientist can ask in parallel. A score can have a clear meaning, agree with other predictions and still leave two mechanisms indistinguishable. All three questions matter when choosing the next experiment.
 
@@ -20,9 +20,9 @@ The middle row shows three questions a scientist can ask in parallel. A score ca
 
 ## Reading the catalogue
 
-**Target venue** · The first choice is a conference with proceedings for 20 studies and a journal for 14. [Browse by venue](../PUBLICATION_GUIDE.md#publication-venues) or open a paper ID for the reasoning and alternatives. These are recommendations for future submissions.
+**Target venue** · The first choice is a conference with proceedings for 20 studies and a journal for 14. [Browse by venue](../contributing/PUBLICATION_GUIDE.md#publication-venues) or open a paper ID for the reasoning and alternatives. These are recommendations for future submissions.
 
-**Authorship** · Open an ID for the full byline. **AI planned** is a tentative drafting plan. A name followed by **(proposal)** credits the original proposal only. See the [publication guide](../PUBLICATION_GUIDE.md#authorship-and-target-venues) for how to read these labels.
+**Authorship** · Open an ID for the full byline. **AI planned** is a tentative drafting plan. A name followed by **(proposal)** credits the original proposal only. See the [publication guide](../contributing/PUBLICATION_GUIDE.md#authorship-and-target-venues) for how to read these labels.
 
 **Verification** · [Human-verified](../README.md#human-verified-preprints) applies to the linked public preprint, as designated by the programme maintainer. Unverified means no qualifying preprint is recorded. Review of a new revision is tracked separately.
 
@@ -82,8 +82,8 @@ Also in this series · [GSE-IDN-007 · ClockCert](IDN-identifiability/IDN-007-cl
 | [BED-002](BED-experimental-design/BED-002-bayesian-calibration/) | The Cost of Reusing Questions Under Selective Measurement | [PDF](BED-experimental-design/BED-002-bayesian-calibration/candidates/unified-9f48b28390fc2433/main.pdf) · [LaTeX](BED-experimental-design/BED-002-bayesian-calibration/paper/tex/main.tex) | Unified draft | Aurélien Pélissier (provisional) | Unverified | [NeurIPS](https://neurips.cc/) |
 | [BED-003](BED-experimental-design/BED-003-discovery-cert/) | **Discovery-Cert** · Discover What Matters | [PDF](BED-experimental-design/BED-003-discovery-cert/paper/main.pdf) · [LaTeX](BED-experimental-design/BED-003-discovery-cert/paper/tex/main.tex) | Working draft | Aurélien Pélissier | Unverified | [ICML](https://icml.cc/) |
 | [BED-004](BED-experimental-design/BED-004-policy-cert/) | **Policy-Cert** · Certify the Policy, Not the Trajectory | [PDF](BED-experimental-design/BED-004-policy-cert/paper/main.pdf) · [LaTeX](BED-experimental-design/BED-004-policy-cert/paper/tex/main.tex) | Working draft | Aurélien Pélissier | Unverified | [ICML](https://icml.cc/) |
-| [BED-005](BED-experimental-design/BED-005-cert-memory/) | Remember What Matters | [Proposal, p. 9](../draft_notes/Research_Programme.pdf#page=9) | Proposal | Aurélien Pélissier (proposal) | Unverified | [NeurIPS](https://neurips.cc/) |
-| [BED-006](BED-experimental-design/BED-006-objective-discovery/) | Objective Discovery | [Proposal, p. 10](../draft_notes/Research_Programme.pdf#page=10) | Proposal | Aurélien Pélissier (proposal) | Unverified | [ICLR](https://iclr.cc/) |
+| [BED-005](BED-experimental-design/BED-005-cert-memory/) | Remember What Matters | [Proposal, p. 9](../programme/archive/original-bed/Research_Programme.pdf#page=9) | Proposal | Aurélien Pélissier (proposal) | Unverified | [NeurIPS](https://neurips.cc/) |
+| [BED-006](BED-experimental-design/BED-006-objective-discovery/) | Objective Discovery | [Proposal, p. 10](../programme/archive/original-bed/Research_Programme.pdf#page=10) | Proposal | Aurélien Pélissier (proposal) | Unverified | [ICLR](https://iclr.cc/) |
 | [BED-007](BED-experimental-design/BED-007-reveal-or-measure/) | When to Reveal and When to Measure | [Proposal](BED-experimental-design/BED-007-reveal-or-measure/paper/proposal.md) · [Checks](BED-experimental-design/BED-007-reveal-or-measure/verification/) | Proposal | AI planned | Unverified | [COLT](https://learningtheory.org/) |
 | [BED-008](BED-experimental-design/BED-008-risk-computation/) | When Is a Tighter Risk Bound Worth Computing? | [Proposal](BED-experimental-design/BED-008-risk-computation/paper/proposal.md) · [Checks](BED-experimental-design/BED-008-risk-computation/verification/) | Proposal | AI planned | Unverified | [UAI](https://www.auai.org/) |
 
@@ -100,8 +100,22 @@ Also in this series · [GSE-IDN-007 · ClockCert](IDN-identifiability/IDN-007-cl
 
 Also in this series · [BED-005 · Remember What Matters](BED-experimental-design/BED-005-cert-memory/) · [BED-006 · Objective Discovery](BED-experimental-design/BED-006-objective-discovery/)
 
+## Research questions across the series
+
+**FND · Which distinctions matter?** [GSE-FND-003](FND-foundations/FND-003-predictive-distinctions/) compares the information needed to predict future observations with the information needed to choose a plan. [GSE-FND-001](FND-foundations/FND-001-conditional-errors/) asks how many independent observations it takes to check a recommendation.
+
+**OBS · What does a score measure?** [LogiCA](OBS-measurement/OBS-003-logica/) keeps context-dependent token probabilities available for inspection. [POMA](OBS-measurement/OBS-004-poma/) extends the question to structured numerical outputs. [Calibrated-LogiCA](OBS-measurement/OBS-006-calibrated-logica/) and [Mixed-Measure MLM](OBS-measurement/OBS-005-mixed-measure-mlm/) ask how references, sampling and units affect the interpretation. [The graph study](OBS-measurement/OBS-002-graph-context/) asks whether the extra information in [Node-LogiCA](OBS-measurement/OBS-007-node-logica/) justifies its cost once we account for which cases have a graph.
+
+**COH · When should two paths agree?** [Hodge-MLM](COH-consistency/COH-004-hodge-mlm/) tests whether local predictions can fit one joint law. [LogiCA-Indel](COH-consistency/COH-005-logica-indel/) raises a new problem when edits change length. In [Diff-LogiCA](COH-consistency/COH-006-diff-logica/) an intermediate state can legitimately carry information. [ClockCert](IDN-identifiability/IDN-007-clockcert/) studies observations of the noise process. The [clock study](COH-consistency/COH-003-diffusion-clocks/) gives an [exact example](COH-consistency/COH-003-diffusion-clocks/verification/) where keeping the event history helps under replacement noise and adds nothing under a monotone mask.
+
+**IDN · When do forecasts hide mechanisms?** [Causal-TIN](IDN-identifiability/IDN-003-causal-tin/) separates predictive dependence from intervention response. [MemDyn](IDN-identifiability/IDN-004-memdyn/) studies how memory and interaction strength can lead to similar observations. [Differentiable Renewal Networks](IDN-identifiability/IDN-006-differentiable-renewal-networks/) distinguishes preserving a trajectory from preserving its parameter sensitivity. [The observation-time study](IDN-identifiability/IDN-002-observation-times/) asks which of those distinctions a decision requires.
+
+**BED · What should the next experiment cost?** [DAG-Cert](BED-experimental-design/BED-001-dag-cert/) asks when a scientist can commit to a first step. [BED-007](BED-experimental-design/BED-007-reveal-or-measure/) prices the choice between opening a new branch and measuring an existing one. [BED-008](BED-experimental-design/BED-008-risk-computation/) asks when a tighter risk calculation saves an observation.
+
+**TRN · What is worth measuring again?** [Phenotype-LogiCA](TRN-transfer/TRN-002-phenotype-logica/) and [AbRank](TRN-transfer/TRN-003-abrank/) motivate tests across changed objectives and measurement formats. [BindMode](TRN-transfer/TRN-004-bindmode/) asks what carries over when both the population and the available measurements change. [GSE-TRN-001](TRN-transfer/TRN-001-ranking-transfer/) investigates what the old ranking still determines. [BED-005](BED-experimental-design/BED-005-cert-memory/) asks how much later verification a stored record saves. [BED-006](BED-experimental-design/BED-006-objective-discovery/) asks which new question repays its cost.
+
 ## Publication and review
 
-The [source index](../companions/) connects each paper to its original project. A pending review concerns the next revision. See the [publication guide](../PUBLICATION_GUIDE.md) and the [review templates](../templates/).
+The [source index](../programme/sources/Repositories.md) connects each paper to its original project. A pending review concerns the next revision. See the [publication guide](../contributing/PUBLICATION_GUIDE.md) and the [review templates](../contributing/templates/).
 
-Check the catalogue, document hashes, links and exact examples with `python tools/check_programme.py`.
+The [contributor guide](../contributing/) explains how to edit a paper and check its records.

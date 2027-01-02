@@ -10,7 +10,7 @@
 
 *Evidence Storage and the Cost of Revalidation* · proposed subtitle
 
-[BED series](../) · [All studies](../../README.md) · **BED-005** · [Programme, p. 9](../../../draft_notes/Research_Programme.pdf#page=9) · [LaTeX passage](../../../draft_notes/Research_Programme.tex#L335-L357) · [Closest comparison](../../../draft_notes/Research_Programme.tex#L171-L173)
+[BED series](../) · [All studies](../../README.md) · **BED-005** · [Programme, p. 9](../../../programme/archive/original-bed/Research_Programme.pdf#page=9) · [LaTeX passage](../../../programme/archive/original-bed/Research_Programme.tex#L335-L357) · [Closest comparison](../../../programme/archive/original-bed/Research_Programme.tex#L171-L173)
 
 **How much memory saves a future experiment without weakening its guarantee?**
 
@@ -19,7 +19,7 @@
 | First task | Plan the archive study |
 | Conference candidate | **NeurIPS**. Continual learning, compression and statistical decision theory meet in a measurable storage–sampling trade-off. |
 | Human manuscript review | [Pending for the next version](review/human.md) |
-| Writing and records | [Generation guide](../../../PUBLICATION_GUIDE.md) · [Provenance](provenance.json) · [Templates](../../../templates/) |
+| Writing and records | [Generation guide](../../../contributing/PUBLICATION_GUIDE.md) · [Provenance](provenance.json) · [Templates](../../../contributing/templates/) |
 
 ## Proposed abstract
 
@@ -35,7 +35,7 @@ Use the thermal chamber sample and the campaign archives from Papers 3 and 4 to 
 
 - [Mechanism archive](https://github.com/AI-MathPhys/discovery-cert/blob/ea9c10e513759b7e5d63c13951c8b24877b3b85b/results/discovery_campaign_archive.jsonl) from Paper 3
 - [Policy archive](https://github.com/AI-MathPhys/policy-cert/blob/263e12f07279b4ac96b4a80ff1730c92abeb421e/results/taubench_campaign_archive.jsonl) from Paper 4
-- [Joint evaluation](../../../draft_notes/Joint_Evaluation.md) · [Campaign record schema](https://github.com/AI-MathPhys/thermal-chamber-bench/blob/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7/src/thermal_chamber/archive.py)
+- [Joint evaluation](../Evaluation.md) · [Campaign record schema](https://github.com/AI-MathPhys/thermal-chamber-bench/blob/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7/src/thermal_chamber/archive.py)
 
 ## Research plan
 
@@ -57,4 +57,4 @@ Without a defensible drift bound, use memory to select the next test and obtain 
 
 ## Version history
 
-This folder begins with a proposal. Record each new reviewed version using the [version table](../../../templates/version.md).
+This folder begins with a proposal. Record each new reviewed version using the [version table](../../../contributing/templates/version.md).

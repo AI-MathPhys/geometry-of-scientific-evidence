@@ -1,7 +1,7 @@
 """Read-only comparison of DAG-Cert v2.0.2 with arXiv:2612.02877v1. Python 3.10+.
 
 Save the following four files in one folder, then run
-  python tools/verify_dag_review.py folder
+  python contributing/tools/verify_dag_review.py folder
 The only output written is the CSV comparison in that folder. No research code is run.
   v2.zip          https://zenodo.org/api/records/24672858/files/AI-MathPhys-dag-cert-v2.0.2.zip/content
   zenodo.pdf      https://zenodo.org/api/records/24672266/files/Certify_the_Decision_Not_the_Outcome_Preprint.pdf/content
@@ -10,15 +10,15 @@ The only output written is the CSV comparison in that folder. No research code i
 Install pypdf to also check page references and page counts. Input files are trusted
 scholarly archives. The program reads their text and selected tables without extraction.
 """
-import csv, io, json, math, hashlib, sys, re, zipfile, tarfile, statistics
+import csv, io, json, hashlib, sys, re, zipfile, tarfile, statistics
 from pathlib import Path
 from collections import Counter
 if len(sys.argv) != 2:
-    sys.exit("Usage: python tools/verify_dag_review.py folder")
+    sys.exit("Usage: python contributing/tools/verify_dag_review.py folder")
 if not __debug__:
     sys.exit("Run with assertions enabled.")
 root = Path(sys.argv[1])
-repo = Path(__file__).resolve().parents[1]
+repo = Path(__file__).resolve().parents[2]
 local_pdf = repo/'papers/BED-experimental-design/BED-001-dag-cert/paper/main.pdf'
 assert local_pdf.read_bytes() == (root/'zenodo.pdf').read_bytes()
 for name, digest in [

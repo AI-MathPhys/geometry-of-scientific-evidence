@@ -12,7 +12,7 @@ Identify the input datasets, permissions, immutable code and data revisions, env
 
 ## Decision and stopping
 
-State the objective, admissible actions, observation model, guarantee and its assumptions. Document the cap, failure and abstention rules, costs of validation and replay, units of uncertainty and treatment of adaptive selection. Report completion, false endorsements, regret and cost as applicable. Explain where the joint protocol in the repository’s `draft_notes/Joint_Evaluation.md` was modified.
+State the objective, admissible actions, observation model, guarantee and its assumptions. Document the cap, failure and abstention rules, costs of validation and replay, units of uncertainty and treatment of adaptive selection. Report completion, false endorsements, regret and cost as applicable. Explain where the joint protocol in the repository’s `papers/BED-experimental-design/Evaluation.md` was modified.
 
 ## Formal coverage
 

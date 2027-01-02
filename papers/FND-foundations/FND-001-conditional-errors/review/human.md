@@ -2,7 +2,7 @@
 
 **GSE-FND-001 · Which Conditional Errors Change the Next Experiment?**
 
-[Brief](../README.md) · [Review procedure](../../../../PUBLICATION_GUIDE.md#human-review)
+[Brief](../README.md) · [Review procedure](../../../../contributing/PUBLICATION_GUIDE.md#human-review)
 
 - Does the audit keep genuinely independent pairs separate from repeated queries to a frozen predictor?
 - Are the three-world error probabilities restricted to one fixed audit at price 10?

@@ -1,6 +1,6 @@
 # COH · Geometry and consistency of conditional predictions
 
-[Programme](../../README.md) · [All papers](../README.md) · [Sources](../../companions/) · [Shared tests](../../programme/Evaluation.md)
+[Programme](../../README.md) · [All papers](../README.md) · [Sources](../../programme/sources/Repositories.md) · [Shared tests](../../programme/Evaluation.md)
 
 **When can local predictions, edit paths and partially observed trajectories be combined?**
 

@@ -8,7 +8,7 @@
 
 **Verification** · Unverified. The manuscript says “Preprint. Under review.” No public deposit is recorded.
 
-[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/Figures/) · [Bibliography](paper/tex/biblio.bib) · [Build instructions](../../../tools/README.md#editing-a-manuscript)
+[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/Figures/) · [Bibliography](paper/tex/biblio.bib) · [Build instructions](../../../contributing/tools/README.md#editing-a-manuscript)
 
 [**Read the PDF**](paper/main.pdf) · [TRN series](../) · [OBS series](../../OBS-measurement/) · [All papers](../../)
 

@@ -2,7 +2,7 @@
 
 **GSE-IDN-002 · Which Observation Times Preserve the Value of an Intervention?**
 
-[Brief](../README.md) · [Review procedure](../../../../PUBLICATION_GUIDE.md#human-review)
+[Brief](../README.md) · [Review procedure](../../../../contributing/PUBLICATION_GUIDE.md#human-review)
 
 - Does each compressed model face the same observation times, costs and allowed controls?
 - Is a local derivative claim kept separate from identifiability of a finite intervention?

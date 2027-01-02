@@ -14,7 +14,7 @@
   "inputs": [
     {
       "role": "proposal",
-      "path": "draft_notes/Research_Programme.tex",
+      "path": "programme/archive/original-bed/Research_Programme.tex",
       "sha256": "32511a33ccf178e8356fd7af1d2ac196dda5ce6bddbf50e5f0aba2c0898d9578",
       "lines": [
         234,

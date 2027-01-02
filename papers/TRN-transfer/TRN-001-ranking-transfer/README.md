@@ -44,4 +44,4 @@ Give conditions under which the target ordering is identified from the source ev
 
 [Phenotype-LogiCA · GSE-TRN-002](../TRN-002-phenotype-logica/) · [LogiCA-Indel · GSE-COH-005](../../COH-consistency/COH-005-logica-indel/) · [AbRank · GSE-TRN-003](../TRN-003-abrank/) · [POMA · GSE-OBS-004](../../OBS-measurement/OBS-004-poma/) · [BindMode · GSE-TRN-004](../TRN-004-bindmode/)
 
-The finite example motivates the study. No new empirical result or formal verification is claimed. See the [source map](../../../SOURCES.md) for prior work.
+The finite example motivates the study. No new empirical result or formal verification is claimed. See the [source map](../../../programme/sources/README.md) for prior work.

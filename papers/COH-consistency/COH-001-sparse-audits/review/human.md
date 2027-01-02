@@ -2,7 +2,7 @@
 
 **GSE-COH-001 · What Can a Sparse Audit of Conditional Predictions Certify?**
 
-[Brief](../README.md) · [Review procedure](../../../../PUBLICATION_GUIDE.md#human-review)
+[Brief](../README.md) · [Review procedure](../../../../contributing/PUBLICATION_GUIDE.md#human-review)
 
 - Does the chosen collection of loops span the relevant cycle space on the observed support?
 - Does the study distinguish a score bound from a guarantee on outcomes?

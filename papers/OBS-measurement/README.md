@@ -1,6 +1,6 @@
 # OBS · Probabilistic representations and measurement
 
-[Programme](../../README.md) · [All papers](../README.md) · [Sources](../../companions/) · [Shared tests](../../programme/Evaluation.md)
+[Programme](../../README.md) · [All papers](../README.md) · [Sources](../../programme/sources/Repositories.md) · [Shared tests](../../programme/Evaluation.md)
 
 **What does a model score mean when the reference population or the observed context changes?**
 

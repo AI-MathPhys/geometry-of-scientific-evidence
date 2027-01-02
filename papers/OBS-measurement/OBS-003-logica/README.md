@@ -6,7 +6,7 @@
 
 **Verification** · [Human-verified](https://arxiv.org/abs/2606.18703v2) for the linked preprint. Later edits have a separate review record.
 
-[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Bibliography](paper/tex/references.bib) · [Additional references](paper/tex/logica_2026_functional_alignment_refs.bib) · [Build instructions](../../../tools/README.md#editing-a-manuscript)
+[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Bibliography](paper/tex/references.bib) · [Additional references](paper/tex/logica_2026_functional_alignment_refs.bib) · [Build instructions](../../../contributing/tools/README.md#editing-a-manuscript)
 
 [**Read the PDF**](paper/main.pdf) · [OBS series](../) · [All papers](../../) · [Source document](https://github.com/AI-SysBio/LogiCA/blob/468a395e82fa789235f1cad5ceba97a5244fadba/manuscript/LogiCA_manuscript.pdf) · [Project](https://github.com/AI-SysBio/LogiCA/tree/468a395e82fa789235f1cad5ceba97a5244fadba) · [arXiv](https://arxiv.org/abs/2606.18703)
 

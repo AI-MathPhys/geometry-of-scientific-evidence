@@ -44,4 +44,4 @@ Characterize which local relations guarantee a common potential after identifyin
 
 [LogiCA-Indel · GSE-COH-005](../COH-005-logica-indel/) · [Hodge-MLM · GSE-COH-004](../COH-004-hodge-mlm/) · [LogiCA · GSE-OBS-003](../../OBS-measurement/OBS-003-logica/)
 
-The finite example motivates the study. No new empirical result or formal verification is claimed. See the [source map](../../../SOURCES.md) for prior work.
+The finite example motivates the study. No new empirical result or formal verification is claimed. See the [source map](../../../programme/sources/README.md) for prior work.

@@ -44,4 +44,4 @@ Identify when selective graph acquisition is defensible after accounting for gra
 
 [Node-LogiCA · GSE-OBS-007](../OBS-007-node-logica/) · [LogiCA · GSE-OBS-003](../OBS-003-logica/) · [POMA · GSE-OBS-004](../OBS-004-poma/) · [BindMode · GSE-TRN-004](../../TRN-transfer/TRN-004-bindmode/)
 
-The finite example motivates the study. No new empirical result or formal verification is claimed. See the [source map](../../../SOURCES.md) for prior work.
+The finite example motivates the study. No new empirical result or formal verification is claimed. See the [source map](../../../programme/sources/README.md) for prior work.

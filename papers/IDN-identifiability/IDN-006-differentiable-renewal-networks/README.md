@@ -8,7 +8,7 @@
 
 **Verification** · [Human-verified](https://arxiv.org/abs/2612.16195v1) for the linked preprint. Later edits have a separate review record.
 
-[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Tables](paper/tex/tables/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../tools/README.md#editing-a-manuscript)
+[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Tables](paper/tex/tables/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../contributing/tools/README.md#editing-a-manuscript)
 
 [**Read the PDF**](paper/main.pdf) · [IDN series](../) · [All papers](../../) · [Source document](https://github.com/AI-MathPhys/diff-renewal-network/blob/5aafab5414946ef50e1c52d41ba3edcba002e5b0/manuscript/Diff_Renewal_Network_manuscript.pdf) · [Project](https://github.com/AI-MathPhys/diff-renewal-network/tree/5aafab5414946ef50e1c52d41ba3edcba002e5b0) · [arXiv](https://arxiv.org/abs/2612.16195)
 

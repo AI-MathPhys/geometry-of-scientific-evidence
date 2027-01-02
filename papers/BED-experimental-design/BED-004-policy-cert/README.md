@@ -8,11 +8,11 @@
 
 **Verification** · Unverified
 
-[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../tools/README.md#editing-a-manuscript)
+[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../contributing/tools/README.md#editing-a-manuscript)
 
 *First-Disagreement Verification of Adaptive Policies*
 
-[BED series](../) · [All studies](../../README.md) · **BED-004** · [Manuscript (PDF)](paper/main.pdf) · [Programme, p. 8](../../../draft_notes/Research_Programme.pdf#page=8) · [LaTeX passage](../../../draft_notes/Research_Programme.tex#L308-L333) · [Closest comparison](../../../draft_notes/Research_Programme.tex#L167-L169)
+[BED series](../) · [All studies](../../README.md) · **BED-004** · [Manuscript (PDF)](paper/main.pdf) · [Programme, p. 8](../../../programme/archive/original-bed/Research_Programme.pdf#page=8) · [LaTeX passage](../../../programme/archive/original-bed/Research_Programme.tex#L308-L333) · [Closest comparison](../../../programme/archive/original-bed/Research_Programme.tex#L167-L169)
 
 **When does the cost of verifying a policy depend on where policies disagree?**
 
@@ -21,7 +21,7 @@
 | First task | Audit the working manuscript |
 | Conference candidate | **ICML**. The current ICML draft studies sequential verification and policy evaluation. |
 | Human manuscript review | [Pending for the next version](review/human.md) |
-| Writing and records | [Generation guide](../../../PUBLICATION_GUIDE.md) · [Provenance](provenance.json) · [Templates](../../../templates/) |
+| Writing and records | [Generation guide](../../../contributing/PUBLICATION_GUIDE.md) · [Provenance](provenance.json) · [Templates](../../../contributing/templates/) |
 
 ## Proposed abstract
 
@@ -38,7 +38,7 @@ The companion draft includes exact dynamic-programming comparisons, simulation b
 - [Working manuscript](https://github.com/AI-MathPhys/policy-cert/blob/263e12f07279b4ac96b4a80ff1730c92abeb421e/paper/policy_cert_icml.pdf) · [LaTeX](https://github.com/AI-MathPhys/policy-cert/blob/263e12f07279b4ac96b4a80ff1730c92abeb421e/paper/policy_cert_icml.tex) · revision `263e12f`
 - [Companion project](https://github.com/AI-MathPhys/policy-cert/tree/263e12f07279b4ac96b4a80ff1730c92abeb421e) · [Experimental record](https://github.com/AI-MathPhys/policy-cert/blob/263e12f07279b4ac96b4a80ff1730c92abeb421e/REPRODUCIBILITY.md) · [Lean record](https://github.com/AI-MathPhys/policy-cert/blob/263e12f07279b4ac96b4a80ff1730c92abeb421e/lean/STATEMENT_LEDGER.md)
 - [Policy archive](https://github.com/AI-MathPhys/policy-cert/blob/263e12f07279b4ac96b4a80ff1730c92abeb421e/results/taubench_campaign_archive.jsonl) from Paper 4
-- [Joint evaluation](../../../draft_notes/Joint_Evaluation.md) · [Campaign record schema](https://github.com/AI-MathPhys/thermal-chamber-bench/blob/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7/src/thermal_chamber/archive.py)
+- [Joint evaluation](../Evaluation.md) · [Campaign record schema](https://github.com/AI-MathPhys/thermal-chamber-bench/blob/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7/src/thermal_chamber/archive.py)
 
 ## Research plan
 
@@ -60,4 +60,4 @@ A replay from a distorted history distribution can reverse the ranking. Withhold
 
 ## Version history
 
-The linked manuscript is prior work. Preserve its authorship, provenance and publication history. Record each new reviewed version using the [version table](../../../templates/version.md).
+The linked manuscript is prior work. Preserve its authorship, provenance and publication history. Record each new reviewed version using the [version table](../../../contributing/templates/version.md).

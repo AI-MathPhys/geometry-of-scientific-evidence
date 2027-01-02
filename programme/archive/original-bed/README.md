@@ -1,8 +1,8 @@
 # Original BED research programme
 
-[Programme home](../README.md) · [BED series](../papers/BED-experimental-design/) · [Wider framework](../programme/Foundations.md) · [Read the 13-page proposal](Research_Programme.pdf) · [LaTeX source](Research_Programme.tex) · [Bibliography](proposal.bib) · [Joint evaluation](Joint_Evaluation.md)
+[Programme home](../../../README.md) · [BED series](../../../papers/BED-experimental-design/) · [Wider framework](../../Foundations.md) · [Read the 13-page proposal](Research_Programme.pdf) · [LaTeX source](Research_Programme.tex) · [Bibliography](proposal.bib) · [Joint evaluation](../../../papers/BED-experimental-design/Evaluation.md)
 
-Aurélien Pélissier's *Bayesian Experimental Design for Scientific Decisions* is the original six-paper plan. Its status statements describe the research at the time of drafting. The [BED paper index](../papers/BED-experimental-design/) tracks subsequent work.
+Aurélien Pélissier's *Bayesian Experimental Design for Scientific Decisions* is the original six-paper plan. Its status statements describe the research at the time of drafting. The [BED paper index](../../../papers/BED-experimental-design/) tracks subsequent work.
 
 | Pages | Contents | Source |
 | --- | --- | --- |
@@ -19,7 +19,7 @@ Aurélien Pélissier's *Bayesian Experimental Design for Scientific Decisions* i
 Rebuild a separate copy from the repository root with TeX Live, BibTeX and latexmk.
 
 ```sh
-cd draft_notes
+cd programme/archive/original-bed
 latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build Research_Programme.tex
 ```
 

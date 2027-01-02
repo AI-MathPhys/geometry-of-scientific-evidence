@@ -8,7 +8,7 @@
 
 **Verification** · [Human-verified](https://doi.org/10.5281/zenodo.25510667) for the linked preprint. Later edits have a separate review record.
 
-[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · References in `main.tex` · [Build instructions](../../../tools/README.md#editing-a-manuscript)
+[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · References in `main.tex` · [Build instructions](../../../contributing/tools/README.md#editing-a-manuscript)
 
 [**Read the PDF**](paper/main.pdf) · [TRN series](../) · [All papers](../../) · [Source document](https://github.com/AI-SysBio/AbRank/blob/edb4a178fc125283cd9c920cb2c804db9cc18ee7/manuscript/AbRank_manuscript.pdf) · [Project](https://github.com/AI-SysBio/AbRank/tree/edb4a178fc125283cd9c920cb2c804db9cc18ee7) · [Zenodo record](https://doi.org/10.5281/zenodo.25510667)
 

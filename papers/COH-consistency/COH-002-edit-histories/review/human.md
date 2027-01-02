@@ -2,7 +2,7 @@
 
 **GSE-COH-002 · When Do Different Edit Histories Describe the Same Evidence?**
 
-[Brief](../README.md) · [Review procedure](../../../../PUBLICATION_GUIDE.md#human-review)
+[Brief](../README.md) · [Review procedure](../../../../contributing/PUBLICATION_GUIDE.md#human-review)
 
 - Are equivalent descriptions of a single edit separated from different paths through distinct strings?
 - Is reverse-edge consistency established before any cycle-space argument?

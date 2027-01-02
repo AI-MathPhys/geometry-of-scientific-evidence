@@ -9,7 +9,7 @@ from reportlab.platypus import Paragraph
 
 from programme import ROOT, authorship_label, catalogue
 
-TARGET = ROOT / "output/pdf/Scientific_Evidence.pdf"
+TARGET = ROOT / "programme/Scientific_Evidence.pdf"
 BASE = "https://github.com/AI-MathPhys/geometry-of-scientific-evidence/tree/main/"
 INK = "#14354A"
 TEAL = "#006E69"
@@ -317,7 +317,7 @@ def build():
     p.para("AI-assisted programme draft prepared with Codex. The repository records "
            "the original sources, limitations and pending manuscript reviews.",
            10, 14, 0, SOFT)
-    p.end("Read the source map and prior work", "SOURCES.md")
+    p.end("Read the source map and prior work", "programme/sources/README.md")
 
     p.begin("07   /   Extensions of DAG-Cert", "What can a search establish?",
             "A scientist can pay to open a branch, to measure an outcome or to compute "
@@ -346,7 +346,7 @@ def build():
     p.para("DAG-Cert v2.0.2, experiment v36. Times are means per run. The three "
            "proposals are unverified. Open a title for its proof obligations and tests.",
            10, 14, 0, SOFT)
-    p.end("Compare the Zenodo and arXiv results", "programme/DAG-Cert.md")
+    p.end("Compare the Zenodo and arXiv results", "programme/research-notes/dag-cert/README.md")
 
     p.begin("08   /   Catalogue", "Papers by research series",
             "Select an ID for the record, a title for the text or TeX for the source. "
@@ -414,7 +414,7 @@ def build():
     p.y += 12
     p.para("Proposal credits apply only to the original plan. AI planned means AI-led drafting is proposed.",
            9.4, 12, 0, SOFT)
-    p.end("Browse recommendations by venue", "PUBLICATION_GUIDE.md#publication-venues")
+    p.end("Browse recommendations by venue", "contributing/PUBLICATION_GUIDE.md#publication-venues")
     p.pdf.save()
 
 

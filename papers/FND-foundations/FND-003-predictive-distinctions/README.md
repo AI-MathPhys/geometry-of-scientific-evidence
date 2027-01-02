@@ -10,7 +10,7 @@
 
 **GSE-FND-003 · Working draft** · [FND series](../) · [All papers](../../)
 
-[Read the PDF](paper/main.pdf) · [Edit LaTeX](paper/tex/main.tex) · [Bibliography](paper/tex/references.bib) · [Exact checks](verification/) · [Build instructions](../../../tools/README.md#editing-a-manuscript)
+[Read the PDF](paper/main.pdf) · [Edit LaTeX](paper/tex/main.tex) · [Bibliography](paper/tex/references.bib) · [Exact checks](verification/) · [Build instructions](../../../contributing/tools/README.md#editing-a-manuscript)
 
 **Which predictive distinctions matter when a scientist can choose the next measurement?**
 

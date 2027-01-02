@@ -1,6 +1,6 @@
 # Manuscript and review templates
 
-[Programme](../README.md) · [Publication guide](../PUBLICATION_GUIDE.md) · [One-page LaTeX preview](preview.pdf)
+[Contributing](../README.md) · [Programme](../../programme/) · [Publication guide](../PUBLICATION_GUIDE.md) · [One-page LaTeX preview](preview.pdf)
 
 The indexed studies already have their own brief, provenance and human review form. Complete those in place. Keep the original research plan and previous versions intact.
 
@@ -34,6 +34,6 @@ Use components such as `investigation`, `study_design`, `implementation`, `analy
 
 ## Rendering the example
 
-Run `pdflatex -no-shell-escape -halt-on-error main.tex` twice from `templates/paper/`. The example shows an anonymous candidate with human review pending. It contains no results, authorship assignment or approval. The final human byline and named acknowledgments belong in the appropriate non-anonymous version.
+Run `pdflatex -no-shell-escape -halt-on-error main.tex` twice from `contributing/templates/paper/`. The example shows an anonymous candidate with human review pending. It contains no results, authorship assignment or approval. The final human byline and named acknowledgments belong in the appropriate non-anonymous version.
 
 The orchestrator's ML renderer supplies its own AI use heading. Provide the paragraph through `publication.ai_use` in `project.json`. Avoid adding a duplicate heading or editing a frozen snapshot. See the [publication settings](../PUBLICATION_GUIDE.md#byline-and-ai-use).

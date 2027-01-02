@@ -44,4 +44,4 @@ Establish a strict separation among the three observation requirements in one co
 
 [MemDyn · GSE-IDN-004](../IDN-004-memdyn/) · [Differentiable Renewal Networks · GSE-IDN-006](../IDN-006-differentiable-renewal-networks/) · [ClockCert · GSE-IDN-007](../IDN-007-clockcert/)
 
-The finite example motivates the study. No new empirical result or formal verification is claimed. See the [source map](../../../SOURCES.md) for prior work.
+The finite example motivates the study. No new empirical result or formal verification is claimed. See the [source map](../../../programme/sources/README.md) for prior work.

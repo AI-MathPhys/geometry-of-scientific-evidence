@@ -1,6 +1,6 @@
 # When Is a Tighter Risk Bound Worth Computing?
 
-**BED-008** · Research proposal · Unverified · [Study record](../) · [Finite checks](../verification/) · [Source concordance](../../../../programme/DAG-Cert.md)
+**BED-008** · Research proposal · Unverified · [Study record](../) · [Finite checks](../verification/) · [Source concordance](../../../../programme/research-notes/dag-cert/README.md)
 
 ## The decision behind the computation
 

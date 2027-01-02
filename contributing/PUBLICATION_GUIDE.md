@@ -1,6 +1,6 @@
 # Publication guide
 
-[Programme](README.md) · [Paper index](papers/) · [Shared tests](programme/Evaluation.md) · [BED evaluation](draft_notes/Joint_Evaluation.md) · [Templates](templates/)
+[Contributing](README.md) · [Programme](../programme/) · [Paper index](../papers/) · [Shared tests](../programme/Evaluation.md) · [BED evaluation](../papers/BED-experimental-design/Evaluation.md) · [Templates](templates/)
 
 Every paper uses the same process. [Paper Writer Orchestrator](https://github.com/AI-MathPhys/paper-writer-orchestrator) can generate the scientific draft, organize experiments and coordinate automated review. A human must review the manuscript, supplement and supporting evidence before any new release. Record the people who contributed research, wrote or revised the paper, and reviewed it separately.
 
@@ -8,15 +8,15 @@ Every paper uses the same process. [Paper Writer Orchestrator](https://github.co
 
 Assign every paper and paper proposal a unique ID in the [registry](registry.json), including previously released work. Use `GSE-<series>-NNN`, or `BED-NNN` within BED. Keep one folder per ID under `papers/<series>/`. Use the same ID for later versions and for links from other series. Preserve original publication identifiers and authorship. The next revision has its own review record.
 
-Background material, including the [Grand Tensor Theory](https://github.com/AI-MathPhys/grand-tensor-theory) monograph, belongs in the [source index](companions/) without a paper ID or publication record.
+Background material, including the [Grand Tensor Theory](https://github.com/AI-MathPhys/grand-tensor-theory) monograph, belongs in the [source index](../programme/sources/Repositories.md) without a paper ID or publication record.
 
 ### Preprint verification
 
 The maintainer designates papers with a published preprint as **Human-verified** for that deposit only. Record the exact version or DOI in `preprint_url`, set `verification` to `human-verified` and state the scope in `verification_scope`. Link the label to the deposit in the catalogue, series and paper page. Use `unverified` for every other entry. A code or dataset deposit does not qualify. This catalogue designation makes no claim about peer review or subsequent changes. Keep `human_review` and the reviewer’s own report tied to the revision they cover.
 
-Use the [paper catalogue](papers/) to find a local text and the [source index](companions/) to find its original project. A new proposal should identify a distinct contribution, a close comparison and a failure case.
+Use the [paper catalogue](../papers/) to find a local text and the [source index](../programme/sources/Repositories.md) to find its original project. A new proposal should identify a distinct contribution, a close comparison and a failure case.
 
-The [tools guide](tools/) explains the registry, input hashes and catalogue checks. For BED-002, use the [unified candidate record](papers/BED-experimental-design/BED-002-bayesian-calibration/review/unified-human.md) for the new version. The earlier review form, model reports and manuscript metadata remain tied to their original draft. A candidate version can be identified by a source commit and PDF digest before it receives a public version number. Use `v1`, `v2` and so on for releases, preserving any earlier publication history.
+The [tools guide](tools/) explains the registry, input hashes and catalogue checks. For BED-002, use the [unified candidate record](../papers/BED-experimental-design/BED-002-bayesian-calibration/review/unified-human.md) for the new version. The earlier review form, model reports and manuscript metadata remain tied to their original draft. A candidate version can be identified by a source commit and PDF digest before it receives a public version number. Use `v1`, `v2` and so on for releases, preserving any earlier publication history.
 
 | Path inside a paper folder | Purpose |
 | --- | --- |
@@ -33,7 +33,7 @@ The first three records are initialized for every project. Add the remaining fil
 
 ## Authorship and target venues
 
-The [catalogue](papers/) shows the first author and *et al.* for a group. Open the paper ID for the full byline in manuscript order. Names follow the source manuscript, including its spelling and accents. For a citation, use the byline on the version you cite.
+The [catalogue](../papers/) shows the first author and *et al.* for a group. Open the paper ID for the full byline in manuscript order. Names follow the source manuscript, including its spelling and accents. For a citation, use the byline on the version you cite.
 
 | Authorship label | What the record establishes |
 | --- | --- |
@@ -46,49 +46,49 @@ The [catalogue](papers/) shows the first author and *et al.* for a group. Open t
 
 ## Publication venues
 
-**Target venue** gives the first choice for the version described in each paper brief. The [catalogue](papers/) groups the same recommendations by series. The table below groups them by audience. Open a title to see why the venue fits and when an alternative might work better.
+**Target venue** gives the first choice for the version described in each paper brief. The [catalogue](../papers/) groups the same recommendations by series. The table below groups them by audience. Open a title to see why the venue fits and when an alternative might work better.
 
 | First choice | Publication type | Papers and proposals |
 | --- | --- | --- |
-| [COLT](https://learningtheory.org/) | Conference proceedings | [Reveal or measure](papers/BED-experimental-design/BED-007-reveal-or-measure/) |
-| [ICLR](https://iclr.cc/) | Conference proceedings | [Node-LogiCA](papers/OBS-measurement/OBS-007-node-logica/) · [Observing the diffusion clock](papers/COH-consistency/COH-003-diffusion-clocks/) · [Diff-LogiCA](papers/COH-consistency/COH-006-diff-logica/) · [DAG-Cert](papers/BED-experimental-design/BED-001-dag-cert/) · [Objective Discovery](papers/BED-experimental-design/BED-006-objective-discovery/) |
-| [ICML](https://icml.cc/) | Conference proceedings | [The cost of graph context](papers/OBS-measurement/OBS-002-graph-context/) · [Mixed-Measure MLM](papers/OBS-measurement/OBS-005-mixed-measure-mlm/) · [Hodge-MLM](papers/COH-consistency/COH-004-hodge-mlm/) · [Causal-TIN](papers/IDN-identifiability/IDN-003-causal-tin/) · [Discovery-Cert](papers/BED-experimental-design/BED-003-discovery-cert/) · [Policy-Cert](papers/BED-experimental-design/BED-004-policy-cert/) |
-| [NeurIPS](https://neurips.cc/) | Conference proceedings | [Calibrated-LogiCA](papers/OBS-measurement/OBS-006-calibrated-logica/) · [Sparse audits of conditional predictions](papers/COH-consistency/COH-001-sparse-audits/) · [ClockCert](papers/IDN-identifiability/IDN-007-clockcert/) · [Question reuse under selective measurement](papers/BED-experimental-design/BED-002-bayesian-calibration/) · [Remember What Matters](papers/BED-experimental-design/BED-005-cert-memory/) · [AbRank](papers/TRN-transfer/TRN-003-abrank/) · [BindMode](papers/TRN-transfer/TRN-004-bindmode/) |
-| [UAI](https://www.auai.org/) | Conference proceedings | [Cost of computing risk](papers/BED-experimental-design/BED-008-risk-computation/) |
-| [Bioinformatics](https://academic.oup.com/bioinformatics/pages/About) | Journal | [LogiCA-Indel](papers/COH-consistency/COH-005-logica-indel/) · [Phenotype-LogiCA](papers/TRN-transfer/TRN-002-phenotype-logica/) |
-| [IEEE Transactions on Information Theory](https://www.itsoc.org/it-trans) | Journal | [Grand Tensor Theory and scientific evidence](papers/FND-foundations/FND-003-predictive-distinctions/) · [Equivalent edit histories](papers/COH-consistency/COH-002-edit-histories/) |
-| [Journal of Causal Inference](https://www.degruyterbrill.com/journal/key/jci/html) | Journal | [Choosing informative interventions](papers/IDN-identifiability/IDN-001-intervention-menus/) |
-| [Journal of the Royal Statistical Society Series B: Statistical Methodology](https://academic.oup.com/jrsssb/pages/about) | Journal | [Conditional errors and the next experiment](papers/FND-foundations/FND-001-conditional-errors/) · [Reference data and score portability](papers/OBS-measurement/OBS-001-reference-data/) · [Decisions with hidden mechanisms](papers/IDN-identifiability/IDN-008-unobservable-mechanisms/) · [Transferring a ranking to a new question](papers/TRN-transfer/TRN-001-ranking-transfer/) |
-| [Nature Computational Science](https://www.nature.com/natcomputsci/) | Journal | [Differentiable Renewal Networks](papers/IDN-identifiability/IDN-006-differentiable-renewal-networks/) |
-| [Nature Machine Intelligence](https://www.nature.com/natmachintell/) | Journal | [POMA](papers/OBS-measurement/OBS-004-poma/) |
-| [SIAM Journal on Applied Dynamical Systems](https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/) | Journal | [Observation times and intervention value](papers/IDN-identifiability/IDN-002-observation-times/) · [MemDyn](papers/IDN-identifiability/IDN-004-memdyn/) |
-| [Transactions on Machine Learning Research](https://www.jmlr.org/tmlr/) | Journal | [LogiCA](papers/OBS-measurement/OBS-003-logica/) |
+| [COLT](https://learningtheory.org/) | Conference proceedings | [Reveal or measure](../papers/BED-experimental-design/BED-007-reveal-or-measure/) |
+| [ICLR](https://iclr.cc/) | Conference proceedings | [Node-LogiCA](../papers/OBS-measurement/OBS-007-node-logica/) · [Observing the diffusion clock](../papers/COH-consistency/COH-003-diffusion-clocks/) · [Diff-LogiCA](../papers/COH-consistency/COH-006-diff-logica/) · [DAG-Cert](../papers/BED-experimental-design/BED-001-dag-cert/) · [Objective Discovery](../papers/BED-experimental-design/BED-006-objective-discovery/) |
+| [ICML](https://icml.cc/) | Conference proceedings | [The cost of graph context](../papers/OBS-measurement/OBS-002-graph-context/) · [Mixed-Measure MLM](../papers/OBS-measurement/OBS-005-mixed-measure-mlm/) · [Hodge-MLM](../papers/COH-consistency/COH-004-hodge-mlm/) · [Causal-TIN](../papers/IDN-identifiability/IDN-003-causal-tin/) · [Discovery-Cert](../papers/BED-experimental-design/BED-003-discovery-cert/) · [Policy-Cert](../papers/BED-experimental-design/BED-004-policy-cert/) |
+| [NeurIPS](https://neurips.cc/) | Conference proceedings | [Calibrated-LogiCA](../papers/OBS-measurement/OBS-006-calibrated-logica/) · [Sparse audits of conditional predictions](../papers/COH-consistency/COH-001-sparse-audits/) · [ClockCert](../papers/IDN-identifiability/IDN-007-clockcert/) · [Question reuse under selective measurement](../papers/BED-experimental-design/BED-002-bayesian-calibration/) · [Remember What Matters](../papers/BED-experimental-design/BED-005-cert-memory/) · [AbRank](../papers/TRN-transfer/TRN-003-abrank/) · [BindMode](../papers/TRN-transfer/TRN-004-bindmode/) |
+| [UAI](https://www.auai.org/) | Conference proceedings | [Cost of computing risk](../papers/BED-experimental-design/BED-008-risk-computation/) |
+| [Bioinformatics](https://academic.oup.com/bioinformatics/pages/About) | Journal | [LogiCA-Indel](../papers/COH-consistency/COH-005-logica-indel/) · [Phenotype-LogiCA](../papers/TRN-transfer/TRN-002-phenotype-logica/) |
+| [IEEE Transactions on Information Theory](https://www.itsoc.org/it-trans) | Journal | [Grand Tensor Theory and scientific evidence](../papers/FND-foundations/FND-003-predictive-distinctions/) · [Equivalent edit histories](../papers/COH-consistency/COH-002-edit-histories/) |
+| [Journal of Causal Inference](https://www.degruyterbrill.com/journal/key/jci/html) | Journal | [Choosing informative interventions](../papers/IDN-identifiability/IDN-001-intervention-menus/) |
+| [Journal of the Royal Statistical Society Series B: Statistical Methodology](https://academic.oup.com/jrsssb/pages/about) | Journal | [Conditional errors and the next experiment](../papers/FND-foundations/FND-001-conditional-errors/) · [Reference data and score portability](../papers/OBS-measurement/OBS-001-reference-data/) · [Decisions with hidden mechanisms](../papers/IDN-identifiability/IDN-008-unobservable-mechanisms/) · [Transferring a ranking to a new question](../papers/TRN-transfer/TRN-001-ranking-transfer/) |
+| [Nature Computational Science](https://www.nature.com/natcomputsci/) | Journal | [Differentiable Renewal Networks](../papers/IDN-identifiability/IDN-006-differentiable-renewal-networks/) |
+| [Nature Machine Intelligence](https://www.nature.com/natmachintell/) | Journal | [POMA](../papers/OBS-measurement/OBS-004-poma/) |
+| [SIAM Journal on Applied Dynamical Systems](https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/) | Journal | [Observation times and intervention value](../papers/IDN-identifiability/IDN-002-observation-times/) · [MemDyn](../papers/IDN-identifiability/IDN-004-memdyn/) |
+| [Transactions on Machine Learning Research](https://www.jmlr.org/tmlr/) | Journal | [LogiCA](../papers/OBS-measurement/OBS-003-logica/) |
 
 ### How to choose between venues
 
-- **Conference proceedings.** For a paper with one clear result, choose the community most likely to test it. [ICML](https://icml.cc/Conferences/2026/CallForPapers) is a strong fit for general learning methods and theory, [ICLR](https://iclr.cc/Conferences/2026/CallForPapers) for representations and learned behaviour, and [NeurIPS](https://neurips.cc/Conferences/2026/CallForPapers) for statistical learning, inference and evaluation. [AbRank](papers/TRN-transfer/TRN-003-abrank/) has a particularly direct connection to [Evaluations & Datasets](https://neurips.cc/Conferences/2026/CallForEvaluationsDatasets).
-- **Broad journals.** For [POMA](papers/OBS-measurement/OBS-004-poma/), the case for [Nature Machine Intelligence](https://www.nature.com/natmachintell/aims) rests on a learning principle that holds across modalities. For [Differentiable Renewal Networks](papers/IDN-identifiability/IDN-006-differentiable-renewal-networks/), the case for [Nature Computational Science](https://www.nature.com/natcomputsci/) rests on a reusable computational method that preserves the information needed for inference across scientific applications. Both are ambitious targets. The paper pages give more specialized alternatives.
+- **Conference proceedings.** For a paper with one clear result, choose the community most likely to test it. [ICML](https://icml.cc/Conferences/2026/CallForPapers) is a strong fit for general learning methods and theory, [ICLR](https://iclr.cc/Conferences/2026/CallForPapers) for representations and learned behaviour, and [NeurIPS](https://neurips.cc/Conferences/2026/CallForPapers) for statistical learning, inference and evaluation. [AbRank](../papers/TRN-transfer/TRN-003-abrank/) has a particularly direct connection to [Evaluations & Datasets](https://neurips.cc/Conferences/2026/CallForEvaluationsDatasets).
+- **Broad journals.** For [POMA](../papers/OBS-measurement/OBS-004-poma/), the case for [Nature Machine Intelligence](https://www.nature.com/natmachintell/aims) rests on a learning principle that holds across modalities. For [Differentiable Renewal Networks](../papers/IDN-identifiability/IDN-006-differentiable-renewal-networks/), the case for [Nature Computational Science](https://www.nature.com/natcomputsci/) rests on a reusable computational method that preserves the information needed for inference across scientific applications. Both are ambitious targets. The paper pages give more specialized alternatives.
 - **Specialist journals.** A full statistical identification argument, information bound or analysis of dynamical systems can benefit from a longer treatment. The choice depends on which result the reader needs to assess in detail.
 
-[LogiCA](papers/OBS-measurement/OBS-003-logica/) retains its TMLR revision plan. The [original BED plans](papers/BED-experimental-design/#conference-plans-and-review) and the source proposals for [Mixed-Measure MLM](papers/OBS-measurement/OBS-005-mixed-measure-mlm/) and [Hodge-MLM](papers/COH-consistency/COH-004-hodge-mlm/) document earlier choices. The linked 2026 calls illustrate scope. Check the intended cycle’s rules before submission, including overlap with earlier work. Choose one route at a time. Record submissions, decisions and releases in the version history. Verification remains a separate field.
+[LogiCA](../papers/OBS-measurement/OBS-003-logica/) retains its TMLR revision plan. The [original BED plans](../papers/BED-experimental-design/#conference-plans-and-review) and the source proposals for [Mixed-Measure MLM](../papers/OBS-measurement/OBS-005-mixed-measure-mlm/) and [Hodge-MLM](../papers/COH-consistency/COH-004-hodge-mlm/) document earlier choices. The linked 2026 calls illustrate scope. Check the intended cycle’s rules before submission, including overlap with earlier work. Choose one route at a time. Record submissions, decisions and releases in the version history. Verification remains a separate field.
 
 ## Prepare a workspace
 
 The [local launcher](tools/intake.py) uses the machine-learning workflow. It reads the selected brief, proposal and evaluation protocol and checks the source hash. With no study file it starts in planning mode. To assess a developed paper, add the local manuscript and the evidence files to be considered. A link in a README does not import the linked study.
 
-Use `python tools/check_programme.py` to check records, local links, the pinned study inputs and finite examples. Preview the selected notes with `python tools/intake.py GSE-COH-003 --dry-run`. A dry run does not create a workspace.
+Use `python contributing/tools/check_programme.py` to check records, local links, the pinned study inputs and finite examples. Preview the selected notes with `python contributing/tools/intake.py GSE-COH-003 --dry-run`. A dry run does not create a workspace.
 
 From the root of this repository with Python 3.10+ and an installed sibling checkout of the [orchestrator](https://github.com/AI-MathPhys/paper-writer-orchestrator), run
 
 ```sh
-python tools/intake.py GSE-FND-001 --orchestrator ../paper-writer-orchestrator --workspace ../gse-runs/FND-001-plan
-python tools/intake.py BED-005 --orchestrator ../paper-writer-orchestrator --workspace ../bed-runs/BED-005-plan
+python contributing/tools/intake.py GSE-FND-001 --orchestrator ../paper-writer-orchestrator --workspace ../gse-runs/FND-001-plan
+python contributing/tools/intake.py BED-005 --orchestrator ../paper-writer-orchestrator --workspace ../bed-runs/BED-005-plan
 ```
 
 For an existing project, this example assumes a sibling checkout of DAG-Cert. Check the source revision against the paper's provenance first.
 
 ```sh
-python tools/intake.py BED-001 --orchestrator ../paper-writer-orchestrator --workspace ../bed-runs/BED-001-audit --source ../dag-cert/manuscript/dag_cert_manuscript.tex --source ../dag-cert/REPRODUCIBILITY.md
+python contributing/tools/intake.py BED-001 --orchestrator ../paper-writer-orchestrator --workspace ../bed-runs/BED-001-audit --source ../dag-cert/manuscript/dag_cert_manuscript.tex --source ../dag-cert/REPRODUCIBILITY.md
 ```
 
 Use a new workspace outside both repositories. Inspect `intake/report.md`, `intake/sources.json`, `.pwo-notes/matches.json` and `project.json`. Check for missing context, incorrect routing or stale claims. Supply the actual measurement files before asking for empirical consolidation. Review which inputs may be shared with the configured providers. The launcher invokes local assessment only and sets a provisional AI use statement.
@@ -96,7 +96,7 @@ Use a new workspace outside both repositories. Inspect `intake/report.md`, `inta
 ### Research and writing
 
 1. **Establish prior work.** Compare the paper brief with the actual manuscript and source data. Separate inherited results, results to reproduce and open questions. Keep the original references and record any changed assumptions.
-2. **Test the central claim.** Select the closest eligible comparator, declare observation access and costs, and state a result that would weaken the claim. Use the [programme tests](programme/Evaluation.md) and the [BED protocol](draft_notes/Joint_Evaluation.md) where applicable. Separate exploratory measurements from held-out confirmation.
+2. **Test the central claim.** Select the closest eligible comparator, declare observation access and costs, and state a result that would weaken the claim. Use the [programme tests](../programme/Evaluation.md) and the [BED protocol](../papers/BED-experimental-design/Evaluation.md) where applicable. Separate exploratory measurements from held-out confirmation.
 3. **Check the evidence.** Identify independent units, reconstruct main tables and figures, inspect adverse cases and verify the argument for stopping. Keep failed checks. Trace every formal claim to the precise theorem and hypotheses checked.
 4. **Generate and revise.** Follow the [ML workflow](https://github.com/AI-MathPhys/paper-writer-orchestrator/blob/8aabfcadfe9b5b202deb2d4fbb80986079076446/README.md) at the chosen revision. Review novelty, theory, empirical design, citations and rendered pages. Preserve the original verdict and objections even after revision. Return to research if an objection changes the main result.
 5. **Prepare a human review copy.** Freeze the candidate, supplement, provenance, response log and verification instructions. Save the exact source revision and PDF digest. Distinguish this candidate from any later public or anonymous file.

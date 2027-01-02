@@ -8,7 +8,7 @@
 
 **Verification** · Unverified
 
-[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Tables](paper/tex/tables/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../tools/README.md#editing-a-manuscript)
+[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Tables](paper/tex/tables/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../contributing/tools/README.md#editing-a-manuscript)
 
 [**Read the PDF**](paper/main.pdf) · [IDN series](../) · [All papers](../../) · [Source document](https://github.com/AI-MathPhys/non-markov-diffusion/blob/64085e2c9df95e595608a2ce80678ebd29dbdfcd/manuscript/ClockCert_manuscript.pdf) · [Project](https://github.com/AI-MathPhys/non-markov-diffusion/tree/64085e2c9df95e595608a2ce80678ebd29dbdfcd)
 

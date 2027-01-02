@@ -8,11 +8,11 @@
 
 **Verification** · [Human-verified](https://arxiv.org/abs/2612.02877v1) for the linked preprint. Later edits have a separate review record.
 
-[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · References in `main.tex` · [Build instructions](../../../tools/README.md#editing-a-manuscript)
+[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · References in `main.tex` · [Build instructions](../../../contributing/tools/README.md#editing-a-manuscript)
 
 *Bayesian Experimental Design on Search Graphs*
 
-[BED series](../) · [All studies](../../README.md) · **BED-001** · [Manuscript (PDF)](paper/main.pdf) · [Programme, p. 5](../../../draft_notes/Research_Programme.pdf#page=5) · [LaTeX passage](../../../draft_notes/Research_Programme.tex#L234-L258) · [Closest comparison](../../../draft_notes/Research_Programme.tex#L155-L157)
+[BED series](../) · [All studies](../../README.md) · **BED-001** · [Manuscript (PDF)](paper/main.pdf) · [Programme, p. 5](../../../programme/archive/original-bed/Research_Programme.pdf#page=5) · [LaTeX passage](../../../programme/archive/original-bed/Research_Programme.tex#L234-L258) · [Closest comparison](../../../programme/archive/original-bed/Research_Programme.tex#L155-L157)
 
 **Can we commit to a first step while the best final design is still unknown?**
 
@@ -23,7 +23,7 @@
 | First task | Reproduce the preprint results |
 | Conference for a possible revision | **ICLR** |
 | Human manuscript review | [Pending for the next version](review/human.md) |
-| Writing and records | [Generation guide](../../../PUBLICATION_GUIDE.md) · [Provenance](provenance.json) · [Templates](../../../templates/) |
+| Writing and records | [Generation guide](../../../contributing/PUBLICATION_GUIDE.md) · [Provenance](provenance.json) · [Templates](../../../contributing/templates/) |
 
 ## Proposed abstract
 
@@ -39,7 +39,7 @@ The proposal reports a depth-10 benchmark with 52.2 million terminals and mean c
 
 - [Working manuscript](https://github.com/AI-MathPhys/dag-cert/blob/4ad9933337e2e5cfbd36c0c409bff8edc76a751b/manuscript/dag_cert_manuscript.pdf) · [LaTeX](https://github.com/AI-MathPhys/dag-cert/blob/4ad9933337e2e5cfbd36c0c409bff8edc76a751b/manuscript/dag_cert_manuscript.tex) · revision `4ad9933`
 - [Companion project](https://github.com/AI-MathPhys/dag-cert/tree/4ad9933337e2e5cfbd36c0c409bff8edc76a751b) · [Experimental record](https://github.com/AI-MathPhys/dag-cert/blob/4ad9933337e2e5cfbd36c0c409bff8edc76a751b/REPRODUCIBILITY.md) · [Lean record](https://github.com/AI-MathPhys/dag-cert/blob/4ad9933337e2e5cfbd36c0c409bff8edc76a751b/lean/README.md)
-- [Joint evaluation](../../../draft_notes/Joint_Evaluation.md) · [Campaign record schema](https://github.com/AI-MathPhys/thermal-chamber-bench/blob/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7/src/thermal_chamber/archive.py)
+- [Joint evaluation](../Evaluation.md) · [Campaign record schema](https://github.com/AI-MathPhys/thermal-chamber-bench/blob/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7/src/thermal_chamber/archive.py)
 
 ## Research plan
 
@@ -60,11 +60,11 @@ If a structured comparator with equal information achieves the same cost, report
 
 ## Version history
 
-The [local PDF](paper/main.pdf) is the 257-page Zenodo edition. The [arXiv v1 preprint](https://arxiv.org/abs/2612.02877v1) presents the shorter 80-page version. Record subsequent versions in the [version table](../../../templates/version.md).
+The [local PDF](paper/main.pdf) is the 257-page Zenodo edition. The [arXiv v1 preprint](https://arxiv.org/abs/2612.02877v1) presents the shorter 80-page version. Record subsequent versions in the [version table](../../../contributing/templates/version.md).
 
 ## Research building on the extended manuscript
 
-[Zenodo and arXiv comparison](../../../programme/DAG-Cert.md) · [146 numbered results](../../../programme/DAG-Cert-146-results.csv)
+[Zenodo and arXiv comparison](../../../programme/research-notes/dag-cert/README.md) · [146 numbered results](../../../programme/research-notes/dag-cert/results.csv)
 
 - [BED-007](../BED-007-reveal-or-measure/) · [When to Reveal and When to Measure](../BED-007-reveal-or-measure/paper/proposal.md)
 - [GSE-IDN-008](../../IDN-identifiability/IDN-008-unobservable-mechanisms/) · [Which Decisions Survive Unobservable Mechanisms?](../../IDN-identifiability/IDN-008-unobservable-mechanisms/paper/proposal.md)

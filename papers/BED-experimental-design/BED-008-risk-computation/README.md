@@ -1,6 +1,6 @@
 # When Is a Tighter Risk Bound Worth Computing?
 
-**BED-008** · [Research proposal](paper/proposal.md) · [Series](../) · [Catalogue](../../) · [Source comparison](../../../programme/DAG-Cert.md)
+**BED-008** · [Research proposal](paper/proposal.md) · [Series](../) · [Catalogue](../../) · [Source comparison](../../../programme/research-notes/dag-cert/README.md)
 
 **When does computing a sharper posterior risk bound save enough observations to pay for its cost?**
 

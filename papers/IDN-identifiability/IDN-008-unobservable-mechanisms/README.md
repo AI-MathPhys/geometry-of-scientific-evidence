@@ -1,6 +1,6 @@
 # Which Decisions Survive Unobservable Mechanisms?
 
-**GSE-IDN-008** · [Research proposal](paper/proposal.md) · [Series](../) · [Catalogue](../../) · [Source comparison](../../../programme/DAG-Cert.md)
+**GSE-IDN-008** · [Research proposal](paper/proposal.md) · [Series](../) · [Catalogue](../../) · [Source comparison](../../../programme/research-notes/dag-cert/README.md)
 
 **Which decisions can be certified from observations that permanently hide some directions of the mechanism?**
 

@@ -2,7 +2,7 @@
 
 **GSE-COH-003 · What Does the Diffusion Clock Tell the Decision Maker?**
 
-[Brief](../README.md) · [Review procedure](../../../../PUBLICATION_GUIDE.md#human-review)
+[Brief](../README.md) · [Review procedure](../../../../contributing/PUBLICATION_GUIDE.md#human-review)
 
 - Are independent replacement clocks, monotone masks and remasking treated as distinct experiments?
 - Is any optional stopping claim tied to a specified statistic, filtration and error budget?

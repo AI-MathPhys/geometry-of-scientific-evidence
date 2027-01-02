@@ -1,6 +1,6 @@
 # What must a scientific record preserve?
 
-[Programme](../README.md) · [Case studies](../papers/) · [Shared tests](Evaluation.md) · [Sources](../SOURCES.md)
+[Programme](README.md) · [Case studies](../papers/) · [Shared tests](Evaluation.md) · [Sources](sources/README.md)
 
 ## A problem of observation
 
@@ -9,6 +9,22 @@ A laboratory stores two records for each instrument. One says whether a warning 
 This programme studies the distinctions a scientist needs to retain in order to choose and justify a course of action. There are four points at which information can be lost. A measurement omits part of the process. A representation compresses the record. A model extrapolates from that representation to a new experiment. An archive keeps only part of the evidence used to reach a decision. At each point we can ask for two possible worlds that have become indistinguishable.
 
 The scientific objective is to determine when such a loss is harmless, when a new observation can repair it and when no permitted observation suffices.
+
+## A small experiment with three answers
+
+The light is on half the time. The overall failure rate is 60%. A correct prediction earns 100 points, an error earns zero, and checking the light costs 10. Following the light means predicting failure when it is on. Reversing it means predicting failure when it is off. Skipping it means always predicting failure.
+
+| World | Failure probability, light off / on | Skip | Follow | Reverse |
+| --- | --- | ---: | ---: | ---: |
+| Direct | 30% / 90% | 60 | **70** | 10 |
+| Unrelated | 60% / 60% | **60** | 40 | 40 |
+| Reversed | 90% / 30% | 60 | 10 | **70** |
+
+![For a low reading price, three internally consistent models with matching marginal rates recommend following the light, skipping it or reversing it. Above 20 points, all recommend skipping.](figures/price-of-evidence.svg)
+
+All three probability models are internally consistent. The first and third even agree on the value of buying a reading. They disagree on how to use the answer. At a price above 20 points, all three choose the same plan.
+
+**What resolves the disagreement?** At price 10 a fixed audit of 35 independent linked records selects the wrong plan with probability below 4.10% in each of these three worlds. The [first study](../papers/FND-foundations/FND-001-conditional-errors/) gives the [exact calculation](../papers/FND-foundations/FND-001-conditional-errors/verification/), its assumptions and the impossibility result for independent unpaired samples. This illustration makes no claim about the optimal audit size or a trained model.
 
 ## Plans, worlds and comparisons
 

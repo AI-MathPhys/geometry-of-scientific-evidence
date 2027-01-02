@@ -10,7 +10,7 @@
 
 *Predicting the Value of a Scientific Question* · proposed subtitle
 
-[BED series](../) · [All studies](../../README.md) · **BED-006** · [Programme, p. 10](../../../draft_notes/Research_Programme.pdf#page=10) · [LaTeX passage](../../../draft_notes/Research_Programme.tex#L359-L378) · [Closest comparison](../../../draft_notes/Research_Programme.tex#L175-L177)
+[BED series](../) · [All studies](../../README.md) · **BED-006** · [Programme, p. 10](../../../programme/archive/original-bed/Research_Programme.pdf#page=10) · [LaTeX passage](../../../programme/archive/original-bed/Research_Programme.tex#L359-L378) · [Closest comparison](../../../programme/archive/original-bed/Research_Programme.tex#L175-L177)
 
 **Can a system predict which scientific questions will repay their cost?**
 
@@ -19,7 +19,7 @@
 | First task | Design a held-out evaluation |
 | Conference candidate | **ICLR**. The study evaluates scientific agents, objective selection and generalization across executors and unseen environments. |
 | Human manuscript review | [Pending for the next version](review/human.md) |
-| Writing and records | [Generation guide](../../../PUBLICATION_GUIDE.md) · [Provenance](provenance.json) · [Templates](../../../templates/) |
+| Writing and records | [Generation guide](../../../contributing/PUBLICATION_GUIDE.md) · [Provenance](provenance.json) · [Templates](../../../contributing/templates/) |
 
 ## Proposed abstract
 
@@ -33,9 +33,9 @@ A human sets the domain, admissible experiments, resource limits and standard of
 
 Write the hidden-task protocol and appoint independent evaluators before ranking questions. Use the frozen archive from Paper 5 and a version of DiscoveryWorld in which the initial question is withheld. Keep the task generator, ground truth and judging materials separate from the proposers.
 
-- [Objective selection protocol](../../../draft_notes/Research_Programme.tex#L364-L378) · [Archive design](../BED-005-cert-memory/)
+- [Objective selection protocol](../../../programme/archive/original-bed/Research_Programme.tex#L364-L378) · [Archive design](../BED-005-cert-memory/)
 - [Shared simulator and scenarios](https://github.com/AI-MathPhys/thermal-chamber-bench/blob/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7/docs/PROPOSAL.md)
-- [Joint evaluation](../../../draft_notes/Joint_Evaluation.md) · [Campaign record schema](https://github.com/AI-MathPhys/thermal-chamber-bench/blob/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7/src/thermal_chamber/archive.py)
+- [Joint evaluation](../Evaluation.md) · [Campaign record schema](https://github.com/AI-MathPhys/thermal-chamber-bench/blob/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7/src/thermal_chamber/archive.py)
 
 ## Research plan
 
@@ -56,4 +56,4 @@ A ranking that depends on one executor or fails to transfer to unseen tasks supp
 
 ## Version history
 
-This folder begins with a proposal. Record each new reviewed version using the [version table](../../../templates/version.md).
+This folder begins with a proposal. Record each new reviewed version using the [version table](../../../contributing/templates/version.md).

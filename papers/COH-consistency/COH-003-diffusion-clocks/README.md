@@ -44,4 +44,4 @@ Identify when a change in the admissible decision or history changes the value o
 
 [Diff-LogiCA · GSE-COH-006](../COH-006-diff-logica/) · [ClockCert · GSE-IDN-007](../../IDN-identifiability/IDN-007-clockcert/) · [POMA · GSE-OBS-004](../../OBS-measurement/OBS-004-poma/) · [Hodge-MLM · GSE-COH-004](../COH-004-hodge-mlm/)
 
-[Reproduction instructions](verification/README.md) cover the finite example. The broader research claims remain open. See the [source map](../../../SOURCES.md) for prior work.
+[Reproduction instructions](verification/README.md) cover the finite example. The broader research claims remain open. See the [source map](../../../programme/sources/README.md) for prior work.

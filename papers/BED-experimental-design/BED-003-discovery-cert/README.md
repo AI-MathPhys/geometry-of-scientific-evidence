@@ -8,11 +8,11 @@
 
 **Verification** · Unverified
 
-[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../tools/README.md#editing-a-manuscript)
+[**Edit LaTeX**](paper/tex/main.tex) · [Project files](paper/tex/) · [Figures](paper/tex/figures/) · [Bibliography](paper/tex/references.bib) · [Build instructions](../../../contributing/tools/README.md#editing-a-manuscript)
 
 *Decision-Directed Mechanism Discovery in M-Open Worlds*
 
-[BED series](../) · [All studies](../../README.md) · **BED-003** · [Manuscript (PDF)](paper/main.pdf) · [Programme, p. 7](../../../draft_notes/Research_Programme.pdf#page=7) · [LaTeX passage](../../../draft_notes/Research_Programme.tex#L284-L306) · [Closest comparison](../../../draft_notes/Research_Programme.tex#L163-L165)
+[BED series](../) · [All studies](../../README.md) · **BED-003** · [Manuscript (PDF)](paper/main.pdf) · [Programme, p. 7](../../../programme/archive/original-bed/Research_Programme.pdf#page=7) · [LaTeX passage](../../../programme/archive/original-bed/Research_Programme.tex#L284-L306) · [Closest comparison](../../../programme/archive/original-bed/Research_Programme.tex#L163-L165)
 
 **Can we justify an intervention when the true mechanism might be missing?**
 
@@ -21,7 +21,7 @@
 | First task | Audit the working manuscript |
 | Conference candidate | **ICML**. The companion project develops an ICML manuscript on causal interventions and model discovery. |
 | Human manuscript review | [Pending for the next version](review/human.md) |
-| Writing and records | [Generation guide](../../../PUBLICATION_GUIDE.md) · [Provenance](provenance.json) · [Templates](../../../templates/) |
+| Writing and records | [Generation guide](../../../contributing/PUBLICATION_GUIDE.md) · [Provenance](provenance.json) · [Templates](../../../contributing/templates/) |
 
 ## Proposed abstract
 
@@ -38,7 +38,7 @@ The proposal describes an open study. The companion project now includes a worki
 - [Working manuscript](https://github.com/AI-MathPhys/discovery-cert/blob/ea9c10e513759b7e5d63c13951c8b24877b3b85b/manuscript/discovery_cert_manuscript.pdf) · [LaTeX](https://github.com/AI-MathPhys/discovery-cert/blob/ea9c10e513759b7e5d63c13951c8b24877b3b85b/manuscript/discovery_cert_manuscript.tex) · revision `ea9c10e`
 - [Companion project](https://github.com/AI-MathPhys/discovery-cert/tree/ea9c10e513759b7e5d63c13951c8b24877b3b85b) · [Experimental record](https://github.com/AI-MathPhys/discovery-cert/blob/ea9c10e513759b7e5d63c13951c8b24877b3b85b/REPRODUCIBILITY.md) · [Lean record](https://github.com/AI-MathPhys/discovery-cert/blob/ea9c10e513759b7e5d63c13951c8b24877b3b85b/lean/STATEMENT_LEDGER.md)
 - [Mechanism archive](https://github.com/AI-MathPhys/discovery-cert/blob/ea9c10e513759b7e5d63c13951c8b24877b3b85b/results/discovery_campaign_archive.jsonl) from Paper 3
-- [Joint evaluation](../../../draft_notes/Joint_Evaluation.md) · [Campaign record schema](https://github.com/AI-MathPhys/thermal-chamber-bench/blob/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7/src/thermal_chamber/archive.py)
+- [Joint evaluation](../Evaluation.md) · [Campaign record schema](https://github.com/AI-MathPhys/thermal-chamber-bench/blob/23105c7dd388c15d0b1d8e15b246e01e9f4e14e7/src/thermal_chamber/archive.py)
 
 ## Research plan
 
@@ -60,4 +60,4 @@ If the approximation error cannot be defended after adaptive search, validate th
 
 ## Version history
 
-The linked manuscript is prior work. Preserve its authorship, provenance and publication history. Record each new reviewed version using the [version table](../../../templates/version.md).
+The linked manuscript is prior work. Preserve its authorship, provenance and publication history. Record each new reviewed version using the [version table](../../../contributing/templates/version.md).

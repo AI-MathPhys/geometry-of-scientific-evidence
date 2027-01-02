@@ -1,6 +1,6 @@
 # Human manuscript review
 
-**BED-004 · Certify the Policy, Not the Trajectory** · [Research brief](../README.md) · [Review procedure](../../../../PUBLICATION_GUIDE.md#human-review)
+**BED-004 · Certify the Policy, Not the Trajectory** · [Research brief](../README.md) · [Review procedure](../../../../contributing/PUBLICATION_GUIDE.md#human-review)
 
 **Pending.** No human assessment has been recorded here for a new manuscript version. The questions below guide the review. Only the reviewer can confirm the outcome.
 
