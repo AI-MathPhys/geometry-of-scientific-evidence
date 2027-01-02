@@ -12,6 +12,8 @@ Two models can fit the same observations and recommend opposite interventions. T
 
 The programme draws on Bayesian experimental design, statistical decision theory, information theory, causal inference and dynamical systems. Across six research series, we study how scientists represent observations, check the consistency of predictions, distinguish mechanisms and decide when to stop experimenting. The longer-term goal is to understand what evidence a scientific system must retain so that others can check its conclusions and use the record to investigate new questions.
 
+In [Grand Tensor Theory](https://github.com/AI-MathPhys/grand-tensor-theory), the Renewal Grand Tensor describes how a system’s past interactions shape the probabilities of future observations under different interventions. GSE asks [which differences in those predictions matter](#relationship-to-grand-tensor-theory) when a scientist must choose the next experiment or decide whether to stop.
+
 ## Motivation
 
 A laboratory knows that a warning light comes on in half its devices and that 60% of devices fail. It has lost the identifiers linking the two lists. Should a technician follow the light, reverse its meaning or ignore it?
