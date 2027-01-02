@@ -84,8 +84,9 @@ def check_home(home, registry, projects):
     listed = [line for line in deposits.splitlines() if line.startswith("| [")]
     require(len(listed) == len(verified), "Unexpected preprint count on the homepage")
     for row in verified:
+        venue = registry["venues"][row["target_venue"]]
         prefix = (f"| [{row['id']}]({row['path']}/) | {row['name']} | "
-                  f"{authorship_label(row)} | [")
+                  f"[{venue['short']}]({venue['url']}) | [")
         require(any(line.startswith(prefix) and line.endswith(f"]({row['preprint_url']}) |")
                     for line in listed), f"Check homepage preprint for {row['id']}")
 

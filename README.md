@@ -61,15 +61,15 @@ Fix a scientific question $q$, an observation history $h$ and a budget $B$. Let 
 
 Choose a reference plan $\pi_0$. Each model supplies one point whose coordinates are the gains of the other plans over that reference. Together they form the **set of possible comparisons**
 
-$$
+```math
 \boxed{
-\mathcal D(h,q,B)=
-\left\{
+\mathcal{D}(h,q,B)=
+\Bigl\lbrace
 \big(V_m(\pi)-V_m(\pi_0)\big)_{\pi\in\Pi_B}
-\ \middle|\ m\in\mathcal M(h)
-\right\}.
+\,\Bigm\vert\, m\in\mathcal{M}(h)
+\Bigr\rbrace.
 }
-$$
+```
 
 The reference coordinate is always zero, so we omit it in the plots. A tie between plans defines a boundary. If every point lies in the region where the same plan wins, the decision is settled even when the model is unknown. If the set crosses a boundary, the size of the possible loss tells us whether that disagreement matters.
 
@@ -118,14 +118,14 @@ These finite examples illustrate specific assumptions. The [shared evaluation pr
 
 The maintainer’s [verification label](contributing/PUBLICATION_GUIDE.md#preprint-verification) applies to the linked version. Each paper ID opens its research record and editable files.
 
-| Paper ID | Work | Authorship | Preprint |
+| Paper ID | Work | Target journal or conference | Preprint |
 | --- | --- | --- | --- |
-| [GSE-OBS-003](papers/OBS-measurement/OBS-003-logica/) | LogiCA | Yanjun Shao et al. · AI-assisted | [arXiv 2606.18703v2](https://arxiv.org/abs/2606.18703v2) |
-| [GSE-OBS-004](papers/OBS-measurement/OBS-004-poma/) | POMA | Aurelien Pelissier · AI-assisted | [arXiv 2611.40569v2](https://arxiv.org/abs/2611.40569v2) |
-| [GSE-IDN-004](papers/IDN-identifiability/IDN-004-memdyn/) | MemDyn | Aurelien Pelissier · AI-assisted | [Zenodo 25553088](https://doi.org/10.5281/zenodo.25553088) |
-| [GSE-IDN-006](papers/IDN-identifiability/IDN-006-differentiable-renewal-networks/) | Differentiable Renewal Networks | Aurélien Pélissier · AI-assisted | [arXiv 2612.16195v1](https://arxiv.org/abs/2612.16195v1) |
-| [BED-001](papers/BED-experimental-design/BED-001-dag-cert/) | DAG-Cert | Aurelien Pelissier · AI-assisted | [arXiv 2612.02877v1](https://arxiv.org/abs/2612.02877v1) |
-| [GSE-TRN-003](papers/TRN-transfer/TRN-003-abrank/) | AbRank | Aurelien Pelissier et al. | [arXiv 2506.17857v3](https://arxiv.org/abs/2506.17857v3) |
+| [GSE-OBS-003](papers/OBS-measurement/OBS-003-logica/) | LogiCA | [TMLR](https://www.jmlr.org/tmlr/) | [arXiv 2606.18703v2](https://arxiv.org/abs/2606.18703v2) |
+| [GSE-OBS-004](papers/OBS-measurement/OBS-004-poma/) | POMA | [Nat. Mach. Intell.](https://www.nature.com/natmachintell/) | [arXiv 2611.40569v2](https://arxiv.org/abs/2611.40569v2) |
+| [GSE-IDN-004](papers/IDN-identifiability/IDN-004-memdyn/) | MemDyn | [SIAM J. Appl. Dyn. Syst.](https://www.siam.org/publications/siam-journals/siam-journal-on-applied-dynamical-systems/) | [Zenodo 25553088](https://doi.org/10.5281/zenodo.25553088) |
+| [GSE-IDN-006](papers/IDN-identifiability/IDN-006-differentiable-renewal-networks/) | Differentiable Renewal Networks | [Nat. Comput. Sci.](https://www.nature.com/natcomputsci/) | [arXiv 2612.16195v1](https://arxiv.org/abs/2612.16195v1) |
+| [BED-001](papers/BED-experimental-design/BED-001-dag-cert/) | DAG-Cert | [ICLR](https://iclr.cc/) | [arXiv 2612.02877v1](https://arxiv.org/abs/2612.02877v1) |
+| [GSE-TRN-003](papers/TRN-transfer/TRN-003-abrank/) | AbRank | [NeurIPS](https://neurips.cc/) | [arXiv 2506.17857v3](https://arxiv.org/abs/2506.17857v3) |
 
 ## Applications
 

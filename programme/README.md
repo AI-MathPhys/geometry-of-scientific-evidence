@@ -22,11 +22,13 @@ A test result can rule out every model on one side of a boundary without identif
 
 For a general decision, fix a question $q$, a history $h$ and a budget $B$. A plan $\pi$ specifies a measurement, a response to its outcome and when to stop. Let $V_m(\pi)$ be its expected value after costs in world $m$. Relative to a common reference $\pi_0$, the worlds compatible with the record give a set of comparison vectors
 
-$$
-\mathcal D(h,q,B)=
-\left\{\big(V_m(\pi)-V_m(\pi_0)\big)_{\pi\in\Pi_B}
-\ \middle|\ m\in\mathcal M(h)\right\}.
-$$
+```math
+\mathcal{D}(h,q,B)=
+\Bigl\lbrace
+\big(V_m(\pi)-V_m(\pi_0)\big)_{\pi\in\Pi_B}
+\,\Bigm\vert\, m\in\mathcal{M}(h)
+\Bigr\rbrace.
+```
 
 The [foundations note](Foundations.md#when-is-a-claim-justified) gives a regret criterion for accepting a plan and explains what a confidence guarantee must cover when the scientist chooses when to stop.
 
