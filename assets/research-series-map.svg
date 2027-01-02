@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1203" width="1120" height="1203" role="img" aria-labelledby="title desc">
+<title id="title">How the six research series connect</title>
+<desc id="desc">Foundations (FND) defines the decisions and the acceptable loss. Measurement (OBS), consistency (COH) and identifiability (IDN) examine the evidence in parallel. All three inform experimental design and decision certification (BED). Transfer (TRN) asks which conclusions survive a change of goal or population. New questions lead back to foundations. Each series includes examples of its studies.</desc>
+<defs><marker id="nav" markerWidth="12" markerHeight="12" refX="9" refY="6" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L11 6 0 12 2.4 6Z" fill="#122e46"/></marker><marker id="return" markerWidth="12" markerHeight="12" refX="9" refY="6" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L11 6 0 12 2.4 6Z" fill="#a54512"/></marker><marker id="reuse" markerWidth="12" markerHeight="12" refX="9" refY="6" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L11 6 0 12 2.4 6Z" fill="#006d68"/></marker></defs>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="1" y="1" width="1118" height="1201" rx="23" fill="#fcfcfa" stroke="#cfdee4" stroke-width="1.6"/>
+<!-- The dashed return carries a new question back to the choice of plans. -->
+<path d="M969 1081H1051Q1079 1081 1079 1053V151Q1079 122 1051 122H974" fill="none" stroke="#a54512" stroke-width="3.4" marker-end="url(#return)" stroke-dasharray="8 9"/>
+<g transform="translate(1079 601) rotate(-90)"><rect x="-124" y="-22" width="248" height="44" rx="10" fill="#fcfcfa"/><text x="0" y="7" font-size="19" fill="#a54512" text-anchor="middle" font-weight="700" letter-spacing="1.7">NEW QUESTIONS</text></g>
+<g transform="translate(83 26)">
+<rect x="0" y="0" width="886" height="191" rx="18" fill="#122e46" stroke="#122e46" stroke-width="1.6"/>
+<g transform="translate(31 41)">
+<rect x="0" y="0" width="148" height="108" rx="10" fill="#365069"/>
+<path d="M0 10Q0 0 10 0H117L52 65H0Z" fill="#285e87"/>
+<path d="M52 108V65L117 0H138Q148 0 148 10V98Q148 108 138 108Z" fill="#136964"/>
+<path d="M0 65H52V108 M52 65L117 0" fill="none" stroke="#b6d6df" stroke-width="2"/>
+<path d="M52 0V65H148" fill="none" stroke="#a0cbd4" stroke-width="1.5" stroke-dasharray="3 5"/>
+<rect x="0" y="0" width="148" height="108" rx="10" fill="none" stroke="#75a4b5" stroke-width="1.6"/>
+<circle cx="52" cy="65" r="3" fill="#f6fbfc"/>
+<circle cx="21" cy="85" r="5.4" fill="#ffbd68" stroke="#102f49" stroke-width="1.6"/>
+<circle cx="25" cy="32" r="5.4" fill="#ffbd68" stroke="#102f49" stroke-width="1.6"/>
+<circle cx="71" cy="20" r="5.4" fill="#ffbd68" stroke="#102f49" stroke-width="1.6"/>
+<circle cx="75" cy="67" r="5.4" fill="#ffbd68" stroke="#102f49" stroke-width="1.6"/>
+<circle cx="97" cy="46" r="5.4" fill="#ffbd68" stroke="#102f49" stroke-width="1.6"/>
+<circle cx="122" cy="82" r="5.4" fill="#ffbd68" stroke="#102f49" stroke-width="1.6"/>
+<circle cx="100" cy="92" r="5.4" fill="#ffbd68" stroke="#102f49" stroke-width="1.6"/>
+</g>
+<path d="M210 26V165" fill="none" stroke="#42647c" stroke-width="2"/>
+<text x="240" y="40" font-size="19" fill="#67e2ce" text-anchor="start" font-weight="700" letter-spacing="1.7">FND  /  OPERATIONAL FOUNDATIONS</text>
+<text x="240" y="85" font-size="30" fill="#ffffff" text-anchor="start" font-weight="700">What must the evidence preserve?</text>
+<text x="240" y="125" font-size="22" fill="#dae9f1" text-anchor="start">Define the plans, their costs and the acceptable loss.</text>
+<text x="240" y="163" font-size="20" fill="#a5c9db" text-anchor="start" font-weight="700">Predictive distinctions · Conditional errors</text>
+</g>
+<!-- Three parallel perspectives on the same decision. -->
+<path d="M526 217V251 M200 251H852" fill="none" stroke="#122e46" stroke-width="3"/>
+<path d="M208 251H200Q182 251 182 269V282" fill="none" stroke="#122e46" stroke-width="3" marker-end="url(#nav)"/>
+<path d="M526 251V282" fill="none" stroke="#122e46" stroke-width="3" marker-end="url(#nav)"/>
+<path d="M846 251H852Q870 251 870 269V282" fill="none" stroke="#122e46" stroke-width="3" marker-end="url(#nav)"/>
+<g transform="translate(21 289)">
+<rect x="0" y="0" width="322" height="373" rx="17" fill="#eaf2fb" stroke="#afc9e6" stroke-width="1.6"/>
+<path d="M25 36H101M221 36H297" fill="none" stroke="#afc9e6" stroke-width="1.8"/>
+<text x="161" y="44" font-size="23" fill="#275591" text-anchor="middle" font-weight="700" letter-spacing="1.7">OBS</text>
+<text x="161" y="88" font-size="28" fill="#122e46" text-anchor="middle" font-weight="700">Measurement</text>
+<g transform="translate(81 119)">
+<path d="M3 92H160" fill="none" stroke="#9eb9cb" stroke-width="2"/>
+<rect x="10" y="85" width="12" height="6" rx="2" fill="#bbd6ee" stroke="#5585aa" stroke-width="1.6"/>
+<rect x="26" y="68" width="12" height="23" rx="2" fill="#bbd6ee" stroke="#5585aa" stroke-width="1.6"/>
+<rect x="42" y="43" width="12" height="48" rx="2" fill="#bbd6ee" stroke="#5585aa" stroke-width="1.6"/>
+<rect x="58" y="21" width="12" height="70" rx="2" fill="#ffbd68" stroke="#a54512" stroke-width="1.6"/>
+<rect x="74" y="33" width="12" height="58" rx="2" fill="#bbd6ee" stroke="#5585aa" stroke-width="1.6"/>
+<rect x="90" y="53" width="12" height="38" rx="2" fill="#bbd6ee" stroke="#5585aa" stroke-width="1.6"/>
+<rect x="106" y="72" width="12" height="19" rx="2" fill="#bbd6ee" stroke="#5585aa" stroke-width="1.6"/>
+<rect x="122" y="81" width="12" height="10" rx="2" fill="#bbd6ee" stroke="#5585aa" stroke-width="1.6"/>
+<rect x="138" y="87" width="12" height="4" rx="2" fill="#bbd6ee" stroke="#5585aa" stroke-width="1.6"/>
+<path d="M3 86C29 79 41 10 63 11S105 71 157 82" fill="none" stroke="#275591" stroke-width="3.7"/>
+<circle cx="63" cy="11" r="6" fill="#ffbd68" stroke="#a54512" stroke-width="2.4"/>
+</g>
+<text x="161" y="266" font-size="22" fill="#27475c" text-anchor="middle">How does context change</text>
+<text x="161" y="294" font-size="22" fill="#27475c" text-anchor="middle">the meaning of a score?</text>
+<path d="M24 318H298" fill="none" stroke="#afc9e6" stroke-width="1.5"/>
+<text x="161" y="352" font-size="20" fill="#275591" text-anchor="middle" font-weight="700">LogiCA · POMA</text>
+</g>
+<g transform="translate(365 289)">
+<rect x="0" y="0" width="322" height="373" rx="17" fill="#f2eef9" stroke="#c9b8df" stroke-width="1.6"/>
+<path d="M25 36H101M221 36H297" fill="none" stroke="#c9b8df" stroke-width="1.8"/>
+<text x="161" y="44" font-size="23" fill="#694098" text-anchor="middle" font-weight="700" letter-spacing="1.7">COH</text>
+<text x="161" y="88" font-size="28" fill="#122e46" text-anchor="middle" font-weight="700">Consistency</text>
+<g transform="translate(81 119)">
+<path d="M9 50L80 8 151 50 80 92Z" fill="#e5dbf5" stroke="#8d74b5" stroke-width="3.6"/>
+<path d="M9 50L80 8 151 50" fill="none" stroke="#694098" stroke-width="4"/>
+<path d="M9 50L80 92 151 50" fill="none" stroke="#018780" stroke-width="4"/>
+<g transform="translate(47 27) rotate(-30)"><path d="M-6 -7L9 0 -6 7Z" fill="#694098"/></g>
+<g transform="translate(115 28) rotate(30)"><path d="M-6 -7L9 0 -6 7Z" fill="#694098"/></g>
+<g transform="translate(47 72) rotate(30)"><path d="M-6 -7L9 0 -6 7Z" fill="#018780"/></g>
+<g transform="translate(115 71) rotate(-30)"><path d="M-6 -7L9 0 -6 7Z" fill="#018780"/></g>
+<circle cx="80" cy="8" r="7" fill="#fff" stroke="#694098" stroke-width="3"/>
+<circle cx="80" cy="92" r="7" fill="#fff" stroke="#694098" stroke-width="3"/>
+<circle cx="9" cy="50" r="8" fill="#ffbd68" stroke="#a54512" stroke-width="2"/>
+<circle cx="151" cy="50" r="8" fill="#ffbd68" stroke="#a54512" stroke-width="2"/>
+<text x="80" y="59" font-size="27" fill="#694098" text-anchor="middle" font-weight="700">?</text>
+</g>
+<text x="161" y="266" font-size="22" fill="#27475c" text-anchor="middle">Can local predictions fit</text>
+<text x="161" y="294" font-size="22" fill="#27475c" text-anchor="middle">one joint distribution?</text>
+<path d="M24 318H298" fill="none" stroke="#c9b8df" stroke-width="1.5"/>
+<text x="161" y="352" font-size="20" fill="#694098" text-anchor="middle" font-weight="700">Hodge-MLM · Diff-LogiCA</text>
+</g>
+<g transform="translate(709 289)">
+<rect x="0" y="0" width="322" height="373" rx="17" fill="#fff3e6" stroke="#edc198" stroke-width="1.6"/>
+<path d="M25 36H101M221 36H297" fill="none" stroke="#edc198" stroke-width="1.8"/>
+<text x="161" y="44" font-size="23" fill="#a54512" text-anchor="middle" font-weight="700" letter-spacing="1.7">IDN</text>
+<text x="161" y="88" font-size="28" fill="#122e46" text-anchor="middle" font-weight="700">Identifiability</text>
+<g transform="translate(81 119)">
+<path d="M4 90H160M4 14V90" fill="none" stroke="#cfaf93" stroke-width="2"/>
+<path d="M69 8V90" fill="none" stroke="#a54512" stroke-width="2.5" stroke-dasharray="4 6"/>
+<path d="M7 61C29 14 43 73 69 47S99 13 117 24 139 33 155 9" fill="none" stroke="#146884" stroke-width="3.8"/>
+<path d="M69 47C97 21 111 91 155 72" fill="none" stroke="#b5511b" stroke-width="3.8"/>
+<circle cx="69" cy="47" r="8" fill="#ffbd68" stroke="#a54512" stroke-width="2.4"/>
+<circle cx="155" cy="9" r="6" fill="#146884"/>
+<circle cx="155" cy="72" r="6" fill="#b5511b"/>
+</g>
+<text x="161" y="266" font-size="22" fill="#27475c" text-anchor="middle">Which interventions can</text>
+<text x="161" y="294" font-size="22" fill="#27475c" text-anchor="middle">separate rival models?</text>
+<path d="M24 318H298" fill="none" stroke="#edc198" stroke-width="1.5"/>
+<text x="161" y="352" font-size="20" fill="#a54512" text-anchor="middle" font-weight="700">Causal-TIN · MemDyn</text>
+</g>
+<!-- BED draws on each perspective. -->
+<path d="M182 663V682Q182 700 200 700H852Q870 700 870 682V663M526 663V700" fill="none" stroke="#122e46" stroke-width="3"/>
+<path d="M526 700V731" fill="none" stroke="#122e46" stroke-width="3" marker-end="url(#nav)"/>
+<g transform="translate(83 738)">
+<rect x="0" y="0" width="886" height="191" rx="18" fill="#122e46" stroke="#122e46" stroke-width="1.6"/>
+<g transform="translate(27 44) scale(1.03)">
+<path d="M7 50L46 15 90 50 134 15M7 50L46 85 90 50 134 85 M46 85L94 92 134 85 M90 50L134 50" fill="none" stroke="#6e95a9" stroke-width="3"/>
+<path d="M7 50L46 15 94 8 134 15 M46 15L90 50 134 50" fill="none" stroke="#67e2ce" stroke-width="4"/>
+<circle cx="46" cy="85" r="6" fill="#122e46" stroke="#b9d6e1" stroke-width="2.8"/>
+<circle cx="94" cy="92" r="6" fill="#122e46" stroke="#b9d6e1" stroke-width="2.8"/>
+<circle cx="134" cy="85" r="6" fill="#122e46" stroke="#b9d6e1" stroke-width="2.8"/>
+<circle cx="46" cy="15" r="6" fill="#67e2ce" stroke="#122e46" stroke-width="1.6"/>
+<circle cx="90" cy="50" r="6" fill="#67e2ce" stroke="#122e46" stroke-width="1.6"/>
+<circle cx="94" cy="8" r="6" fill="#67e2ce" stroke="#122e46" stroke-width="1.6"/>
+<circle cx="134" cy="15" r="6" fill="#67e2ce" stroke="#122e46" stroke-width="1.6"/>
+<circle cx="7" cy="50" r="8" fill="#ffbd68" stroke="#ffbd68" stroke-width="2"/>
+<circle cx="134" cy="50" r="9" fill="#ffbd68" stroke="#ffbd68" stroke-width="2"/>
+<circle cx="134" cy="50" r="15" fill="none" stroke="#ffbd68" stroke-width="1.6"/>
+</g>
+<path d="M210 26V165" fill="none" stroke="#42647c" stroke-width="2"/>
+<text x="240" y="40" font-size="19" fill="#67e2ce" text-anchor="start" font-weight="700" letter-spacing="1.7">BED  /  EXPERIMENTAL DESIGN AND CERTIFICATION</text>
+<text x="240" y="85" font-size="30" fill="#ffffff" text-anchor="start" font-weight="700">Measure again, act or abstain?</text>
+<text x="240" y="125" font-size="22" fill="#dae9f1" text-anchor="start">Weigh the cost of a test against the risk of acting now.</text>
+<text x="240" y="163" font-size="20" fill="#a5c9db" text-anchor="start" font-weight="700">DAG-Cert · Discovery-Cert · Policy-Cert</text>
+</g>
+<path d="M526 929V978" fill="none" stroke="#006d68" stroke-width="3" marker-end="url(#reuse)"/>
+<g transform="translate(83 985)">
+<rect x="0" y="0" width="886" height="191" rx="18" fill="#e1f3f0" stroke="#9dcbc8" stroke-width="1.6"/>
+<g transform="translate(29 46)">
+<path d="M12 12H41 C72 12 80 88 111 88 H140" fill="none" stroke="#137f78" stroke-width="3.7"/>
+<path d="M12 50H41C75 50 77 12 111 12H140" fill="none" stroke="#4878aa" stroke-width="3.7"/>
+<path d="M12 88H41C75 88 77 50 111 50H140" fill="none" stroke="#b96b2b" stroke-width="3.7"/>
+<circle cx="12" cy="12" r="9" fill="#12928a" stroke="#006d68" stroke-width="2"/>
+<circle cx="140" cy="88" r="9" fill="#12928a" stroke="#006d68" stroke-width="2"/>
+<rect x="4" y="42" width="16" height="16" rx="3" fill="#6d9cca" stroke="#28547f" stroke-width="2"/>
+<rect x="132" y="4" width="16" height="16" rx="3" fill="#6d9cca" stroke="#28547f" stroke-width="2"/>
+<path d="M12 76L23 95H1Z M140 38L151 57H129Z" fill="#a54512"/>
+<path d="M12 81L18 92H6Z M140 43L146 54H134Z" fill="#ffbd68"/>
+</g>
+<path d="M210 26V165" fill="none" stroke="#a3c8c9" stroke-width="2"/>
+<text x="240" y="40" font-size="19" fill="#006d68" text-anchor="start" font-weight="700" letter-spacing="1.7">TRN  /  TRANSFER, MEMORY AND DISCOVERY</text>
+<text x="240" y="85" font-size="30" fill="#122e46" text-anchor="start" font-weight="700">Which conclusions carry over?</text>
+<text x="240" y="125" font-size="22" fill="#27475c" text-anchor="start">Reassess the evidence when goals or populations change.</text>
+<text x="240" y="163" font-size="20" fill="#006d68" text-anchor="start" font-weight="700">Phenotype-LogiCA · AbRank · BindMode</text>
+</g>
+</g>
+</svg>

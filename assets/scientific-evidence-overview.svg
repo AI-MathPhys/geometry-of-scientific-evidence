@@ -1,0 +1,179 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1152" width="1120" height="1152" role="img" aria-labelledby="title desc">
+<title id="title">How much evidence is enough to act?</title>
+<desc id="desc">Dots show models positioned by the net gains of plans A and B over waiting. Initially the models favour three different choices. A possible test result leaves six models, all in the region where A wins. A scientist can act when the possible loss is small enough, measure again if useful, or abstain. Examples span conditional predictions, memory, sequential decisions and molecular recognition.</desc>
+<defs><clipPath id="frame"><rect width="380" height="254" rx="15"/></clipPath></defs>
+<g font-family="Arial, Helvetica, sans-serif" stroke-linejoin="round" stroke-linecap="round">
+<rect x="1" y="1" width="1118" height="1150" rx="23" fill="#fcfcfa" stroke="#cfdee4" stroke-width="1.6"/>
+<rect x="15" y="15" width="1090" height="565" rx="18" fill="#122e46"/>
+<path d="M317 60H387" fill="none" stroke="#ba9164" stroke-width="1.6"/><circle cx="387" cy="60" r="3.5" fill="#ba9164"/>
+<path d="M733 60H803" fill="none" stroke="#ba9164" stroke-width="1.6"/>
+<circle cx="733" cy="60" r="3.5" fill="#ba9164"/>
+<text x="560" y="67" font-size="18" fill="#ffbd68" text-anchor="middle" font-weight="700" letter-spacing="1.7">OPEN RESEARCH OBJECTIVE</text>
+<text x="560" y="125" font-size="45" fill="#ffffff" text-anchor="middle" font-weight="700">How much evidence is enough to act?</text>
+<text x="560" y="167" font-size="25" fill="#d0e5ef" text-anchor="middle">Find the least costly evidence that justifies a choice across plausible models.</text>
+<text x="248" y="227" font-size="26" fill="#fff" text-anchor="middle" font-weight="700">Models disagree</text>
+<text x="872" y="227" font-size="26" fill="#fff" text-anchor="middle" font-weight="700">All favour plan A</text>
+<!-- Plot origin (148,150). Gains for A and B are proportional to x-148 and 150-y. -->
+<!-- The second plot retains six of the original fourteen points at unchanged coordinates. -->
+<g transform="translate(58 249)">
+<g clip-path="url(#frame)">
+<rect x="0" y="0" width="380" height="254" rx="15" fill="#304961"/>
+<path d="M0 0H298L148 150H0Z" fill="#25587d"/>
+<path d="M298 0H380V254H148V150Z" fill="#126363"/>
+<path d="M28 0V254M68 0V254M108 0V254M148 0V254M188 0V254M228 0V254M268 0V254M308 0V254M348 0V254M0 30H380M0 70H380M0 110H380M0 150H380M0 190H380M0 230H380" fill="none" stroke="#b5dce1" stroke-width="1.1" opacity=".125"/>
+<path d="M0 150H148V254M148 150L298 0" fill="none" stroke="#a6c9d0" stroke-width="2.3"/>
+<path d="M148 150H375 M148 150V4" fill="none" stroke="#b3d5df" stroke-width="1.8" stroke-dasharray="4 6"/>
+</g>
+<rect x="0" y="0" width="380" height="254" rx="15" fill="none" stroke="#7197a9" stroke-width="1.5"/>
+<text x="18" y="35" font-size="23" fill="#c6e7ff" text-anchor="start" font-weight="700">Plan B</text>
+<text x="357" y="231" font-size="23" fill="#a3f5e8" text-anchor="end" font-weight="700">Plan A</text>
+<text x="18" y="232" font-size="22" fill="#ecf1f6" text-anchor="start" font-weight="700">Wait</text>
+<circle cx="46" cy="79" r="7.6" fill="#ffbd68" stroke="#112e46" stroke-width="2.4"/>
+<circle cx="88" cy="126" r="7.6" fill="#ffbd68" stroke="#112e46" stroke-width="2.4"/>
+<circle cx="135" cy="67" r="7.6" fill="#ffbd68" stroke="#112e46" stroke-width="2.4"/>
+<circle cx="177" cy="37" r="7.6" fill="#ffbd68" stroke="#112e46" stroke-width="2.4"/>
+<circle cx="210" cy="68" r="7.6" fill="#ffbd68" stroke="#112e46" stroke-width="2.4"/>
+<circle cx="34" cy="175" r="7.6" fill="#ffbd68" stroke="#112e46" stroke-width="2.4"/>
+<circle cx="100" cy="186" r="7.6" fill="#ffbd68" stroke="#112e46" stroke-width="2.4"/>
+<circle cx="99" cy="222" r="7.6" fill="#ffbd68" stroke="#112e46" stroke-width="2.4"/>
+<circle cx="200" cy="122" r="7.6" fill="#ffbd68" stroke="#112e46" stroke-width="2.4"/>
+<circle cx="214" cy="168" r="7.6" fill="#ffbd68" stroke="#112e46" stroke-width="2.4"/>
+<circle cx="254" cy="109" r="7.6" fill="#ffbd68" stroke="#112e46" stroke-width="2.4"/>
+<circle cx="286" cy="166" r="7.6" fill="#ffbd68" stroke="#112e46" stroke-width="2.4"/>
+<circle cx="318" cy="83" r="7.6" fill="#ffbd68" stroke="#112e46" stroke-width="2.4"/>
+<circle cx="170" cy="212" r="7.6" fill="#ffbd68" stroke="#112e46" stroke-width="2.4"/>
+<circle cx="148" cy="150" r="4.8" fill="#f7ffff"/>
+<text x="135" y="172" font-size="17" fill="#cee6ee" text-anchor="middle">0</text>
+</g>
+<g transform="translate(682 249)">
+<g clip-path="url(#frame)">
+<rect x="0" y="0" width="380" height="254" rx="15" fill="#304961"/>
+<path d="M0 0H298L148 150H0Z" fill="#25587d"/>
+<path d="M298 0H380V254H148V150Z" fill="#126363"/>
+<path d="M28 0V254M68 0V254M108 0V254M148 0V254M188 0V254M228 0V254M268 0V254M308 0V254M348 0V254M0 30H380M0 70H380M0 110H380M0 150H380M0 190H380M0 230H380" fill="none" stroke="#b5dce1" stroke-width="1.1" opacity=".125"/>
+<path d="M0 150H148V254M148 150L298 0" fill="none" stroke="#a6c9d0" stroke-width="2.3"/>
+<path d="M148 150H375 M148 150V4" fill="none" stroke="#b3d5df" stroke-width="1.8" stroke-dasharray="4 6"/>
+</g>
+<rect x="0" y="0" width="380" height="254" rx="15" fill="none" stroke="#7197a9" stroke-width="1.5"/>
+<text x="18" y="35" font-size="23" fill="#c6e7ff" text-anchor="start" font-weight="700">Plan B</text>
+<text x="357" y="231" font-size="23" fill="#a3f5e8" text-anchor="end" font-weight="700">Plan A</text>
+<text x="18" y="232" font-size="22" fill="#ecf1f6" text-anchor="start" font-weight="700">Wait</text>
+<circle cx="200" cy="122" r="7.6" fill="#ffbd68" stroke="#112e46" stroke-width="2.4"/>
+<circle cx="214" cy="168" r="7.6" fill="#ffbd68" stroke="#112e46" stroke-width="2.4"/>
+<circle cx="254" cy="109" r="7.6" fill="#ffbd68" stroke="#112e46" stroke-width="2.4"/>
+<circle cx="286" cy="166" r="7.6" fill="#ffbd68" stroke="#112e46" stroke-width="2.4"/>
+<circle cx="318" cy="83" r="7.6" fill="#ffbd68" stroke="#112e46" stroke-width="2.4"/>
+<circle cx="170" cy="212" r="7.6" fill="#ffbd68" stroke="#112e46" stroke-width="2.4"/>
+<circle cx="148" cy="150" r="4.8" fill="#f7ffff"/>
+<text x="135" y="172" font-size="17" fill="#cee6ee" text-anchor="middle">0</text>
+</g>
+<g transform="translate(560 351)">
+<circle cx="0" cy="0" r="56" fill="#193e54" stroke="#497b8a" stroke-width="2"/>
+<circle cx="0" cy="0" r="46" fill="none" stroke="#487686" stroke-width="1.5"/>
+<path d="M-39 5H-28L-21 -9 -12 14 -4 -27 6 25 14 -4 22 5H40" fill="none" stroke="#67e2ce" stroke-width="3.6"/>
+<path d="M-4 -34V34" fill="none" stroke="#ffbd68" stroke-width="1.8" stroke-dasharray="2 5"/>
+<circle cx="-4" cy="-27" r="6" fill="#ffbd68"/>
+<path d="M-100 0H-67M67 0H98" fill="none" stroke="#67e2ce" stroke-width="3.5"/>
+<path d="M89 -8L103 0 89 8Z" fill="#67e2ce"/>
+<text x="0" y="97" font-size="21" fill="#ecf7fd" text-anchor="middle" font-weight="700">One possible</text>
+<text x="0" y="124" font-size="21" fill="#ecf7fd" text-anchor="middle" font-weight="700">test result</text>
+</g>
+<circle cx="93" cy="543" r="7.6" fill="#ffbd68"/>
+<text x="112" y="551" font-size="21" fill="#fff" text-anchor="start" font-weight="700">One model</text>
+<path d="M258 531V555" fill="none" stroke="#6c8a9c" stroke-width="1.5"/>
+<text x="287" y="551" font-size="22" fill="#d7e8ef" text-anchor="start">Gains over waiting increase to the right for A and upwards for B.</text>
+<g transform="translate(24 603)">
+<rect x="0" y="0" width="340" height="172" rx="16" fill="#e1f3ef"/>
+<circle cx="54" cy="48" r="23" fill="#fff" stroke="#006d68" stroke-width="2.4"/>
+<path d="M43 48L51 56 65 40" fill="none" stroke="#006d68" stroke-width="4.2"/>
+<text x="93" y="57" font-size="28" fill="#006d68" text-anchor="start" font-weight="700">Act</text>
+<text x="28" y="109" font-size="22" fill="#27475c" text-anchor="start">One plan stays within the</text>
+<text x="28" y="139" font-size="22" fill="#27475c" text-anchor="start">loss limit in every model.</text>
+</g>
+<g transform="translate(390 603)">
+<rect x="0" y="0" width="340" height="172" rx="16" fill="#eaf1fa"/>
+<circle cx="54" cy="48" r="23" fill="#fff" stroke="#275591" stroke-width="2.4"/>
+<path d="M42 53L48 53 52 39 57 57 61 46 67 46" fill="none" stroke="#275591" stroke-width="3.5"/>
+<text x="93" y="57" font-size="28" fill="#275591" text-anchor="start" font-weight="700">Measure again</text>
+<text x="28" y="109" font-size="22" fill="#27475c" text-anchor="start">The expected benefit of</text>
+<text x="28" y="139" font-size="22" fill="#27475c" text-anchor="start">a test exceeds its cost.</text>
+</g>
+<g transform="translate(756 603)">
+<rect x="0" y="0" width="340" height="172" rx="16" fill="#fcf0df"/>
+<circle cx="54" cy="48" r="23" fill="#fff" stroke="#a54512" stroke-width="2.4"/>
+<path d="M49 39V57 M59 39V57" fill="none" stroke="#a54512" stroke-width="4.5"/>
+<text x="93" y="57" font-size="28" fill="#a54512" text-anchor="start" font-weight="700">Abstain</text>
+<text x="28" y="109" font-size="22" fill="#27475c" text-anchor="start">No plan meets the limit.</text>
+<text x="28" y="139" font-size="22" fill="#27475c" text-anchor="start">Useful tests cost too much.</text>
+</g>
+<text x="560" y="832" font-size="19" fill="#006d68" text-anchor="middle" font-weight="700" letter-spacing="1.7">RESEARCH IN PRACTICE</text>
+<path d="M34 825H389 M731 825H1086" fill="none" stroke="#a8c8c7" stroke-width="1.8"/>
+<rect x="25" y="859" width="1070" height="267" rx="16" fill="#f0f6f7" stroke="#cbdfe3" stroke-width="1.6"/>
+<path d="M560 884V1101 M49 992H1071" fill="none" stroke="#c4dce1" stroke-width="1.8"/>
+<g transform="translate(60 881)">
+<g transform="translate(0 0) scale(0.86)">
+<path d="M12 64 Q76 -40 140 64 M44 64 Q76 7 108 64" fill="none" stroke="#87aabd" stroke-width="2.5"/>
+<path d="M12 64Q35 106 76 64 M76 64Q110 116 140 64" fill="none" stroke="#006d68" stroke-width="2.7"/>
+<rect x="0" y="48" width="24" height="29" rx="5" fill="#e5f1fd" stroke="#275591" stroke-width="2.5"/>
+<rect x="32" y="48" width="24" height="29" rx="5" fill="#d0f3ec" stroke="#006d68" stroke-width="2.5"/>
+<rect x="64" y="48" width="24" height="29" rx="5" fill="#ffda92" stroke="#a54512" stroke-width="2.5"/>
+<rect x="96" y="48" width="24" height="29" rx="5" fill="#e5f1fd" stroke="#275591" stroke-width="2.5"/>
+<rect x="128" y="48" width="24" height="29" rx="5" fill="#d0f3ec" stroke="#006d68" stroke-width="2.5"/>
+<path d="M6 62H18M38 62H50M102 62H114M134 62H146" fill="none" stroke="#35637b" stroke-width="2.8"/>
+<text x="76" y="71" font-size="23" fill="#a54512" text-anchor="middle" font-weight="700">?</text>
+<circle cx="76" cy="14" r="5" fill="#006d68"/>
+<path d="M76 24V39" fill="none" stroke="#006d68" stroke-width="2.6" stroke-dasharray="3 5"/>
+</g>
+<text x="161" y="34" font-size="24" fill="#122e46" text-anchor="start" font-weight="700">Conditional predictions</text>
+<text x="161" y="68" font-size="21" fill="#27475c" text-anchor="start">LogiCA · Hodge-MLM</text>
+</g>
+<g transform="translate(597 881)">
+<g transform="translate(0 0) scale(0.86)">
+<path d="M5 49H149 M6 8V92" fill="none" stroke="#90adbe" stroke-width="1.6"/>
+<path d="M32 10V90 M58 10V90 M84 10V90 M110 10V90 M136 10V90" fill="none" stroke="#d4e5eb" stroke-width="1.5"/>
+<path d="M6 50.0L8 40.8L10 32.3L12 24.8L14 18.6L16 14.0L18 11.2L20 10.3L22 11.2L24 14.0L26 18.3L28 24.1L30 30.9L32 38.5L34 46.4L36 54.3L38 61.9L40 68.7L42 74.5L44 79.1L46 82.1L48 83.6L50 83.6L52 81.9L54 78.8L56 74.4L58 69.0L60 62.8L62 56.1L64 49.3L66 42.7L68 36.6L70 31.2L72 26.9L74 23.7L76 21.8L78 21.2L80 22.1L82 24.2L84 27.4L86 31.7L88 36.7L90 42.2L92 48.0L94 53.7L96 59.1L98 64.0L100 68.1L102 71.3L104 73.4L106 74.4L108 74.2L110 72.9L112 70.6L114 67.3L116 63.3L118 58.8L120 54.0L122 49.0L124 44.3L126 39.9L128 36.1L130 33.0L132 30.8L134 29.5L136 29.2L138 29.9L140 31.5L142 33.9L144 37.1" fill="none" stroke="#2c6696" stroke-width="3.4"/>
+<path d="M6 50.0L8 41.1L10 33.2L12 26.7L14 21.8L16 18.6L18 17.1L20 17.2L22 18.8L24 21.8L26 25.9L28 30.8L30 36.2L32 41.9L34 47.5L36 52.9L38 57.7L40 61.8L42 65.0L44 67.3L46 68.6L48 69.0L50 68.4L52 67.0L54 65.0L56 62.4L58 59.3L60 56.1L62 52.9L64 49.7L66 46.8L68 44.2L70 42.2L72 40.6L74 39.6L76 39.1L78 39.2L80 39.8L82 40.8L84 42.2L86 43.8L88 45.6L90 47.5L92 49.4L94 51.1L96 52.7L98 54.0L100 55.0L102 55.8L104 56.2L106 56.3L108 56.0L110 55.6L112 54.9L114 54.0L116 53.0L118 51.9L120 50.8L122 49.8L124 48.9L126 48.0L128 47.4L130 46.9L132 46.5L134 46.4L136 46.5L138 46.7L140 47.0L142 47.5L144 48.0" fill="none" stroke="#008d83" stroke-width="3.4"/>
+<path d="M78 12V87" fill="none" stroke="#a54512" stroke-width="2" stroke-dasharray="3 5"/>
+<circle cx="78" cy="21.2" r="5.3" fill="#ffbd68" stroke="#a54512" stroke-width="1.8"/>
+<circle cx="78" cy="39.2" r="5.3" fill="#ffbd68" stroke="#a54512" stroke-width="1.8"/>
+</g>
+<text x="161" y="34" font-size="24" fill="#122e46" text-anchor="start" font-weight="700">Dynamics and memory</text>
+<text x="161" y="68" font-size="21" fill="#27475c" text-anchor="start">MemDyn · ClockCert</text>
+</g>
+<g transform="translate(60 1013)">
+<g transform="translate(0 0) scale(0.86)">
+<path d="M7 50L46 15 90 50 134 15M7 50L46 85 90 50 134 85 M46 85L94 92 134 85 M90 50L134 50" fill="none" stroke="#81abbd" stroke-width="3"/>
+<path d="M7 50L46 15 94 8 134 15 M46 15L90 50 134 50" fill="none" stroke="#008880" stroke-width="4"/>
+<circle cx="46" cy="85" r="6" fill="#ffffff" stroke="#386389" stroke-width="2.8"/>
+<circle cx="94" cy="92" r="6" fill="#ffffff" stroke="#386389" stroke-width="2.8"/>
+<circle cx="134" cy="85" r="6" fill="#ffffff" stroke="#386389" stroke-width="2.8"/>
+<circle cx="46" cy="15" r="6" fill="#008880" stroke="#ffffff" stroke-width="1.6"/>
+<circle cx="90" cy="50" r="6" fill="#008880" stroke="#ffffff" stroke-width="1.6"/>
+<circle cx="94" cy="8" r="6" fill="#008880" stroke="#ffffff" stroke-width="1.6"/>
+<circle cx="134" cy="15" r="6" fill="#008880" stroke="#ffffff" stroke-width="1.6"/>
+<circle cx="7" cy="50" r="8" fill="#ffbd68" stroke="#a54512" stroke-width="2"/>
+<circle cx="134" cy="50" r="9" fill="#ffbd68" stroke="#a54512" stroke-width="2"/>
+<circle cx="134" cy="50" r="15" fill="none" stroke="#a54512" stroke-width="1.6"/>
+</g>
+<text x="161" y="34" font-size="24" fill="#122e46" text-anchor="start" font-weight="700">Sequential decisions</text>
+<text x="161" y="68" font-size="21" fill="#27475c" text-anchor="start">DAG-Cert · Policy-Cert</text>
+</g>
+<g transform="translate(597 1013)">
+<g transform="translate(0 0) scale(0.86)">
+<path d="M8 49C1 33 14 26 26 26C25 12 40 4 52 14Q68 -1 82 14Q100 4 108 21C135 16 150 38 135 50C120 66 101 40 91 42C80 44 89 53 74 54C58 55 66 30 48 35Q40 36 37 48C34 64 11 63 8 49Z" fill="#d7e9f8" stroke="#205b86" stroke-width="2.6"/>
+<path d="M17 80Q5 68 20 65C41 65 44 45 51 45C58 46 55 63 74 64C96 64 89 50 98 52C109 54 133 59 134 74C134 86 121 94 104 88Q89 104 76 92C67 102 48 99 45 89Q29 98 17 80Z" fill="#c7ede6" stroke="#006d68" stroke-width="2.6"/>
+<path d="M20 44Q42 9 51 23T81 31T119 38" fill="none" stroke="#3577a5" stroke-width="3.3"/>
+<path d="M34 79Q46 63 55 74T85 78T112 71" fill="none" stroke="#008d83" stroke-width="3.3"/>
+<path d="M29 52L46 57 M76 48L75 70 M102 38L110 63" fill="none" stroke="#b15a1e" stroke-width="2.6" stroke-dasharray="3 5"/>
+<circle cx="29" cy="52" r="4.6" fill="#ffbd68" stroke="#a54512" stroke-width="1.6"/>
+<circle cx="46" cy="57" r="4.6" fill="#ffbd68" stroke="#a54512" stroke-width="1.6"/>
+<circle cx="76" cy="48" r="4.6" fill="#ffbd68" stroke="#a54512" stroke-width="1.6"/>
+<circle cx="75" cy="70" r="4.6" fill="#ffbd68" stroke="#a54512" stroke-width="1.6"/>
+<circle cx="102" cy="38" r="4.6" fill="#ffbd68" stroke="#a54512" stroke-width="1.6"/>
+<circle cx="110" cy="63" r="4.6" fill="#ffbd68" stroke="#a54512" stroke-width="1.6"/>
+</g>
+<text x="161" y="34" font-size="24" fill="#122e46" text-anchor="start" font-weight="700">Molecular recognition</text>
+<text x="161" y="68" font-size="21" fill="#27475c" text-anchor="start">AbRank · BindMode</text>
+</g>
+</g>
+</svg>

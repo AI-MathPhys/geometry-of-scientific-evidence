@@ -2,13 +2,17 @@
 
 *From local predictions to experiments, decisions and discovery*
 
-[Research programme (PDF)](output/pdf/Scientific_Evidence.pdf) · [Foundations](programme/Foundations.md) · [Paper catalogue](papers/) · [Source repositories](companions/) · [Shared tests](programme/Evaluation.md) · [Publication guide](PUBLICATION_GUIDE.md)
+[Research programme (PDF)](output/pdf/Scientific_Evidence.pdf) · [Foundations](programme/Foundations.md) · [Series map](papers/README.md#how-the-series-connect) · [Paper catalogue](papers/) · [Source repositories](companions/) · [Shared tests](programme/Evaluation.md) · [Publication guide](PUBLICATION_GUIDE.md)
 
 **When can two models disagree about the world and still recommend the same experiment?**
 
-A laboratory knows how often a warning light comes on and how often a device fails. The two lists have lost their common identifiers. The light could signal trouble, successful cooling or nothing at all. Another million unlinked records would leave the choice unresolved. Which information should the laboratory pay to recover?
+We study which differences between models could change a decision, what it costs to resolve them and which observations a future scientist will need to check the choice.
 
-The programme asks what must survive when observations become a model and a model guides the next experiment. We look for worlds that fit the available evidence equally well, find the decisions on which they disagree and ask what it costs to distinguish them.
+![Before a test, some models favour plan A, others favour plan B and others favour waiting. One possible result leaves six models that all favour A. The programme studies when to act, measure again or abstain, from conditional predictions and systems with memory to sequential decisions and molecular recognition.](assets/scientific-evidence-overview.svg)
+
+[View the full-size figure](assets/scientific-evidence-overview.svg) · [How to compare plans](programme/Foundations.md#plans-worlds-and-comparisons)
+
+In this illustration, each dot gives one model’s expected gains from plans A and B relative to waiting. The test rules out eight of fourteen models. The six that remain disagree about the size of the gains, yet all six favour A.
 
 ## Research programme
 
@@ -23,8 +27,6 @@ The programme asks what must survive when observations become a model and a mode
 | [**BED**](papers/BED-experimental-design/) | Experimental design and decision certification | [BED-001](papers/BED-experimental-design/BED-001-dag-cert/) · DAG-Cert<br>[BED-002](papers/BED-experimental-design/BED-002-bayesian-calibration/) · Question reuse under selective measurement<br>[BED-003](papers/BED-experimental-design/BED-003-discovery-cert/) · Discovery-Cert<br>[BED-004](papers/BED-experimental-design/BED-004-policy-cert/) · Policy-Cert<br>[BED-005](papers/BED-experimental-design/BED-005-cert-memory/) · Remember What Matters<br>[BED-006](papers/BED-experimental-design/BED-006-objective-discovery/) · Objective Discovery |
 | [**TRN**](papers/TRN-transfer/) | Evidence transfer, memory and scientific discovery | [GSE-TRN-002](papers/TRN-transfer/TRN-002-phenotype-logica/) · Phenotype-LogiCA<br>[GSE-TRN-003](papers/TRN-transfer/TRN-003-abrank/) · AbRank<br>[GSE-TRN-004](papers/TRN-transfer/TRN-004-bindmode/) · BindMode<br>[BED-005](papers/BED-experimental-design/BED-005-cert-memory/) · Remember What Matters<br>[BED-006](papers/BED-experimental-design/BED-006-objective-discovery/) · Objective Discovery |
 
-![For a low reading price, three internally consistent models with matching marginal rates recommend following the light, skipping it or reversing it. Above 20 points, all recommend skipping.](assets/price-of-evidence.svg)
-
 ## Three questions from DAG-Cert
 
 How much of a search must we reveal, which decisions are identifiable and how much effort should we spend computing the risk? The [archive comparison](programme/DAG-Cert.md) connects the extended manuscript to three proposals.
@@ -35,6 +37,8 @@ How much of a search must we reveal, which decisions are identifiable and how mu
 
 ## A small experiment with three answers
 
+A laboratory knows how often a warning light comes on and how often a device fails. The two lists have lost their common identifiers. The light could signal trouble, successful cooling or nothing at all. Another million unlinked records would leave the choice unresolved. Which information should the laboratory pay to recover?
+
 The light is on half the time. The overall failure rate is 60%. A correct prediction earns 100 points, an error earns zero, and checking the light costs 10. Following the light means predicting failure when it is on. Skipping it means always predicting failure.
 
 | World | Failure probability, light off / on | Skip | Follow | Reverse |
@@ -42,6 +46,8 @@ The light is on half the time. The overall failure rate is 60%. A correct predic
 | Direct | 30% / 90% | 60 | **70** | 10 |
 | Unrelated | 60% / 60% | **60** | 40 | 40 |
 | Reversed | 90% / 30% | 60 | 10 | **70** |
+
+![For a low reading price, three internally consistent models with matching marginal rates recommend following the light, skipping it or reversing it. Above 20 points, all recommend skipping.](assets/price-of-evidence.svg)
 
 All three probability models are internally consistent. The first and third even agree on the value of buying a reading. They disagree on how to use the answer. At a price above 20 points, all three choose the same plan.
 

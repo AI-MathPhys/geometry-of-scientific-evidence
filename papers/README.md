@@ -1,8 +1,24 @@
 # Papers by research series
 
-[Programme](../README.md) · [Foundations](../programme/Foundations.md) · [Shared tests](../programme/Evaluation.md) · [Sources](../companions/) · [Registry](../registry.json)
+[Programme](../README.md) · [Series map](#how-the-series-connect) · [Reading the catalogue](#reading-the-catalogue) · [Foundations](../programme/Foundations.md) · [Shared tests](../programme/Evaluation.md) · [Sources](../companions/) · [Registry](../registry.json)
 
 **34 papers and proposals in six series** · 17 have a manuscript PDF and 17 are proposals. Open an ID for the research question, history and sources. Select PDF to read a paper or LaTeX to open its editable source. See [how to compile a paper](../tools/README.md#editing-a-manuscript).
+
+## How the series connect
+
+[FND (2)](FND-foundations/) · [OBS (7)](OBS-measurement/) · [COH (6)](COH-consistency/) · [IDN (7)](IDN-identifiability/) · [BED (8)](BED-experimental-design/) · [TRN (4)](TRN-transfer/) · [Full-size map](../assets/research-series-map.svg)
+
+![Foundations branches into measurement, consistency and identifiability. These three perspectives inform experimental design and decision certification. Evidence transfer tests what survives a change of goal or population and brings new questions back to foundations.](../assets/research-series-map.svg)
+
+The middle row shows three questions a scientist can ask in parallel. A score can have a clear meaning, agree with other predictions and still leave two mechanisms indistinguishable. All three questions matter when choosing the next experiment.
+
+**Studies that connect series**
+
+- [ClockCert](IDN-identifiability/IDN-007-clockcert/) connects consistency, identifiability and experimental design by asking when the timing of a diffusion process adds evidence. [GSE-IDN-008](IDN-identifiability/IDN-008-unobservable-mechanisms/) asks which decisions survive a measurement that hides part of the mechanism.
+- [BindMode](TRN-transfer/TRN-004-bindmode/) connects measurement to transfer when the available information changes across populations.
+- [Remember What Matters](BED-experimental-design/BED-005-cert-memory/) asks what to store for later decisions. [Objective Discovery](BED-experimental-design/BED-006-objective-discovery/) asks which new question is worth pursuing with that evidence.
+
+## Reading the catalogue
 
 **Target venue** · The first choice is a conference with proceedings for 20 studies and a journal for 14. [Browse by venue](../PUBLICATION_GUIDE.md#publication-venues) or open a paper ID for the reasoning and alternatives. These are recommendations for future submissions.
 
@@ -11,8 +27,6 @@
 **Verification** · [Human-verified](../README.md#human-verified-preprints) applies to the linked public preprint, as designated by the programme maintainer. Unverified means no qualifying preprint is recorded. Review of a new revision is tracked separately.
 
 Each work keeps one ID across versions and research areas, including work released before the programme began. IDs follow catalogue order. Cite each work under its original authorship and publication date. Earlier drafts stay with the current paper.
-
-[FND (2)](FND-foundations/) · [OBS (7)](OBS-measurement/) · [COH (6)](COH-consistency/) · [IDN (7)](IDN-identifiability/) · [BED (8)](BED-experimental-design/) · [TRN (4)](TRN-transfer/)
 
 ## [FND · Operational foundations of scientific evidence](FND-foundations/)
 
@@ -85,28 +99,6 @@ Also in this series · [GSE-IDN-007 · ClockCert](IDN-identifiability/IDN-007-cl
 | [GSE-TRN-001](TRN-transfer/TRN-001-ranking-transfer/) | When Can an Old Ranking Answer a New Question? | [Plan](TRN-transfer/TRN-001-ranking-transfer/) | Proposal | AI planned | Unverified | [JRSS B](https://academic.oup.com/jrsssb/pages/about) |
 
 Also in this series · [BED-005 · Remember What Matters](BED-experimental-design/BED-005-cert-memory/) · [BED-006 · Objective Discovery](BED-experimental-design/BED-006-objective-discovery/)
-
-## How the series connect
-
-Three routes lead from a scientific question to an experiment. A measurement study tests the operating cost of a predictor. A consistency study asks which model outputs can be combined. An identifiability study tests whether the proposed observation distinguishes the rival explanations at all.
-
-```mermaid
-flowchart TD
-    F["FND · Which decisions must the evidence support?"]
-    O["OBS · What is measured?"]
-    C["COH · Which predictions agree?"]
-    I["IDN · Which mechanisms can be distinguished?"]
-    B["BED · Buy another test, act or abstain?"]
-    T["TRN · Which claims transfer to the next question?"]
-    F --> O
-    F --> C
-    F --> I
-    O --> B
-    C --> B
-    I --> B
-    B --> T
-    T -.-> F
-```
 
 ## Publication and review
 
