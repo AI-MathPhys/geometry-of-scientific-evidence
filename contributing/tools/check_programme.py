@@ -51,20 +51,37 @@ def check_venue_guide(registry, projects):
                 f"Check venue guide for {title}")
 
 
-def check_home(home, series, projects):
-    """The public overview lists series counts and only the verified deposits."""
+def check_home(home, registry, projects):
+    """Check the research questions, cross-listed examples and public deposits."""
+    series = registry["series"]
+    strategy = home.split("## Research strategy\n", 1)[-1].split("\n## ", 1)[0]
+    examples = [line for line in strategy.splitlines() if line.startswith("| [**")]
+    require(len(examples) == len(series), "Expected one research question per series")
+    by_path = {r["path"] + "/": r for r in projects.values()}
     for key, group in series.items():
         count = sum(r["series"] == key for r in projects.values())
-        require(f"| [**{key}**]({group['path']}/) | {group['name']} | {count} |" in home,
+        prefix = f"| [**{key}**]({group['path']}/)"
+        line = next((s for s in examples if s.startswith(prefix)), "")
+        cells = [s.strip() for s in line.strip("|").split("|")]
+        require(len(cells) == 4 and cells[1].endswith("?") and cells[3] == str(count),
                 f"Stale overview for {key}")
+        paths = re.findall(r"\]\(([^)]+)\)", cells[2])
+        require(paths, f"No representative work for {key}")
+        for path in paths:
+            study_row = by_path.get(path)
+            require(study_row and (study_row["series"] == key or
+                                   key in study_row.get("also_in", [])),
+                    f"Check example {path} in {key}")
     manuscripts = sum(bool(r.get("latex")) for r in projects.values())
-    require(f"**{len(projects)} studies**" in home and
-            f"{manuscripts} manuscripts" in home and
-            f"{len(projects) - manuscripts} proposals" in home,
-            "Check study totals in README.md")
-    listed = [line for line in home.splitlines() if line.startswith("| [") and
-              not line.startswith("| [**")]
     verified = [r for r in projects.values() if r.get("preprint_url")]
+    progress = home.split("## Research progress\n", 1)[-1].split("\n### ", 1)[0]
+    require(f"**{len(projects)} studies**" in progress, "Stale study total in README.md")
+    totals = {"Manuscripts": manuscripts, "Research proposals": len(projects) - manuscripts,
+              "Public preprints": len(verified), "Source repositories": len(registry["companions"])}
+    for label, total in totals.items():
+        require(f"| {label} | {total} |" in progress, f"Stale {label} count in README.md")
+    deposits = home.split("## Human-verified preprints\n", 1)[-1].split("\n## ", 1)[0]
+    listed = [line for line in deposits.splitlines() if line.startswith("| [")]
     require(len(listed) == len(verified), "Unexpected preprint count on the homepage")
     for row in verified:
         prefix = (f"| [{row['id']}]({row['path']}/) | {row['name']} | "
@@ -141,7 +158,7 @@ def main():
             "Every paper folder needs one registered ID")
     index = (ROOT / "papers/README.md").read_text(encoding="utf-8")
     home = (ROOT / "README.md").read_text(encoding="utf-8")
-    check_home(home, registry["series"], projects)
+    check_home(home, registry, projects)
     records = {p for p in (ROOT / "papers").rglob("provenance.json")}
     require(records == {local(row["provenance"]) for row in projects.values()},
             "Registry and study provenance files disagree")
