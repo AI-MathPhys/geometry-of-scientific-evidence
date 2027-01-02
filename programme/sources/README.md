@@ -16,7 +16,7 @@ The [DAG-Cert source comparison](../research-notes/dag-cert/README.md) maps the 
 
 ## Verification of preprints
 
-The [six preprint records](../../README.md#human-verified-preprints) link to the specific arXiv versions and Zenodo deposits designated by the maintainer. MemDyn and AbRank each have a Zenodo preprint DOI. Software archives, datasets and working PDFs alone do not establish preprint status. The review records in the paper folders apply to the next revision.
+The [six preprint records](../../README.md#human-verified-preprints) link to five specific arXiv versions, including [AbRank v3](https://arxiv.org/abs/2506.17857v3), and the [MemDyn preprint on Zenodo](https://doi.org/10.5281/zenodo.25553088). Software archives, datasets and working PDFs alone do not establish preprint status. The review records in the paper folders apply to the next revision.
 
 ## Editable editions
 

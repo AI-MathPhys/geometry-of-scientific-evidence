@@ -125,7 +125,7 @@ The maintainer’s [verification label](contributing/PUBLICATION_GUIDE.md#prepri
 | [GSE-IDN-004](papers/IDN-identifiability/IDN-004-memdyn/) | MemDyn | Aurelien Pelissier · AI-assisted | [Zenodo 25553088](https://doi.org/10.5281/zenodo.25553088) |
 | [GSE-IDN-006](papers/IDN-identifiability/IDN-006-differentiable-renewal-networks/) | Differentiable Renewal Networks | Aurélien Pélissier · AI-assisted | [arXiv 2612.16195v1](https://arxiv.org/abs/2612.16195v1) |
 | [BED-001](papers/BED-experimental-design/BED-001-dag-cert/) | DAG-Cert | Aurelien Pelissier · AI-assisted | [arXiv 2612.02877v1](https://arxiv.org/abs/2612.02877v1) |
-| [GSE-TRN-003](papers/TRN-transfer/TRN-003-abrank/) | AbRank | Aurelien Pelissier et al. | [Zenodo 25510667](https://doi.org/10.5281/zenodo.25510667) |
+| [GSE-TRN-003](papers/TRN-transfer/TRN-003-abrank/) | AbRank | Aurelien Pelissier et al. | [arXiv 2506.17857v3](https://arxiv.org/abs/2506.17857v3) |
 
 ## Applications
 

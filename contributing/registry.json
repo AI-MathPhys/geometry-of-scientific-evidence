@@ -817,11 +817,11 @@
       "companions": [
         "AbRank"
       ],
-      "reference_url": "https://doi.org/10.5281/zenodo.25510667",
+      "reference_url": "https://arxiv.org/abs/2506.17857",
       "document": "paper/main.pdf",
       "latex": "paper/tex/main.tex",
       "verification": "human-verified",
-      "preprint_url": "https://doi.org/10.5281/zenodo.25510667",
+      "preprint_url": "https://arxiv.org/abs/2506.17857v3",
       "verification_scope": "Linked preprint only, as designated by the programme maintainer.",
       "authorship": "human",
       "authors": [
